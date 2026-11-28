@@ -4,6 +4,7 @@
 - [**fluet**](f/fl/flu/fluet.md) *adj.* ‘slender, slim’
 - [**grand**](g/gr/gra/grand.md) *adj.* ‘big’
 - [**joli**](j/jo/jol/joli.md) *adj.* ‘pretty, cute’
+- [**nouveau**](n/no/nou/nouveau.md) *adj.* ‘new’
 - [**petit**](p/pe/pet/petit.md) *adj.* ‘small’
 - [**timide**](t/ti/tim/timide.md) *adj.* ‘shy, timid’
 
