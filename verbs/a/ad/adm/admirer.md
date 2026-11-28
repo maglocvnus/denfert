@@ -1,6 +1,6 @@
 # admirer
 
-`admirer` ‘admire’ is a [simple verb](../../../simple-nouns.md).
+`admirer` ‘admire’ is a [simple verb](../../../simple-verbs.md).
 
 Examples:
 
