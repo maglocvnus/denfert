@@ -4,6 +4,7 @@
 - [**appeler**](a/ap/app/appeler.md) *vb.* ‘call’
 - [**appuyer**](a/ap/app/appuyer.md) *vb.* ‘push, press’
 - **[battre](b/ba/bat/battre.md)** *vb.* ‘beat’
+- [**changer**](c/ch/cha/changer.md) *vb.* ‘(ex)change’
 - [**chasser**](c/ch/cha/chasser.md) *vb.* ‘hunt, chase’
 - [**chercher**](c/ch/che/chercher.md) *vb.* ‘seek, look for’
 - [**connaître**](c/co/con/connaître.md) *vb.* ‘know (of)’
