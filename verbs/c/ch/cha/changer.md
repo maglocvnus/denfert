@@ -4,7 +4,7 @@
 
 Examples:
 
-> Seule, la [lampe](../../../../nouns/c/ch/cha/changer.md) avait <mark>changé</mark> : Mme Frontenac avait acquis un modèle nouveau que toute la famille admirait. ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
+> Seule, la [lampe](../../../../nouns/l/la/lam/lampe.md) avait <mark>changé</mark> : Mme Frontenac avait acquis un modèle nouveau que toute la famille admirait. ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
 > > *‘only the lamp had changed (been exchanged)’*
 
 ----
