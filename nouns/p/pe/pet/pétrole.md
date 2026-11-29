@@ -1,6 +1,6 @@
 # pétrole
 
-`pétrole` ‘petroleum, paraffin’ is a [simple-noun](../../../simple-nouns.md).
+`pétrole` ‘petroleum, paraffin’ is a [simple noun](../../../simple-nouns.md).
 
 Examples:
 
