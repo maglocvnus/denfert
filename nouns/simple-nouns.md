@@ -27,6 +27,7 @@
 - [**modèle**](m/mo/mod/modèle.md) *masc.* ‘a model’
 - [**obsèques**](o/ob/obs/obsèques.md) *fem. pl.* ‘funeral rites’
 - [**œil**](o/oe/oei/œil.md) *masc.* ‘an eye’
+- [**pétrole**](p/pe/pet/pétrole.md) *masc.* ‘petroleum’
 - **[roue](r/ro/rou/roue.md)** *fem.* ‘a wheel’
 - **[rythme](r/ry/ryt/rythme.md)** *masc.* ‘a rhythm’
 - **[silence](s/si/sil/silence.md)** *masc.* ‘silence’
