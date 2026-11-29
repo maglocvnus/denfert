@@ -23,6 +23,7 @@
 - [**main**](m/ma/mai/main.md) *fem.* ‘a hand’
 - **[maison](m/ma/mai/maison.md)** *fem.* ‘a house’
 - **[marais](m/ma/mar/marais.md)** *masc.* ‘a marsh’
+- [**mèche**](m/me/mec/mèche.md) *fem.* ‘a wick, a fuse’
 - [**modèle**](m/mo/mod/modèle.md) *masc.* ‘a model’
 - [**obsèques**](o/ob/obs/obsèques.md) *fem. pl.* ‘funeral rites’
 - [**œil**](o/oe/oei/œil.md) *masc.* ‘an eye’
