@@ -2,6 +2,7 @@
 
 - [**albâtre**](a/al/alb/albâtre.md) *masc.* ‘alabaster’
 - **[avenue](a/av/ave/avenue.md)** *fem.* ‘an avenue’
+- [**bain**](b/ba/bai/bain.md) *masc.* ‘a bath’
 - **[bord](b/bo/bor/bord.md)** *masc.* ‘a border’
 - **[cahot](c/ca/cah/cahot.md)** *masc.* ‘a jolt’
 - [**charme**](c/ch/cha/charme.md) *masc.* ‘(a) charm, an enchantment, glamour’
