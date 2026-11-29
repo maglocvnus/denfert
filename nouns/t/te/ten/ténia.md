@@ -1,6 +1,6 @@
 # ténia
 
-`une ténia` ‘a tapeworm’ is a masculine [simple noun](../../../simple-nouns.md).
+`un ténia` ‘a tapeworm’ is a masculine [simple noun](../../../simple-nouns.md).
 
 Examples:
 
