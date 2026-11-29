@@ -4,7 +4,7 @@
 
 Examples:
 
-> Seule, la <mark>lampe</mark> avait [changé](../../../../verbs/c/ch/cha/changer.md) : Mme Frontenac avait [acquis](../../../../verbs/a/ac/acq/acquérir.md) un [modèle](../../../m/mo/mod/modèle.md) nouveau que toute la famille [admirait](../../../../verbs/a/ad/adm/admirer.md). ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
+> Seule, la <mark>lampe</mark> avait [changé](../../../../verbs/c/ch/cha/changer.md) : Mme Frontenac avait [acquis](../../../../verbs/a/ac/acq/acquérir.md) un [modèle](../../../m/mo/mod/modèle.md) nouveau que toute la famille [admirait](../../../../verbs/a/ad/adm/admirer.md) : une [colonne](../../../c/co/col/colonne.md) d’albâtre supportait le réservoir de cristal où la mèche, large ténia, baignait dans le pétrole. ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
 > > *‘only the lamp had changed : she had acquired a new model which everyone admired’*
 
 ----
