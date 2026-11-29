@@ -23,6 +23,7 @@
 - [**passer**](p/pa/pas/passer.md) *vb.* ‘pass, go through/past’
 - [**pouvoir**](p/po/pou/pouvoir.md) *vb.* ‘be able to, can’
 - [**quérir**](q/qu/que/quérir.md) *vb.* ‘seek’
+- [**réserver**](r/re/res/réserver.md) *vb.* ‘reserve, put aside’
 - [**soupirer**](s/so/sou/soupirer.md) *vb.* ‘sigh’
 - [**supporter**](s/su/sup/supporter.md) *vb.* ‘support’
 - [**tirer**](t/ti/tir/tirer.md) *vb.* ‘pull, draw’
