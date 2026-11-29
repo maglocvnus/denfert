@@ -11,6 +11,7 @@
 - **[maraîchage](m/ma/mar/maraîchage.md)** *masc.* ‘early season fruit and vegetable farming’
 - [**ministère**](m/mi/min/ministère.md) *masc.* ‘a ministry’
 - **[regard](r/re/reg/regard.md)** *masc.* ‘a glance, a look’
+- [**réservoir**](r/re/res/réservoir.md) *masc.* ‘a reservoir’
 
 ----
 
