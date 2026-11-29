@@ -4,7 +4,8 @@
 - **[bord](b/bo/bor/bord.md)** *masc.* ‘a border’
 - **[cahot](c/ca/cah/cahot.md)** *masc.* ‘a jolt’
 - [**charme**](c/ch/cha/charme.md) *masc.* ‘(a) charm, an enchantment, glamour’
-- [**crâne**](c/cr/cra/crâne.md) *masc.* ‘a skull, cranium’
+- [**colonne**](c/co/col/colonne.md) *fem.* ‘a column, a pillar’
+- [**crâne**](c/cr/cra/crâne.md) *masc.* ‘a skull, a cranium’
 - **[désert](d/de/des/désert.md)** *masc.* ‘a desert’
 - [**dot**](d/do/dot/dot.md) *fem.* ‘a dowry, a marriage portion’
 - **[écho](e/ec/ech/écho.md)** *masc.* ‘an echo’
