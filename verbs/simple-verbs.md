@@ -24,6 +24,7 @@
 - [**pouvoir**](p/po/pou/pouvoir.md) *vb.* ‘be able to, can’
 - [**quérir**](q/qu/que/quérir.md) *vb.* ‘seek’
 - [**soupirer**](s/so/sou/soupirer.md) *vb.* ‘sigh’
+- [**supporter**](s/su/sup/supporter.md) *vb.* ‘support’
 - [**tirer**](t/ti/tir/tirer.md) *vb.* ‘pull, draw’
 - [**tourner**](t/to/tou/tourner.md) *vb.* ‘turn, go around’
 - [**tricoter**](t/tr/tri/tricoter.md) *vb.* ‘knit’
