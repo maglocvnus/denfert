@@ -4,10 +4,10 @@
 
 *qv.* [**bain**](../../../../nouns/b/ba/bai/bain.md) *masc.* ‘a bath’
 
-Examples:
+Past imperfective examples:
 
-> Seule, la [lampe](../../../l/la/lam/lampe.md) avait changé : Mme Frontenac avait acquis un modèle nouveau que toute la famille admirait : une colonne d’albâtre [supportait](../../../../verbs/s/su/sup/supporter.md) le <mark>réservoir</mark> de [cristal](../../../c/cr/cri/cristal.md) où la mèche, large ténia, [baignait](../../../../verbs/b/ba/bai/baigner.md) dans le pétrole. ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
-> > *‘an alabaster column supported the lamp’s crystal reservoir’*
+> Seule, la lampe avait changé : Mme Frontenac avait acquis un modèle nouveau que toute la famille admirait : une colonne d’albâtre supportait le réservoir de cristal où la mèche, large ténia, <mark>baignait</mark> dans le [pétrole](../../../../nouns/p/pe/pet/pétrole.md). ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
+> > *‘the wick of the lamp lay immersed in paraffin’*
 
 ----
 
