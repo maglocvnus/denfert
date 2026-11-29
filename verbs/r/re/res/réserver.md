@@ -3,7 +3,7 @@
 `réserver` ‘reserve, put aside, book’ is a [simple verb](../../../simple-verbs.md).
 
 Derivatives:
-- [**réservoir**](../../../../nouns/r/re/res/réserver.md) *masc.* ‘a reservoir’
+- [**réservoir**](../../../../nouns/r/re/res/réservoir.md) *masc.* ‘a reservoir’
 
 ----
 
