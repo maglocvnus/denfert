@@ -2,7 +2,7 @@
 
 `baigner` ‘bathe’ is a [derived verb](../../../derived-verbs.md).
 
-*qv.* [**bain**](../../../../verbs/r/re/res/réserver.md) *vb.* ‘reserve, put aside’
+*qv.* [**bain**](../../../../nouns/b/ba/bai/bain.md) *masc.* ‘a bath’
 
 Examples:
 
