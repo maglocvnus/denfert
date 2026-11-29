@@ -1,5 +1,6 @@
 # Simple nouns
 
+- [**albâtre**](a/al/alb/albâtre.md) *masc.* ‘alabaster’
 - **[avenue](a/av/ave/avenue.md)** *fem.* ‘an avenue’
 - **[bord](b/bo/bor/bord.md)** *masc.* ‘a border’
 - **[cahot](c/ca/cah/cahot.md)** *masc.* ‘a jolt’
