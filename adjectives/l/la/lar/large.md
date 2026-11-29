@@ -9,4 +9,8 @@ Examples:
 
 ----
 
+Latin **largus**, **larga** *adj.* ‘abundant, plentiful’.
+
+----
+
 Back up to: [Adjectives](../../../index.md) | [Denfert](../../../../index.md)
