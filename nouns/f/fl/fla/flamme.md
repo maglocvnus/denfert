@@ -1,6 +1,6 @@
 # flamme
 
-`une flamme` ‘a flame’ is a [simple noun](../../../simple-nouns.md).
+`une flamme` ‘a flame’ is a feminine [simple noun](../../../simple-nouns.md).
 
 Examples:
 
