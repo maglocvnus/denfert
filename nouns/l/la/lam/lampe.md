@@ -4,7 +4,7 @@
 
 Examples:
 
-> Seule, la <mark>lampe</mark> avait [changé](../../../../verbs/c/ch/cha/changer.md) : Mme Frontenac avait [acquis](../../../../verbs/a/ac/acq/acquérir.md) un [modèle](../../../m/mo/mod/modèle.md) nouveau que toute la famille [admirait](../../../../verbs/a/ad/adm/admirer.md) : une [colonne](../../../c/co/col/colonne.md) d’albâtre supportait le [réservoir](../../../r/re/res/réservoir.md) de cristal où la [mèche](../../../m/me/mec/mèche.md), large ténia, baignait dans le [pétrole](../../../p/pe/pet/pétrole.md). ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
+> Seule, la <mark>lampe</mark> avait [changé](../../../../verbs/c/ch/cha/changer.md) : Mme Frontenac avait [acquis](../../../../verbs/a/ac/acq/acquérir.md) un [modèle](../../../m/mo/mod/modèle.md) nouveau que toute la famille [admirait](../../../../verbs/a/ad/adm/admirer.md) : une [colonne](../../../c/co/col/colonne.md) d’albâtre supportait le [réservoir](../../../r/re/res/réservoir.md) de cristal où la [mèche](../../../m/me/mec/mèche.md), large ténia, baignait dans le [pétrole](../../../p/pe/pet/pétrole.md). La [flamme](../../../f/fl/fla/flamme.md) se divisait en nombreux pétales [incandescents](../../../../adjectives/i/in/inc/incandescent,md). ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
 > > *‘only the lamp had changed : she had acquired a new model which everyone admired’*
 
 ----
