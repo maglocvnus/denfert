@@ -15,6 +15,7 @@
 - [**employer**](e/em/emp/employer.md) *vb.* ‘use, employ’
 - [**épouser**](e/ep/epo/épouser.md) *vb.* ‘marry, wed’
 - [**espérer**](e/es/esp/espérer.md) *vb.* ‘hope’
+- [**fouiller**](f/fo/fou/fouiller.md) *vb.* ‘search, rummage’
 - [**jeter**](j/je/jet/jeter.md) *vb.* ‘throw’
 - [**laisser**](l/la/lai/laisser.md) *vb.* ‘let, leave, allow’
 - [**marier**](m/ma/mar/marier.md) *vb.* ‘marry, wed’
