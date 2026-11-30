@@ -2,7 +2,7 @@
 
 `un abat-jour` ‘a lampshade, a skylight’ is a masculine [compound noun](../../../compound-nouns.md).
 
-qv. abat, jour
+*qv.* [**abattre**](../../../../verbs/a/ab/aba/abattre.md) *vb.* ‘shoot dead, cut down, demolish’, [**jour**](../../../j/jo/jou/jour.md) *masc.* ‘a day, daylight’
 
 Examples:
 
