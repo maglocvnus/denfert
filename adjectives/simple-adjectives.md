@@ -3,6 +3,7 @@
 - [**fixe**](f/fi/fix/fixe.md) *adj.* ‘fixed, unable to move’
 - [**fluet**](f/fl/flu/fluet.md) *adj.* ‘slender, slim’
 - [**grand**](g/gr/gra/grand.md) *adj.* ‘big’
+- [**incandescent**](i/in/inc/incandescent.md) *adj.* ‘glowing’
 - [**joli**](j/jo/jol/joli.md) *adj.* ‘pretty, cute’
 - [**large**](l/la/lar/large.md) *adj.* ‘wide, broad’
 - [**nouveau**](n/no/nou/nouveau.md) *adj.* ‘new’
