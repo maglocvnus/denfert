@@ -1,13 +1,13 @@
 # crème
 
-`crème` ‘cream’ is a feminine simple noun
+`crème` ‘cream’ is a feminine [simple noun](../../../simple-nouns.md).
 
 Derivatives:
-crème adj. cream-coloured
+- [**crème**](../../../../adjectives/c/cr/cre/crème.md) *adj.* cream-coloured
 
 ----
 
-??
+Probably borrowed from a Gaulish word.
 
 ----
 
