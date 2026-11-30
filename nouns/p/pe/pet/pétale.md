@@ -5,7 +5,7 @@
 Examples:
 
 > Seule, la lampe avait changé : Mme Frontenac avait acquis un modèle nouveau que toute la famille admirait : une colonne d’albâtre supportait le réservoir de cristal où la mèche, large ténia, baignait dans le pétrole. La flamme se [divisait](../../../../verbs/d/di/div/diviser.md) en nombreux <mark>pétales</mark> [incandescents](../../../../adjectives/i/in/inc/incandescent.md). ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
-> > *‘the lamp’s flame divides into numerous glowing petals’*
+> > *‘the lamp’s flame divided into numerous glowing petals’*
 
 ----
 
