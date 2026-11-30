@@ -8,6 +8,7 @@
 - [**charme**](c/ch/cha/charme.md) *masc.* ‘(a) charm, an enchantment, glamour’
 - [**colonne**](c/co/col/colonne.md) *fem.* ‘a column, a pillar’
 - [**crâne**](c/cr/cra/crâne.md) *masc.* ‘a skull, a cranium’
+- [**crème**](c/cr/cre/crème.md) *fem.* ‘cream’
 - [**cristal**](c/cr/cri/cristal.md) *masc.* ‘crystal glass, lead glass’
 - [**dent**](d/de/den/dent.md) *fem.* ‘a tooth’
 - **[désert](d/de/des/désert.md)** *masc.* ‘a desert’
