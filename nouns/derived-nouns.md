@@ -1,6 +1,7 @@
 # Derived nouns
 
 - [**commis**](c/co/com/commis.md) *masc.* ‘a clerk, a sales assistant’
+- [**dentelle**](d/de/den/dentelle.md) *fem.* ‘lace’
 - [**désespoir**](d/de/des/désespoir.md) *masc.* ‘despair’
 - [**destin**](d/de/des/destin.md) *masc.* ‘destiny, fate’
 - [**employé**](e/em/emp/employé.md) *masc.* ‘an employee, a clerk’
