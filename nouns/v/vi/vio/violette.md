@@ -1,6 +1,6 @@
 # violette
 
-`une violette` ‘a violette plant/flower’ is a feminine [simple noun](../../../simple-nouns.md).
+`une violette` ‘a violet (plant/flower)’ is a feminine [simple noun](../../../simple-nouns.md).
 
 Examples:
 
