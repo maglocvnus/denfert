@@ -39,6 +39,7 @@
 - **[silence](s/si/sil/silence.md)** *masc.* ‘silence’
 - [**sœur**](s/so/soe/sœur.md) *fem.* ‘a sister’
 - [**ténia**](t/te/ten/ténia.md) *masc.* ‘a tapeworm’
+- [**violette**](v/vi/vio/violette.md) *fem.* ‘a violet’
 - **[voiture](v/vo/voi/voiture.md)** *fem.* ‘a car’
 
 Proper nouns:
