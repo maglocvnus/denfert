@@ -18,6 +18,7 @@
 - [**fouiller**](f/fo/fou/fouiller.md) *vb.* ‘search, rummage’
 - [**jeter**](j/je/jet/jeter.md) *vb.* ‘throw’
 - [**laisser**](l/la/lai/laisser.md) *vb.* ‘let, leave, allow’
+- [**lever**](l/le/lev/lever.md) *vb.* ‘get/stand up’
 - [**marier**](m/ma/mar/marier.md) *vb.* ‘marry, wed’
 - [**mettre**](m/me/met/mettre.md) *vb.* ‘put’
 - **[monter](m/mo/mon/monter.md)** *vb.* ‘ascend’
