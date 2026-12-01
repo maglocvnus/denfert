@@ -3,7 +3,7 @@
 `un artifice` ‘an artifice, a trick, a ploy’ is a masculine [simple noun](../../../simple-nouns.md).
 
 Derivatives:
-- [**artificiel**](../../../../adjectives/a/ar/art/artificial.md) *adj.* ‘artificial’
+- [**artificiel**](../../../../adjectives/a/ar/art/artificiel.md) *adj.* ‘artificial’
 
 ----
 
