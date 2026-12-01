@@ -2,6 +2,8 @@
 
 `un œil` ‘an eye’ is a masculine [simple noun](../../../simple-nouns.md).
 
+cf. [**regarder**](../../../../verbs/r/re/reg/regarder.md) *vb.* ‘look at, watch’
+
 Plural examples:
 
 > Ses <mark>yeux</mark> [fixèrent](../../../../verbs/f/fi/fix/fixer.md) le grand lit à colonnes torses où, huit ans plus tôt, son frère aîné, Michel Frontenac, avait souffert cette interminable agonie. ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
