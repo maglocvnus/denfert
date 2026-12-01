@@ -11,7 +11,7 @@ Someone causes a material entity to move through the air.
 
 ### Non-material uses
 
-**jeter un [regard](../../../../nouns/r/re/reg/regard.md)** ‘glance’
+**jeter un [regard](../../../../nouns/r/re/reg/regard.md)** ‘glance’ –
 
 > Xavier Frontenac <mark>jeta un regard</mark> timide sur sa [belle-sœur](../../../../nouns/b/be/bel/belle-sœur.md) qui tricotait. (*[François Mauriac](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p1)*)
 > > *‘Xavier cast a timid glance at his sister-in-law’*
