@@ -4,6 +4,7 @@
 - **[avenue](a/av/ave/avenue.md)** *fem.* ‘an avenue’
 - [**bain**](b/ba/bai/bain.md) *masc.* ‘a bath’
 - **[bord](b/bo/bor/bord.md)** *masc.* ‘a border’
+- [**bouquet**](b/bo/bou/bouquet.md) *masc.* ‘a bouquet, a bunch’
 - **[cahot](c/ca/cah/cahot.md)** *masc.* ‘a jolt’
 - [**charme**](c/ch/cha/charme.md) *masc.* ‘(a) charm, an enchantment, glamour’
 - [**colonne**](c/co/col/colonne.md) *fem.* ‘a column, a pillar’
