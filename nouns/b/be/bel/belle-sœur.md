@@ -2,7 +2,7 @@
 
 `une belle-sœur` ‘a sister-in-law’ is a [compound noun](../../../compound-nouns.md).
 
-*qv.* **beau**, [**sœur**](../../../s/so/soe/sœur.md) *fem.* ‘a sister’
+*qv.* [**beau**](../../../../adjectives/b/be/bea/beau.md) *adj.* ‘beautiful’, [**sœur**](../../../s/so/soe/sœur.md) *fem.* ‘a sister’
 
 Examples:
 
