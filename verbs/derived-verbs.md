@@ -13,6 +13,7 @@
 - [**rappeler**](r/ra/rap/rappeler.md) *vb.* ‘recall’
 - [**rapprocher**](r/ra/rap/rapprocher.md) *vb.* ‘bring closer to’
 - [**regarder**](r/re/reg/regarder.md) *vb.* ‘look at, watch’
+- [**relever**](r/re/rel/relever.md) *vb.* ‘stand up again’
 - [**rentrer**](r/re/ren/rentrer.md) *vb.* ‘go/come back’
 - **[rhythmer](r/ry/ryt/rythmer.md)** *vb.* ‘to mark the rhythm or beat’
 
