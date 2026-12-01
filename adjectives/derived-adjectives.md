@@ -1,5 +1,6 @@
 # Derived adjectives
 
+- [**artificiel**](a/ar/art/artificiel.md) *adj.* ‘artificial’
 - [**charmant**](c/ch/cha/charmant.md) *adj.* ‘charming’
 - **[confus](c/co/con/confus.md)** *adj.* ‘confused, confusing’
 - **[crème](c/cr/cre/crème.md)** *adj.* ‘cream-coloured’
