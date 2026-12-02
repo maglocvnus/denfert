@@ -1,6 +1,7 @@
 # Derived verbs
 
 - [**abattre**](a/ab/aba/abattre.md) *vb.* ‘shoot/cut down’
+- [**abîmer**](a/ab/abi/abîmer.md) *vb.* ‘damage, fall into a hole’
 - [**acquérir**](a/ac/acq/acquérir.md) *vb.* ‘acquire, obtain’
 - [**approcher**](a/ap/app/approcher.md) *vb.* ‘approach’
 - [**baigner**](b/ba/bai/baigner.md) *vb.* ‘bathe’
