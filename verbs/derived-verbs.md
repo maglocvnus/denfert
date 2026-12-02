@@ -2,6 +2,7 @@
 
 - [**abattre**](a/ab/aba/abattre.md) *vb.* ‘shoot/cut down’
 - [**acquérir**](a/ac/acq/acquérir.md) *vb.* ‘acquire, obtain’
+- [**approcher**](a/ap/app/approcher.md) *vb.* ‘approach’
 - [**baigner**](b/ba/bai/baigner.md) *vb.* ‘bathe’
 - [**charmer**](c/ch/cha/charmer.md) *vb.* ‘charm’
 - [**commettre**](c/co/com/commettre.md) *vb.* ‘commit’
