@@ -8,6 +8,7 @@
 - [**bouquet**](b/bo/bou/bouquet.md) *masc.* ‘a bouquet, a bunch’
 - [**buste**](b/bu/bus/buste.md) *masc.* ‘a buat, a torso’
 - **[cahot](c/ca/cah/cahot.md)** *masc.* ‘a jolt’
+- [**chaise**](c/ch/cha/chaise.md) *fem.* ‘a chair’
 - [**charme**](c/ch/cha/charme.md) *masc.* ‘(a) charm, an enchantment, glamour’
 - [**colonne**](c/co/col/colonne.md) *fem.* ‘a column, a pillar’
 - [**crâne**](c/cr/cra/crâne.md) *masc.* ‘a skull, a cranium’
