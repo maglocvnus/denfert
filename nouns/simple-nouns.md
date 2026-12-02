@@ -26,6 +26,7 @@
 - [**flamme**](f/fl/fla/flamme.md) *fem.* ‘a flame’
 - [**frère**](f/fr/fre/frère.md) *masc.* ‘a brother’
 - [**jour**](j/jo/jou/jour.md) *masc.* ‘a day’
+- [**histoire**](h/hi/his/histoire.md) *fem.* ‘a story’
 - [**lampe**](l/la/lam/lampe.md) *fem.* ‘a lamp’
 - **[lieu](l/li/lie/lieu.md)** *masc.* ‘a place’
 - **[ligne](l/li/lig/ligne.md)** *fem.* ‘a line’
