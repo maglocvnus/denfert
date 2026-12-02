@@ -5,7 +5,7 @@
 *qv.* [**proche**](../../../../adjectives/p/pr/pro/proche.md) *adj.* ‘close, near’
 
 Derivatives:
-- [**rapprocher**](../../../r/ra/rap/rapprocher.md) *vb.* ‘’
+- [**rapprocher**](../../../r/ra/rap/rapprocher.md) *vb.* ‘bring closer to’
 
 ----
 
