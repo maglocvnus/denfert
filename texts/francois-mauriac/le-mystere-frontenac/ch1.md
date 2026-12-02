@@ -14,7 +14,7 @@ His eyes settled on the great four-poster bed with its twisted columns, where, e
 But the same curtains, with their yellow flowers on a blue background, adorned the windows and the bed. The chest of drawers and the wardrobe stood facing each other, as they had in the old bedroom. On the mantelpiece, the same bronze lady, dressed in a high-necked gown with long sleeves, represented Faith. 
 
 <a id="p3"></a>
-> Cette merveille attirait les enfants avides de lecture.
+> Cette merveille attirait les enfants avides de lecture. En l’honneur de l’oncle Xavier, ils ne se coucheraient qu’à neuf heures et demie. Les deux aînés, Jean-Louis et José, sans perdre une seconde, avaient pris leurs livres : les deux premiers tomes des *Camisards* d’Alexandre de Lamothe.
 
 
 
