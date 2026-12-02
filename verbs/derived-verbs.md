@@ -10,6 +10,7 @@
 - [**détourner**](d/de/det/détourner.md) *vb.* ‘divert, redirect’
 - [**désespérer**](d/de/des/désespérer.md) *vb.* ‘despair’
 - **[endormir](e/en/end/endormir.md)** *vb.* ‘put to sleep’
+- [**enfoncer**](e/en/enf/enfoncer.md) *vb.* ‘push/press/drive in’
 - [**fixer**](f/fi/fix/fixer.md) *vb.* ‘fix, fasten’
 - [**rappeler**](r/ra/rap/rappeler.md) *vb.* ‘recall’
 - [**rapprocher**](r/ra/rap/rapprocher.md) *vb.* ‘bring closer to’
