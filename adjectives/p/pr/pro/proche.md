@@ -7,4 +7,8 @@ Derivatives:
 
 ----
 
+Latin **prope** *adj.* ‘near(by), close’. 
+
+----
+
 Back up to: [Adjectives](../../../index.md) | [Denfert](../../../../index.md)
