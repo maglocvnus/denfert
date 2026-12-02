@@ -1,5 +1,6 @@
 # Simple adjectives
 
+- [**bas**](b/ba/bas/bas.md) *adj.* ‘low’
 - [**beau**](b/be/bea/beau.md) *adj.* ‘fine, attractive’
 - [**droit**](d/dr/dro/droit.md) *adj.* ‘straight, right’
 - [**fixe**](f/fi/fix/fixe.md) *adj.* ‘fixed, unable to move’
