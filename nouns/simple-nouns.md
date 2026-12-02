@@ -15,6 +15,7 @@
 - [**cristal**](c/cr/cri/cristal.md) *masc.* ‘crystal glass, lead glass’
 - [**dent**](d/de/den/dent.md) *fem.* ‘a tooth’
 - **[désert](d/de/des/désert.md)** *masc.* ‘a desert’
+- [**dos**](d/do/dos/dos.md) *masc.* ‘a back’
 - [**dot**](d/do/dot/dot.md) *fem.* ‘a dowry, a marriage portion’
 - **[écho](e/ec/ech/écho.md)** *masc.* ‘an echo’
 - [**erreur**](e/er/err/erreur.md) *fem.* ‘an error, a mistake’
