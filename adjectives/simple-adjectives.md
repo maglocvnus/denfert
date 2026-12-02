@@ -11,6 +11,7 @@
 - [**large**](l/la/lar/large.md) *adj.* ‘wide, broad’
 - [**nouveau**](n/no/nou/nouveau.md) *adj.* ‘new’
 - [**petit**](p/pe/pet/petit.md) *adj.* ‘small’
+- [**proche**](p/pr/pro/proche.md) *adj.* ‘near, close’
 - [**timide**](t/ti/tim/timide.md) *adj.* ‘shy, timid’
 
 ----
