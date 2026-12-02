@@ -3,7 +3,7 @@
 `un fond` ‘a bottom, a base, a foundation’ is a masculine simple noun.
 
 Derivatives:
-- [**enfoncer**](../../../../verbs/e/en/enfoncer.md) *vb.* ‘push/press/drive in’
+- [**enfoncer**](../../../../verbs/e/en/enf/enfoncer.md) *vb.* ‘push/press/drive in’
 
 ----
 
