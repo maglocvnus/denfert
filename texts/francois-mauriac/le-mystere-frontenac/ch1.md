@@ -14,9 +14,9 @@ His eyes settled on the great four-poster bed with its twisted columns, where, e
 But the same curtains, with their yellow flowers on a blue background, adorned the windows and the bed. The chest of drawers and the wardrobe stood facing each other, as they had in the old bedroom. On the mantelpiece, the same bronze lady, dressed in a high-necked gown with long sleeves, represented Faith. 
 
 <a id="p3"></a>
-> Cette merveille attirait les enfants avides de lecture. En l’honneur de l’oncle Xavier, ils ne se coucheraient qu’à neuf heures et demie. Les deux aînés, Jean-Louis et José, sans perdre une seconde, avaient pris leurs livres : les deux premiers tomes des *Camisards* d’Alexandre de Lamothe.
+> Cette merveille attirait les enfants avides de lecture. En l’honneur de l’oncle Xavier, ils ne se coucheraient qu’à neuf heures et demie. Les deux aînés, Jean-Louis et José, sans perdre une seconde, avaient pris leurs livres : les deux premiers tomes des *Camisards* d’Alexandre de Lamothe. Couchés sur le tapis, les oreilles bouchées avec leurs pouces, ils s’[enfonçaient](../../../verbs/e/en/enf/enfoncer.md), s’[abîmaient](../../../verbs/a/ab/abi/abîmer.md) dans l’histoire ; et Xavier Frontenac ne voyait que leurs têtes rondes et tondues, leurs oreilles en ailes de Zéphyr, de gros genoux déchirés, couturés, des jambes sales, et des bottines ferrées du bout, avec des lacets rompus, rattachés par des nœuds.
 
-
+This marvel attracted the children, who were avid readers. In honour of Uncle Xavier, they would not have to go to bed until half past nine. The two eldest, Jean-Louis and José, had wasted no time in picking up their books: the first two volumes of The Camisards by Alexandre de Lamothe. Lying on the carpet, with their thumbs stuck in their ears, they plunged into the story, losing themselves completely in it. And all Xavier Frontenac could see were their round, closely cropped heads, their ears sticking out like the wings of Zephyrus, their large knees, scratched and scarred, their dirty legs, and their boots reinforced with metal at the toes, with broken laces tied back together in knots.
 
 
 ----
