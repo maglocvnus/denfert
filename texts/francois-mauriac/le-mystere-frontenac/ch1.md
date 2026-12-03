@@ -24,7 +24,7 @@ This marvel attracted the children, who were avid readers. In honour of Uncle Xa
 | soupira | X sighed | |
 | passa | X ran his hand over his head | |
 | fixèrent | X looked towards the bed | eight years previously, M suffered in that bed |
-| revit | X recalled M’s suffering |
+| revit | X recalled M’s suffering | M’s beard is devouring his neck; B cannot chase away the flies from M’s face |
 
 
 
