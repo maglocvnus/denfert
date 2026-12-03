@@ -1,6 +1,6 @@
 # irrité
 
-`irrité` ‘annoyed, irritated’ is a [derived verb](../../../derived-verbs.md).
+`irrité` ‘annoyed, irritated’ is a [derived adjective](../../../derived-adjectives.md).
 
 *qv.* [**irriter**](../../../../verbs/i/ir/irr/irriter.md) *vb.* ‘annoy, irritate’
 
