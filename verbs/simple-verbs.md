@@ -10,6 +10,7 @@
 - [**chercher**](c/ch/che/chercher.md) *vb.* ‘seek, look for’
 - [**connaître**](c/co/con/connaître.md) *vb.* ‘know (of)’
 - [**déchirer**](d/de/dec/déchirer.md) *vb.* ‘tear, rip (up)’
+- [**dénuer**](d/de/den/dénuer.md) *vb.* ‘deprive’
 - [**destiner**](d/de/des/destiner.md) *vb.* ‘destine, fate’
 - [**dîner**](d/di/din/dîner.md) *vb.* ‘dine’
 - [**dire**](d/di/dir/dire.md) *vb.* ‘say, tell’
