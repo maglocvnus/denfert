@@ -23,7 +23,7 @@ This marvel attracted the children, who were avid readers. In honour of Uncle Xa
 | semblèrent | X concluded that everything he had said during was wholly innocent |
 | soupira | X sighed |
 | passa | X ran his hand over his head |
-| fixèrent | X looked towards the bed where M had suffered eight years previously |
+| fixèrent | X looked towards the bed | eight years previously, M had suffered in that bed |
 | revit | X recalled M’s suffering |
 
 
