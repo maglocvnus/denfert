@@ -18,6 +18,18 @@ But the same curtains, with their yellow flowers on a blue background, adorned t
 
 This marvel attracted the children, who were avid readers. In honour of Uncle Xavier, they would not have to go to bed until half past nine. The two eldest, Jean-Louis and José, had wasted no time in picking up their books: the first two volumes of The Camisards by Alexandre de Lamothe. Lying on the carpet, with their thumbs stuck in their ears, they plunged into the story, losing themselves completely in it. And all Xavier Frontenac could see were their round, closely cropped heads, their ears sticking out like the wings of Zephyrus, their large knees, scratched and scarred, their dirty legs, and their boots reinforced with metal at the toes, with broken laces tied back together in knots.
 
+| event | description |
+| -- | -- |
+| jeta | X glanced at B |
+| comprit | X realised that B was annoyed |
+| chercha | X tried to recall what he had said during dinner |
+| semblèrent | X concluded that everything he had said during was wholly innocent |
+| soupira | X sighed |
+| passa | X ran his hand over his head |
+| fixèrent | X looked towards the bed where M had suffered eight years previously |
+| revit | X recalled M’s suffering |
+
+
 
 ----
 
