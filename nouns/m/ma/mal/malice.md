@@ -11,4 +11,8 @@ Examples:
 
 ----
 
+Latin **malitia**, **malitiae** *fem.* ‘badness’; from **malus**, **mala** *adj.* ‘bad’.
+
+----
+
 Back up to: [Nouns](../../../index.md) | [Denfert](../../../../index.md)
