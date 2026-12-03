@@ -27,6 +27,7 @@
 - **[monter](m/mo/mon/monter.md)** *vb.* ‘ascend’
 - [**naître**](n/na/nai/naître.md) *vb.* ‘be born’
 - [**passer**](p/pa/pas/passer.md) *vb.* ‘pass, go through/past’
+- [**poser**](p/po/pos/poser.md) *vb.* ‘put, place’
 - [**pouvoir**](p/po/pou/pouvoir.md) *vb.* ‘be able to, can’
 - [**prendre**](p/pr/pre/prendre.md) *vb.* ‘take’
 - [**quérir**](q/qu/que/quérir.md) *vb.* ‘seek’
