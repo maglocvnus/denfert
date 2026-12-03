@@ -5,6 +5,7 @@
 - **[confus](c/co/con/confus.md)** *adj.* ‘confused, confusing’
 - **[crème](c/cr/cre/crème.md)** *adj.* ‘cream-coloured’
 - **[endormi](e/en/end/endormi.md)** *adj.* ‘asleep’
+- [**irrité**](i/ir/irr/irrité.md) *adj.* ‘annoyed’
 - **[rythmé](r/ry/ryt/rythmé.md)** *adj.* ‘rhythmic’
 
 ----
