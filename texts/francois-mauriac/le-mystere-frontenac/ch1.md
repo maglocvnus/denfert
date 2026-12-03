@@ -20,7 +20,7 @@ This marvel attracted the children, who were avid readers. In honour of Uncle Xa
 
 | event | description | background |
 | -- | -- | -- |
-| jeta | X glanced at B | B is knitting by the fire, sitting bolt upright |
+| jeta | X glanced at B | B is knitting; B has moved her chair closer to the fire |
 | comprit | X realised that B was annoyed |
 | chercha | X tried to recall what he had said during dinner |
 | semblèrent | X concluded that everything he had said during was wholly innocent |
