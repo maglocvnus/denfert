@@ -1,6 +1,6 @@
 # malice
 
-`malice` ‘mischief, malice’ is a feminine [derived noun](../../../derived-nouns).
+`malice` ‘mischief, malice’ is a feminine [derived noun](../../../derived-nouns.md).
 
 *qv.* [**mal**](../../../../adjectives/m/ma/mal/mal.md) *adj.* ‘bad’
 
