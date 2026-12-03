@@ -4,6 +4,7 @@
 - [**dentelle**](d/de/den/dentelle.md) *fem.* ‘lace’
 - [**désespoir**](d/de/des/désespoir.md) *masc.* ‘despair’
 - [**destin**](d/de/des/destin.md) *masc.* ‘destiny, fate’
+- [**dîner**](d/di/din/dîner.md) *masc.* ‘a dinner’
 - [**dossier**](d/do/dos/dossier.md) *masc.* ‘a back’
 - [**employé**](e/em/emp/employé.md) *masc.* ‘an employee, a clerk’
 - [**espérance**](e/es/esp/espérance.md) *fem.* ‘a hope’
