@@ -21,7 +21,8 @@
 - **[écho](e/ec/ech/écho.md)** *masc.* ‘an echo’
 - [**erreur**](e/er/err/erreur.md) *fem.* ‘an error, a mistake’
 - **[face](f/fa/fac/face.md)** *fem.* ‘a face’
-- **[famille](f/fa/fam/famille.md)** *fem.* ‘a family’
+- [**famille**](f/fa/fam/famille.md) *fem.* ‘a family’
+- [**feu**](f/fe/feu/feu.md) *masc.* ‘a fire(place)’
 - [**fille**](f/fi/fil/fille.md) *fem.* ‘a girl, a young woman’
 - [**flamme**](f/fl/fla/flamme.md) *fem.* ‘a flame’
 - [**frère**](f/fr/fre/frère.md) *masc.* ‘a brother’
