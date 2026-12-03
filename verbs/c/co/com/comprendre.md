@@ -11,4 +11,8 @@ Perfective examples:
 
 ----
 
+Latin **comprehendō**, **comprehendere** *vb.* ‘lay hold of’; from **prehendō**, **prehendere** *vb.* ‘seize, take’; from **hendō**, **hendere** *vb.* ‘hold’.
+
+----
+
 Back up to: [Verbs](../../../index.md) | [Denfert](../../../../index.md)
