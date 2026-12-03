@@ -11,6 +11,7 @@
 - [**connaître**](c/co/con/connaître.md) *vb.* ‘know (of)’
 - [**déchirer**](d/de/dec/déchirer.md) *vb.* ‘tear, rip (up)’
 - [**destiner**](d/de/des/destiner.md) *vb.* ‘destine, fate’
+- [**dîner**](d/di/din/dîner.md) *vb.* ‘dine’
 - [**dire**](d/di/dir/dire.md) *vb.* ‘say, tell’
 - [**diviser**](d/di/div/diviser.md) *vb.* ‘divide’
 - [**employer**](e/em/emp/employer.md) *vb.* ‘use, employ’
