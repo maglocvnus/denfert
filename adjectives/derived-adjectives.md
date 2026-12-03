@@ -3,7 +3,8 @@
 - [**artificiel**](a/ar/art/artificiel.md) *adj.* ‘artificial’
 - [**charmant**](c/ch/cha/charmant.md) *adj.* ‘charming’
 - **[confus](c/co/con/confus.md)** *adj.* ‘confused, confusing’
-- **[crème](c/cr/cre/crème.md)** *adj.* ‘cream-coloured’
+- [**crème**](c/cr/cre/crème.md) *adj.* ‘cream-coloured’
+- [**dénué**](d/de/den/dénué.md) *adj.* ‘lacking, devoid’
 - **[endormi](e/en/end/endormi.md)** *adj.* ‘asleep’
 - [**irrité**](i/ir/irr/irrité.md) *adj.* ‘annoyed’
 - **[rythmé](r/ry/ryt/rythmé.md)** *adj.* ‘rhythmic’
