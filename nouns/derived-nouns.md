@@ -14,6 +14,7 @@
 - **[maraîcher](m/ma/mar/maraîcher.md)** *masc.* ‘a vegetable grower’
 - **[maraîchage](m/ma/mar/maraîchage.md)** *masc.* ‘early season fruit and vegetable farming’
 - [**ministère**](m/mi/min/ministère.md) *masc.* ‘a ministry’
+- [**propos**](p/pr/pro/propos.md) *masc.* ‘a remark’
 - **[regard](r/re/reg/regard.md)** *masc.* ‘a glance, a look’
 - [**réservoir**](r/re/res/réservoir.md) *masc.* ‘a reservoir’
 
