@@ -9,6 +9,7 @@
 - [**incandescent**](i/in/inc/incandescent.md) *adj.* ‘glowing’
 - [**joli**](j/jo/jol/joli.md) *adj.* ‘pretty, cute’
 - [**large**](l/la/lar/large.md) *adj.* ‘wide, broad’
+- [**mal**](m/ma/mal/mal.md) *adj.* ‘bad’
 - [**nouveau**](n/no/nou/nouveau.md) *adj.* ‘new’
 - [**petit**](p/pe/pet/petit.md) *adj.* ‘small’
 - [**proche**](p/pr/pro/proche.md) *adj.* ‘near, close’
