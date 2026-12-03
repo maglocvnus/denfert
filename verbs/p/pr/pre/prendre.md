@@ -7,7 +7,7 @@ Derivatives:
 
 ----
 
-Latin **prehendō**, **prehendere** *vb.* ‘seize, take’; from **hendō**, **hendere** *vb.* ‘hold’
+Latin **prehendō**, **prehendere** *vb.* ‘seize, take’; from **hendō**, **hendere** *vb.* ‘hold’.
 
 ----
 
