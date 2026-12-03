@@ -18,12 +18,12 @@ This marvel attracted the children, who were avid readers. In honour of Uncle Xa
 | event | description | background |
 | -- | -- | -- |
 | jeta | X glanced across at B | B is knitting; B’s torso is not leaning against the back of her chair; B has moved the chair closer to the fire |
-| comprit | X realised that B was annoyed |
-| chercha | X tried to recall what he had said during dinner |
-| semblèrent | X concluded that everything he had said during was wholly innocent |
-| soupira | X sighed |
-| passa | X ran his hand over his head |
-| fixèrent | X looked towards the bed | eight years previously, M had suffered in that bed |
+| comprit | X realised that B was annoyed | (B is annoyed) |
+| chercha | X searched his memories of the things he had said during dinner | (previously, during dinner, X said things) | 
+| semblèrent | X concluded that all the things he had said during dinner were fine | |
+| soupira | X sighed | |
+| passa | X ran his hand over his head | |
+| fixèrent | X looked towards the bed | eight years previously, M suffered in that bed |
 | revit | X recalled M’s suffering |
 
 
