@@ -25,6 +25,7 @@
 - [**naître**](n/na/nai/naître.md) *vb.* ‘be born’
 - [**passer**](p/pa/pas/passer.md) *vb.* ‘pass, go through/past’
 - [**pouvoir**](p/po/pou/pouvoir.md) *vb.* ‘be able to, can’
+- [**prendre**](p/pr/pre/prendre.md) *vb.* ‘take’
 - [**quérir**](q/qu/que/quérir.md) *vb.* ‘seek’
 - [**réserver**](r/re/res/réserver.md) *vb.* ‘reserve, put aside’
 - [**soupirer**](s/so/sou/soupirer.md) *vb.* ‘sigh’
