@@ -11,6 +11,7 @@
 - [**espoir**](e/es/esp/espoir.md) *masc.* ‘hope’
 - **[façade](f/fa/fac/façade.md)** *fem.* ‘a facade’
 - [**fouillis**](f/fo/fou/fouillis.md) *masc.* ‘a mess, a jumble’
+- [**malice**](m/ma/mal/malice.md) *fem.* ‘mischief, malice’
 - **[maraîcher](m/ma/mar/maraîcher.md)** *masc.* ‘a vegetable grower’
 - **[maraîchage](m/ma/mar/maraîchage.md)** *masc.* ‘early season fruit and vegetable farming’
 - [**ministère**](m/mi/min/ministère.md) *masc.* ‘a ministry’
