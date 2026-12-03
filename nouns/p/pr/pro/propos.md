@@ -1,6 +1,6 @@
 # propos
 
-`un propos` ‘a remark’ is a [derived noun](../../../derived-nouns.md).
+`un propos` ‘a remark’ is a masculine [derived noun](../../../derived-nouns.md).
 
 *qv.* [**proposer**](../../../../verbs/p/pr/pro/proposer.md) *vb.* ‘propose, suggest’
 
