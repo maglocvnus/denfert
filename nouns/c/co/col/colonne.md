@@ -2,7 +2,7 @@
 
 `une colonne` ‘a column, a pillar’ is a feminine [simple noun](../../../simple-nouns.md).
 
-> Ses yeux fixèrent le grand [lit](../../../l/li/lit/lit.md) à <mark>colonnes</mark> [torses](../../../../adjectives/t/to/tor/torse.md) où, huit ans plus tôt, son frère aîné, Michel Frontenac, avait souffert cette interminable agonie. ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
+> Ses yeux fixèrent le grand [lit](../../../l/li/lit/lit.md) à <mark>colonnes</mark> [torses](../../../../adjectives/t/to/tor/tors.md) où, huit ans plus tôt, son frère aîné, Michel Frontenac, avait souffert cette interminable agonie. ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
 > > *‘the great four-poster bed with its twisted columns’*
 
 > Seule, la [lampe](../../../l/la/lam/lampe.md) avait changé : Mme Frontenac avait acquis un modèle nouveau que toute la famille admirait : une <mark>colonne</mark> d’[albâtre](../../../a/al/alb/albâtre.md) [supportait](../../../../verbs/s/su/sup/supporter.md) le réservoir de cristal où la mèche, large ténia, baignait dans le pétrole. ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
