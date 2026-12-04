@@ -2,7 +2,7 @@
 
 `tors` ‘twisted, crooked, bent’ is a [derived adjective](../../../derived-adjectives.md).
 
-*qv.* [**tordre**](../../../../verbs/t/to/tor/tors.md) *vb.* ‘twist, bend’
+*qv.* [**tordre**](../../../../verbs/t/to/tor/tordre.md) *vb.* ‘twist, bend’
 
 Attributive examples:
 
