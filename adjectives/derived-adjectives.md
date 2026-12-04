@@ -8,6 +8,7 @@
 - **[endormi](e/en/end/endormi.md)** *adj.* ‘asleep’
 - [**irrité**](i/ir/irr/irrité.md) *adj.* ‘annoyed’
 - **[rythmé](r/ry/ryt/rythmé.md)** *adj.* ‘rhythmic’
+- [**tors**](t/to/tor/tors.md) *adj.* ‘twisted, bent’
 
 ----
 
