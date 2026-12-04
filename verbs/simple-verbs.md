@@ -34,6 +34,7 @@
 - [**quérir**](q/qu/que/quérir.md) *vb.* ‘seek’
 - [**réserver**](r/re/res/réserver.md) *vb.* ‘reserve, put aside’
 - [**sembler**](s/se/sem/sembler.md) *vb.* ‘seem, appear’
+- [**souffrir**](s/so/sou/souffrir.md) *vb.* ‘suffer, endure’
 - [**soupirer**](s/so/sou/soupirer.md) *vb.* ‘sigh’
 - [**supporter**](s/su/sup/supporter.md) *vb.* ‘support’
 - [**tirer**](t/ti/tir/tirer.md) *vb.* ‘pull, draw’
