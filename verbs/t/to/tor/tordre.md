@@ -7,4 +7,8 @@ Derivatives:
 
 ----
 
+Latin **torqueō**, **torquēre** *vb.* ‘turn, twist, bend’
+
+----
+
 Back up to: [Verbs](../../../index.md) | [Denfert](../../../../index.md)
