@@ -37,6 +37,7 @@
 - [**souffrir**](s/so/sou/souffrir.md) *vb.* ‘suffer, endure’
 - [**soupirer**](s/so/sou/soupirer.md) *vb.* ‘sigh’
 - [**supporter**](s/su/sup/supporter.md) *vb.* ‘support’
+- [**terminer**](t/te/ter/terminer.md) *vb.* ‘end, finish’
 - [**tirer**](t/ti/tir/tirer.md) *vb.* ‘pull, draw’
 - [**tordre**](t/to/tor/tordre.md) *vb.* ‘twist, bend’
 - [**tourner**](t/to/tou/tourner.md) *vb.* ‘turn, go around’
