@@ -3,7 +3,7 @@
 `terminer` ‘end, finish’ is a [simple verb](../../../simple-verbs.md).
 
 Derivatives:
-- [**interminable**](../../../../adjectives/i/in/int/interminable.ms) *adj.* ‘endless’
+- [**interminable**](../../../../adjectives/i/in/int/interminable.md) *adj.* ‘endless’
 
 ----
 
