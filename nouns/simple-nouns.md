@@ -1,5 +1,6 @@
 # Simple nouns
 
+- [**agonie**](a/ag/ago/agonie.md) *fem.* ‘the moment just before death’
 - [**albâtre**](a/al/alb/albâtre.md) *masc.* ‘alabaster’
 - [**artifice**](a/ar/art/artifice.md) *masc.* ‘a trick, a ploy’
 - **[avenue](a/av/ave/avenue.md)** *fem.* ‘an avenue’
