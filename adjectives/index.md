@@ -2,6 +2,7 @@
 
 - [simple adjectives](simple-adjectives.md)
 - [derived adjectives](derived-adjectives.md)
+- [compound adjectives](compound-adjectives.md)
 
 ----
 
