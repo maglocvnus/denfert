@@ -6,6 +6,8 @@
 
 [Adjectives](adjectives/index.md)
 
+[Adverbs](adverbs/index.md)
+
 [Prepositions](prepositions/index.md)
 
 [Prefixes](prefixes/index.md)
