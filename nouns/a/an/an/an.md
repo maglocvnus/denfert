@@ -1,6 +1,6 @@
 # an
 
-`un an` ‘a year’ is a masculine [simple noun](../../../simple-nouns).
+`un an` ‘a year’ is a masculine [simple noun](../../../simple-nouns.md).
 
 Examples:
 
