@@ -4,7 +4,7 @@
 
 Pluperfect examples:
 
-> Ses yeux fixèrent le grand [lit](../../../../nouns/l/li/lit/lit.md) à colonnes torses où, huit ans plus [tôt](), son [frère](../../../../nouns/f/fr/fre/frère.md) aîné, Michel Frontenac, avait <mark>souffert</mark> cette interminable [agonie](../../../../nouns/a/ag/ago/agonie.md). ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
+> Ses yeux fixèrent le grand [lit](../../../../nouns/l/li/lit/lit.md) à colonnes torses où, huit ans plus [tôt](../../../../adverbs/t/t/tot/tot.md), son [frère](../../../../nouns/f/fr/fre/frère.md) aîné, Michel Frontenac, avait <mark>souffert</mark> cette interminable [agonie](../../../../nouns/a/ag/ago/agonie.md). ([*François Mauriac*](../../../../texts/francois-mauriac/le-mystere-frontenac/ch1.md#p2))
 > > *‘his elder brother had endured that interminable death agony in the bed’*
 
 ----
