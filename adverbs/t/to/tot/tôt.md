@@ -1,6 +1,6 @@
 # tôt
 
-`tôt` ‘early’ is an [adverb](../../../index.md)
+`tôt` ‘early’ is an [adverb](../../../index.md).
 
 Examples:
 
