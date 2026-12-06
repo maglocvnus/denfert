@@ -2,6 +2,7 @@
 
 - [**agonie**](a/ag/ago/agonie.md) *fem.* ‘the moment just before death’
 - [**albâtre**](a/al/alb/albâtre.md) *masc.* ‘alabaster’
+- [**an**](a/an/an/an.md) *masc.* ‘a year’
 - [**artifice**](a/ar/art/artifice.md) *masc.* ‘a trick, a ploy’
 - **[avenue](a/av/ave/avenue.md)** *fem.* ‘an avenue’
 - [**bain**](b/ba/bai/bain.md) *masc.* ‘a bath’
