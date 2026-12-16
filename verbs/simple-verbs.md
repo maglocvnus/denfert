@@ -32,6 +32,7 @@
 - [**pouvoir**](p/po/pou/pouvoir.md) *vb.* ‘be able to, can’
 - [**prendre**](p/pr/pre/prendre.md) *vb.* ‘take’
 - [**quérir**](q/qu/que/quérir.md) *vb.* ‘seek’
+- [**quitter**](q/qu/qui/quitter.md) *vb.* ‘leave’
 - [**réserver**](r/re/res/réserver.md) *vb.* ‘reserve, put aside’
 - [**sembler**](s/se/sem/sembler.md) *vb.* ‘seem, appear’
 - [**souffrir**](s/so/sou/souffrir.md) *vb.* ‘suffer, endure’
@@ -42,7 +43,7 @@
 - [**tordre**](t/to/tor/tordre.md) *vb.* ‘twist, bend’
 - [**tourner**](t/to/tou/tourner.md) *vb.* ‘turn, go around’
 - [**tricoter**](t/tr/tri/tricoter.md) *vb.* ‘knit’
-- [**quitter**](q/qu/qui/quitter.md) *vb.* ‘leave’
+- [**voir**](v/vo/voi/voir.md) *vb.* ‘see’
 
 ----
 
