@@ -13,6 +13,7 @@
 - **[endormir](e/en/end/endormir.md)** *vb.* ‘put to sleep’
 - [**enfoncer**](e/en/enf/enfoncer.md) *vb.* ‘push/press/drive in’
 - [**fixer**](f/fi/fix/fixer.md) *vb.* ‘fix, fasten’
+- [**inverser**](i/in/inv/inverser.md) *vb.* ‘turn upside down, invert’
 - [**proposer**](p/pr/pro/proposer.md) *vb.* ‘propose, suggest’
 - [**rappeler**](r/ra/rap/rappeler.md) *vb.* ‘recall’
 - [**rapprocher**](r/ra/rap/rapprocher.md) *vb.* ‘bring closer to’
