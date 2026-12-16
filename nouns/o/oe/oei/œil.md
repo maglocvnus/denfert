@@ -2,7 +2,7 @@
 
 `un œil` ‘an eye’ is a masculine [simple noun](../../../simple-nouns.md).
 
-cf. [**regarder**](../../../../verbs/r/re/reg/regarder.md) *vb.* ‘look at, watch’
+cf. [**voir**](../../../../verbs/v/vo/voi/voir.md) *vb.* ‘see’, [**regarder**](../../../../verbs/r/re/reg/regarder.md) *vb.* ‘look at, watch’
 
 Plural examples:
 
