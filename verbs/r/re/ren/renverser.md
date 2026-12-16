@@ -12,4 +12,4 @@ Past participle as attributive adjective:
 
 ----
 
-Back up to: [Adjectives](../../../index.md) | [Denfert](../../../../index.md)
+Back up to: [Verbs](../../../index.md) | [Denfert](../../../../index.md)
