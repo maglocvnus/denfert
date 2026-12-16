@@ -2,7 +2,7 @@
 
 `renverser` ‘turn/knock over’ is a [derived verb](../../../derived-verbs.md).
 
-*qv.* [**inverser**](../../../i/in/inv/inverser.md) *vb.* ‘’
+*qv.* [**inverser**](../../../i/in/inv/inverser.md) *vb.* ‘invert’
 
 Past participle as attributive adjective:
 
