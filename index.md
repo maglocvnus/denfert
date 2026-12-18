@@ -1,5 +1,10 @@
 # Denfert
 
+- [Context](context/index.md)
+  - [Logs](context/logs/index.md)
+
+----
+
 [Nouns](nouns/index.md)
 
 [Verbs](verbs/index.md)
