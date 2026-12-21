@@ -9819,6 +9819,9 @@
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="16">
+        <head>La première entrevue</head>
         <p>
           <s>
             <w pos="PRON" lemma="ce">Ce</w>
@@ -10495,6 +10498,13 @@
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="watteville">Watteville</w>
             <pc unit="s">.</pc>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="17">
+        <head>Rosalie devient une femme supérieure</head>
+        <p>
+          <s>
             <w pos="ADP" lemma="depuis">Depuis</w>
             <w pos="DET" lemma="le">le</w>
             <w pos="NOUN" lemma="dimanche">dimanche</w>
@@ -11232,6 +11242,9 @@
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="18">
+        <head>Duel de Savaron avec la ville de Besançon</head>
         <p>
           <s>
             <w pos="DET" lemma="le">L'</w>
@@ -11955,6 +11968,13 @@
             <w pos="ADP" lemma="chez">chez</w>
             <w pos="PRON" lemma="lui">lui</w>
             <pc unit="s">.</pc>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="19">
+        <head>La première Nouvelle de la Revue</head>
+        <p>
+          <s>
             <w pos="PRON" lemma="ce">Ce</w>
             <w pos="NUM" lemma="troisième">troisième</w>
             <w pos="NOUN" lemma="numéro">numéro</w>
@@ -12353,15 +12373,10 @@
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="20">
         <milestone type="section" rend="line" unit="line" />
-        <p>
-          <s>
-            <w pos="DET" lemma="le">L'</w>
-            <w pos="NOUN" lemma="ambitieux">AMBITIEUX</w>
-            <w pos="ADP" lemma="par">PAR</w>
-            <w pos="NOUN" lemma="amour">AMOUR</w>
-          </s>
-        </p>
+        <head>L’ambitieux par amour</head>
         <p>
           <s>
             <w pos="ADP" lemma="en">En</w>
@@ -25823,7 +25838,9 @@
             <w pos="PUNCT" lemma="!" n="SENT">!</w>
           </s>
         </p>
-        <milestone type="section" rend="line" unit="line" />
+      </div>
+      <div type="chapter" n="21">
+        <head>Le contrecoup</head>
         <p>
           <s>
             <w pos="PRON" lemma="en">En</w>
