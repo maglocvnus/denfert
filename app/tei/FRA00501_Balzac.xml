@@ -26442,6 +26442,13 @@
             <w pos="ADP" lemma="de">d'</w>
             <w pos="PROPN" lemma="Albert">Albert</w>
             <pc unit="s">.</pc>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="22">
+        <head>Utilité des kiosks</head>
+        <p>
+          <s>
             <w pos="ADP" lemma="à">A</w>
             <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="lueur">lueur</w>
@@ -27753,6 +27760,9 @@
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="23">
+        <head>Lettre</head>
         <p>
           <s>
             <w pos="PROPN" lemma="Albert">ALBERT</w>
@@ -30749,6 +30759,9 @@
             <w pos="PUNCT" lemma="»" n="PUN:cit">»</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="24">
+        <head>Autre lettre</head>
         <p>
           <s>
             <w pos="PROPN" lemma="philomène">Philomène</w>
@@ -31470,6 +31483,9 @@
             <w pos="PUNCT" lemma="?" n="SENT">?</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="25">
+        <head>Comme il aime</head>
         <p>
           <s>
             <w pos="CCONJ" lemma="quand">Quand</w>
@@ -33263,6 +33279,9 @@
             <w pos="PUNCT" lemma="?" n="SENT">?</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="26">
+        <head>Un beau mouvement</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
