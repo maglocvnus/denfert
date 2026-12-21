@@ -18,9 +18,10 @@ main {
     max-width: 1600px;
     margin: auto;
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr) 260px;
+    grid-template-columns: 220px minmax(0, 1fr) 400px;
     gap: 30px;
     align-items: start;
+    transition: grid-template-columns 0.25s ease; /* animate changes to column widths */
 }
 
 /* Title */
@@ -81,6 +82,29 @@ h1 {
 
 #toc.collapsed #toc-list {
     display: none;
+}
+
+
+/* Shrink the TOC column when collapsed */
+main.toc-collapsed {
+    grid-template-columns: 48px minmax(0,1fr) 400px;
+}
+/* Make the collapsed TOC compact */
+main.toc-collapsed #toc {
+    padding: 10px 5px;
+}
+/* Hide the Contents heading */
+main.toc-collapsed #toc h2 {
+    display: none;
+}
+/* Center the Show button */
+main.toc-collapsed .toc-header {
+    justify-content: center;
+}
+/* Keep the button small */
+main.toc-collapsed #toc-toggle {
+    padding: 5px;
+    font-size: 0.75rem;
 }
 
 /* Highlight current chapter */
@@ -244,6 +268,72 @@ quote p:last-child {
     color: #222;
     overflow-wrap: anywhere;
 }
+
+/* Catalogue */
+
+.catalogue {
+    max-width: 1000px;
+    margin: 60px auto;
+}
+
+.catalogue h1 {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+}
+
+#novel-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.novel-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.novel-card h2 {
+    font-size: 1.3rem;
+    margin-top: 0;
+}
+
+.novel-card p {
+    color: #666;
+}
+
+.novel-card a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #174a7e;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.novel-card a:hover {
+    background: #0f3358;
+}
+
+/* Return to catalogue */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.9rem;
+    color: #174a7e;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
 
 /* Responsive layout */
 

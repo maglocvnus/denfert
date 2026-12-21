@@ -1,12 +1,44 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
+        <title>Denfert</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <h1>French novel reader</h1>
-        <div id="reader"></div>
-        <script src="script.js"></script>
+        <div class="catalogue">
+            <h1>Denfert: French novel collection</h1>
+            <p>Select a novel to begin reading.</p>
+            <div id="novel-list"></div>
+        </div>
+        <script>
+            async function loadCatalogue(){
+                const container = document.getElementById("novel-list");
+                try {
+                    const response = await fetch("catalogue.json");
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    const novels = await response.json();
+                    novels.forEach(novel => {
+                        const card = document.createElement("article");
+                        card.className = "novel-card";
+                        const title = document.createElement("h2");
+                        title.textContent = novel.title;
+                        const author = document.createElement("p");
+                        author.textContent = `${novel.author} (${novel.year})`;
+                        const link = document.createElement("a");
+                        link.href = novel.file;
+                        link.textContent = "Read novel";
+                        card.append(title, author, link);
+                        container.appendChild(card);
+                    });
+                } catch (error) {
+                    container.textContent = "Unable to load the catalogue.";
+                    console.error(error);
+                }
+            }
+            loadCatalogue();
+        </script>
     </body>
 </html>

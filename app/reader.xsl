@@ -17,9 +17,10 @@
                 <title>
                     <xsl-value-of select="(//tei:titleStmt/tei:title)[1]"/>
                 </title>
-                <link rel="stylesheet" href="style.css"/>
+                <link rel="stylesheet" href="../style.css"/>
             </head>
             <body>
+                <a href="../index.html" class="back-link">⬅️ All novels</a>
                 <main>
                     <h1>
                         <xsl:value-of select="//tei:titleStmt/tei:title[1]"/>
@@ -62,7 +63,7 @@
                         <p>Click a word to see its annotations.</p>
                     </aside>
                 </main>
-                <script src="script.js"></script>
+                <script src="../script.js"></script>
             </body>
         </html>
     </xsl:template>

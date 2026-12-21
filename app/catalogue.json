@@ -1,0 +1,23 @@
+[
+    {
+        "id": "FRA00501_Balzac",
+        "title": "Albert Savarus",
+        "author": "Honoré de Balzac",
+        "year": "1842",
+        "file": "tei/FRA00501_Balzac.xml"
+    },
+    {
+        "id": "FRA00502_Balzac",
+        "title": "Le cousin Pons",
+        "author": "Honoré de Balzac",
+        "year": "1847",
+        "file": "tei/FRA00502_Balzac.xml"
+    },
+    {
+        "id": "FRA00503_Balzac",
+        "title": "Le curé de village",
+        "author": "Honoré de Balzac",
+        "year": "1839",
+        "file": "tei/FRA00503_Balzac.xml"
+    }
+]

@@ -78,11 +78,17 @@ document.addEventListener("DOMContentLoaded", () => {
     /* collapsible table of contents*/
     const toc = document.getElementById("toc");
     const tocToggle = document.getElementById("toc-toggle");
+    const main = document.querySelector("main");
     tocToggle.addEventListener("click", () => {
         const collapsed = toc.classList.toggle("collapsed");
-        tocToggle.textContent = collapsed ? "Show" : "Hide";
+        main.classList.toggle("toc-collapsed", collapsed); // shrink or expand the grid column
+        tocToggle.textContent = collapsed ? "≡" : "Hide"; // update the button
         tocToggle.setAttribute("aria-expanded", String(!collapsed));
     });
+    tocToggle.setAttribute("aria-label", collapsed ? "Shoe tables of contents" : "Hide table of contents");
+
+
+
 
     /* current chapter tracking */
     const chapters = document.querySelectorAll(".chapter");

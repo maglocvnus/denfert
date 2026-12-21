@@ -1,5 +1,5 @@
 <?xml version="1.0" ?>
-<?xml-stylesheet href="reader.xsl" type="text/xsl"?>
+<?xml-stylesheet href="../reader.xsl" type="text/xsl"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="fr" xml:id="FRA00503">
   <?xml-model href="../../Schemas/eltec-2_strict.rng" type="application/xml"  schematypens="http://relaxng.org/ns/structure/1.0"?>
   <?xml-model href="../../Schemas/eltec-2_strict.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
