@@ -1,0 +1,11 @@
+[[import]]
+path = "inputs/"
+format = "text"
+
+[import.config]
+
+[[export]]
+path = "outputs/"
+format = "graphml"
+
+[export.config]
