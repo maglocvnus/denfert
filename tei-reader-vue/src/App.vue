@@ -1,71 +1,88 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
+import TeiNode from './components/TeiNode.vue';
 import {
     loadTEI,
     getTitle,
-    getChapters
+    getBody
 } from './services/teiParser.js';
-
+// Application state
 const title = ref('');
-const chapters = ref([]);
+const body = ref(null);
 const loading = ref(true);
 const error = ref('');
-
+const selectedNode = ref(null);
+// Load the TEI document
 onMounted(async () => {
-
     try {
         const xml = await loadTEI('/tei/FRA00501_Balzac.xml');
-
         title.value = getTitle(xml);
-        chapters.value = getChapters(xml);
-
+        body.value = getBody(xml);
     } catch (err) {
         error.value = err.message;
-
     } finally {
         loading.value = false;
     }
-
 });
-
-function getParagraphs(chapter) {
-
-    const paragraphs = [
-        ...chapter.element.getElementsByTagNameNS(
-            'http://www.tei-c.org/ns/1.0',
-            'p'
-        )
-    ];
-
-    return paragraphs.map(p => p.textContent.trim());
+// Handle selected words
+function selectWord(node) {
+    selectedNode.value = node;
 }
+// Extract word information
+const wordInfo = computed(() => {
+    if (!selectedNode.value) return null;
+    const node = selectedNode.value;
+    return {
+        text: node.textContent.trim(),
+        lemma: node.getAttribute('lemma'),
+        pos: node.getAttribute('pos'),
+        msd: node.getAttribute('msd')
+    };
+});
 </script>
 
 <template>
     <main>
-        <p v-if="loading">Loading novel...</p>
-
+        <p v-if="loading">
+            Loading novel...
+        </p>
         <p v-else-if="error" class="error">
             {{ error }}
         </p>
-
         <template v-else>
             <h1>{{ title }}</h1>
-
-            <section
-                v-for="chapter in chapters"
-                :key="chapter.id"
-                class="chapter"
-            >
-                <h2>{{ chapter.title }}</h2>
-
-                <p
-                    v-for="(paragraph, index) in getParagraphs(chapter)"
-                    :key="index"
-                >
-                    {{ paragraph }}
-                </p>
-            </section>
+            <div class="reader-layout">
+                <!-- Novel -->
+                <article id="reader">
+                    <TeiNode
+                        :node="body"
+                        :selected-node="selectedNode"
+                        @select-word="selectWord"
+                    />
+                </article>
+                <!-- Word information -->
+                <aside id="word-info">
+                    <h2>Word information</h2>
+                    <p v-if="!wordInfo">
+                        Click a word to inspect its annotations.
+                    </p>
+                    <template v-else>
+                        <h3>{{ wordInfo.text }}</h3>
+                        <dl>
+                            <dt>Lemma</dt>
+                            <dd>{{ wordInfo.lemma || '—' }}</dd>
+                            <dt>POS</dt>
+                            <dd>{{ wordInfo.pos || '—' }}</dd>
+                            <dt>Morphology</dt>
+                            <dd>{{ wordInfo.msd || '—' }}</dd>
+                        </dl>
+                    </template>
+                </aside>
+            </div>
         </template>
     </main>
 </template>
+
+
+
+
