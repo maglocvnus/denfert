@@ -14,7 +14,7 @@ const error = ref('');
 onMounted(async () => {
 
     try {
-        const xml = await loadTEI('/novels/novel.xml');
+        const xml = await loadTEI('/tei/FRA00501_Balzac.xml');
 
         title.value = getTitle(xml);
         chapters.value = getChapters(xml);
