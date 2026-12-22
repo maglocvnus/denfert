@@ -1,10 +1,12 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 import TeiNode from './components/TeiNode.vue';
+import TableOfContents from './components/TableOfContents.vue';
 import {
     loadTEI,
     getTitle,
-    getBody
+    getBody,
+    getChapters
 } from './services/teiParser.js';
 // Application state
 const title = ref('');
@@ -12,12 +14,15 @@ const body = ref(null);
 const loading = ref(true);
 const error = ref('');
 const selectedNode = ref(null);
+const chapters = ref([]);
+const tocCollapsed = ref(false);
 // Load the TEI document
 onMounted(async () => {
     try {
         const xml = await loadTEI('/tei/FRA00501_Balzac.xml');
         title.value = getTitle(xml);
         body.value = getBody(xml);
+        chapters.value = getChapters(xml);
     } catch (err) {
         error.value = err.message;
     } finally {
@@ -51,7 +56,9 @@ const wordInfo = computed(() => {
         </p>
         <template v-else>
             <h1>{{ title }}</h1>
-            <div class="reader-layout">
+            <div class="reader-layout" :class="{ 'toc-collapsed': tocCollapsed }" >
+                <!-- Table of contents -->
+                <TableOfContents :chapters="chapters" @toggle="tocCollapsed = $event" />
                 <!-- Novel -->
                 <article id="reader">
                     <TeiNode
