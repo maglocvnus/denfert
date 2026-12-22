@@ -30,9 +30,13 @@ const isElement = computed(() =>
 // Get the TEI element name
 const teiName = computed(() => {
     if (!isElement.value) return '';
-
     return props.node.localName;
 });
+
+// ignore/hide TEI node elements
+const isHiddenNote = computed(() =>
+    teiName.value === 'note' && props.node.parentNode?.localName === 's'
+);
 
 // Map TEI elements to HTML
 const elementMap = {
@@ -99,7 +103,7 @@ function handleClick(event) {
 
     <!-- TEI element -->
     <component
-        v-else-if="isElement && node.namespaceURI === TEI_NS"
+        v-else-if="isElement && node.namespaceURI === TEI_NS && !isHiddenNote"
         :is="htmlTag"
         :class="cssClasses"
         @click="handleClick"
