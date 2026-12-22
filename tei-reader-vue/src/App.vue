@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, nextTick } from 'vue';
 import TeiNode from './components/TeiNode.vue';
 import TableOfContents from './components/TableOfContents.vue';
 import NovelCatalogue from './components/NovelCatalogue.vue';
@@ -69,6 +69,8 @@ async function openNovel(novel) {
     } finally {
         loading.value = false;
     }
+    await nextTick();
+    window.scrollTo(0, 0);
 }
 /* Return to the catalogue */
 function returnToCatalogue() {
@@ -77,6 +79,8 @@ function returnToCatalogue() {
     body.value = null;
     chapters.value = [];
     error.value = '';
+    await nextTick();
+    window.scrollTo(0, 0);
 } 
 // Handle selected words
 function selectWord(node) {
