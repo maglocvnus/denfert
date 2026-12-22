@@ -10,11 +10,13 @@ const props = defineProps({
 
 const collapsed = ref(false);
 const activeChapter = ref(null);
+const emit = defineEmits(['toggle']);
 
 let observer = null;
 
 function toggle() {
     collapsed.value = !collapsed.value;
+    emit('toggle', collapsed.value);
 }
 
 function navigate(id) {
