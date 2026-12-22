@@ -32,7 +32,19 @@ export function getTitle(xml) {
         : "Untitled novel";
 }
 
-// Find the chapter divisions
+// Returns the XML body element
+export function getBody(xml) {
+    const bodies = xml.getElementsByTagNameNS(
+        'http://www.tei-c.org/ns/1.0',
+        'body'
+    );
+    if (!bodies.length) {
+        throw new Error('No TEI body found');
+    }
+    return bodies[0];
+}
+
+// Find the chapter divisions (Is this still needed?)
 export function getChapters(xml) {
     const divisions = [
         ...xml.getElementsByTagNameNS(
