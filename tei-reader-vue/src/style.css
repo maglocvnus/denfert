@@ -211,6 +211,87 @@ h1 {
     outline-offset: 2px;
 }
 
+/* =========================
+   Novel catalogue
+   ========================= */
+
+.catalogue {
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.catalogue > h1 {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.novel-list {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.novel-card {
+    padding: 28px;
+
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.novel-card h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+}
+
+.novel-card p {
+    color: #666;
+}
+
+.novel-card button,
+.back-button {
+    cursor: pointer;
+
+    padding: 10px 16px;
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: system-ui, sans-serif;
+    font-size: 0.9rem;
+}
+
+.novel-card button {
+    margin-top: 12px;
+
+    background: #174a7e;
+    color: white;
+}
+
+.novel-card button:hover {
+    background: #0f3358;
+}
+
+.back-button {
+    margin-bottom: 24px;
+
+    background: transparent;
+    color: #174a7e;
+
+    border: 1px solid #174a7e;
+}
+
+.back-button:hover {
+    background: #e3edf8;
+}
+
+
 /* Responsive layout */
 
 @media (max-width: 1100px) {
