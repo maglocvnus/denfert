@@ -44,24 +44,24 @@ export function getBody(xml) {
     return bodies[0];
 }
 
-// Find the chapter divisions (Is this still needed?)
+// Find the chapter divisions
 export function getChapters(xml) {
+    const TEI_NS = 'http://www.tei-c.org/ns/1.0';
+    const XML_NS = 'http://www.w3.org/XML/1998/namespace';
     const divisions = [
-        ...xml.getElementsByTagNameNS(
-            TEI_NS,
-            "div"
-        )
+        ...xml.getElementsByTagNameNS(TEI_NS, 'div')
     ];
     return divisions
-        .filter(div => div.getAttribute("type") === "chapter")
+        .filter(div => div.getAttribute('type') === 'chapter')
         .map((div, index) => {
-            const heading = [...div.children]
-                .find(el =>
-                    el.localName === "head" &&
-                    el.namespaceURI === TEI_NS
-                );
+            const heading = [...div.children].find(el =>
+                el.localName === 'head' &&
+                el.namespaceURI === TEI_NS
+            );
+            const xmlId = div.getAttributeNS(XML_NS, 'id');
+            const id = xmlId || `chapter-${index + 1}`;
             return {
-                id: `chapter-${index + 1}`,
+                id,
                 title: heading
                     ? heading.textContent.trim()
                     : `Chapter ${index + 1}`,
@@ -69,3 +69,4 @@ export function getChapters(xml) {
             };
         });
 }
+
