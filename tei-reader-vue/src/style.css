@@ -1,41 +1,139 @@
+/* General page */
+
 body {
     margin: 0;
-    padding: 40px;
-
+    padding: 30px;
     background: #f8f7f4;
     color: #242424;
-
     font-family: Georgia, serif;
 }
 
 main {
-    max-width: 800px;
+    max-width: 1400px;
     margin: auto;
 }
 
 h1 {
+    text-align: center;
     font-size: 2.2rem;
-    margin-bottom: 60px;
-    text-align: center;
+    margin-bottom: 50px;
 }
 
-.chapter {
-    margin-bottom: 80px;
+/* Reader layout */
+
+.reader-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        400px;
+    gap: 40px;
+    align-items: start;
 }
 
-.chapter h2 {
-    font-size: 1.6rem;
-    text-align: center;
-    margin-bottom: 40px;
-}
+/* Novel text */
 
-.chapter p {
+#reader {
+    min-width: 0;
     font-size: 1.2rem;
     line-height: 1.9;
+}
 
+.tei-p {
     margin-bottom: 1.5em;
 }
 
-.error {
-    color: darkred;
+.tei-div {
+    margin-bottom: 60px;
 }
+
+.tei-head {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+}
+
+/* Annotated words */
+
+.tei-w {
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background-color 0.2s ease;
+}
+
+.tei-w:hover {
+    background: #fff2a8;
+}
+
+.tei-w.selected {
+    background: #ffe082;
+}
+
+/* Quotations */
+
+.tei-quote {
+    margin: 1.5em 2em;
+    padding-left: 20px;
+    border-left: 3px solid #ccc;
+}
+
+/* Word information */
+
+#word-info {
+    position: sticky;
+    top: 30px;
+    padding: 28px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.95rem;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+}
+
+#word-info h2 {
+    margin-top: 0;
+}
+
+#word-info h3 {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+}
+
+#word-info dl {
+    display: grid;
+    grid-template-columns:
+        120px minmax(0, 1fr);
+    gap: 12px;
+}
+
+#word-info dt {
+    font-weight: 600;
+    color: #666;
+}
+
+#word-info dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .reader-layout {
+        grid-template-columns: 1fr;
+    }
+    #word-info {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+    #reader {
+        font-size: 1.1rem;
+    }
+}
+
