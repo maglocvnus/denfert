@@ -33,6 +33,28 @@ const teiName = computed(() => {
     return props.node.localName;
 });
 
+// Assign the correct HTML ID to each chapter
+const chapterId = computed(() => {
+    if (
+        teiName.value !== 'div' ||
+        props.node.getAttribute('type') !== 'chapter'
+    ) {
+        return null;
+    }
+    const XML_NS = 'http://www.w3.org/XML/1998/namespace';
+    const xmlId = props.node.getAttributeNS(XML_NS, 'id');
+    if (xmlId) return xmlId;
+    const chapters = [
+        ...props.node.ownerDocument.getElementsByTagNameNS(
+            TEI_NS,
+            'div'
+        )
+    ].filter(div =>
+        div.getAttribute('type') === 'chapter'
+    );
+    return `chapter-${chapters.indexOf(props.node) + 1}`;
+});
+    
 // ignore/hide TEI node elements
 const isHiddenNote = computed(() =>
     teiName.value === 'note' && props.node.parentNode?.localName === 's'
@@ -105,6 +127,7 @@ function handleClick(event) {
     <component
         v-else-if="isElement && node.namespaceURI === TEI_NS && !isHiddenNote"
         :is="htmlTag"
+        :id="chapterId"
         :class="cssClasses"
         @click="handleClick"
     >
