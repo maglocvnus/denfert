@@ -81,7 +81,7 @@ function returnToCatalogue() {
     error.value = '';
     await nextTick();
     window.scrollTo(0, 0);
-} 
+}
 // Handle selected words
 function selectWord(node) {
     selectedNode.value = node;
