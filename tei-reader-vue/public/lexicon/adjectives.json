@@ -1,0 +1,15 @@
+{
+  "grand": {
+    "lemma": "grand",
+    "pos": "ADJ",
+    "feminine": "grande",
+    "plural": "grands",
+    "senses": [
+      {
+        "id": "grand-1",
+        "definition": "Qui possède une taille importante.",
+        "translations": ["big", "large", "tall"]
+      }
+    ]
+  }
+}
