@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 const props = defineProps({
     node: {
@@ -14,9 +14,9 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['select-word']);
-
 const TEI_NS = 'http://www.tei-c.org/ns/1.0';
-
+const showTranslation = ref(false);
+    
 // Identify text nodes
 const isText = computed(() =>
     props.node.nodeType === 3
@@ -54,7 +54,24 @@ const chapterId = computed(() => {
     );
     return `chapter-${chapters.indexOf(props.node) + 1}`;
 });
-    
+
+const translation = computed(() => {
+    if (teiName.value !== 's') return null;
+    const XML_NS = 'http://www.w3.org/XML/1998/namespace';
+    const note = Array.from(props.node.children).find(
+        child =>
+            child.localName === 'note' &&
+            child.namespaceURI === TEI_NS &&
+            child.getAttributeNS(XML_NS, 'lang') === 'en'
+    );
+    return note?.textContent.trim() || null;
+});
+
+function toggleTranslation(event) {
+    event.stopPropagation();
+    showTranslation.value = !showTranslation.value;
+}
+
 // ignore/hide TEI node elements
 const isHiddenNote = computed(() =>
     teiName.value === 'note' && props.node.parentNode?.localName === 's'
@@ -138,5 +155,22 @@ function handleClick(event) {
             :selected-node="selectedNode"
             @select-word="emit('select-word', $event)"
         />
+        <template v-if="teiName === 's' && translation">
+            <button
+                type="button"
+                class="translation-toggle"
+                :aria-expanded="showTranslation"
+                @click="toggleTranslation"
+            >
+                {{ showTranslation ? 'Hide EN' : 'EN' }}
+            </button>
+            <span
+                v-if="showTranslation"
+                class="sentence-translation"
+                lang="en"
+            >
+                {{ translation }}
+            </span>
+        </template>
     </component>
 </template>
