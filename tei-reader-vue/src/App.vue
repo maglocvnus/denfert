@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, computed, watch, nextTick } from 'vue';
+import DOMPurify from 'dompurify';
 import TeiNode from './components/TeiNode.vue';
 import TableOfContents from './components/TableOfContents.vue';
 import NovelCatalogue from './components/NovelCatalogue.vue';
@@ -75,6 +76,14 @@ function returnToCatalogue() {
 function selectWord(node) {
     selectedNode.value = node;
 }
+// format html tags in etymologies in lexicon
+function formatEtymology(html) {
+    if (!html) return '';
+    return DOMPurify.sanitize(html, {
+        ALLOWED_TAGS: ['i', 'b'],
+        ALLOWED_ATTR: []
+    });
+}
 // Extract word information
 const wordInfo = computed(() => {
     if (!selectedNode.value) return null;
@@ -83,9 +92,19 @@ const wordInfo = computed(() => {
         text: node.textContent.trim(),
         lemma: node.getAttribute('lemma'),
         pos: node.getAttribute('pos'),
-        msd: node.getAttribute('msd')
+        msd: node.getAttribute('msd'),
+        senseId: node.getAttribute('ana')?.replace(/^#/, '') || null
     };
 });
+// select correct lexical sense
+const selectedSense = computed(() => {
+    if (!lexicalEntry.value || !wordInfo.value?.senseId) {
+        return null;
+    }
+    return lexicalEntry.value.senses?.find(
+        sense => sense.id === wordInfo.value.senseId) || null;
+});
+
 // Watch the selected word
 let lookupVersion = 0;
 watch(wordInfo, async (word) => {
@@ -157,38 +176,46 @@ watch(wordInfo, async (word) => {
                     </article>
                     <!-- Word information -->
                     <aside id="word-info">
-                        <h2>Word information</h2>
+                        <h2>{{ wordInfo?.lemma || 'word information'}}</h2>
                         <p v-if="!wordInfo">
                             Click a word to inspect its annotations.
                         </p>
                         <template v-else>
-                            <h3>{{ wordInfo.text }}</h3>
+                            <!-- <h3>{{ wordInfo.text }}</h3> -->
                             <dl>
-                                <dt>Lemma</dt>
-                                <dd>{{ wordInfo.lemma || '—' }}</dd>
+                                <!-- <dt>Lemma</dt>
+                                <dd>{{ wordInfo.lemma || '—' }}</dd> -->
                                 <dt>POS</dt>
                                 <dd>{{ wordInfo.pos || '—' }}</dd>
+                                <!-- <dt>Word form</dt>
+                                <dd>{{ wordInfo.text }}</dd> -->
                                 <dt>Morphology</dt>
                                 <dd>{{ wordInfo.msd || '—' }}</dd>
                             </dl>
                             <section class="lexical-entry">
-                                <h3>Dictionary</h3>
+                                <!-- <h3>Dictionary</h3> -->
                                 <p v-if="lexicalLoading">Loading dictionary entry...</p>
                                 <p v-else-if="lexicalError" class="error">{{ lexicalError }}</p>
                                 <template v-else-if="lexicalEntry">
                                     <div
-                                        v-for="sense in lexicalEntry.senses"
-                                        :key="sense.id"
+                                        v-if="selectedSense" 
                                         class="lexical-sense"
                                     >
-                                        <p class="definition">{{ sense.definition }}</p>
+                                        <p class="definition">{{ selectedSense.definition }}</p>
                                         <p class="translations">
-                                            {{ sense.translations.join(', ') }}
+                                            {{ selectedSense.translations.join(', ') }}
                                         </p>
                                     </div>
+                                    <p v-else-if="wordInfo?.senseId">
+                                        Sense {{ wordInfo.senseId }} not found
+                                    </p>
+                                    <p v-else>
+                                        No sense assigned to this word
+                                    </p>
                                     <div v-if="lexicalEntry.etymology">
-                                        <h4>Etymology</h4>
-                                        <p>{{ lexicalEntry.etymology }}</p>
+                                        <!-- <h4>Etymology</h4> -->
+                                        <hr/>
+                                        <p v-html="formatEtymology(lexicalEntry.etymology)"></p>
                                     </div>
                                 </template>
                                 <p v-else>No dictionary entry available.</p>

@@ -2,12 +2,12 @@
    "produire": {
     "lemma": "produire",
     "pos": "VERB",
-    "etymology": "Latin <strong>prōdūcō</strong>, prōdūcere vb. ‘lead forth’; derived from dūcō, dūcere vb. ‘lead’",
+    "etymology": "Latin <b>prōdūcō</b>, <b>prōdūcere</b> <i>vb.</i> ‘lead forth’; derived from <b>dūcō</b>, <b>dūcere</b> <i>vb.</i> ‘lead’",
     "senses": [
       {
         "id": "produire-reflexive-perform",
-        "definition": "Reflexive",
-        "translations": ["perform (of a singer etc.)"]
+        "definition": "[reflexive] perform (of a singer etc.)",
+        "translations": ["perform"]
       }
     ]
   },

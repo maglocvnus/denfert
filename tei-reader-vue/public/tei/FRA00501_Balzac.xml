@@ -132,7 +132,7 @@
             <w pos="NOUN" lemma="salon">salons</w>
             <w pos="PRON" lemma="où">où</w>
             <w pos="PRON" lemma="se">se</w>
-            <w pos="VERB" lemma="produire" msd="Tense=Imp">produisait</w>
+            <w pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
             <w pos="DET" lemma="le">l'</w>
             <w pos="NOUN" lemma="archevêque">archevêque</w>
             <w pos="ADP" lemma="de">de</w>
