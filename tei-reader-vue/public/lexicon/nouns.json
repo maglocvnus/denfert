@@ -1,0 +1,17 @@
+{
+  "cheval": {
+    "lemma": "cheval",
+    "pos": "NOUN",
+    "gender": "Masc",
+    "plural": "chevaux",
+    "countability": "countable",
+    "etymology": "Latin caballus",
+    "senses": [
+      {
+        "id": "cheval-1",
+        "definition": "Grand mammifère domestique.",
+        "translations": ["horse"]
+      }
+    ]
+  }
+}
