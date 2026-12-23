@@ -1,0 +1,37 @@
+{
+  "le|DET": {
+    "lemma": "le",
+    "pos": "DET",
+    "senses": [
+      {
+        "id": "le-det-1",
+        "definition": "Article défini masculin singulier.",
+        "translations": ["the"]
+      }
+    ]
+  },
+
+  "le|PRON": {
+    "lemma": "le",
+    "pos": "PRON",
+    "senses": [
+      {
+        "id": "le-pron-1",
+        "definition": "Pronom personnel complément.",
+        "translations": ["him", "it"]
+      }
+    ]
+  },
+
+  "avec|ADP": {
+    "lemma": "avec",
+    "pos": "ADP",
+    "senses": [
+      {
+        "id": "avec-1",
+        "definition": "Marque l'accompagnement.",
+        "translations": ["with"]
+      }
+    ]
+  }
+}
