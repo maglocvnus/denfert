@@ -1,0 +1,28 @@
+{
+   "produire": {
+    "lemma": "produire",
+    "pos": "VERB",
+    "etymology": "Latin dicere",
+    "senses": [
+      {
+        "id": "produire-1",
+        "definition": "Reflexive",
+        "translations": ["to say", "to tell"]
+      }
+    ]
+  },
+
+  "affectionner": {
+    "lemma": "affectionner",
+    "pos": "VERB",
+    "etymology": "Latin dicere",
+    "senses": [
+      {
+        "id": "affectioner-1",
+        "definition": "Exprimer quelque chose par la parole.",
+        "translations": ["to say", "to tell"]
+      }
+    ]
+  }
+  
+}
