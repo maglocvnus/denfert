@@ -1,8 +1,9 @@
 <script setup>
-import { ref, onMounted, computed, nextTick } from 'vue';
+import { ref, onMounted, computed, watch, nextTick } from 'vue';
 import TeiNode from './components/TeiNode.vue';
 import TableOfContents from './components/TableOfContents.vue';
 import NovelCatalogue from './components/NovelCatalogue.vue';
+import { lookupLemma } from './services/lexicon.js';
 import {
     loadTEI,
     getTitle,
@@ -20,6 +21,9 @@ const tocCollapsed = ref(false);
 const novels = ref([]);
 const selectedNovel = ref(null);
 const catalogueError = ref('');
+const lexicalEntry = ref(null);
+const lexicalLoading = ref(false);
+const lexicalError = ref('');
 // Load the catalogue
 async function loadCatalogue() {
     try {
@@ -32,21 +36,6 @@ async function loadCatalogue() {
         catalogueError.value = err.message;
     }
 }
-// Load the TEI document
-/* Delete this later
-onMounted(async () => {
-    try {
-        const xml = await loadTEI('/tei/FRA00501_Balzac.xml');
-        title.value = getTitle(xml);
-        body.value = getBody(xml);
-        chapters.value = getChapters(xml);
-    } catch (err) {
-        error.value = err.message;
-    } finally {
-        loading.value = false;
-    }
-});
-*/
 /* Load the catalogue */
 onMounted(() => {
     loadCatalogue();
@@ -96,6 +85,33 @@ const wordInfo = computed(() => {
         pos: node.getAttribute('pos'),
         msd: node.getAttribute('msd')
     };
+});
+// Watch the selected word
+let lookupVersion = 0;
+watch(wordInfo, async (word) => {
+    const version = ++lookupVersion;
+    lexicalEntry.value = null;
+    lexicalError.value = '';
+    if (!word?.lemma || !word?.pos) {
+        lexicalLoading.value = false;
+        return;
+    }
+    lexicalLoading.value = true;
+    try {
+        const entry = await lookupLemma(
+            word.lemma,
+            word.pos
+        );
+        if (version !== lookupVersion) return;
+        lexicalEntry.value = entry;
+    } catch (err) {
+        if (version !== lookupVersion) return;
+        lexicalError.value = err.message;
+    } finally {
+        if (version === lookupVersion) {
+            lexicalLoading.value = false;
+        }
+    }
 });
 </script>
 
@@ -155,6 +171,28 @@ const wordInfo = computed(() => {
                                 <dt>Morphology</dt>
                                 <dd>{{ wordInfo.msd || '—' }}</dd>
                             </dl>
+                            <section class="lexical-entry">
+                                <h3>Dictionary</h3>
+                                <p v-if="lexicalLoading">Loading dictionary entry...</p>
+                                <p v-else-if="lexicalError" class="error">{{ lexicalError }}</p>
+                                <template v-else-if="lexicalEntry">
+                                    <div
+                                        v-for="sense in lexicalEntry.senses"
+                                        :key="sense.id"
+                                        class="lexical-sense"
+                                    >
+                                        <p class="definition">{{ sense.definition }}</p>
+                                        <p class="translations">
+                                            {{ sense.translations.join(', ') }}
+                                        </p>
+                                    </div>
+                                    <div v-if="lexicalEntry.etymology">
+                                        <h4>Etymology</h4>
+                                        <p>{{ lexicalEntry.etymology }}</p>
+                                    </div>
+                                </template>
+                                <p v-else>No dictionary entry available.</p>
+                            </section>
                         </template>
                     </aside>
                 </div>
