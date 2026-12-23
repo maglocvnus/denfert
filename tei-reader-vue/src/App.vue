@@ -68,7 +68,7 @@ function returnToCatalogue() {
     body.value = null;
     chapters.value = [];
     error.value = '';
-    await nextTick();
+    //await nextTick(); // this line causes an error
     window.scrollTo(0, 0);
 }
 // Handle selected words
