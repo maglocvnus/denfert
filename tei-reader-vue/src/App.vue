@@ -201,10 +201,13 @@ watch(wordInfo, async (word) => {
                                         v-if="selectedSense" 
                                         class="lexical-sense"
                                     >
+                                        <hr/>
                                         <p class="definition">{{ selectedSense.definition }}</p>
+                                        <!--
                                         <p class="translations">
                                             {{ selectedSense.translations.join(', ') }}
                                         </p>
+                                        -->
                                     </div>
                                     <p v-else-if="wordInfo?.senseId">
                                         Sense {{ wordInfo.senseId }} not found

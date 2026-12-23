@@ -1,17 +1,36 @@
 {
-  "cheval": {
-    "lemma": "cheval",
+
+  "salon": {
+    "lemma": "salon",
     "pos": "NOUN",
-    "gender": "Masc",
-    "plural": "chevaux",
+    "gender": "masculine",
+    "plural": "salons",
     "countability": "countable",
-    "etymology": "Latin caballus",
+    "etymology": "Italian <b>salone</b> <i>masc.</i> ‘a living/sitting room’; augmentative of <b>sala</b> <i>fem.</i> ‘a room, hall’; from Lombardic (West Germanic) <b>sala</b> <i>masc.</i> ‘a house, a room’.",
     "senses": [
       {
-        "id": "cheval-1",
-        "definition": "Grand mammifère domestique.",
-        "translations": ["horse"]
+        "id": "salon-room",
+        "definition": "a living room, a drawing room",
+        "translations": ["room"]
+      }
+    ]
+  },
+
+  "archevêque": {
+    "lemma": "archevêque",
+    "pos": "NOUN",
+    "gender": "masculine",
+    "plural": "archevêques",
+    "countability": "countable",
+    "etymology": "",
+    "senses": [
+      {
+        "id": "archevêque-archbishop",
+        "definition": "an archbishop",
+        "translations": ["archbishop"]
       }
     ]
   }
+
+
 }

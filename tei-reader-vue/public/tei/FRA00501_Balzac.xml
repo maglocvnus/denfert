@@ -129,12 +129,12 @@
             <w pos="NOUN" lemma="un">Un</w>
             <w pos="ADP" lemma="du">des</w>
             <w pos="PRON" lemma="quelque">quelques</w>
-            <w pos="NOUN" lemma="salon">salons</w>
+            <w pos="NOUN" lemma="salon" msd="Num=Plur" ana="#salon-room">salons</w>
             <w pos="PRON" lemma="où">où</w>
             <w pos="PRON" lemma="se">se</w>
             <w pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
             <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="archevêque">archevêque</w>
+            <w pos="NOUN" lemma="archevêque" ana="#archevêque-archbishop">archevêque</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Besançon">Besançon</w>
             <w pos="ADP" lemma="sous">sous</w>
@@ -145,7 +145,7 @@
             <w pos="PRON" lemma="celui">celui</w>
             <w pos="PRON" lemma="que">qu'</w>
             <w pos="PRON" lemma="il">il</w>
-            <w pos="VERB" lemma="affectionner" msd="Tense=Imp">affectionnait</w>
+            <w pos="VERB" lemma="affectionner" msd="Tense=Imp" ana="#affectioner-main">affectionnait</w>
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
             <w pos="PRON" lemma="celui">celui</w>
             <w pos="ADP" lemma="de">de</w>

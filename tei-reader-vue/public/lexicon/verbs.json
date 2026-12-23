@@ -15,12 +15,12 @@
   "affectionner": {
     "lemma": "affectionner",
     "pos": "VERB",
-    "etymology": "Latin dicere",
+    "etymology": "<i>qv.</i> <b>affection</b> <i>fem.</i> ‘affection, fondness, love’",
     "senses": [
       {
-        "id": "affectioner-1",
-        "definition": "Exprimer quelque chose par la parole.",
-        "translations": ["to say", "to tell"]
+        "id": "affectioner-main",
+        "definition": "be fond of, feel affection for",
+        "translations": ["fond", "affection"]
       }
     ]
   }
