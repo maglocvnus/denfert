@@ -4,31 +4,30 @@ const lexiconFiles = {
     ADJ: '/lexicon/adjectives.json'
 };
 
-const cache = {};
+const cache = new Map();
 
 function getLexiconFile(pos) {
     return lexiconFiles[pos] || '/lexicon/other.json';
 }
 
 async function loadLexiconFile(file) {
-
-    if (cache[file]) {
-        return cache[file];
+    if (!cache.has(file)) {
+        const promise = fetch(file)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(
+                        `Failed to load ${file}: ${response.status}`
+                    );
+                }
+                return response.json();
+            })
+            .catch(error => {
+                cache.delete(file);
+                throw error;
+            });
+        cache.set(file, promise);
     }
-
-    const response = await fetch(file);
-
-    if (!response.ok) {
-        throw new Error(
-            `Failed to load ${file}: ${response.status}`
-        );
-    }
-
-    const data = await response.json();
-
-    cache[file] = data;
-
-    return data;
+    return cache.get(file);
 }
 
 export async function lookupLemma(lemma, pos) {
