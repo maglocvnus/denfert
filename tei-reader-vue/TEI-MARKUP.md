@@ -1,0 +1,295 @@
+# TEI word annotation policies
+
+## Current conventions
+
+- Each `<w>` contains the word as printed. Use `@lemma` for its dictionary form and `@pos` for its part of speech in context.
+- Write morphological features in `@msd` as `Key=Value` pairs separated by `|`. Omit the attribute when no features are recorded. An absent feature does not imply a default value.
+- Mark every common noun with `Number=Sing` or `Number=Plur` whenever its number can be determined. The reader takes noun gender from the lexicon. Omit redundant noun gender when revising annotations.
+- Keep common nouns within complex names tagged as `NOUN`, even when capitalised. In *la Comté*, keep the lemma `comté` and mark `Number=Sing`. In *la Restauration*, use the lemma `restauration` and retain the historical sense reference in `@ana`.
+- Treat lexicalised hyphenated compound nouns as single `<w>` elements. Preserve the hyphen in the lemma and mark number on the whole compound.
+- Use separate gender-specific lemmas for common nouns with distinct masculine and feminine forms, such as *héritier/héritière* and *baron/baronne*.
+- Use the standard dictionary lemma for alternative masculine singular adjective forms, such as *vieil → vieux*, *bel → beau* and *nouvel → nouveau*.
+- Tag ordinal adjectives such as *premier*, *second* and *troisième* as `ADJ` and record gender and number. Retain `NUM` for cardinal numerals.
+- For adjectives, record both gender and number whenever agreement can be determined, even when the form matches the lemma or the masculine and feminine forms are identical. For example, *féminin* in *le personnage féminin* takes `Number=Sing|Gender=Masc`.
+- Reader clickability is separate from grammatical annotation.
+
+## Verb policy
+
+- In reduced passive relative clauses, tag the past participle as `VERB` and record agreement with the noun it modifies even when the auxiliary is absent.
+- In compound tenses, annotate each component separately. Record the auxiliary’s own tense and the participle’s own morphology.
+- Use `Tense=Past` for the *passé simple*. The reader should display “simple past tense” for finite forms. Past participles also carry `VerbForm=Part`.
+- Tag verbal past participles as `VERB`. Record `VerbForm=Part|Tense=Past`. Add number and gender only when the participle agrees with a subject or object. Omit both when there is no agreement, as in *avoir vécu*.
+- Mark infinitives explicitly with `msd="VerbForm=Inf"`, including auxiliary infinitives.
+- Tag *être* and *avoir* as `VERB` in auxiliary, copular and independent uses. Apply the same morphological conventions as for other verbs.
+- For finite indicative verbs, record tense alone in `@msd`. Omit person, number and indicative mood.
+- For pronominal verbs, use the infinitive without the reflexive pronoun as the lemma and identify the pronominal sense through `@ana`.
+
+## Proper nouns
+
+Preserve conventional capitalisation in the lemma. Omit `@msd` unless there is a specific reason to record inflection. For an unchanged surname such as *les Watteville*, omit number inferred from the article or verb.
+
+## Examples to revisit
+
+- [ ] [*grands parents*, words 83–84](public/tei/FRA00501_Balzac.xml#L371). The source has two words without a hyphen. The translation reads “grandparents”. For now, retain two `<w>` elements. Revisit whether to link them as one lexical unit (*grands-parents*) while preserving the source spelling.
+
+## Chapter 1 review
+
+Review [FRA00501_Balzac.xml](public/tei/FRA00501_Balzac.xml#L125) in document order, one common noun (`NOUN`), proper noun (`PROPN`), verb (`VERB`), or adjective (`ADJ`) at a time. Skip function words. Count only words in scope and check both `@pos` and `@msd`.
+
+**1. Approved unchanged** — [*salons*](public/tei/FRA00501_Balzac.xml#L132) in *Un des quelques salons*. Current annotation is `pos="NOUN"` and `msd="Number=Plur"`.
+
+**2. Approved unchanged** — [*produisait*](public/tei/FRA00501_Balzac.xml#L135) in *où se produisait l’archevêque*. Current annotation is `pos="VERB"` and `msd="Tense=Imp"`.
+
+**3. Approved unchanged** — [*archevêque*](public/tei/FRA00501_Balzac.xml#L137) in *l’archevêque de Besançon*. Current annotation is `pos="NOUN"` and `msd="Number=Sing"`.
+
+**4. Approved unchanged** — [*Besançon*](public/tei/FRA00501_Balzac.xml#L139) in *l’archevêque de Besançon*.
+
+**5. Approved unchanged** — [*Restauration*](public/tei/FRA00501_Balzac.xml#L142) in *sous la Restauration*. Current annotation is `pos="NOUN"` and `msd="Number=Sing"`.
+
+**6. Approved** — [*affectionnait*](public/tei/FRA00501_Balzac.xml#L148) in *celui qu’il affectionnait*. Current annotation is `pos="VERB"` and `msd="Tense=Imp"`. Corrected the sense ID to `affectionner-main` in the XML and lexicon.
+
+**7. Approved unchanged** — [*était*](public/tei/FRA00501_Balzac.xml#L149) in *était celui de madame la baronne de Watteville*. Current annotation is `pos="VERB"` and `msd="Tense=Imp"`.
+
+**8. Approved unchanged** — [*madame*](public/tei/FRA00501_Balzac.xml#L152) in *madame la baronne de Watteville*. Current annotation is `pos="NOUN"` and `msd="Number=Sing"`.
+
+**9. Approved unchanged** — [*baronne*](public/tei/FRA00501_Balzac.xml#L154) in *madame la baronne de Watteville*. Current annotation is `pos="NOUN"` and `msd="Number=Sing"`.
+
+**10. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L156) in *madame la baronne de Watteville*. Current annotation is `pos="PROPN"` with no `@msd`.
+
+**11. Approved unchanged** — [*mot*](public/tei/FRA00501_Balzac.xml#L166) in *Un mot sur cette dame*. Current annotation is `pos="NOUN"` and `msd="Number=Sing"`.
+
+**12. Approved unchanged** — [*dame*](public/tei/FRA00501_Balzac.xml#L169) in *Un mot sur cette dame*. Current annotation is `pos="NOUN"` and `msd="Number=Sing"`.
+
+**13. Approved unchanged** — [*personnage*](public/tei/FRA00501_Balzac.xml#L172) in *le personnage féminin*. Current annotation is `pos="NOUN"` and `msd="Number=Sing"`.
+
+**14. Approved unchanged** — [*féminin*](public/tei/FRA00501_Balzac.xml#L173) in *le personnage féminin*. Current annotation is `pos="ADJ"` and `msd="Number=Sing|Gender=Masc"`.
+
+**15. Approved unchanged** — [*considérable*](public/tei/FRA00501_Balzac.xml#L176) in *le personnage féminin le plus considérable*. Current annotation is `pos="ADJ"` and `msd="Number=Sing|Gender=Masc"`.
+
+**16. Approved unchanged** — [*Besançon*](public/tei/FRA00501_Balzac.xml#L179) in *peut-être de Besançon*. Current annotation is `pos="PROPN"` with no `@msd`.
+
+**17. Approved and updated** — [*Monsieur*](public/tei/FRA00501_Balzac.xml#L189) in *Monsieur de Watteville*. Kept `pos="NOUN"` and added `msd="Number=Sing"`.
+
+**18. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L191) in *Monsieur de Watteville*. Current annotation is `pos="PROPN"` with no `@msd`.
+
+**19. Approved and updated** — [*petit-neveu*](public/tei/FRA00501_Balzac.xml#L193) in *petit-neveu du fameux Watteville*. Added `msd="Number=Sing"`.
+
+**20. Approved and updated** — [*fameux*](public/tei/FRA00501_Balzac.xml#L195) in *du fameux Watteville*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**21. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L196) in *du fameux Watteville*. Current annotation is `pos="PROPN"` with no `@msd`.
+
+**22. Approved and updated** — [*heureux*](public/tei/FRA00501_Balzac.xml#L200) in *le plus heureux*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**23. Approved and updated** — [*illustre*](public/tei/FRA00501_Balzac.xml#L204) in *le plus illustre*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**24. Approved and updated** — [*meurtriers*](public/tei/FRA00501_Balzac.xml#L206) in *des meurtriers et des renégats*. Added `msd="Number=Plur"`.
+
+**25. Approved and updated** — [*renégats*](public/tei/FRA00501_Balzac.xml#L209) in *des meurtriers et des renégats*. Added `msd="Number=Plur"`.
+
+**26. Approved and updated** — [*aventures*](public/tei/FRA00501_Balzac.xml#L212) in *dont les aventures extraordinaires*. Added `msd="Number=Plur"`.
+
+**27. Approved and updated** — [*extraordinaires*](public/tei/FRA00501_Balzac.xml#L213) in *les aventures extraordinaires*. Added `msd="Number=Plur|Gender=Fem"`.
+
+**28. Approved unchanged** — [*sont*](public/tei/FRA00501_Balzac.xml#L214) in *les aventures extraordinaires sont beaucoup trop historiques*. Current annotation is `pos="VERB"` and `msd="Tense=Pres"`.
+
+**29. Approved and updated** — [*historiques*](public/tei/FRA00501_Balzac.xml#L217) in *sont beaucoup trop historiques*. Added `msd="Number=Plur|Gender=Fem"`.
+
+**30. Approved and updated** — [*être*](public/tei/FRA00501_Balzac.xml#L219) in *pour être racontées*. Added `msd="VerbForm=Inf"`.
+
+**31. Approved and updated** — [*racontées*](public/tei/FRA00501_Balzac.xml#L220) in *pour être racontées*. Added `msd="VerbForm=Part|Tense=Past|Number=Plur|Gender=Fem"`.
+
+**32. Approved unchanged** — [*était*](public/tei/FRA00501_Balzac.xml#L222) in *était aussi tranquille*. Current annotation is `pos="VERB"` and `msd="Tense=Imp"`.
+
+**33. Approved and updated** — [*tranquille*](public/tei/FRA00501_Balzac.xml#L224) in *était aussi tranquille*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**34. Approved and updated** — [*grand-oncle*](public/tei/FRA00501_Balzac.xml#L227) in *son grand-oncle fut turbulent*. Added `msd="Number=Sing"`.
+
+**35. Approved unchanged** — [*fut*](public/tei/FRA00501_Balzac.xml#L228) in *son grand-oncle fut turbulent*. Current annotation is `pos="VERB"` and `msd="Tense=Past"`.
+
+**36. Approved and updated** — [*turbulent*](public/tei/FRA00501_Balzac.xml#L229) in *son grand-oncle fut turbulent*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**37. Approved and updated** — [*avoir*](public/tei/FRA00501_Balzac.xml#L241) in *Après avoir vécu*. Added `msd="VerbForm=Inf"`.
+
+**38. Corrected and updated** — [*vécu*](public/tei/FRA00501_Balzac.xml#L242) in *Après avoir vécu*. Added `msd="VerbForm=Part|Tense=Past"` without number or gender because there is no agreement.
+
+**39. Corrected and updated** — [*Comté*](public/tei/FRA00501_Balzac.xml#L245) in *dans la Comté*. Kept `pos="NOUN"` and `lemma="comté"` and added `msd="Number=Sing"`.
+
+**40. Approved and updated** — [*cloporte*](public/tei/FRA00501_Balzac.xml#L248) in *comme un cloporte*. Added `msd="Number=Sing"`.
+
+**41. Approved and updated** — [*fente*](public/tei/FRA00501_Balzac.xml#L251) in *la fente d’une boiserie*. Added `msd="Number=Sing"`.
+
+**42. Approved and updated** — [*boiserie*](public/tei/FRA00501_Balzac.xml#L254) in *la fente d’une boiserie*. Added `msd="Number=Sing"`.
+
+**43. Approved unchanged** — [*avait*](public/tei/FRA00501_Balzac.xml#L257) in *il avait épousé*. Current annotation is `pos="VERB"` and `msd="Tense=Imp"`.
+
+**44. Approved and updated** — [*épousé*](public/tei/FRA00501_Balzac.xml#L258) in *il avait épousé l’héritière*. Added `msd="VerbForm=Part|Tense=Past"` without agreement.
+
+**45. Approved and updated** — [*héritière*](public/tei/FRA00501_Balzac.xml#L260) in *l’héritière de la célèbre famille*. Set `lemma="héritière"` and `msd="Number=Sing"`.
+
+**46. Approved and updated** — [*célèbre*](public/tei/FRA00501_Balzac.xml#L263) in *la célèbre famille*. Added `msd="Number=Sing|Gender=Fem"`.
+
+**47. Approved and updated** — [*famille*](public/tei/FRA00501_Balzac.xml#L264) in *la célèbre famille*. Added `msd="Number=Sing"`.
+
+**48. Approved and updated** — [*Rupt*](public/tei/FRA00501_Balzac.xml#L266) in *la célèbre famille de Rupt*. Set `pos="PROPN"` and `lemma="Rupt"` with no `@msd`.
+
+**49. Approved and updated** — [*Mademoiselle*](public/tei/FRA00501_Balzac.xml#L274) in *Mademoiselle de Rupt*. Set `lemma="mademoiselle"` and `msd="Number=Sing"`.
+
+**50. Approved and updated** — [*Rupt*](public/tei/FRA00501_Balzac.xml#L276) in *Mademoiselle de Rupt*. Set `pos="PROPN"` and `lemma="Rupt"` with no `@msd`.
+
+**51. Approved unchanged** — [*réunit*](public/tei/FRA00501_Balzac.xml#L277) in *Mademoiselle de Rupt réunit vingt mille francs*. The narrative context supports keeping `msd="Tense=Past"`.
+
+**52. Approved and updated** — [*francs*](public/tei/FRA00501_Balzac.xml#L280) in *vingt mille francs*. Added `msd="Number=Plur"`.
+
+**53. Approved and updated** — [*rentes*](public/tei/FRA00501_Balzac.xml#L282) in *vingt mille francs de rentes en terre*. Added `msd="Number=Plur"`.
+
+**54. Approved and updated** — [*terre*](public/tei/FRA00501_Balzac.xml#L284) in *rentes en terre*. Added `msd="Number=Sing"`.
+
+**55. Approved and updated** — [*francs*](public/tei/FRA00501_Balzac.xml#L288) in *aux dix mille francs*. Added `msd="Number=Plur"`.
+
+**56. Approved and updated** — [*rentes*](public/tei/FRA00501_Balzac.xml#L290) in *dix mille francs de rentes en biens-fonds*. Added `msd="Number=Plur"`.
+
+**57. Approved and updated** — [*biens-fonds*](public/tei/FRA00501_Balzac.xml#L292) in *en biens-fonds*. Set `lemma="bien-fonds"` and `msd="Number=Plur"`.
+
+**58. Approved and updated** — [*baron*](public/tei/FRA00501_Balzac.xml#L294) in *du baron de Watteville*. Added `msd="Number=Sing"`.
+
+**59. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L296) in *du baron de Watteville*. Current annotation is `pos="PROPN"` with no `@msd`.
+
+**60. Approved and updated** — [*écusson*](public/tei/FRA00501_Balzac.xml#L305) in *L’écusson du gentilhomme suisse*. Added `msd="Number=Sing"`.
+
+**61. Approved and updated** — [*gentilhomme*](public/tei/FRA00501_Balzac.xml#L307) in *du gentilhomme suisse*. Added `msd="Number=Sing"`.
+
+**62. Approved and updated** — [*suisse*](public/tei/FRA00501_Balzac.xml#L308) in *du gentilhomme suisse*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**63. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L311) in *les Watteville sont de Suisse*. Current annotation is `pos="PROPN"` with no `@msd`.
+
+**64. Approved unchanged** — [*sont*](public/tei/FRA00501_Balzac.xml#L312) in *les Watteville sont de Suisse*. Current annotation is `pos="VERB"` and `msd="Tense=Pres"`.
+
+**65. Approved unchanged** — [*Suisse*](public/tei/FRA00501_Balzac.xml#L314) in *les Watteville sont de Suisse*. The country name follows *de* without a definite article. Keep `pos="PROPN"` and `lemma="Suisse"` with no `@msd`.
+
+**66. Approved unchanged** — [*fut*](public/tei/FRA00501_Balzac.xml#L316) in *fut mis en abîme*. Current annotation is `pos="VERB"` and `msd="Tense=Past"`.
+
+**67. Approved and updated** — [*mis*](public/tei/FRA00501_Balzac.xml#L317) in *fut mis en abîme*. Added `msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Masc"` in agreement with *l’écusson*.
+
+**68. Approved and updated** — [*abîme*](public/tei/FRA00501_Balzac.xml#L319) in *mis en abîme*. Added `msd="Number=Sing"`.
+
+**69. Approved and updated** — [*vieil*](public/tei/FRA00501_Balzac.xml#L322) in *le vieil écusson*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**70. Approved and updated** — [*écusson*](public/tei/FRA00501_Balzac.xml#L323) in *sur le vieil écusson*. Added `msd="Number=Sing"`.
+
+**71. Approved and updated** — [*Rupt*](public/tei/FRA00501_Balzac.xml#L326) in *des de Rupt*. Set `pos="PROPN"` and `lemma="Rupt"` with no `@msd`.
+
+**72. Approved and updated** — [*mariage*](public/tei/FRA00501_Balzac.xml#L335) in *Ce mariage, décidé depuis 1802*. Added `msd="Number=Sing"`.
+
+**73. Approved and updated** — [*décidé*](public/tei/FRA00501_Balzac.xml#L337) in *Ce mariage, décidé depuis 1802*. Added `msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Masc"` in agreement with *mariage*.
+
+**74. Approved unchanged** — [*fit*](public/tei/FRA00501_Balzac.xml#L342) in *se fit en 1815*. Current annotation is `pos="VERB"` and `msd="Tense=Past"`.
+
+**75. Approved and updated** — [*seconde*](public/tei/FRA00501_Balzac.xml#L348) in *la seconde restauration*. Set `pos="ADJ"` and `msd="Number=Sing|Gender=Fem"` for this ordinal adjective.
+
+**76. Approved and updated** — [*restauration*](public/tei/FRA00501_Balzac.xml#L349) in *la seconde restauration*. Added `msd="Number=Sing"`.
+
+**77. Approved and updated** — [*ans*](public/tei/FRA00501_Balzac.xml#L357) in *Trois ans après la naissance*. Added `msd="Number=Plur"`.
+
+**78. Approved and updated** — [*naissance*](public/tei/FRA00501_Balzac.xml#L360) in *après la naissance d’une fille*. Added `msd="Number=Sing"`.
+
+**79. Approved and updated** — [*fille*](public/tei/FRA00501_Balzac.xml#L363) in *la naissance d’une fille*. Added `msd="Number=Sing"`.
+
+**80. Approved unchanged** — [*fut*](public/tei/FRA00501_Balzac.xml#L365) in *qui fut nommée*. Current annotation is `pos="VERB"` and `msd="Tense=Past"`.
+
+**81. Approved and updated** — [*nommée*](public/tei/FRA00501_Balzac.xml#L366) in *une fille qui fut nommée*. Added `msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Fem"` in agreement with *fille*.
+
+**82. Approved and updated** — [*Philomène*](public/tei/FRA00501_Balzac.xml#L367) in *qui fut nommée Philomène*. Set `lemma="Philomène"`.
+
+**83. Approved and updated** — [*grands*](public/tei/FRA00501_Balzac.xml#L371) in *tous les grands parents*. Added `msd="Number=Plur|Gender=Masc"` with the existing word division.
+
+**84. Approved and updated** — [*parents*](public/tei/FRA00501_Balzac.xml#L372) in *tous les grands parents*. Set `lemma="parent"` and `msd="Number=Plur"` under the current word division.
+
+**85. Approved and updated** — [*madame*](public/tei/FRA00501_Balzac.xml#L374) in *de madame de Watteville*. Added `msd="Number=Sing"`.
+
+**86. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L376) in *madame de Watteville*. Current annotation is `pos="PROPN"` with no `@msd`.
+
+**87. Approved unchanged** — [*étaient*](public/tei/FRA00501_Balzac.xml#L377) in *étaient morts*. Current annotation is `pos="VERB"` and `msd="Tense=Imp"`.
+
+**88. Approved and updated** — [*morts*](public/tei/FRA00501_Balzac.xml#L378) in *étaient morts*. Adjectival reading (“were dead”). Set `pos="ADJ"`, `lemma="mort"` and `msd="Number=Plur|Gender=Masc"`.
+
+**89. Approved and updated** — [*successions*](public/tei/FRA00501_Balzac.xml#L381) in *leurs successions liquidées*. Added `msd="Number=Plur"`.
+
+**90. Approved and updated** — [*liquidées*](public/tei/FRA00501_Balzac.xml#L382) in *leurs successions liquidées*. Kept the verbal participle and added `msd="VerbForm=Part|Tense=Past|Number=Plur|Gender=Fem"`.
+
+**91. Approved unchanged** — [*vendit*](public/tei/FRA00501_Balzac.xml#L391) in *On vendit alors la maison*. Current annotation is `pos="VERB"` and `msd="Tense=Past"`.
+
+**92. Approved and updated** — [*maison*](public/tei/FRA00501_Balzac.xml#L394) in *la maison de monsieur de Watteville*. Added `msd="Number=Sing"`.
+
+**93. Approved and updated** — [*monsieur*](public/tei/FRA00501_Balzac.xml#L396) in *monsieur de Watteville*. Added `msd="Number=Sing"`.
+
+**94. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L398) in *monsieur de Watteville*. Current annotation is `pos="PROPN"` with no `@msd`.
+
+**95. Approved and updated** — [*établir*](public/tei/FRA00501_Balzac.xml#L401) in *pour s’établir rue de la Préfecture*. Added `msd="VerbForm=Inf"`.
+
+**96. Approved and updated** — [*rue*](public/tei/FRA00501_Balzac.xml#L402) in *rue de la Préfecture*. Added `msd="Number=Sing"`.
+
+**97. Approved and updated** — [*Préfecture*](public/tei/FRA00501_Balzac.xml#L405) in *rue de la Préfecture*. Added `msd="Number=Sing"`.
+
+**98. Approved and updated** — [*bel*](public/tei/FRA00501_Balzac.xml#L409) in *le bel hôtel*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**99. Approved and updated** — [*hôtel*](public/tei/FRA00501_Balzac.xml#L410) in *le bel hôtel*. Added `msd="Number=Sing"`.
+
+**100. Approved and updated** — [*Rupt*](public/tei/FRA00501_Balzac.xml#L412) in *le bel hôtel de Rupt*. Set `pos="PROPN"` and `lemma="Rupt"` with no `@msd`.
+
+**101. Approved and updated** — [*vaste*](public/tei/FRA00501_Balzac.xml#L415) in *le vaste jardin*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**102. Approved and updated** — [*jardin*](public/tei/FRA00501_Balzac.xml#L416) in *le vaste jardin*. Added `msd="Number=Sing"`.
+
+**103. Approved unchanged** — [*étend*](public/tei/FRA00501_Balzac.xml#L418) in *le vaste jardin s’étend*. Current annotation is `pos="VERB"` and `msd="Tense=Pres"`.
+
+**104. Approved and updated** — [*rue*](public/tei/FRA00501_Balzac.xml#L421) in *vers la rue*. Added `msd="Number=Sing"`.
+
+**105. Approved and updated** — [*Perron*](public/tei/FRA00501_Balzac.xml#L423) in *la rue du Perron*. Added `msd="Number=Sing"`.
+
+**106. Approved and updated** — [*Madame*](public/tei/FRA00501_Balzac.xml#L432) in *Madame Watteville*. Set `pos="NOUN"`, `lemma="madame"` and `msd="Number=Sing"`.
+
+**107. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L433) in *Madame Watteville*. Current annotation is `pos="PROPN"` with no `@msd`.
+
+**108. Approved and updated** — [*jeune*](public/tei/FRA00501_Balzac.xml#L435) in *jeune fille dévote*. Added `msd="Number=Sing|Gender=Fem"`.
+
+**109. Approved and updated** — [*fille*](public/tei/FRA00501_Balzac.xml#L436) in *jeune fille dévote*. Added `msd="Number=Sing"`.
+
+**110. Approved and updated** — [*dévote*](public/tei/FRA00501_Balzac.xml#L437) in *jeune fille dévote*. Added `msd="Number=Sing|Gender=Fem"`.
+
+**111. Approved unchanged** — [*fut*](public/tei/FRA00501_Balzac.xml#L439) in *fut encore plus*. Current annotation is `pos="VERB"` and `msd="Tense=Past"`.
+
+**112. Approved and updated** — [*dévote*](public/tei/FRA00501_Balzac.xml#L442) in *fut encore plus dévote*. Added `msd="Number=Sing|Gender=Fem"`.
+
+**113. Approved and updated** — [*mariage*](public/tei/FRA00501_Balzac.xml#L445) in *après son mariage*. Added `msd="Number=Sing"`.
+
+**114. Approved unchanged** — [*est*](public/tei/FRA00501_Balzac.xml#L453) in *Elle est une des reines*. Current annotation is `pos="VERB"` and `msd="Tense=Pres"`.
+
+**115. Approved and updated** — [*reines*](public/tei/FRA00501_Balzac.xml#L456) in *une des reines*. Added `msd="Number=Plur"`.
+
+**116. Approved and updated** — [*sainte*](public/tei/FRA00501_Balzac.xml#L459) in *la sainte confrérie*. Added `msd="Number=Sing|Gender=Fem"`.
+
+**117. Approved and updated** — [*confrérie*](public/tei/FRA00501_Balzac.xml#L460) in *la sainte confrérie*. Added `msd="Number=Sing"`.
+
+**118. Approved unchanged** — [*donne*](public/tei/FRA00501_Balzac.xml#L462) in *la sainte confrérie qui donne*. Current annotation is `pos="VERB"` and `msd="Tense=Pres"`.
+
+**119. Approved and updated** — [*haute*](public/tei/FRA00501_Balzac.xml#L465) in *la haute société*. Added `msd="Number=Sing|Gender=Fem"`.
+
+**120. Approved and updated** — [*société*](public/tei/FRA00501_Balzac.xml#L466) in *la haute société*. Added `msd="Number=Sing"`.
+
+**121. Approved unchanged** — [*Besançon*](public/tei/FRA00501_Balzac.xml#L468) in *la haute société de Besançon*. Current annotation is `pos="PROPN"` with no `@msd`.
+
+**122. Approved and updated** — [*air*](public/tei/FRA00501_Balzac.xml#L470) in *un air sombre*. Added `msd="Number=Sing"`.
+
+**123. Approved and updated** — [*sombre*](public/tei/FRA00501_Balzac.xml#L471) in *un air sombre*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**124. Approved and updated** — [*façons*](public/tei/FRA00501_Balzac.xml#L474) in *des façons prudes*. Added `msd="Number=Plur"`.
+
+**125. Approved and updated** — [*prudes*](public/tei/FRA00501_Balzac.xml#L475) in *des façons prudes*. Added `msd="Number=Plur|Gender=Fem"`.
+
+**126. Approved and updated** — [*harmonie*](public/tei/FRA00501_Balzac.xml#L477) in *en harmonie avec*. Added `msd="Number=Sing"`.
+
+**127. Approved and updated** — [*caractère*](public/tei/FRA00501_Balzac.xml#L480) in *avec le caractère*. Added `msd="Number=Sing"`.
+
+**128. Approved and updated** — [*ville*](public/tei/FRA00501_Balzac.xml#L483) in *de cette ville*. Added `msd="Number=Sing"`.
+
+The active chapter text ends at *ville*. A [possible footnote](public/tei/FRA00501_Balzac.xml#L490) is inside an XML comment (lines 490–553) and remains unreviewed.
