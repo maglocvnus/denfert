@@ -140,7 +140,7 @@
             <w pos="ADP" lemma="sous">sous</w>
             <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="restauration" msd="Number=Sing" ana="#restauration-bourbon">Restauration</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="PRON" lemma="celui">celui</w>
             <w pos="PRON" lemma="que">qu'</w>
@@ -167,7 +167,7 @@
             <w pos="ADP" lemma="sur">sur</w>
             <w pos="PRON" lemma="ce">cette</w>
             <w pos="NOUN" lemma="dame" msd="Number=Sing" ana="#dame-rank">dame</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="DET" lemma="le">le</w>
             <w pos="NOUN" lemma="personnage" msd="Number=Sing" ana="#personnage-figure">personnage</w>
             <w pos="ADJ" lemma="féminin" msd="Number=Sing|Gender=Masc">féminin</w>
@@ -189,12 +189,12 @@
             <w pos="NOUN" lemma="monsieur" msd="Number=Sing">Monsieur</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="NOUN" lemma="petit-neveu" msd="Number=Sing">petit-neveu</w>
             <w pos="ADP" lemma="du">du</w>
             <w pos="ADJ" lemma="fameux" msd="Number=Sing|Gender=Masc">fameux</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="DET" lemma="le">le</w>
             <w pos="ADV" lemma="plus">plus</w>
             <w pos="ADJ" lemma="heureux" msd="Number=Sing|Gender=Masc">heureux</w>
@@ -218,7 +218,7 @@
             <w pos="ADP" lemma="pour">pour</w>
             <w pos="VERB" lemma="être" msd="VerbForm=Inf">être</w>
             <w pos="VERB" lemma="raconter" msd="VerbForm=Part|Tense=Past|Number=Plur|Gender=Fem">racontées</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
             <w pos="ADV" lemma="aussi">aussi</w>
             <w pos="ADJ" lemma="tranquille" msd="Number=Sing|Gender=Masc">tranquille</w>
@@ -342,7 +342,7 @@
             <w pos="VERB" lemma="faire" msd="Tense=Past">fit</w>
             <w pos="ADP" lemma="en">en</w>
             <w pos="NUM" lemma="@card@">1815</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="ADP" lemma="après">après</w>
             <w pos="DET" lemma="le">la</w>
             <w pos="ADJ" lemma="second" msd="Number=Sing|Gender=Fem">seconde</w>
@@ -365,7 +365,7 @@
             <w pos="VERB" lemma="être" msd="Tense=Past">fut</w>
             <w pos="VERB" lemma="nommer" msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Fem">nommée</w>
             <w pos="PROPN" lemma="Philomène">Philomène</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="PRON" lemma="tout">tous</w>
             <w pos="DET" lemma="le">les</w>
             <w pos="ADJ" lemma="grand" msd="Number=Plur|Gender=Masc">grands</w>
@@ -403,7 +403,7 @@
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="préfecture" msd="Number=Sing">Préfecture</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="ADP" lemma="dans">dans</w>
             <w pos="DET" lemma="le">le</w>
             <w pos="ADJ" lemma="beau" msd="Number=Sing|Gender=Masc">bel</w>
@@ -431,11 +431,11 @@
           <s>
             <w pos="NOUN" lemma="madame" msd="Number=Sing">Madame</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="ADJ" lemma="jeune" msd="Number=Sing|Gender=Fem">jeune</w>
             <w pos="NOUN" lemma="fille" msd="Number=Sing">fille</w>
             <w pos="ADJ" lemma="dévot" msd="Number=Sing|Gender=Fem">dévote</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="VERB" lemma="être" msd="Tense=Past">fut</w>
             <w pos="ADV" lemma="encore">encore</w>
             <w pos="ADV" lemma="plus">plus</w>

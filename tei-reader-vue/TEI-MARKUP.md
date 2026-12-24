@@ -293,3 +293,49 @@ Review [FRA00501_Balzac.xml](public/tei/FRA00501_Balzac.xml#L125) in document or
 **128. Approved and updated** — [*ville*](public/tei/FRA00501_Balzac.xml#L483) in *de cette ville*. Added `msd="Number=Sing"`.
 
 The active chapter text ends at *ville*. A [possible footnote](public/tei/FRA00501_Balzac.xml#L490) is inside an XML comment (lines 490–553) and remains unreviewed.
+
+## Chapter 1 sentence and punctuation review
+
+Review the 11 active French sentences individually. Leave the commented-out footnote aside.
+
+Use a separate `<pc>` for each punctuation mark. Choose `@unit` by function.
+
+- `s` marks the end of a sentence.
+- `clause` separates clauses.
+- `phrase` separates phrases within a clause or sentence.
+
+Independent verbless sentences receive their own `<s>`. Use `unit="phrase"` for commas introducing appositive noun phrases.
+
+Classify punctuation by the unit it delimits, even when that unit contains subordinate clauses. Use the same classification for opening and closing commas around an apposition.
+
+Treat introductory infinitival constructions expressing time, cause or other circumstances as clauses for punctuation purposes. Keep an elision apostrophe in the preceding `<w>` and encode the following word separately.
+
+Encode space-separated parts of compound numerals as individual `<w>` elements. Keep lexical hyphens inside the word token. Treat contractions such as *au*, *aux*, *du* and *des* as single orthographic tokens.
+
+Keep parenthetical clauses within the enclosing `<s>`. Mark both surrounding commas with `unit="clause"`. Preserve source punctuation independently of the translation.
+
+Use `unit="clause"` for commas delimiting reduced participial clauses and `unit="phrase"` for those delimiting supplementary prepositional phrases without a verbal predicate.
+
+Annotate only punctuation present in the source. Do not insert punctuation tokens solely to mark syntactic boundaries.
+
+**Sentence 1. Approved and updated** — [Un des quelques salons … de Watteville.](public/tei/FRA00501_Balzac.xml#L128) Retained one sentence and the final full stop with `unit="s"`. Changed the comma after *Restauration* to `unit="phrase"` because it introduces a reformulation of the subject.
+
+**Sentence 2. Approved and updated** — [Un mot sur cette dame … de Besançon.](public/tei/FRA00501_Balzac.xml#L164) Retained one sentence and the final full stop. Set `unit="phrase"` for the comma introducing the appositive noun phrase.
+
+**Sentence 3. Approved and updated** — [Monsieur de Watteville … fut turbulent.](public/tei/FRA00501_Balzac.xml#L188) Set `unit="phrase"` for all three commas marking nested appositions.
+
+**Sentence 4. Approved unchanged** — [Après avoir vécu … de Rupt.](public/tei/FRA00501_Balzac.xml#L239) Retained `unit="clause"` after *boiserie* to mark the end of the introductory infinitival clause.
+
+**Sentence 5. Approved unchanged** — [Mademoiselle de Rupt … du baron de Watteville.](public/tei/FRA00501_Balzac.xml#L273) Retained one sentence, the internal hyphen in *biens-fonds* and the final full stop with `unit="s"`.
+
+**Sentence 6. Approved unchanged** — [L’écusson du gentilhomme suisse … des de Rupt.](public/tei/FRA00501_Balzac.xml#L303) Retained one sentence and both `unit="clause"` commas enclosing *les Watteville sont de Suisse*.
+
+**Sentence 7. Approved and updated** — [Ce mariage … après la seconde restauration.](public/tei/FRA00501_Balzac.xml#L333) Retained both clause-level commas around *décidé depuis 1802*. Set `unit="phrase"` after *1815*.
+
+**Sentence 8. Approved and updated** — [Trois ans après … leurs successions liquidées.](public/tei/FRA00501_Balzac.xml#L355) Set `unit="phrase"` after *Philomène* to mark the end of the introductory temporal phrase containing a relative clause.
+
+**Sentence 9. Approved and updated** — [On vendit alors … la rue du Perron.](public/tei/FRA00501_Balzac.xml#L389) Set `unit="phrase"` after *Préfecture* to introduce a more precise location.
+
+**Sentence 10. Approved and updated** — [Madame Watteville … après son mariage.](public/tei/FRA00501_Balzac.xml#L431) Set `unit="phrase"` for both commas enclosing *jeune fille dévote*.
+
+**Sentence 11. Approved unchanged** — [Elle est … de cette ville.](public/tei/FRA00501_Balzac.xml#L451) Retained one sentence and the final full stop with `unit="s"`.
