@@ -30,7 +30,27 @@
         "translations": ["archbishop"]
       }
     ]
-  }
+  },
+
+  "madame": {
+    "lemma": "madame",
+    "pos": "NOUN",
+    "gender": "feminine",
+    "plural": "mesdames",
+    "countability": "countable",
+    "etymology": "",
+    "senses": [
+      {
+        "id": "madame-title",
+        "definition": "",
+        "translations": ""
+      }
+    ]
+  },
+
+  "restauration": {},
+
+  "baronne": {}
 
 
 }

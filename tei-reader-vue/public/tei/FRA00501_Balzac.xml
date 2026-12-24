@@ -129,17 +129,17 @@
             <w pos="NOUN" lemma="un">Un</w>
             <w pos="ADP" lemma="du">des</w>
             <w pos="PRON" lemma="quelque">quelques</w>
-            <w pos="NOUN" lemma="salon" msd="Num=Plur" ana="#salon-room">salons</w>
+            <w pos="NOUN" lemma="salon" msd="Number=Plur" ana="#salon-room">salons</w>
             <w pos="PRON" lemma="où">où</w>
             <w pos="PRON" lemma="se">se</w>
             <w pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
             <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="archevêque" ana="#archevêque-archbishop">archevêque</w>
+            <w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Besançon">Besançon</w>
             <w pos="ADP" lemma="sous">sous</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="restauration">Restauration</w>
+            <w pos="NOUN" lemma="restauration" msd="Number=Sing|Gender=Fem">Restauration</w>
             <pc unit="clause">,</pc>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="PRON" lemma="celui">celui</w>
@@ -149,9 +149,9 @@
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
             <w pos="PRON" lemma="celui">celui</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="madame">madame</w>
+            <w pos="NOUN" lemma="madame" msd="Number=Sing">madame</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem">baronne</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <pc unit="s">.</pc>
@@ -163,17 +163,17 @@
           </s>
           <s> <!-- meta commentary: this is what I'm going to talk about next, an interruption -->
             <w pos="DET" lemma="un">Un</w>
-            <w pos="NOUN" lemma="mot">mot</w>
+            <w pos="NOUN" lemma="mot" msd="Number=Sing|Gender=Masc">mot</w>
             <w pos="ADP" lemma="sur">sur</w>
             <w pos="PRON" lemma="ce">cette</w>
-            <w pos="NOUN" lemma="dame">dame</w>
+            <w pos="NOUN" lemma="dame" msd="Number=Sing|Gender=Fem">dame</w>
             <pc unit="clause">,</pc>
             <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="personnage">personnage</w>
-            <w pos="ADJ" lemma="féminin">féminin</w>
+            <w pos="NOUN" lemma="personnage" msd="Number=Sing|Gender=Masc">personnage</w>
+            <w pos="ADJ" lemma="féminin" msd="Number=Sing|Gender=Fem">féminin</w>
             <w pos="DET" lemma="le">le</w>
             <w pos="ADV" lemma="plus">plus</w>
-            <w pos="ADJ" lemma="considérable">considérable</w>
+            <w pos="ADJ" lemma="considérable" msd="Number=Sing|Gender=Masc">considérable</w>
             <w pos="ADV" lemma="peut-être">peut-être</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Besançon">Besançon</w>
