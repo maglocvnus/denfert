@@ -103,10 +103,15 @@ const htmlTag = computed(() =>
     elementMap[teiName.value] || 'span'
 );
 
-const isClickableWord = computed(() =>
-    teiName.value === 'w' &&
-    ['NOUN', 'ADJ', 'VERB'].includes(props.node.getAttribute('pos'))
-);
+const isClickableWord = computed(() => {
+    if (teiName.value !== 'w') return false;
+    const pos = props.node.getAttribute('pos');
+    if (pos === 'VERB') {
+        const lemma = props.node.getAttribute('lemma')?.toLowerCase();
+        return lemma !== 'être' && lemma !== 'avoir';
+    }
+    return pos === 'NOUN' || pos === 'ADJ';
+});
 
 // Create CSS classes from TEI names
 const cssClasses = computed(() => {

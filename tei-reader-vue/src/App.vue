@@ -98,7 +98,7 @@ const wordInfo = computed(() => {
     };
 });
 const wordDescription = computed(() =>
-    wordInfo.value ? describeWord(wordInfo.value) : null
+    wordInfo.value ? describeWord(wordInfo.value, lexicalEntry.value) : null
 );
 
 // select correct lexical sense
@@ -187,8 +187,8 @@ watch(wordInfo, async (word) => {
                         </template>
                         <template v-else>
                             <p class="word-description">
-                                <strong lang="fr"><em>{{ wordInfo.text }}</em></strong> is
-                                {{ wordDescription }}.
+                                <strong lang="fr"><em>{{ wordDescription.text }}</em></strong> is
+                                {{ wordDescription.phrase }}<template v-if="wordDescription.lemma">{{ ' ' }}<strong lang="fr">{{ wordDescription.lemma }}</strong></template>.
                             </p>
                             <section class="lexical-entry">
                                 <!-- <h3>Dictionary</h3> -->
