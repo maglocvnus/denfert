@@ -1,5 +1,255 @@
-# Vue 3 + Vite
+# French TEI Novel Reader
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+> **Handover for Codex.** This README describes the intended architecture and the implementation developed through an iterative Copilot conversation. It is **not an audit of the current repository**: the actual files have not been inspected. Verify each feature and file against the checkout before modifying code.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Purpose
+
+A browser-based digital reader for a collection of French novels encoded in **TEI XML**. The aim is to preserve the TEI documents as the authoritative source while providing an attractive reading interface and interactive linguistic and lexical assistance. The longer-term goal is a reusable reader for multiple novels, with navigable chapters, token-level annotations, sentence translations, and a shared French lexicon.
+
+Key design principles:
+
+- Keep original TEI documents intact and independently accessible.
+- Reuse one reader interface across multiple novels.
+- Distinguish **token-level data** (TEI `w` attributes) from **lemma-level data** (shared lexicon) and **sense selection** (TEI annotation referencing a lexicon sense).
+- Preserve the order and mixed content of TEI, including text nodes and nested elements.
+- Prefer incremental, targeted changes over replacing entire files.
+- Do not silently normalise or alter TEI source text.
+
+## History and development
+
+1. **Initial prototype:** TEI XML styled directly in the browser using CSS. CSS hover effects highlighted POS-tagged words and showed annotations.
+2. **XSLT phase:** A browser-side `reader.xsl` transformed TEI to HTML. Vanilla JavaScript handled word selection and morphology; CSS Grid placed the novel between a table of contents and word-information panel. Chapter navigation, a collapsible TOC, current-chapter highlighting, and a manual multi-novel catalogue were explored.
+3. **Migration decision:** Refactor to **Vue 3 + Vite** because the interface was gaining shared state and components. Browser-side XSLT is no longer part of the intended Vue rendering pipeline. Keep the earlier project as a reference until parity is confirmed.
+4. **Vue phase:** Code was developed for TEI loading, a recursive renderer, word selection, chapter navigation, a catalogue, a four-file lexical resource, sense-specific display, and sentence-translation toggles. These were supplied incrementally and have **not been independently verified in the user's checkout**.
+
+## Technology stack
+
+- **Vue 3**, Composition API (`<script setup>`), JavaScript, single-file components (`.vue`).
+- **Vite** for development server and frontend build; Node.js and npm for tooling.
+- **TEI P5 XML** as source documents, parsed in the browser using `fetch()` and `DOMParser`.
+- **CSS / CSS Grid** for reader typography, sidebars, responsive layout, and highlighting.
+- **JSON** for the catalogue and four lexical datasets, served as static assets.
+- **DOMPurify** was proposed for safely rendering limited HTML in etymology strings; check whether it is installed.
+- **IntersectionObserver** for tracking the chapter currently in view.
+- No Vue Router, Pinia, database, backend API, authentication, or editing persistence is required for the current prototype.
+
+Development on macOS typically uses:
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL Vite prints (often `http://localhost:5173/`). `Control-C` stops the server. `npm run build` should be used to check production compilation.
+
+## Expected project layout
+
+The following is the *intended* structure, not a verified inventory:
+
+```text
+tei-reader-vue/
+├── index.html
+├── package.json
+├── vite.config.js
+├── public/
+│   ├── catalogue.json
+│   ├── lexicon/
+│   │   ├── verbs.json
+│   │   ├── nouns.json
+│   │   ├── adjectives.json
+│   │   └── other.json
+│   └── novels/
+│       ├── novel.xml             # initial example; actual names vary
+│       └── ...
+└── src/
+    ├── main.js
+    ├── App.vue
+    ├── style.css
+    ├── components/
+    │   ├── TeiNode.vue
+    │   ├── TableOfContents.vue
+    │   └── NovelCatalogue.vue
+    └── services/
+        ├── teiParser.js
+        └── lexicon.js
+```
+
+`public/` files are served at root URLs: `public/novels/example.xml` becomes `/novels/example.xml`; `public/lexicon/verbs.json` becomes `/lexicon/verbs.json`.
+
+## Architecture and data flow
+
+```text
+catalogue.json → NovelCatalogue.vue → App.vue (selected novel)
+                                          │
+                                          ▼
+                             fetch TEI → DOMParser
+                                          │
+                             teiParser.js (title, body, chapters)
+                                          │
+                  ┌───────────────────────┼──────────────────────┐
+                  ▼                       ▼                      ▼
+        TableOfContents.vue         TeiNode.vue          Word-info sidebar
+        chapter navigation          recursive TEI         in App.vue
+        current chapter             rendering                  ▲
+                                          │                      │
+                                    word click ────────────────┤
+                                                                 │
+                       lemma + POS → lexicon.js → one JSON file ──┤
+                       TEI @ana → sense ID → matching sense ──────┘
+```
+
+### Main responsibilities
+
+- **`src/services/teiParser.js`**: `loadTEI(url)` fetches XML and checks parsing; `getTitle(xml)`, `getBody(xml)`, `getChapters(xml)` extract relevant TEI nodes and metadata using namespace-aware methods (`http://www.tei-c.org/ns/1.0`).
+- **`src/components/TeiNode.vue`**: recursive component receives an XML DOM node, renders text nodes and maps TEI elements to HTML. Emits `select-word` on a `w` click; applies selected-word class; hides English translation notes from ordinary rendering; provides per-sentence translation toggles (proposed implementation).
+- **`src/components/TableOfContents.vue`**: lists chapters, scrolls to them, highlights the active chapter, emits collapsed state so the CSS Grid can reclaim horizontal space.
+- **`src/components/NovelCatalogue.vue`**: renders entries from `catalogue.json` and emits the selected novel.
+- **`src/App.vue`**: owns selected novel, parsed body, chapters, selected XML word, and lexical lookup state; switches between catalogue and reader; renders the word-information sidebar.
+- **`src/services/lexicon.js`**: maps POS to one of four JSON files; lazily fetches and caches them; returns an entry for the selected lemma/POS.
+
+## TEI conventions currently discussed
+
+A typical annotated sentence:
+
+```xml
+<s>
+  <w lemma="il" pos="PRON">Il</w>
+  <w lemma="dire" pos="VERB"
+     msd="Mood=Ind|Tense=Past|Person=3|Number=Sing"
+     ana="#dire-2">dit</w>
+  <pc>.</pc>
+  <note xml:lang="en">He said it.</note>
+</s>
+```
+
+- `w/@lemma`: dictionary headword.
+- `w/@pos`: UPOS part of speech, e.g. `VERB`, `NOUN`, `ADJ`, `PRON`, `DET`.
+- `w/@msd`: morphological features in pipe-delimited `Key=Value` form; the earlier interface included a human-readable parser, but confirm whether it was migrated to Vue.
+- `w/@ana`: conventionally a reference such as `#dire-2` selecting a lexical sense. The Vue code removes the leading `#` and matches `sense.id`. **TEI interoperability caveat:** an `@ana` reference ideally resolves to an actual analysis or URI; the current JSON linkage is an application convention, not a fully resolved TEI stand-off reference.
+- `s/note[@xml:lang='en']`: English sentence translation. The normal renderer should suppress this note and instead offer an individual **EN / Hide EN** toggle. The note is expected as a direct child of `s` in the proposed implementation.
+- `div[@type='chapter']` and child `head`: chapter detection and TOC labels. Prefer `xml:id` as the HTML chapter ID; otherwise generate `chapter-1`, `chapter-2`, etc. Keep parser and renderer ID logic consistent and unique.
+
+**Important:** The sample translation and morphology above are demonstration data, not assertions about any particular novel or UD analysis.
+
+## Shared lexical database
+
+There are **four** separate static JSON files:
+
+| File | Entries |
+| --- | --- |
+| `verbs.json` | `VERB` lemmas |
+| `nouns.json` | `NOUN` lemmas |
+| `adjectives.json` | `ADJ` lemmas |
+| `other.json` | All other POS, including `DET`, `PRON`, `ADP`, etc. |
+
+The proposed key convention is plain lemma in the first three files and `lemma|POS` in `other.json` to distinguish homographs such as `le|DET` and `le|PRON`. Preserve case and diacritics as encoded in TEI. A future schema revision could standardise keys across all files.
+
+Example `verbs.json` fragment:
+
+```json
+{
+  "dire": {
+    "lemma": "dire",
+    "pos": "VERB",
+    "auxiliary": "avoir",
+    "senses": [
+      {
+        "id": "dire-1",
+        "definition": "Exprimer quelque chose par la parole.",
+        "translations": ["to say", "to tell"]
+      },
+      {
+        "id": "dire-2",
+        "definition": "Exprimer une opinion.",
+        "translations": ["to state", "to express"]
+      }
+    ],
+    "etymology": "From Latin <i>dicere</i>."
+  }
+}
+```
+
+Entries are illustrative, not verified dictionary content. Other proposed optional fields include `transitivity`, `gender`, `plural`, `feminine`, `notes`, and etymology. Each sense needs a **stable ID**: do not renumber referenced senses casually.
+
+### Lookup behaviour
+
+1. Selecting a TEI `w` yields `lemma`, `pos`, `msd`, and optional `ana`.
+2. `lexicon.js` selects the appropriate file by POS, fetches it on demand, and caches the **Promise** to avoid duplicate simultaneous downloads; on failure it removes the failed Promise so a later lookup can retry.
+3. `App.vue` watches the selected word and loads the lexical entry asynchronously. A request-version counter prevents slow, stale lookups from overwriting a newer selection.
+4. The panel displays the selected sense where `sense.id === ana` without its initial `#`; otherwise it reports an unassigned or missing sense. Distinguish a missing **entry** from a missing **sense**.
+5. Etymology may contain a small subset of HTML. Before `v-html`, sanitise with DOMPurify, restricting tags to `i`, `b`, `em`, `strong`, `sup`, `sub` and disallowing attributes. Never render unsanitised lexical HTML.
+
+The panel heading was changed to the **lemma** (`wordInfo?.lemma || 'Word information'`), with the surface word optionally shown below it.
+
+## Reader UI and styling
+
+Intended desktop layout: **three columns** (collapsible TOC, novel, word-info sidebar). The previous CSS used approximately 220px / flexible / 400px, shrinking the TOC to ~50px when collapsed. The TOC and annotation sidebar are sticky on sufficiently wide screens; narrower screens stack the regions. Word selection remains highlighted. The active chapter link is highlighted via `IntersectionObserver`.
+
+Sentence translations: each `TeiNode` instance representing `s` can hold `showTranslation = ref(false)` and find its direct English `note`. An **EN** button reveals the translation and **Hide EN** conceals it. The underlying note remains hidden from the ordinary recursive rendering. **Potential layout issue:** block-styled translations nested inside inline sentence spans may disrupt paragraph flow; revisit after verifying actual output.
+
+## Work developed so far: verification status
+
+The following have been designed or supplied as code in conversation, but **must be checked in the repository**:
+
+- [ ] Vue/Vite project boots and builds.
+- [ ] TEI XML loads with namespace-aware parsing and useful errors.
+- [ ] Recursive renderer preserves element hierarchy and text nodes.
+- [ ] Clickable words update the selected-word information panel.
+- [ ] English `note` inside `s` is suppressed in the normal text.
+- [ ] Chapter IDs, links, collapsible TOC, and active-chapter tracking work.
+- [ ] Catalogue loads multiple TEI files and supports returning to catalogue.
+- [ ] Four lexical JSON files load lazily and map POS correctly.
+- [ ] Async lexical lookup is protected against stale responses.
+- [ ] TEI `@ana` selects one correct sense and handles missing IDs.
+- [ ] Etymology HTML is sanitised and formatted correctly.
+- [ ] Sentence-level translation buttons work independently.
+- [ ] Responsive layout works at narrow widths.
+
+**Do not mark these complete solely because implementation snippets exist in this README.** Inspect the actual code and run tests.
+
+## Known limitations and outstanding work
+
+### Near term / correctness
+
+1. **Inspect and reconcile the checkout** against this README. Earlier instructions were incremental; there may be missing imports, duplicated state, or unimplemented snippets.
+2. **TEI whitespace and French punctuation:** intentionally deferred by the user. The current recursive renderer preserves XML text nodes but does not reconstruct omitted spaces between adjacent `w` elements or handle `@join` consistently. Do not silently add spaces until TEI spacing conventions are examined.
+3. **TEI element coverage:** the current element-to-HTML map is preliminary. `lb`, `pb`, `milestone`, nested divisions, `hi`, quotations, dialogue, notes, and mixed content need correct semantic rendering. Unknown elements currently default to spans, which may be inappropriate.
+4. **Translation layout:** make per-sentence translations accessible and visually stable without breaking inline flow. Consider a dedicated sentence component if needed.
+5. **Chapter tracking:** a simple `IntersectionObserver` with a narrow observation band may be unreliable for very short or overlapping chapters. Ensure observers reconnect when novels change and disconnect on unmount.
+6. **Chapter IDs:** ensure generated IDs do not collide with existing `xml:id` values; consider stable IDs for deep links.
+7. **Lexicon schema:** validate files, POS keys, unique sense IDs, `@ana` references, missing fields, and UTF-8 content. Establish attribution/provenance for dictionary content before publishing.
+8. **Security:** confirm DOMPurify is installed and used for all HTML-bearing lexical fields. Avoid raw `v-html` with untrusted JSON.
+9. **Performance:** test large novels; a recursive Vue component for every XML node may become expensive. Consider document-level transformations or chapter-level lazy rendering if necessary.
+10. **Tests:** add parser, lookup, rendering, sense selection, and navigation tests, plus a build check.
+
+### Later features (not committed to implementation)
+
+- Automatic generation of `catalogue.json` from TEI headers via Python.
+- More complete UD feature descriptions and POS-specific lexical fields.
+- Search within and across novels, including lemma/POS/feature search.
+- Reader settings, reading-position persistence, and highlighting controls.
+- Show/hide all sentence translations.
+- A browser-based lexical editor with persistent saving. Static JSON is currently **read-only in the browser**; saving edits would need a backend or a deliberate export/commit workflow. SQLite/FastAPI were discussed only as possible future options.
+- More sophisticated sense references and editorial provenance.
+
+## Suggested first actions for Codex
+
+1. Inspect `package.json`, `src/App.vue`, `src/components/`, `src/services/`, `public/catalogue.json`, and `public/lexicon/`; compare actual implementation with this README.
+2. Run `npm install` if necessary, `npm run dev`, and `npm run build`; inspect console and network errors. Do not assume the example novels are present.
+3. Trace a single real TEI `w` click from `TeiNode.vue` through selected-word state, lexical lookup, `@ana` sense selection, and panel rendering.
+4. Test an English `s/note[@xml:lang='en']` toggle and verify the original note does not also appear.
+5. Test selecting different novels and chapters, especially stale lexical requests and TOC observer lifecycle.
+6. Make **small, targeted changes**, preserving the user's working reader and TEI files. Ask before changing data conventions or undertaking broad refactors.
+
+## Working conventions for future development
+
+- The user develops on a **Mac** and works with **VS Code**, Terminal, Node/npm and Python.
+- The user prefers **specific code edits** (file, insertion point, exact snippet), rather than wholesale file replacement.
+- The user explicitly chose to **defer spacing fixes** and initially **defer comprehensive TEI rendering** while adding application features.
+- The project was originally directly viewable TEI + CSS, then TEI + XSLT; the current chosen architecture is Vue + browser XML parsing. Retain the TEI originals.
+- No production deployment, authentication, user data store, or licence/provenance model has yet been specified.
+
+---
+
+*This handover records the intended system and decisions made during development. The source code in the repository is the final authority for what is actually implemented.*
+
