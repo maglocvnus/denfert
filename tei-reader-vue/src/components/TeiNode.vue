@@ -103,16 +103,21 @@ const htmlTag = computed(() =>
     elementMap[teiName.value] || 'span'
 );
 
+const isClickableWord = computed(() =>
+    teiName.value === 'w' &&
+    ['NOUN', 'ADJ', 'VERB'].includes(props.node.getAttribute('pos'))
+);
+
 // Create CSS classes from TEI names
 const cssClasses = computed(() => {
 
     const classes = [`tei-${teiName.value}`];
 
-    if (
-        teiName.value === 'w' &&
-        props.node === props.selectedNode
-    ) {
-        classes.push('selected');
+    if (isClickableWord.value) {
+        classes.push('clickable');
+        if (props.node === props.selectedNode) {
+            classes.push('selected');
+        }
     }
 
     return classes;
@@ -126,7 +131,7 @@ const children = computed(() =>
 // Handle word selection
 function handleClick(event) {
 
-    if (teiName.value !== 'w') return;
+    if (!isClickableWord.value) return;
 
     event.stopPropagation();
 

@@ -4,6 +4,7 @@ import DOMPurify from 'dompurify';
 import TeiNode from './components/TeiNode.vue';
 import TableOfContents from './components/TableOfContents.vue';
 import NovelCatalogue from './components/NovelCatalogue.vue';
+import { describeWord } from './utils/wordDescription.js';
 import { lookupLemma } from './services/lexicon.js';
 import {
     loadTEI,
@@ -96,6 +97,10 @@ const wordInfo = computed(() => {
         senseId: node.getAttribute('ana')?.replace(/^#/, '') || null
     };
 });
+const wordDescription = computed(() =>
+    wordInfo.value ? describeWord(wordInfo.value) : null
+);
+
 // select correct lexical sense
 const selectedSense = computed(() => {
     if (!lexicalEntry.value || !wordInfo.value?.senseId) {
@@ -176,22 +181,15 @@ watch(wordInfo, async (word) => {
                     </article>
                     <!-- Word information -->
                     <aside id="word-info">
-                        <h2>{{ wordInfo?.lemma || 'word information'}}</h2>
-                        <p v-if="!wordInfo">
-                            Click a word to inspect its annotations.
-                        </p>
+                        <template v-if="!wordDescription">
+                            <h2>Word information</h2>
+                            <p>Click a word to inspect its annotations.</p>
+                        </template>
                         <template v-else>
-                            <!-- <h3>{{ wordInfo.text }}</h3> -->
-                            <dl>
-                                <!-- <dt>Lemma</dt>
-                                <dd>{{ wordInfo.lemma || '—' }}</dd> -->
-                                <dt>POS</dt>
-                                <dd>{{ wordInfo.pos || '—' }}</dd>
-                                <!-- <dt>Word form</dt>
-                                <dd>{{ wordInfo.text }}</dd> -->
-                                <dt>Morphology</dt>
-                                <dd>{{ wordInfo.msd || '—' }}</dd>
-                            </dl>
+                            <p class="word-description">
+                                <strong lang="fr"><em>{{ wordInfo.text }}</em></strong> is
+                                {{ wordDescription }}.
+                            </p>
                             <section class="lexical-entry">
                                 <!-- <h3>Dictionary</h3> -->
                                 <p v-if="lexicalLoading">Loading dictionary entry...</p>

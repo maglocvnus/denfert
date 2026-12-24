@@ -63,17 +63,17 @@ h1 {
 
 /* Annotated words */
 
-.tei-w {
+.tei-w.clickable {
     cursor: pointer;
     border-radius: 3px;
     transition: background-color 0.2s ease;
 }
 
-.tei-w:hover {
+.tei-w.clickable:hover {
     background: #fff2a8;
 }
 
-.tei-w.selected {
+.tei-w.clickable.selected {
     background: #ffe082;
 }
 
@@ -104,25 +104,10 @@ h1 {
     margin-top: 0;
 }
 
-#word-info h3 {
-    font-family: Georgia, serif;
-    font-size: 1.5rem;
-}
-
-#word-info dl {
-    display: grid;
-    grid-template-columns:
-        120px minmax(0, 1fr);
-    gap: 12px;
-}
-
-#word-info dt {
-    font-weight: 600;
-    color: #666;
-}
-
-#word-info dd {
-    margin: 0;
+.word-description {
+    margin-top: 0;
+    font-size: 1.05rem;
+    line-height: 1.55;
     overflow-wrap: anywhere;
 }
 
