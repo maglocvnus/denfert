@@ -126,20 +126,20 @@
         <head>Mme de Watteville</head>
         <p> <!-- the setting for the first scene -->
           <s>
-            <w pos="NOUN" lemma="un">Un</w>
+            <w pos="DET" lemma="un">Un</w>
             <w pos="ADP" lemma="du">des</w>
             <w pos="PRON" lemma="quelque">quelques</w>
-            <w pos="NOUN" lemma="salon" msd="Number=Plur" ana="#salon-room">salons</w>
+            <w pos="NOUN" lemma="salon" msd="Number=Plur|Gender=Masc" ana="#salon-room">salons</w>
             <w pos="PRON" lemma="où">où</w>
             <w pos="PRON" lemma="se">se</w>
             <w pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
             <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
+            <w pos="NOUN" lemma="archevêque" msd="Number=Sing|Gender=Masc" ana="#archevêque-archbishop">archevêque</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Besançon">Besançon</w>
             <w pos="ADP" lemma="sous">sous</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="restauration" msd="Number=Sing|Gender=Fem">Restauration</w>
+            <w pos="NOUN" lemma="restauration" msd="Number=Sing|Gender=Fem" ana="#restauration-bourbon">Restauration</w>
             <pc unit="clause">,</pc>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="PRON" lemma="celui">celui</w>
@@ -149,9 +149,9 @@
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
             <w pos="PRON" lemma="celui">celui</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="madame" msd="Number=Sing">madame</w>
+            <w pos="NOUN" lemma="madame" msd="Number=Sing|Gender=Fem" ana="#madame-title">madame</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <pc unit="s">.</pc>
@@ -163,13 +163,13 @@
           </s>
           <s> <!-- meta commentary: this is what I'm going to talk about next, an interruption -->
             <w pos="DET" lemma="un">Un</w>
-            <w pos="NOUN" lemma="mot" msd="Number=Sing|Gender=Masc">mot</w>
+            <w pos="NOUN" lemma="mot" msd="Number=Sing|Gender=Masc" ana="#mot-remark">mot</w>
             <w pos="ADP" lemma="sur">sur</w>
             <w pos="PRON" lemma="ce">cette</w>
-            <w pos="NOUN" lemma="dame" msd="Number=Sing|Gender=Fem">dame</w>
+            <w pos="NOUN" lemma="dame" msd="Number=Sing|Gender=Fem" ana="#dame-rank">dame</w>
             <pc unit="clause">,</pc>
             <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="personnage" msd="Number=Sing|Gender=Masc">personnage</w>
+            <w pos="NOUN" lemma="personnage" msd="Number=Sing|Gender=Masc" ana="#personnage-figure">personnage</w>
             <w pos="ADJ" lemma="féminin" msd="Number=Sing|Gender=Fem">féminin</w>
             <w pos="DET" lemma="le">le</w>
             <w pos="ADV" lemma="plus">plus</w>
@@ -1413,7 +1413,7 @@
             <w pos="ADV" lemma="près">près</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="VERB" lemma="nommer">nommé</w>
             <w pos="ADP" lemma="de">de</w>
@@ -4485,7 +4485,7 @@
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
             <w pos="ADJ" lemma="sévère">sévère</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="clause">,</pc>
             <w pos="ADV" lemma="tout">tout</w>
             <w pos="ADP" lemma="en">en</w>
@@ -4503,7 +4503,7 @@
             <w pos="PROPN" lemma="watteville">Watteville</w>
             <pc unit="s">.</pc>
             <w pos="DET" lemma="le">La</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="être">était</w>
             <w pos="ADP" lemma="dans">dans</w>
             <w pos="DET" lemma="le">le</w>
@@ -4536,7 +4536,7 @@
             <w pos="NOUN" lemma="aile">aile</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="CCONJ" lemma="quand">quand</w>
             <w pos="PRON" lemma="elle">elle</w>
             <w pos="VERB" lemma="avoir">avait</w>
@@ -4648,7 +4648,7 @@
             <w pos="ADV" lemma="près">près</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="clause">,</pc>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="PRON" lemma="lui">lui</w>
@@ -4733,7 +4733,7 @@
             <w pos="ADJ" lemma="sévère">sévère</w>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="ADJ" lemma="prude">prude</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="s">.</pc>
             <w pos="ADP" lemma="avec">Avec</w>
             <w pos="PROPN" lemma="philomène">Philomène</w>
@@ -4857,7 +4857,7 @@
             <w pos="VERB" lemma="échanger">échangées</w>
             <w pos="ADP" lemma="entre">entre</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="PROPN" lemma="Amédée">Amédée</w>
             <pc unit="clause">,</pc>
@@ -5011,7 +5011,7 @@
             <w pos="NOUN" lemma="vie">vie</w>
             <pc unit="s">.</pc>
             <w pos="DET" lemma="le">La</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="apprendre">apprit</w>
             <w pos="ADP" lemma="à">à</w>
             <w pos="DET" lemma="son">sa</w>
@@ -5105,7 +5105,7 @@
             <w pos="ADV" lemma="près">près</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="jusque">jusqu'</w>
             <w pos="ADP" lemma="à">à</w>
             <w pos="DET" lemma="le">l'</w>
@@ -5700,7 +5700,7 @@
         <p>
           <s>
             <w pos="DET" lemma="le">La</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="observer">observait</w>
             <w pos="ADP" lemma="de">d'</w>
             <w pos="ADV" lemma="autant">autant</w>
@@ -6498,7 +6498,7 @@
             <w pos="VERB" lemma="adresser">adressant</w>
             <w pos="ADP" lemma="à">à</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="en">en</w>
             <w pos="VERB" lemma="attendre">attendant</w>
             <w pos="CCONJ" lemma="que">que</w>
@@ -6773,7 +6773,7 @@
             <w pos="PUNCT" lemma="!" n="SENT">!</w>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="s">.</pc>
           </s>
         </p>
@@ -7171,7 +7171,7 @@
             <w pos="PUNCT" lemma="?" n="SENT">?</w>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="en">en</w>
             <w pos="VERB" lemma="rendre">rendant</w>
             <w pos="ADV" lemma="ainsi">ainsi</w>
@@ -10917,7 +10917,7 @@
             <w pos="ADJ" lemma="vierge">vierge</w>
             <pc unit="s">.</pc>
             <w pos="DET" lemma="le">La</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="inventer">inventa</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="VERB" lemma="faire">faire</w>
@@ -26862,7 +26862,7 @@
             <w pos="PROPN" lemma="Mariette">Mariette</w>
             <w pos="PUNCT" lemma="(" n="PUN">(</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="être">était</w>
             <w pos="VERB" lemma="indisposer">indisposée</w>
             <w pos="PUNCT" lemma=")" n="PUN">)</w>
@@ -30947,7 +30947,7 @@
         <p>
           <s>
             <w pos="DET" lemma="le">La</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="être">était</w>
             <w pos="NOUN" lemma="très-contente">très-contente</w>
             <w pos="ADP" lemma="de">de</w>
@@ -33620,7 +33620,7 @@
             <pc unit="clause">,</pc>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="à">à</w>
             <w pos="DET" lemma="son">sa</w>
             <w pos="NOUN" lemma="fille">fille</w>
@@ -34593,7 +34593,7 @@
             <w pos="NOUN" lemma="baron">baron</w>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="éprouver">éprouvaient</w>
             <w pos="DET" lemma="le">le</w>
             <w pos="NOUN" lemma="désir">désir</w>
@@ -37983,7 +37983,7 @@
             <pc unit="clause">,</pc>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="clause">,</pc>
             <w pos="PRON" lemma="il">il</w>
             <w pos="VERB" lemma="être">est</w>
@@ -38115,7 +38115,7 @@
             <w pos="NOUN" lemma="moment">moment</w>
             <w pos="PRON" lemma="où">où</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="être">était</w>
             <w pos="ADP" lemma="en">en</w>
             <w pos="ADP" lemma="avant">avant</w>
@@ -39255,7 +39255,7 @@
             <pc unit="clause">,</pc>
             <w pos="VERB" lemma="dire">disait</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="watteville">Watteville</w>
             <pc unit="s">.</pc>
@@ -43119,7 +43119,7 @@
             <w pos="ADP" lemma="de">de</w>
             <w pos="NOUN" lemma="madame">madame</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="watteville">Watteville</w>
             <w pos="VERB" lemma="être">étaient</w>
@@ -43397,7 +43397,7 @@
           <s>
             <w pos="NOUN" lemma="–">–</w>
             <w pos="ADJ" lemma="cher">Chère</w>
-            <w pos="ADJ" lemma="baronne">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="clause">,</pc>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="NOUN" lemma="madame">madame</w>
@@ -43475,7 +43475,7 @@
             <pc unit="clause">,</pc>
             <w pos="VERB" lemma="reprendre">reprit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="en">en</w>
             <w pos="VERB" lemma="sourire">souriant</w>
             <pc unit="clause">,</pc>
@@ -43885,7 +43885,7 @@
             <w pos="NOUN" lemma="côté">côté</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="NOUN" lemma="manière">manière</w>
             <w pos="ADP" lemma="à">à</w>
@@ -43957,7 +43957,7 @@
             <pc unit="clause">,</pc>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="s">.</pc>
           </s>
         </p>
@@ -45199,7 +45199,7 @@
             <pc unit="clause">;</pc>
             <w pos="CCONJ" lemma="mais">mais</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="avoir">avait</w>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="ADV" lemma="confidentiellement">confidentiellement</w>
@@ -45240,7 +45240,7 @@
             <w pos="DET" lemma="un">un</w>
             <w pos="NOUN" lemma="jour">jour</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="à">à</w>
             <w pos="NOUN" lemma="monsieur">monsieur</w>
             <w pos="ADP" lemma="de">de</w>
@@ -45303,7 +45303,7 @@
             <pc unit="clause">,</pc>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="clause">,</pc>
             <w pos="PRON" lemma="il">il</w>
             <w pos="VERB" lemma="falloir">faut</w>
@@ -45410,7 +45410,7 @@
             <pc unit="clause">,</pc>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="clause">,</pc>
             <w pos="CCONJ" lemma="que">que</w>
             <w pos="PRON" lemma="ce">ce</w>
@@ -45467,7 +45467,7 @@
             <pc unit="clause">,</pc>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="s">.</pc>
           </s>
         </p>
@@ -45537,7 +45537,7 @@
             <pc unit="clause">,</pc>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="s">.</pc>
           </s>
         </p>
@@ -45726,7 +45726,7 @@
             <w pos="PUNCT" lemma="!" n="SENT">!</w>
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="s">.</pc>
             <w pos="PRON" lemma="vous">Vous</w>
             <w pos="ADV" lemma="ne">n'</w>
@@ -45780,7 +45780,7 @@
             <w pos="PUNCT" lemma="..." n="PUN">...</w>
             <w pos="VERB" lemma="reprendre">reprit</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="en">en</w>
             <w pos="VERB" lemma="sourire">souriant</w>
             <w pos="ADP" lemma="avec">avec</w>
@@ -45858,7 +45858,7 @@
             <w pos="VERB" lemma="répliquer">répliqua</w>
             <w pos="NOUN" lemma="séchement">séchement</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="en">en</w>
             <w pos="VERB" lemma="contenir">contenant</w>
             <w pos="DET" lemma="un">une</w>
@@ -46035,7 +46035,7 @@
             <w pos="NOUN" lemma="serre">serre</w>
             <pc unit="clause">,</pc>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="reconnaître">reconnut</w>
             <w pos="PRON" lemma="quelque">quelque</w>
             <w pos="NOUN" lemma="levain">levain</w>
@@ -46132,7 +46132,7 @@
             <w pos="NOUN" lemma="fête">fête</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <pc unit="clause">,</pc>
             <w pos="PRON" lemma="qui">qui</w>
             <w pos="PRON" lemma="se">se</w>
@@ -46204,7 +46204,7 @@
             <w pos="PROPN" lemma="rouxey">Rouxey</w>
             <pc unit="clause">,</pc>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="faire">faisait</w>
             <w pos="VERB" lemma="passer">passer</w>
             <w pos="ADP" lemma="à">à</w>
@@ -46926,7 +46926,7 @@
             <pc unit="clause">,</pc>
             <w pos="PRON" lemma="où">où</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="VERB" lemma="faire">fit</w>
             <w pos="VERB" lemma="élever">élever</w>
             <w pos="DET" lemma="un">un</w>
@@ -46957,7 +46957,7 @@
             <w pos="NOUN" lemma="événement">événement</w>
             <pc unit="clause">,</pc>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baron">baronne</w>
+            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="DET" lemma="son">sa</w>
             <w pos="NOUN" lemma="fille">fille</w>

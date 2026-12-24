@@ -38,19 +38,123 @@
     "gender": "feminine",
     "plural": "mesdames",
     "countability": "countable",
-    "etymology": "",
+    "etymology": "French <b>ma</b> ‘my’ and <b>dame</b> <i>fem.</i> ‘lady’.",
     "senses": [
       {
         "id": "madame-title",
-        "definition": "",
-        "translations": ""
+        "definition": "a polite title used to address or refer to a woman, sometimes before another title",
+        "translations": ["Madame", "Mrs", "Madam"]
       }
     ]
   },
 
-  "restauration": {},
+  "restauration": {
+    "lemma": "restauration",
+    "pos": "NOUN",
+    "gender": "feminine",
+    "plural": "restaurations",
+    "countability": "countable and uncountable",
+    "etymology": "Late Latin <b>restauratio, -onis</b> <i>III. fem.</i> ‘renewal, restoration’, from <b>restaurare</b> <i>vb.</i> ‘to restore, renew’.",
+    "senses": [
+      {
+        "id": "restauration-bourbon",
+        "definition": "the return of the Bourbon monarchy to France in 1814 and again in 1815, or the period of Bourbon rule from 1814 to 1830",
+        "translations": ["Restoration"]
+      },
+      {
+        "id": "restauration-physical",
+        "definition": "the act of returning something to its former physical condition",
+        "translations": ["restoration", "rehabilitation"]
+      },
+      {
+        "id": "restauration-recovery",
+        "definition": "the recovery of a former state of well-being or prosperity",
+        "translations": ["recovery", "restoration"]
+      }
+    ]
+  },
 
-  "baronne": {}
+  "baronne": {
+    "lemma": "baronne",
+    "pos": "NOUN",
+    "gender": "feminine",
+    "plural": "baronnes",
+    "countability": "countable",
+    "etymology": "Feminine of French <b>baron</b> <i>masc.</i>, from Germanic <b>*baro</b> ‘a free man’.",
+    "senses": [
+      {
+        "id": "baronne-marriage",
+        "definition": "the wife or widow of a baron",
+        "translations": ["baroness"]
+      },
+      {
+        "id": "baronne-title",
+        "definition": "a woman who holds the rank of baron in her own right",
+        "translations": ["baroness"]
+      }
+    ]
+  },
 
+  "mot": {
+    "lemma": "mot",
+    "pos": "NOUN",
+    "gender": "masculine",
+    "plural": "mots",
+    "countability": "countable",
+    "etymology": "Late Latin <b>muttum</b> <i>II. neut.</i> ‘a sound’, from <b>muttire</b> <i>vb.</i> ‘to mutter’.",
+    "senses": [
+      {
+        "id": "mot-remark",
+        "definition": "a brief remark or statement about someone or something",
+        "translations": ["word", "remark"]
+      },
+      {
+        "id": "mot-word",
+        "definition": "a single unit of spoken or written language that carries meaning",
+        "translations": ["word"]
+      }
+    ]
+  },
 
+  "dame": {
+    "lemma": "dame",
+    "pos": "NOUN",
+    "gender": "feminine",
+    "plural": "dames",
+    "countability": "countable",
+    "etymology": "Latin <b>domina</b> <i>I. fem.</i> ‘mistress of the household, lady’.",
+    "senses": [
+      {
+        "id": "dame-rank",
+        "definition": "a woman of high social standing",
+        "translations": ["lady"]
+      },
+      {
+        "id": "dame-polite",
+        "definition": "a polite way of referring to a woman",
+        "translations": ["lady"]
+      }
+    ]
+  },
+
+  "personnage": {
+    "lemma": "personnage",
+    "pos": "NOUN",
+    "gender": "masculine",
+    "plural": "personnages",
+    "countability": "countable",
+    "etymology": "French <b>personne</b> <i>fem.</i> ‘a person’ with the suffix <b>-age</b>.",
+    "senses": [
+      {
+        "id": "personnage-figure",
+        "definition": "a person of importance or distinction",
+        "translations": ["figure", "personage"]
+      },
+      {
+        "id": "personnage-character",
+        "definition": "a person portrayed in a story or play",
+        "translations": ["character"]
+      }
+    ]
+  }
 }
