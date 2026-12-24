@@ -58,8 +58,8 @@ tei-reader-vue/
 │   │   ├── nouns.json
 │   │   ├── adjectives.json
 │   │   └── other.json
-│   └── novels/
-│       ├── novel.xml             # initial example; actual names vary
+│   └── tei/
+│       ├── FRA00501_Balzac.xml             # initial example; actual names vary
 │       └── ...
 └── src/
     ├── main.js
@@ -74,7 +74,7 @@ tei-reader-vue/
         └── lexicon.js
 ```
 
-`public/` files are served at root URLs: `public/novels/example.xml` becomes `/novels/example.xml`; `public/lexicon/verbs.json` becomes `/lexicon/verbs.json`.
+`public/` files are served at root URLs: `public/tei/example.xml` becomes `/tei/example.xml`; `public/lexicon/verbs.json` becomes `/lexicon/verbs.json`.
 
 ## Architecture and data flow
 
