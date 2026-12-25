@@ -134,7 +134,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="PRON" lemma="où">où</w>
             <w pos="PRON" lemma="se">se</w>
             <w pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
-            <w pos="DET" lemma="le">l'</w>
+            <w pos="DET" lemma="le" corresp="person:archeveque-besancon">l'</w>
             <w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Besançon">Besançon</w>
@@ -145,13 +145,13 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="PRON" lemma="celui">celui</w>
             <w pos="PRON" lemma="que">qu'</w>
-            <w pos="PRON" lemma="il">il</w>
+            <w pos="PRON" lemma="il" corresp="person:archeveque-besancon">il</w>
             <w pos="VERB" lemma="affectionner" msd="Tense=Imp" ana="#affectionner-main">affectionnait</w>
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
             <w pos="PRON" lemma="celui">celui</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="NOUN" lemma="madame" msd="Number=Sing" ana="#madame-title">madame</w>
-            <w pos="DET" lemma="le">la</w>
+            <w pos="DET" lemma="le" corresp="person:baronne-de-watteville">la</w>
             <w pos="NOUN" lemma="baronne" msd="Number=Sing" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
@@ -166,7 +166,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="DET" lemma="un">Un</w>
             <w pos="NOUN" lemma="mot" msd="Number=Sing" ana="#mot-remark">mot</w>
             <w pos="ADP" lemma="sur">sur</w>
-            <w pos="PRON" lemma="ce">cette</w>
+            <w pos="DET" lemma="ce" corresp="person:baronne-de-watteville">cette</w>
             <w pos="NOUN" lemma="dame" msd="Number=Sing" ana="#dame-rank">dame</w>
             <pc unit="phrase">,</pc>
             <w pos="DET" lemma="le">le</w>
@@ -187,12 +187,12 @@ href="../reader.xsl" type="text/xsl"?>-->
         <!-- start of subsection introducing Mme de Watteville -->
         <p>
           <s>
-            <w pos="NOUN" lemma="monsieur" msd="Number=Sing">Monsieur</w>
+            <w pos="NOUN" lemma="monsieur" msd="Number=Sing" corresp="person:monsieur-de-watteville">Monsieur</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <pc unit="phrase">,</pc>
             <w pos="NOUN" lemma="petit-neveu" msd="Number=Sing">petit-neveu</w>
-            <w pos="ADP" lemma="du">du</w>
+            <w pos="ADP" lemma="du" corresp="person:jean-de-watteville">du</w>
             <w pos="ADJ" lemma="fameux" msd="Number=Sing|Gender=Masc">fameux</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <pc unit="phrase">,</pc>
@@ -224,7 +224,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADV" lemma="aussi">aussi</w>
             <w pos="ADJ" lemma="tranquille" msd="Number=Sing|Gender=Masc">tranquille</w>
             <w pos="CCONJ" lemma="que">que</w>
-            <w pos="DET" lemma="son">son</w>
+            <w pos="DET" lemma="son" corresp="person:jean-de-watteville">son</w>
             <w pos="NOUN" lemma="grand-oncle" msd="Number=Sing">grand-oncle</w>
             <w pos="VERB" lemma="être" msd="Tense=Past">fut</w>
             <w pos="ADJ" lemma="turbulent" msd="Number=Sing|Gender=Masc">turbulent</w>
@@ -254,10 +254,10 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="DET" lemma="un">une</w>
             <w pos="NOUN" lemma="boiserie" msd="Number=Sing">boiserie</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="il">il</w>
+            <w pos="PRON" lemma="il" corresp="person:monsieur-de-watteville">il</w>
             <w pos="VERB" lemma="avoir" msd="Tense=Imp">avait</w>
             <w pos="VERB" lemma="épouser" msd="VerbForm=Part|Tense=Past">épousé</w>
-            <w pos="DET" lemma="le">l'</w>
+            <w pos="DET" lemma="le" corresp="person:baronne-de-watteville">l'</w>
             <w pos="NOUN" lemma="héritière" msd="Number=Sing">héritière</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
@@ -272,7 +272,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             </note>
           </s>
           <s>
-            <w pos="NOUN" lemma="mademoiselle" msd="Number=Sing">Mademoiselle</w>
+            <w pos="NOUN" lemma="mademoiselle" msd="Number=Sing" corresp="person:baronne-de-watteville">Mademoiselle</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Rupt">Rupt</w>
             <w pos="VERB" lemma="réunir" msd="Tense=Past">réunit</w>
@@ -291,7 +291,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="NOUN" lemma="rente" msd="Number=Plur">rentes</w>
             <w pos="ADP" lemma="en">en</w>
             <w pos="NOUN" lemma="bien-fonds" msd="Number=Plur">biens-fonds</w>
-            <w pos="ADP" lemma="du">du</w>
+            <w pos="ADP" lemma="du" corresp="person:monsieur-de-watteville">du</w>
             <w pos="NOUN" lemma="baron" msd="Number=Sing">baron</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
@@ -304,7 +304,7 @@ href="../reader.xsl" type="text/xsl"?>-->
           <s>
             <w pos="DET" lemma="le">L'</w>
             <w pos="NOUN" lemma="écusson" msd="Number=Sing">écusson</w>
-            <w pos="ADP" lemma="du">du</w>
+            <w pos="ADP" lemma="du" corresp="person:monsieur-de-watteville">du</w>
             <w pos="NOUN" lemma="gentilhomme" msd="Number=Sing">gentilhomme</w>
             <w pos="ADJ" lemma="suisse" msd="Number=Sing|Gender=Masc">suisse</w>
             <pc unit="clause">,</pc>
@@ -360,7 +360,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="naissance" msd="Number=Sing">naissance</w>
             <w pos="ADP" lemma="de">d'</w>
-            <w pos="DET" lemma="un">une</w>
+            <w pos="DET" lemma="un" corresp="person:philomene-de-watteville">une</w>
             <w pos="NOUN" lemma="fille" msd="Number=Sing">fille</w>
             <w pos="PRON" lemma="qui">qui</w>
             <w pos="VERB" lemma="être" msd="Tense=Past">fut</w>
@@ -372,7 +372,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADJ" lemma="grand" msd="Number=Plur|Gender=Masc">grands</w>
             <w pos="NOUN" lemma="parent" msd="Number=Plur">parents</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="madame" msd="Number=Sing">madame</w>
+            <w pos="NOUN" lemma="madame" msd="Number=Sing" corresp="person:baronne-de-watteville">madame</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <w pos="VERB" lemma="être" msd="Tense=Imp">étaient</w>
@@ -558,28 +558,28 @@ href="../reader.xsl" type="text/xsl"?>-->
         <head>Le baron</head>
         <p>
           <s>
-            <w pos="NOUN" lemma="monsieur">Monsieur</w>
+            <w pos="NOUN" lemma="monsieur" msd="Number=Sing">Monsieur</w>
             <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="baron">baron</w>
+            <w pos="NOUN" lemma="baron" msd="Number=Sing">baron</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <pc unit="phrase">,</pc>
-            <w pos="NOUN" lemma="homme">homme</w>
-            <w pos="ADJ" lemma="sec">sec</w>
+            <w pos="NOUN" lemma="homme" msd="Number=Sing">homme</w>
+            <w pos="ADJ" lemma="sec" msd="Number=Sing|Gender=Masc">sec</w>
             <pc unit="phrase">,</pc>
-            <w pos="ADJ" lemma="maigre">maigre</w>
+            <w pos="ADJ" lemma="maigre" msd="Number=Sing|Gender=Masc">maigre</w>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="ADP" lemma="sans">sans</w>
-            <w pos="NOUN" lemma="esprit">esprit</w>
+            <w pos="NOUN" lemma="esprit" msd="Number=Sing">esprit</w>
             <pc unit="phrase">,</pc>
             <w pos="VERB" lemma="paraître" msd="Tense=Imp">paraissait</w>
-            <w pos="VERB" lemma="user">usé</w>
+            <w pos="ADJ" lemma="usé" msd="Number=Sing|Gender=Masc">usé</w>
             <pc unit="clause">,</pc>
             <w pos="CCONJ" lemma="sans">sans</w>
             <w pos="PRON" lemma="que">qu'</w>
             <w pos="PRON" lemma="on">on</w>
             <w pos="VERB" lemma="pouvoir" msd="Tense=Imp|Mood=Sub">pût</w>
-            <w pos="VERB" lemma="savoir">savoir</w>
+            <w pos="VERB" lemma="savoir" msd="VerbForm=Inf">savoir</w>
             <w pos="ADP" lemma="à">à</w>
             <w pos="PRON" lemma="quoi">quoi</w>
             <pc unit="clause">,</pc>
@@ -588,52 +588,52 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="VERB" lemma="jouir" msd="Tense=Imp">jouissait</w>
             <w pos="ADP" lemma="de">d'</w>
             <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="ignorance">ignorance</w>
-            <w pos="ADJ" lemma="crasse">crasse</w>
+            <w pos="NOUN" lemma="ignorance" msd="Number=Sing">ignorance</w>
+            <w pos="ADJ" lemma="crasse" msd="Number=Sing|Gender=Fem">crasse</w>
             <pc unit="clause">;</pc>
             <w pos="CCONJ" lemma="mais">mais</w>
             <w pos="CCONJ" lemma="comme">comme</w>
             <w pos="DET" lemma="son">sa</w>
-            <w pos="NOUN" lemma="femme">femme</w>
+            <w pos="NOUN" lemma="femme" msd="Number=Sing">femme</w>
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
             <w pos="ADP" lemma="de">d'</w>
             <w pos="DET" lemma="un">un</w>
-            <w pos="ADJ" lemma="blond">blond</w>
-            <w pos="NOUN" lemma="ardent">ardent</w>
+            <w pos="NOUN" lemma="blond" msd="Number=Sing">blond</w>
+            <w pos="ADJ" lemma="ardent" msd="Number=Sing|Gender=Masc">ardent</w>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="ADP" lemma="de">d'</w>
             <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="nature">nature</w>
-            <w pos="ADJ" lemma="sèche">sèche</w>
-            <w pos="VERB" lemma="devenir">devenue</w>
-            <w pos="ADJ" lemma="proverbial">proverbiale</w>
+            <w pos="NOUN" lemma="nature" msd="Number=Sing">nature</w>
+            <w pos="ADJ" lemma="sec" msd="Number=Sing|Gender=Fem">sèche</w>
+            <w pos="VERB" lemma="devenir" msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Fem">devenue</w>
+            <w pos="ADJ" lemma="proverbial" msd="Number=Sing|Gender=Fem">proverbiale</w>
             <seg type="parenthetical">
               <pc unit="parenthetical" pre="true">(</pc>
               <w pos="PRON" lemma="on">on</w>
-              <w pos="VERB" lemma="dire" msd="Tense=Past">dit</w>
+              <w pos="VERB" lemma="dire" msd="Tense=Pres">dit</w>
               <w pos="ADV" lemma="encore">encore</w>
-              <w pos="ADJ" lemma="pointu">pointue</w>
+              <w pos="ADJ" lemma="pointu" msd="Number=Sing|Gender=Fem">pointue</w>
               <w pos="CCONJ" lemma="comme">comme</w>
-              <w pos="NOUN" lemma="madame">madame</w>
-              <w pos="PROPN" lemma="watteville">Watteville</w>
+              <w pos="NOUN" lemma="madame" msd="Number=Sing">madame</w>
+              <w pos="PROPN" lemma="Watteville">Watteville</w>
               <pc unit="parenthetical" pre="false">)</pc>
             </seg>
             <pc unit="clause">,</pc>
             <w pos="PRON" lemma="quelque">quelques</w>
-            <w pos="NOUN" lemma="plaisant">plaisants</w>
+            <w pos="NOUN" lemma="plaisant" msd="Number=Plur">plaisants</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="magistrature">magistrature</w>
+            <w pos="NOUN" lemma="magistrature" msd="Number=Sing">magistrature</w>
             <w pos="VERB" lemma="prétendre" msd="Tense=Imp">prétendaient</w>
             <w pos="CCONJ" lemma="que">que</w>
             <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="baron">baron</w>
+            <w pos="NOUN" lemma="baron" msd="Number=Sing">baron</w>
             <w pos="PRON" lemma="se">s'</w>
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
-            <w pos="VERB" lemma="user">usé</w>
+            <w pos="VERB" lemma="user" msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Masc">usé</w>
             <w pos="ADP" lemma="contre">contre</w>
             <w pos="PRON" lemma="ce">cette</w>
-            <w pos="NOUN" lemma="roche">roche</w>
+            <w pos="NOUN" lemma="roche" msd="Number=Sing">roche</w>
             <pc unit="s">.</pc>
             <note type="translation" xml:lang="en">
               Monsieur le Baron de Watteville, a dry, lean man devoid of intelligence, looked worn
@@ -644,13 +644,11 @@ href="../reader.xsl" type="text/xsl"?>-->
             </note>
           </s>
           <s>
-            <w pos="NOUN" lemma="rupt">Rupt</w>
+            <w pos="PROPN" lemma="Rupt">Rupt</w>
             <w pos="VERB" lemma="venir" msd="Tense=Pres">vient</w>
             <w pos="ADV" lemma="évidemment">évidemment</w>
             <w pos="ADP" lemma="de">de</w>
-            <hi rend="italic">
-              <w pos="NOUN" lemma="rupes" xml:lang="la">rupes</w>
-            </hi>
+            <mentioned xml:lang="la" rend="italic">rupes</mentioned>
             <pc unit="s">.</pc>
             <note type="translation" xml:lang="en">
               Rupt is obviously derived from rupes.
@@ -658,31 +656,31 @@ href="../reader.xsl" type="text/xsl"?>-->
           </s>
           <s>
             <w pos="DET" lemma="le">Les</w>
-            <w pos="ADJ" lemma="savant">savants</w>
-            <w pos="NOUN" lemma="observateur">observateurs</w>
+            <w pos="ADJ" lemma="savant" msd="Number=Plur|Gender=Masc">savants</w>
+            <w pos="NOUN" lemma="observateur" msd="Number=Plur">observateurs</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="nature">nature</w>
-            <w pos="ADJ" lemma="social">sociale</w>
+            <w pos="NOUN" lemma="nature" msd="Number=Sing">nature</w>
+            <w pos="ADJ" lemma="social" msd="Number=Sing|Gender=Fem">sociale</w>
             <w pos="ADV" lemma="ne">ne</w>
             <w pos="VERB" lemma="manquer" msd="Tense=Fut">manqueront</w>
             <w pos="ADV" lemma="pas">pas</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="VERB" lemma="remarquer">remarquer</w>
+            <w pos="VERB" lemma="remarquer" msd="VerbForm=Inf">remarquer</w>
             <w pos="CCONJ" lemma="que">que</w>
             <w pos="PROPN" lemma="Philomène">Philomène</w>
             <w pos="VERB" lemma="être" msd="Tense=Past">fut</w>
             <w pos="DET" lemma="le">l'</w>
-            <w pos="ADJ" lemma="unique">unique</w>
-            <w pos="NOUN" lemma="fruit">fruit</w>
+            <w pos="ADJ" lemma="unique" msd="Number=Sing|Gender=Masc">unique</w>
+            <w pos="NOUN" lemma="fruit" msd="Number=Sing">fruit</w>
             <w pos="ADP" lemma="du">du</w>
-            <w pos="NOUN" lemma="mariage">mariage</w>
+            <w pos="NOUN" lemma="mariage" msd="Number=Sing">mariage</w>
             <w pos="ADP" lemma="du">des</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="ADP" lemma="du">des</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="rupt">Rupt</w>
+            <w pos="PROPN" lemma="Rupt">Rupt</w>
             <pc unit="s">.</pc>
             <note type="translation" xml:lang="en">
               Scientific students of social phenomena will not fail to have observed that Rosalie
@@ -692,18 +690,18 @@ href="../reader.xsl" type="text/xsl"?>-->
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="monsieur">Monsieur</w>
+            <w pos="NOUN" lemma="monsieur" msd="Number=Sing">Monsieur</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="PROPN" lemma="watteville">Watteville</w>
+            <w pos="PROPN" lemma="Watteville">Watteville</w>
             <w pos="VERB" lemma="passer" msd="Tense=Imp">passait</w>
             <w pos="DET" lemma="son">sa</w>
-            <w pos="NOUN" lemma="vie">vie</w>
+            <w pos="NOUN" lemma="vie" msd="Number=Sing">vie</w>
             <w pos="ADP" lemma="dans">dans</w>
             <w pos="DET" lemma="un">un</w>
-            <w pos="ADJ" lemma="riche">riche</w>
-            <w pos="NOUN" lemma="atelier">atelier</w>
+            <w pos="ADJ" lemma="riche" msd="Number=Sing|Gender=Masc">riche</w>
+            <w pos="NOUN" lemma="atelier" msd="Number=Sing">atelier</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="tourneur">tourneur</w>
+            <w pos="NOUN" lemma="tourneur" msd="Number=Sing">tourneur</w>
             <pc unit="clause">,</pc>
             <w pos="PRON" lemma="il">il</w>
             <w pos="VERB" lemma="tourner" msd="Tense=Imp">tournait</w>
@@ -715,19 +713,19 @@ href="../reader.xsl" type="text/xsl"?>-->
           </s>
           <s>
             <w pos="ADV" lemma="comme">Comme</w>
-            <w pos="NOUN" lemma="complément">complément</w>
+            <w pos="NOUN" lemma="complément" msd="Number=Sing">complément</w>
             <w pos="ADP" lemma="à">à</w>
             <w pos="PRON" lemma="ce">cette</w>
-            <w pos="NOUN" lemma="existence">existence</w>
+            <w pos="NOUN" lemma="existence" msd="Number=Sing">existence</w>
             <pc unit="phrase">,</pc>
             <w pos="PRON" lemma="il">il</w>
             <w pos="PRON" lemma="se">s'</w>
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
-            <w pos="VERB" lemma="donner">donné</w>
+            <w pos="VERB" lemma="donner" msd="VerbForm=Part|Tense=Past">donné</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="fantaisie">fantaisie</w>
+            <w pos="NOUN" lemma="fantaisie" msd="Number=Sing">fantaisie</w>
             <w pos="ADP" lemma="du">des</w>
-            <w pos="NOUN" lemma="collection">collections</w>
+            <w pos="NOUN" lemma="collection" msd="Number=Plur">collections</w>
             <pc unit="s">.</pc>
             <note type="translation" xml:lang="en">
               As subsidiary to this pursuit, he took up a fancy for making collections.
@@ -736,27 +734,27 @@ href="../reader.xsl" type="text/xsl"?>-->
           <s>
             <w pos="ADP" lemma="pour">Pour</w>
             <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="médecin">médecins</w>
-            <w pos="ADJ" lemma="philosophe">philosophes</w>
-            <w pos="VERB" lemma="adonner">adonnés</w>
+            <w pos="NOUN" lemma="médecin" msd="Number=Plur">médecins</w>
+            <w pos="ADJ" lemma="philosophe" msd="Number=Plur|Gender=Masc">philosophes</w>
+            <w pos="VERB" lemma="adonner" msd="VerbForm=Part|Tense=Past|Number=Plur|Gender=Masc">adonnés</w>
             <w pos="ADP" lemma="à">à</w>
             <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="étude">étude</w>
+            <w pos="NOUN" lemma="étude" msd="Number=Sing">étude</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="folie">folie</w>
+            <w pos="NOUN" lemma="folie" msd="Number=Sing">folie</w>
             <pc unit="phrase">,</pc>
             <w pos="PRON" lemma="ce">cette</w>
-            <w pos="NOUN" lemma="tendance">tendance</w>
+            <w pos="NOUN" lemma="tendance" msd="Number=Sing">tendance</w>
             <w pos="ADP" lemma="à">à</w>
-            <w pos="VERB" lemma="collectionner">collectionner</w>
+            <w pos="VERB" lemma="collectionner" msd="VerbForm=Inf">collectionner</w>
             <w pos="VERB" lemma="être" msd="Tense=Pres">est</w>
             <w pos="DET" lemma="un">un</w>
-            <w pos="NUM" lemma="premier">premier</w>
-            <w pos="NOUN" lemma="degré">degré</w>
+            <w pos="ADJ" lemma="premier" msd="Number=Sing|Gender=Masc">premier</w>
+            <w pos="NOUN" lemma="degré" msd="Number=Sing">degré</w>
             <w pos="ADP" lemma="de">d'</w>
-            <w pos="NOUN" lemma="aliénation">aliénation</w>
-            <w pos="ADJ" lemma="mental">mentale</w>
+            <w pos="NOUN" lemma="aliénation" msd="Number=Sing">aliénation</w>
+            <w pos="ADJ" lemma="mental" msd="Number=Sing|Gender=Fem">mentale</w>
             <pc unit="clause">,</pc>
             <w pos="CCONJ" lemma="quand">quand</w>
             <w pos="PRON" lemma="elle">elle</w>
@@ -764,8 +762,8 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="VERB" lemma="porter" msd="Tense=Pres">porte</w>
             <w pos="ADP" lemma="sur">sur</w>
             <w pos="DET" lemma="le">les</w>
-            <w pos="ADJ" lemma="petit">petites</w>
-            <w pos="NOUN" lemma="chose">choses</w>
+            <w pos="ADJ" lemma="petit" msd="Number=Plur|Gender=Fem">petites</w>
+            <w pos="NOUN" lemma="chose" msd="Number=Plur">choses</w>
             <pc unit="s">.</pc>
             <note type="translation" xml:lang="en">
               Philosophical doctors, devoted to the study of madness, regard this tendency towards
@@ -774,21 +772,21 @@ href="../reader.xsl" type="text/xsl"?>-->
           </s>
           <s>
             <w pos="DET" lemma="le">Le</w>
-            <w pos="NOUN" lemma="baron">baron</w>
+            <w pos="NOUN" lemma="baron" msd="Number=Sing">baron</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <w pos="VERB" lemma="amasser" msd="Tense=Imp">amassait</w>
             <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="coquillage">coquillages</w>
+            <w pos="NOUN" lemma="coquillage" msd="Number=Plur">coquillages</w>
             <pc unit="phrase" type="list">,</pc>
             <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="insecte">insectes</w>
+            <w pos="NOUN" lemma="insecte" msd="Number=Plur">insectes</w>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="fragment">fragments</w>
-            <w pos="ADJ" lemma="géologique">géologiques</w>
+            <w pos="NOUN" lemma="fragment" msd="Number=Plur">fragments</w>
+            <w pos="ADJ" lemma="géologique" msd="Number=Plur|Gender=Masc">géologiques</w>
             <w pos="ADP" lemma="du">du</w>
-            <w pos="NOUN" lemma="territoire">territoire</w>
+            <w pos="NOUN" lemma="territoire" msd="Number=Sing">territoire</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Besançon">Besançon</w>
             <pc unit="s">.</pc>
@@ -799,15 +797,15 @@ href="../reader.xsl" type="text/xsl"?>-->
           </s>
           <s>
             <w pos="PRON" lemma="quelque">Quelques</w>
-            <w pos="NOUN" lemma="contradicteur">contradicteurs</w>
+            <w pos="NOUN" lemma="contradicteur" msd="Number=Plur">contradicteurs</w>
             <pc unit="phrase" type="parenthetical" pre="true">,</pc>
             <w pos="ADP" lemma="du">des</w>
-            <w pos="NOUN" lemma="femme">femmes</w>
+            <w pos="NOUN" lemma="femme" msd="Number=Plur">femmes</w>
             <w pos="ADV" lemma="surtout">surtout</w>
             <pc unit="phrase" type="parenthetical" pre="false">,</pc>
             <w pos="VERB" lemma="dire" msd="Tense=Imp">disaient</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="monsieur">monsieur</w>
+            <w pos="NOUN" lemma="monsieur" msd="Number=Sing">monsieur</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <pc unit="clause" type="speech-introduction">:</pc>
@@ -816,19 +814,19 @@ href="../reader.xsl" type="text/xsl"?>-->
               <w pos="PRON" lemma="il">Il</w>
               <w pos="VERB" lemma="avoir" msd="Tense=Pres">a</w>
               <w pos="DET" lemma="un">une</w>
-              <w pos="ADJ" lemma="beau">belle</w>
-              <w pos="NOUN" lemma="âme">âme</w>
+              <w pos="ADJ" lemma="beau" msd="Number=Sing|Gender=Fem">belle</w>
+              <w pos="NOUN" lemma="âme" msd="Number=Sing">âme</w>
               <pc unit="clause">!</pc>
               <w pos="PRON" lemma="il">il</w>
               <w pos="VERB" lemma="avoir" msd="Tense=Pres">a</w>
-              <w pos="VERB" lemma="voir">vu</w>
+              <w pos="VERB" lemma="voir" msd="VerbForm=Part|Tense=Past">vu</w>
               <pc unit="phrase" type="parenthetical" pre="true">,</pc>
               <w pos="ADP" lemma="dès">dès</w>
               <w pos="DET" lemma="le">le</w>
-              <w pos="NOUN" lemma="début">début</w>
+              <w pos="NOUN" lemma="début" msd="Number=Sing">début</w>
               <w pos="ADP" lemma="de">de</w>
               <w pos="DET" lemma="son">son</w>
-              <w pos="NOUN" lemma="mariage">mariage</w>
+              <w pos="NOUN" lemma="mariage" msd="Number=Sing">mariage</w>
               <pc unit="phrase" type="parenthetical" pre="false">,</pc>
               <w pos="CCONJ" lemma="que">qu'</w>
               <w pos="PRON" lemma="il">il</w>
@@ -838,22 +836,22 @@ href="../reader.xsl" type="text/xsl"?>-->
               <w pos="ADV" lemma="pas">pas</w>
               <w pos="ADP" lemma="sur">sur</w>
               <w pos="DET" lemma="son">sa</w>
-              <w pos="NOUN" lemma="femme">femme</w>
+              <w pos="NOUN" lemma="femme" msd="Number=Sing">femme</w>
               <pc unit="clause">,</pc>
               <w pos="PRON" lemma="il">il</w>
               <w pos="PRON" lemma="se">s'</w>
               <w pos="VERB" lemma="être" msd="Tense=Pres">est</w>
               <w pos="ADV" lemma="alors">alors</w>
-              <w pos="VERB" lemma="jeter">jeté</w>
+              <w pos="VERB" lemma="jeter" msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Masc">jeté</w>
               <w pos="ADP" lemma="dans">dans</w>
               <w pos="DET" lemma="un">une</w>
-              <w pos="NOUN" lemma="occupation">occupation</w>
-              <w pos="ADJ" lemma="mécanique">mécanique</w>
+              <w pos="NOUN" lemma="occupation" msd="Number=Sing">occupation</w>
+              <w pos="ADJ" lemma="mécanique" msd="Number=Sing|Gender=Fem">mécanique</w>
               <w pos="CCONJ" lemma="et">et</w>
               <w pos="ADP" lemma="dans">dans</w>
               <w pos="DET" lemma="le">la</w>
-              <w pos="ADJ" lemma="bon">bonne</w>
-              <w pos="NOUN" lemma="chère">chère</w>
+              <w pos="ADJ" lemma="bon" msd="Number=Sing|Gender=Fem">bonne</w>
+              <w pos="NOUN" lemma="chère" msd="Number=Sing">chère</w>
               <pc unit="s">.</pc>
             </said>
             <note type="translation" xml:lang="en">

@@ -2,6 +2,7 @@
 
 ## Current conventions
 
+- When a French word or name is mentioned metalinguistically, retain its lexical part of speech and conventional lemma.
 - Each `<w>` contains the word as printed. Use `@lemma` for its dictionary form and `@pos` for its part of speech in context.
 - Write morphological features in `@msd` as `Key=Value` pairs separated by `|`. Omit the attribute when no features are recorded. An absent feature does not imply a default value.
 - Mark every common noun with `Number=Sing` or `Number=Plur` whenever its number can be determined. The reader takes noun gender from the lexicon. Omit redundant noun gender when revising annotations.
@@ -10,17 +11,22 @@
 - Use separate gender-specific lemmas for common nouns with distinct masculine and feminine forms, such as *héritier/héritière* and *baron/baronne*.
 - Use the standard dictionary lemma for alternative masculine singular adjective forms, such as *vieil → vieux*, *bel → beau* and *nouvel → nouveau*.
 - Tag ordinal adjectives such as *premier*, *second* and *troisième* as `ADJ` and record gender and number. Retain `NUM` for cardinal numerals.
+- When dictionaries list an adjective exclusively in the feminine for the relevant sense, use that feminine headword as the lemma, as in *une ignorance crasse*.
+- Tag colour terms as `NOUN` when they name a colour, as in *un blond ardent*. Use `ADJ` for attributive and predicative adjectival uses.
 - For adjectives, record both gender and number whenever agreement can be determined, even when the form matches the lemma or the masculine and feminine forms are identical. For example, *féminin* in *le personnage féminin* takes `Number=Sing|Gender=Masc`.
 - Reader clickability is separate from grammatical annotation.
 
 ## Verb policy
 
-- In reduced passive relative clauses, tag the past participle as `VERB` and record agreement with the noun it modifies even when the auxiliary is absent.
+- When a past participle following a linking verb such as *paraître*, *sembler* or *devenir* describes a state or quality, tag it as `ADJ`. Use the masculine singular adjectival lemma and record agreement with the subject.
+- In reduced relative clauses, tag past participles that retain verbal meaning (including passive and intransitive uses) as `VERB` and record agreement with the noun they modify even when the auxiliary is absent.
 - In compound tenses, annotate each component separately. Record the auxiliary’s own tense and the participle’s own morphology.
 - Use `Tense=Past` for the *passé simple*. The reader should display “simple past tense” for finite forms. Past participles also carry `VerbForm=Part`.
 - Tag verbal past participles as `VERB`. Record `VerbForm=Part|Tense=Past`. Add number and gender only when the participle agrees with a subject or object. Omit both when there is no agreement, as in *avoir vécu*.
 - Mark infinitives explicitly with `msd="VerbForm=Inf"`, including auxiliary infinitives.
 - Tag *être* and *avoir* as `VERB` in auxiliary, copular and independent uses. Apply the same morphological conventions as for other verbs.
+- For the simple conditional, use `Mood=Cnd` alone, including when it expresses the future viewed from the past.
+- For finite subjunctive verbs, record tense and `Mood=Sub`. Omit person and number.
 - For finite indicative verbs, record tense alone in `@msd`. Omit person, number and indicative mood.
 - For pronominal verbs, use the infinitive without the reflexive pronoun as the lemma and identify the pronominal sense through `@ana`.
 
@@ -345,7 +351,7 @@ Annotate only punctuation present in the source. Do not insert punctuation token
 - When a colon and dash introduce direct speech, encode them separately as `<pc unit="clause" type="speech-introduction">:</pc>` and `<pc unit="speech" type="opening">—</pc>`.
 - Keep independent clauses joined by a source comma within one `<s>` and mark the comma with `unit="clause"`.
 - Mark sentence-final exclamation marks and question marks with `unit="s"`.
-- Mark words that retain their foreign-language identity with `xml:lang` on `<w>`. Use `la` for Latin.
+- Use `<w>` for French words and established borrowings. Use `<foreign>` for foreign expressions used in prose and `<mentioned>` for foreign expressions discussed as words. Put `xml:lang` (e.g. `la` for Latin) and any `rend="italic"` directly on these elements. Omit nested word tokens and grammatical annotations.
 - Preserve source italics by wrapping the italicised tokens in `<hi rend="italic">`. Keep punctuation outside the wrapper unless it is also italicised in the source.
 - Use `unit="phrase" type="list"` for commas separating items in a non-clausal enumeration.
 - Keep clauses separated by a semicolon within one sentence and mark the semicolon with `unit="clause"`.
@@ -355,7 +361,7 @@ Annotate only punctuation present in the source. Do not insert punctuation token
 
 **Sentence 1. Approved and updated** — [Monsieur le baron … cette roche.](public/tei/FRA00501_Balzac.xml#L559) Retained one sentence and changed the commas after the first *Watteville*, *sec* and *esprit* to `unit="phrase"`.
 
-**Sentence 2. Approved and updated** — [Rupt vient évidemment de *rupes*.](public/tei/FRA00501_Balzac.xml#L645) Retained five word tokens and the sentence-final full stop. Marked *rupes* as Latin and italicised.
+**Sentence 2. Approved and updated** — [Rupt vient évidemment de *rupes*.](public/tei/FRA00501_Balzac.xml#L645) Retained four French word tokens, the Latin citation *rupes* and the sentence-final full stop.
 
 **Sentence 3. Approved unchanged** — [Les savants observateurs … des de Rupt.](public/tei/FRA00501_Balzac.xml#L656) Retained the sentence boundary, word tokens and final full stop. The translation names Rosalie where the French has Philomène.
 
@@ -368,3 +374,244 @@ Annotate only punctuation present in the source. Do not insert punctuation token
 **Sentence 7. Approved and updated** — [Le baron de Watteville … de Besançon.](public/tei/FRA00501_Balzac.xml#L772) Set `unit="phrase" type="list"` after *coquillages*. The English translation omits *les insectes*.
 
 **Sentence 8. Approved and updated** — [Quelques contradicteurs … la bonne chère.](public/tei/FRA00501_Balzac.xml#L797) Retained one sentence. Marked the exclamation after *âme* as clause-level. Both comma-delimited phrases use `unit="phrase" type="parenthetical"` without a segment wrapper. Separated the colon and opening dash before direct speech.
+
+## Chapter 2 word review
+
+Check `@pos`, `@lemma` and `@msd` for common nouns, proper nouns, verbs and adjectives in document order. Skip function words. The heading has no `<w>` tokens.
+
+**1. Approved and updated** — [*Monsieur*](public/tei/FRA00501_Balzac.xml#L561) in *Monsieur le baron de Watteville*. Added `msd="Number=Sing"`.
+
+**2. Approved and updated** — [*baron*](public/tei/FRA00501_Balzac.xml#L563) in *Monsieur le baron de Watteville*. Added `msd="Number=Sing"`.
+
+**3. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L565) in *Monsieur le baron de Watteville*. Current annotation is `pos="PROPN"`, `lemma="Watteville"` with no `@msd`.
+
+**4. Approved and updated** — [*homme*](public/tei/FRA00501_Balzac.xml#L567) in *homme sec, maigre et sans esprit*. Added `msd="Number=Sing"`.
+
+**5. Approved and updated** — [*sec*](public/tei/FRA00501_Balzac.xml#L568) in *homme sec, maigre et sans esprit*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**6. Approved and updated** — [*maigre*](public/tei/FRA00501_Balzac.xml#L570) in *homme sec, maigre et sans esprit*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**7. Approved and updated** — [*esprit*](public/tei/FRA00501_Balzac.xml#L573) in *sans esprit*. Added `msd="Number=Sing"`.
+
+**8. Approved unchanged** — [*paraissait*](public/tei/FRA00501_Balzac.xml#L575) in *paraissait usé*. Current annotation is `pos="VERB"`, `lemma="paraître"` and `msd="Tense=Imp"`.
+
+**9. Approved and updated** — [*usé*](public/tei/FRA00501_Balzac.xml#L576) in *paraissait usé*. Set `pos="ADJ"`, `lemma="usé"` and `msd="Number=Sing|Gender=Masc"`.
+
+**10. Approved unchanged** — [*pût*](public/tei/FRA00501_Balzac.xml#L581) in *sans qu’on pût savoir*. Current annotation is `pos="VERB"`, `lemma="pouvoir"` and `msd="Tense=Imp|Mood=Sub"`.
+
+**11. Approved and updated** — [*savoir*](public/tei/FRA00501_Balzac.xml#L582) in *sans qu’on pût savoir à quoi*. Added `msd="VerbForm=Inf"`.
+
+**12. Approved unchanged** — [*jouissait*](public/tei/FRA00501_Balzac.xml#L588) in *car il jouissait d’une ignorance crasse*. Current annotation is `pos="VERB"`, `lemma="jouir"` and `msd="Tense=Imp"`.
+
+**13. Approved and updated** — [*ignorance*](public/tei/FRA00501_Balzac.xml#L591) in *d’une ignorance crasse*. Added `msd="Number=Sing"`.
+
+**14. Approved and updated** — [*crasse*](public/tei/FRA00501_Balzac.xml#L592) in *une ignorance crasse*. Retained the [dictionary headword *crasse*](https://www.dictionnaire-academie.fr/article/A9C4820) and added `msd="Number=Sing|Gender=Fem"`.
+
+**15. Approved and updated** — [*femme*](public/tei/FRA00501_Balzac.xml#L597) in *comme sa femme était*. Added `msd="Number=Sing"`.
+
+**16. Approved unchanged** — [*était*](public/tei/FRA00501_Balzac.xml#L598) in *sa femme était d’un blond ardent*. Current annotation is `pos="VERB"`, `lemma="être"` and `msd="Tense=Imp"`.
+
+**17. Approved and updated** — [*blond*](public/tei/FRA00501_Balzac.xml#L601) in *d’un blond ardent*. Set `pos="NOUN"` and `msd="Number=Sing"` with lemma `blond`.
+
+**18. Approved and updated** — [*ardent*](public/tei/FRA00501_Balzac.xml#L602) in *d’un blond ardent*. Set `pos="ADJ"` and `msd="Number=Sing|Gender=Masc"` with lemma `ardent`.
+
+**19. Approved and updated** — [*nature*](public/tei/FRA00501_Balzac.xml#L606) in *d’une nature sèche*. Added `msd="Number=Sing"`.
+
+**20. Approved and updated** — [*sèche*](public/tei/FRA00501_Balzac.xml#L607) in *d’une nature sèche*. Set `lemma="sec"` and `msd="Number=Sing|Gender=Fem"`.
+
+**21. Approved and updated** — [*devenue*](public/tei/FRA00501_Balzac.xml#L608) in *une nature sèche devenue proverbiale*. Added `msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Fem"` in agreement with *nature*.
+
+**22. Approved and updated** — [*proverbiale*](public/tei/FRA00501_Balzac.xml#L609) in *une nature sèche devenue proverbiale*. Added `msd="Number=Sing|Gender=Fem"`.
+
+**23. Approved and updated** — [*dit*](public/tei/FRA00501_Balzac.xml#L613) in *on dit encore*. Changed from `Tense=Past` to `Tense=Pres` for the narrator’s comment on current usage.
+
+**24. Approved and updated** — [*pointue*](public/tei/FRA00501_Balzac.xml#L615) in *pointue comme madame Watteville*. Added `msd="Number=Sing|Gender=Fem"`.
+
+**25. Approved and updated** — [*madame*](public/tei/FRA00501_Balzac.xml#L617) in *comme madame Watteville*. Added `msd="Number=Sing"`.
+
+**26. Approved and updated** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L618) in *madame Watteville*. Set the lemma to `Watteville`.
+
+**27. Approved and updated** — [*plaisants*](public/tei/FRA00501_Balzac.xml#L623) in *quelques plaisants de la magistrature*. Added `msd="Number=Plur"`.
+
+**28. Approved and updated** — [*magistrature*](public/tei/FRA00501_Balzac.xml#L626) in *quelques plaisants de la magistrature*. Added `msd="Number=Sing"`.
+
+**29. Approved unchanged** — [*prétendaient*](public/tei/FRA00501_Balzac.xml#L627) in *quelques plaisants de la magistrature prétendaient*. Current annotation is `pos="VERB"`, `lemma="prétendre"` and `msd="Tense=Imp"`.
+
+**30. Approved and updated** — [*baron*](public/tei/FRA00501_Balzac.xml#L630) in *que le baron s’était usé*. Added `msd="Number=Sing"`.
+
+**31. Approved unchanged** — [*était*](public/tei/FRA00501_Balzac.xml#L632) in *le baron s’était usé*. Current annotation is `pos="VERB"`, `lemma="être"` and `msd="Tense=Imp"`.
+
+**32. Approved and updated** — [*usé*](public/tei/FRA00501_Balzac.xml#L633) in *le baron s’était usé*. Added `msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Masc"` in agreement with *le baron*.
+
+**33. Approved and updated** — [*roche*](public/tei/FRA00501_Balzac.xml#L636) in *contre cette roche*. Added `msd="Number=Sing"`.
+
+**34. Approved and updated** — [*Rupt*](public/tei/FRA00501_Balzac.xml#L647) in *Rupt vient évidemment de rupes*. Set `pos="PROPN"` and `lemma="Rupt"` with no `@msd`.
+
+**35. Approved unchanged** — [*vient*](public/tei/FRA00501_Balzac.xml#L648) in *Rupt vient évidemment de rupes*. Current annotation is `pos="VERB"`, `lemma="venir"` and `msd="Tense=Pres"`.
+
+**36. Approved and updated** — [*rupes*](public/tei/FRA00501_Balzac.xml#L651) is a Latin citation encoded as `<mentioned xml:lang="la" rend="italic">rupes</mentioned>`.
+
+**37. Approved and updated** — [*savants*](public/tei/FRA00501_Balzac.xml#L659) in *Les savants observateurs*. Added `msd="Number=Plur|Gender=Masc"`.
+
+**38. Approved and updated** — [*observateurs*](public/tei/FRA00501_Balzac.xml#L660) in *Les savants observateurs*. Added `msd="Number=Plur"`.
+
+**39. Approved and updated** — [*nature*](public/tei/FRA00501_Balzac.xml#L663) in *la nature sociale*. Added `msd="Number=Sing"`.
+
+**40. Approved and updated** — [*sociale*](public/tei/FRA00501_Balzac.xml#L664) in *la nature sociale*. Added `msd="Number=Sing|Gender=Fem"`.
+
+**41. Approved unchanged** — [*manqueront*](public/tei/FRA00501_Balzac.xml#L666) in *ne manqueront pas de remarquer*. Current annotation is `pos="VERB"`, `lemma="manquer"` and `msd="Tense=Fut"`.
+
+**42. Approved and updated** — [*remarquer*](public/tei/FRA00501_Balzac.xml#L669) in *ne manqueront pas de remarquer*. Added `msd="VerbForm=Inf"`.
+
+**43. Approved unchanged** — [*Philomène*](public/tei/FRA00501_Balzac.xml#L671) in *que Philomène fut*. Current annotation is `pos="PROPN"`, `lemma="Philomène"` with no `@msd`.
+
+**44. Approved unchanged** — [*fut*](public/tei/FRA00501_Balzac.xml#L672) in *Philomène fut l’unique fruit*. Current annotation is `pos="VERB"`, `lemma="être"` and `msd="Tense=Past"`.
+
+**45. Approved and updated** — [*unique*](public/tei/FRA00501_Balzac.xml#L674) in *l’unique fruit*. Added `msd="Number=Sing|Gender=Masc"`.
+
+**46. Approved and updated** — [*fruit*](public/tei/FRA00501_Balzac.xml#L675) in *l’unique fruit du mariage*. Added `msd="Number=Sing"`.
+
+**47. Approved and updated** — [*mariage*](public/tei/FRA00501_Balzac.xml#L677) in *l’unique fruit du mariage*. Added `msd="Number=Sing"`.
+
+**48. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L679) in *du mariage des Watteville*. Keep `pos="PROPN"`, `lemma="Watteville"` and omit inferred number.
+
+**49. Approved and updated** — [*Rupt*](public/tei/FRA00501_Balzac.xml#L683) in *des de Rupt*. Set `pos="PROPN"` and `lemma="Rupt"` with no `@msd`.
+
+### Words 50 onwards
+
+| No. | Word | POS | Lemma | Morphology | Review |
+|---|---|---|---|---|---|
+| 50 | [*Monsieur*](public/tei/FRA00501_Balzac.xml#L693) | NOUN | monsieur | Number=Sing | Updated |
+| 51 | [*Watteville*](public/tei/FRA00501_Balzac.xml#L695) | PROPN | Watteville | — | Updated |
+| 52 | [*passait*](public/tei/FRA00501_Balzac.xml#L696) | VERB | passer | Tense=Imp | Unchanged |
+| 53 | [*vie*](public/tei/FRA00501_Balzac.xml#L698) | NOUN | vie | Number=Sing | Updated |
+| 54 | [*riche*](public/tei/FRA00501_Balzac.xml#L701) | ADJ | riche | Number=Sing&#124;Gender=Masc | Updated |
+| 55 | [*atelier*](public/tei/FRA00501_Balzac.xml#L702) | NOUN | atelier | Number=Sing | Updated |
+| 56 | [*tourneur*](public/tei/FRA00501_Balzac.xml#L704) | NOUN | tourneur | Number=Sing | Updated |
+| 57 | [*tournait*](public/tei/FRA00501_Balzac.xml#L707) | VERB | tourner | Tense=Imp | Unchanged |
+| 58 | [*complément*](public/tei/FRA00501_Balzac.xml#L716) | NOUN | complément | Number=Sing | Updated |
+| 59 | [*existence*](public/tei/FRA00501_Balzac.xml#L719) | NOUN | existence | Number=Sing | Updated |
+| 60 | [*était*](public/tei/FRA00501_Balzac.xml#L723) | VERB | être | Tense=Imp | Unchanged |
+| 61 | [*donné*](public/tei/FRA00501_Balzac.xml#L724) | VERB | donner | VerbForm=Part&#124;Tense=Past | Updated |
+| 62 | [*fantaisie*](public/tei/FRA00501_Balzac.xml#L726) | NOUN | fantaisie | Number=Sing | Updated |
+| 63 | [*collections*](public/tei/FRA00501_Balzac.xml#L728) | NOUN | collection | Number=Plur | Updated |
+| 64 | [*médecins*](public/tei/FRA00501_Balzac.xml#L737) | NOUN | médecin | Number=Plur | Updated |
+| 65 | [*philosophes*](public/tei/FRA00501_Balzac.xml#L738) | ADJ | philosophe | Number=Plur&#124;Gender=Masc | Updated |
+| 66 | [*adonnés*](public/tei/FRA00501_Balzac.xml#L739) | VERB | adonner | VerbForm=Part&#124;Tense=Past&#124;Number=Plur&#124;Gender=Masc | Updated |
+| 67 | [*étude*](public/tei/FRA00501_Balzac.xml#L742) | NOUN | étude | Number=Sing | Updated |
+| 68 | [*folie*](public/tei/FRA00501_Balzac.xml#L745) | NOUN | folie | Number=Sing | Updated |
+| 69 | [*tendance*](public/tei/FRA00501_Balzac.xml#L748) | NOUN | tendance | Number=Sing | Updated |
+| 70 | [*collectionner*](public/tei/FRA00501_Balzac.xml#L750) | VERB | collectionner | VerbForm=Inf | Updated |
+| 71 | [*est*](public/tei/FRA00501_Balzac.xml#L751) | VERB | être | Tense=Pres | Unchanged |
+| 72 | [*premier*](public/tei/FRA00501_Balzac.xml#L753) | ADJ | premier | Number=Sing&#124;Gender=Masc | Updated |
+| 73 | [*degré*](public/tei/FRA00501_Balzac.xml#L754) | NOUN | degré | Number=Sing | Updated |
+| 74 | [*aliénation*](public/tei/FRA00501_Balzac.xml#L756) | NOUN | aliénation | Number=Sing | Updated |
+| 75 | [*mentale*](public/tei/FRA00501_Balzac.xml#L757) | ADJ | mental | Number=Sing&#124;Gender=Fem | Updated |
+| 76 | [*porte*](public/tei/FRA00501_Balzac.xml#L762) | VERB | porter | Tense=Pres | Unchanged |
+| 77 | [*petites*](public/tei/FRA00501_Balzac.xml#L765) | ADJ | petit | Number=Plur&#124;Gender=Fem | Updated |
+| 78 | [*choses*](public/tei/FRA00501_Balzac.xml#L766) | NOUN | chose | Number=Plur | Updated |
+| 79 | [*baron*](public/tei/FRA00501_Balzac.xml#L775) | NOUN | baron | Number=Sing | Updated |
+| 80 | [*Watteville*](public/tei/FRA00501_Balzac.xml#L777) | PROPN | Watteville | — | Unchanged |
+| 81 | [*amassait*](public/tei/FRA00501_Balzac.xml#L778) | VERB | amasser | Tense=Imp | Unchanged |
+| 82 | [*coquillages*](public/tei/FRA00501_Balzac.xml#L780) | NOUN | coquillage | Number=Plur | Updated |
+| 83 | [*insectes*](public/tei/FRA00501_Balzac.xml#L783) | NOUN | insecte | Number=Plur | Updated |
+| 84 | [*fragments*](public/tei/FRA00501_Balzac.xml#L786) | NOUN | fragment | Number=Plur | Updated |
+| 85 | [*géologiques*](public/tei/FRA00501_Balzac.xml#L787) | ADJ | géologique | Number=Plur&#124;Gender=Masc | Updated |
+| 86 | [*territoire*](public/tei/FRA00501_Balzac.xml#L789) | NOUN | territoire | Number=Sing | Updated |
+| 87 | [*Besançon*](public/tei/FRA00501_Balzac.xml#L791) | PROPN | Besançon | — | Unchanged |
+| 88 | [*contradicteurs*](public/tei/FRA00501_Balzac.xml#L800) | NOUN | contradicteur | Number=Plur | Updated |
+| 89 | [*femmes*](public/tei/FRA00501_Balzac.xml#L803) | NOUN | femme | Number=Plur | Updated |
+| 90 | [*disaient*](public/tei/FRA00501_Balzac.xml#L806) | VERB | dire | Tense=Imp | Unchanged |
+| 91 | [*monsieur*](public/tei/FRA00501_Balzac.xml#L808) | NOUN | monsieur | Number=Sing | Updated |
+| 92 | [*Watteville*](public/tei/FRA00501_Balzac.xml#L810) | PROPN | Watteville | — | Unchanged |
+| 93 | [*a*](public/tei/FRA00501_Balzac.xml#L815) | VERB | avoir | Tense=Pres | Unchanged |
+| 94 | [*belle*](public/tei/FRA00501_Balzac.xml#L817) | ADJ | beau | Number=Sing&#124;Gender=Fem | Updated |
+| 95 | [*âme*](public/tei/FRA00501_Balzac.xml#L818) | NOUN | âme | Number=Sing | Updated |
+| 96 | [*a*](public/tei/FRA00501_Balzac.xml#L821) | VERB | avoir | Tense=Pres | Unchanged |
+| 97 | [*vu*](public/tei/FRA00501_Balzac.xml#L822) | VERB | voir | VerbForm=Part&#124;Tense=Past | Updated |
+| 98 | [*début*](public/tei/FRA00501_Balzac.xml#L826) | NOUN | début | Number=Sing | Updated |
+| 99 | [*mariage*](public/tei/FRA00501_Balzac.xml#L829) | NOUN | mariage | Number=Sing | Updated |
+| 100 | [*emporterait*](public/tei/FRA00501_Balzac.xml#L835) | VERB | emporter | Mood=Cnd | Unchanged |
+| 101 | [*femme*](public/tei/FRA00501_Balzac.xml#L839) | NOUN | femme | Number=Sing | Updated |
+| 102 | [*est*](public/tei/FRA00501_Balzac.xml#L843) | VERB | être | Tense=Pres | Unchanged |
+| 103 | [*jeté*](public/tei/FRA00501_Balzac.xml#L845) | VERB | jeter | VerbForm=Part&#124;Tense=Past&#124;Number=Sing&#124;Gender=Masc | Updated |
+| 104 | [*occupation*](public/tei/FRA00501_Balzac.xml#L848) | NOUN | occupation | Number=Sing | Updated |
+| 105 | [*mécanique*](public/tei/FRA00501_Balzac.xml#L849) | ADJ | mécanique | Number=Sing&#124;Gender=Fem | Updated |
+| 106 | [*bonne*](public/tei/FRA00501_Balzac.xml#L853) | ADJ | bon | Number=Sing&#124;Gender=Fem | Updated |
+| 107 | [*chère*](public/tei/FRA00501_Balzac.xml#L854) | NOUN | chère | Number=Sing | Updated |
+
+### Chapter 2 review notes
+
+- In *médecins philosophes adonnés à l’étude*, read *adonnés* as a verbal past participle of *adonner* agreeing with *médecins* (masculine plural).
+- In *il s’était donné la fantaisie*, the reflexive pronoun is indirect and the direct object follows. In *il a vu … qu’il …*, the complement also follows. Neither participle takes agreement features.
+- In *il s’est alors jeté*, the reflexive pronoun is direct. The participle takes masculine singular agreement.
+- In *médecins philosophes*, the translation “Philosophical doctors” supports reading *philosophes* as an adjective modifying *médecins*.
+- In *la bonne chère*, *chère* is the noun meaning food or fare. *Bonne* agrees with it.
+
+## Chapter 1 review of references to people
+
+Review the French narrative one expression at a time. Exclude chapter headings. Mark individuals, including those mentioned inside group descriptions or appositions. Skip groups and appositional descriptions themselves.
+
+### Linking a person to a word
+
+Put `corresp="person:KEY"` on the single `<w>` that heads the referring expression. The project prefix `person:` identifies a key in [persons.json](public/entities/persons.json). This records identity without encoding phrase boundaries. Omit phrase wrappers. Preserve the token’s grammatical attributes and any lexical sense in `@ana`.
+
+- Use the overt determiner as the syntactic head, including *la* in *madame la baronne de Watteville*, *cette* in *cette dame* and *une* in *une fille*. Mark indefinite descriptions only when they introduce a specific individual.
+- Keep contracted tokens intact. In *du baron de Watteville*, put the link on *du*.
+- In *son grand-oncle*, link *son* to the great-uncle. Do not separately annotate the possessor.
+- For names without an overt determiner, use the title when present, as in *Monsieur de Watteville* and *Mademoiselle de Rupt*. For a standalone personal name, use the name itself when it refers to an individual.
+- Link personal pronouns with identifiable individual antecedents directly on the pronoun. Skip relative pronouns and reflexives integral to lexicalised verbs such as *se* in *se produisait*.
+- When one description contains a separate reference to another individual, link each eligible head independently.
+
+```xml
+<w pos="DET" lemma="le" corresp="person:archeveque-besancon">l'</w>
+<w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
+<w pos="ADP" lemma="de">de</w>
+<w pos="PROPN" lemma="Besançon">Besançon</w>
+```
+
+### Register and review decisions
+
+- Reuse the same key across changes of name, title or marital status. Record alternative names in the `alternativeNames` array in `persons.json`.
+- Assign a stable key even if the personal name is unknown. Keep conjectural historical identifications separate from the key.
+- In [persons.json](public/entities/persons.json), use the narrative designation as the entry name and record a proposed historical identity under `identification`, with its confidence in `identification.certainty`.
+
+**1. Approved and updated** — [*l’archevêque de Besançon*](public/tei/FRA00501_Balzac.xml#L137) links *l’* to `archeveque-besancon`. Historical identification remains uncertain. Louis-François-Auguste de Rohan-Chabot is a candidate given the [succession dates](https://catholic-hierarchy.org/diocese/dbesa.html) and the later references to the [late archbishop](public/tei/FRA00501_Balzac.xml#L6014) and [Philomène’s confirmation](public/tei/FRA00501_Balzac.xml#L8647).
+
+**2. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L148) in *et celui qu’il affectionnait* reuses `archeveque-besancon`.
+
+**3. Approved and updated** — [*madame la baronne de Watteville*](public/tei/FRA00501_Balzac.xml#L154) links *la* to `baronne-de-watteville`.
+
+**4. Approved and updated** — [*cette dame*](public/tei/FRA00501_Balzac.xml#L169) reuses `baronne-de-watteville`. Corrected *cette* to `DET`.
+
+**5. Skipped** — [*le personnage féminin le plus considérable peut-être de Besançon*](public/tei/FRA00501_Balzac.xml#L172) is an apposition.
+
+**6. Approved and updated** — [*Monsieur de Watteville*](public/tei/FRA00501_Balzac.xml#L190) links *Monsieur* to `monsieur-de-watteville`.
+
+**7. Skipped** — [*petit-neveu du fameux Watteville*](public/tei/FRA00501_Balzac.xml#L194) is an apposition.
+
+**8. Approved and updated** — [*du fameux Watteville*](public/tei/FRA00501_Balzac.xml#L195) links *du* to `jean-de-watteville`. The identification is probable despite the chronological difficulty with the stated kinship. See [Jean Gérard Joseph de Watteville](https://hls-dhs-dss.ch/fr/articles/045774/2013-05-16/).
+
+**9. Skipped** — [*le plus heureux et le plus illustre des meurtriers et des renégats*](public/tei/FRA00501_Balzac.xml#L199) is an apposition.
+
+**10. Skipped** — [*dont*](public/tei/FRA00501_Balzac.xml#L211) is a relative pronoun.
+
+**11. Approved and updated** — [*son grand-oncle*](public/tei/FRA00501_Balzac.xml#L227) reuses `jean-de-watteville`.
+
+**12. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L257) in *il avait épousé* reuses `monsieur-de-watteville`.
+
+**13. Approved and updated** — [*l’héritière de la célèbre famille de Rupt*](public/tei/FRA00501_Balzac.xml#L260) reuses `baronne-de-watteville`. The family receives no separate annotation because the review covers individuals only.
+
+**14. Approved and updated** — [*Mademoiselle de Rupt*](public/tei/FRA00501_Balzac.xml#L275) reuses `baronne-de-watteville`. Her maiden name is recorded in `persons.json`.
+
+**15. Approved and updated** — [*du baron de Watteville*](public/tei/FRA00501_Balzac.xml#L294) reuses `monsieur-de-watteville`. *Baron de Watteville* is recorded in `alternativeNames`.
+
+**16. Approved and updated** — [*du gentilhomme suisse*](public/tei/FRA00501_Balzac.xml#L307) reuses `monsieur-de-watteville`.
+
+**17. Approved and updated** — [*une fille*](public/tei/FRA00501_Balzac.xml#L363) introduces `philomene-de-watteville`.
+
+**18. Skipped** — [*Philomène*](public/tei/FRA00501_Balzac.xml#L368) in *qui fut nommée Philomène*. Leave this occurrence without `@corresp`.
+
+**19. Approved and updated** — [*madame de Watteville*](public/tei/FRA00501_Balzac.xml#L375) reuses `baronne-de-watteville`. The grandparents are a group, so only the embedded name is marked. Added *Madame de Watteville* to `alternativeNames`.
+
+**20. Pending** — [*monsieur de Watteville*](public/tei/FRA00501_Balzac.xml#L397) in *la maison de monsieur de Watteville*. Proposed link on *monsieur* to `monsieur-de-watteville`.

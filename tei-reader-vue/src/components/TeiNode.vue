@@ -100,7 +100,8 @@ const elementMap = {
 };
 
 const htmlTag = computed(() => {
-    if (teiName.value === 'hi' && props.node.getAttribute('rend') === 'italic') {
+    if (['hi', 'foreign', 'mentioned'].includes(teiName.value) &&
+        props.node.getAttribute('rend') === 'italic') {
         return 'i';
     }
     return elementMap[teiName.value] || 'span';
@@ -158,6 +159,7 @@ function handleClick(event) {
         v-else-if="isElement && node.namespaceURI === TEI_NS && !isHiddenNote"
         :is="htmlTag"
         :id="chapterId"
+        :lang="node.getAttribute('xml:lang')"
         :class="cssClasses"
         @click="handleClick"
     >

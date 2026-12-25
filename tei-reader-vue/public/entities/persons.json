@@ -1,0 +1,42 @@
+{
+  "archeveque-besancon": {
+    "name": "L'archevêque de Besançon",
+    "type": "historical",
+    "identification": {
+      "name": "Louis-François-Auguste de Rohan-Chabot",
+      "certainty": "probable",
+      "birth": 1788,
+      "death": 1833
+    }
+  },
+  "baronne-de-watteville": {
+    "name": "Madame la baronne de Watteville",
+    "type": "fictional",
+    "alternativeNames": [
+      "Mademoiselle de Rupt",
+      "Madame de Watteville"
+    ]
+  },
+  "monsieur-de-watteville": {
+    "name": "Monsieur de Watteville",
+    "type": "fictional",
+    "alternativeNames": [
+      "Baron de Watteville"
+    ]
+  },
+  "jean-de-watteville": {
+    "name": "Le fameux Watteville",
+    "type": "historical",
+    "identification": {
+      "name": "Jean Gérard Joseph de Watteville",
+      "certainty": "probable",
+      "birth": 1618,
+      "death": 1702,
+      "note": "Balzac calls the baron Watteville’s great-nephew (petit-neveu) and Watteville his great-uncle (grand-oncle). Jean died in 1702, a century before the baron’s marriage was arranged in 1802. The wedding took place in 1815. This makes the stated degree of kinship chronologically unlikely."
+    }
+  },
+  "philomene-de-watteville": {
+    "name": "Philomène de Watteville",
+    "type": "fictional"
+  }
+}
