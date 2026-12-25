@@ -99,9 +99,12 @@ const elementMap = {
     lg: 'div'
 };
 
-const htmlTag = computed(() =>
-    elementMap[teiName.value] || 'span'
-);
+const htmlTag = computed(() => {
+    if (teiName.value === 'hi' && props.node.getAttribute('rend') === 'italic') {
+        return 'i';
+    }
+    return elementMap[teiName.value] || 'span';
+});
 
 const isClickableWord = computed(() => {
     if (teiName.value !== 'w') return false;

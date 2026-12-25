@@ -562,15 +562,15 @@
             <w pos="NOUN" lemma="baron">baron</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="NOUN" lemma="homme">homme</w>
             <w pos="ADJ" lemma="sec">sec</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="ADJ" lemma="maigre">maigre</w>
             <w pos="CCONJ" lemma="et">et</w>
             <w pos="ADP" lemma="sans">sans</w>
             <w pos="NOUN" lemma="esprit">esprit</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="VERB" lemma="paraître" msd="Tense=Imp">paraissait</w>
             <w pos="VERB" lemma="user">usé</w>
             <pc unit="clause">,</pc>
@@ -647,7 +647,7 @@
             <w pos="VERB" lemma="venir" msd="Tense=Pres">vient</w>
             <w pos="ADV" lemma="évidemment">évidemment</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="rupes">rupes</w>
+            <hi rend="italic"><w pos="NOUN" lemma="rupes" xml:lang="la">rupes</w></hi>
             <pc unit="s">.</pc>
             <note type="translation" xml:lang="en">
               Rupt is obviously derived from rupes.
@@ -716,7 +716,7 @@
             <w pos="ADP" lemma="à">à</w>
             <w pos="PRON" lemma="ce">cette</w>
             <w pos="NOUN" lemma="existence">existence</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="PRON" lemma="il">il</w>
             <w pos="PRON" lemma="se">s'</w>
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
@@ -742,7 +742,7 @@
             <w pos="ADP" lemma="de">de</w>
             <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="folie">folie</w>
-            <pc unit="clause">,</pc>
+            <pc unit="phrase">,</pc>
             <w pos="PRON" lemma="ce">cette</w>
             <w pos="NOUN" lemma="tendance">tendance</w>
             <w pos="ADP" lemma="à">à</w>
@@ -777,7 +777,7 @@
             <w pos="VERB" lemma="amasser" msd="Tense=Imp">amassait</w>
             <w pos="DET" lemma="le">les</w>
             <w pos="NOUN" lemma="coquillage">coquillages</w>
-            <pc unit="list">,</pc>
+            <pc unit="phrase" type="list">,</pc>
             <w pos="DET" lemma="le">les</w>
             <w pos="NOUN" lemma="insecte">insectes</w>
             <w pos="CCONJ" lemma="et">et</w>
@@ -797,37 +797,36 @@
           <s>
             <w pos="PRON" lemma="quelque">Quelques</w>
             <w pos="NOUN" lemma="contradicteur">contradicteurs</w>
-            <seg type="parenthetical">
-              <pc unit="parenthetical" pre="true">,</pc>
-              <w pos="ADP" lemma="du">des</w>
-              <w pos="NOUN" lemma="femme">femmes</w>
-              <w pos="ADV" lemma="surtout">surtout</w>
-              <pc unit="parenthetical" pre="false">,</pc>
-            </seg>
+            <pc unit="phrase" type="parenthetical" pre="true">,</pc>
+            <w pos="ADP" lemma="du">des</w>
+            <w pos="NOUN" lemma="femme">femmes</w>
+            <w pos="ADV" lemma="surtout">surtout</w>
+            <pc unit="phrase" type="parenthetical" pre="false">,</pc>
             <w pos="VERB" lemma="dire" msd="Tense=Imp">disaient</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="NOUN" lemma="monsieur">monsieur</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
-            <pc unit="speech" type="introduction">:—</pc>
+            <pc unit="clause" type="speech-introduction">:</pc>
+            <pc unit="speech" type="opening">—</pc>
             <said direct="true" aloud="true">
               <w pos="PRON" lemma="il">Il</w>
               <w pos="VERB" lemma="avoir" msd="Tense=Pres">a</w>
               <w pos="DET" lemma="un">une</w>
               <w pos="ADJ" lemma="beau">belle</w>
               <w pos="NOUN" lemma="âme">âme</w>
-              <pc unit="s">!</pc>
+              <pc unit="clause">!</pc>
               <w pos="PRON" lemma="il">il</w>
               <w pos="VERB" lemma="avoir" msd="Tense=Pres">a</w>
               <w pos="VERB" lemma="voir">vu</w>
-              <pc unit="parenthetical" pre="true">,</pc>
+              <pc unit="phrase" type="parenthetical" pre="true">,</pc>
               <w pos="ADP" lemma="dès">dès</w>
               <w pos="DET" lemma="le">le</w>
               <w pos="NOUN" lemma="début">début</w>
               <w pos="ADP" lemma="de">de</w>
               <w pos="DET" lemma="son">son</w>
               <w pos="NOUN" lemma="mariage">mariage</w>
-              <pc unit="parenthetical" pre="false">,</pc>
+              <pc unit="phrase" type="parenthetical" pre="false">,</pc>
               <w pos="CCONJ" lemma="que">qu'</w>
               <w pos="PRON" lemma="il">il</w>
               <w pos="ADV" lemma="ne">ne</w>

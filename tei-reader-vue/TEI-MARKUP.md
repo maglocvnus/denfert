@@ -339,3 +339,32 @@ Annotate only punctuation present in the source. Do not insert punctuation token
 **Sentence 10. Approved and updated** — [Madame Watteville … après son mariage.](public/tei/FRA00501_Balzac.xml#L431) Set `unit="phrase"` for both commas enclosing *jeune fille dévote*.
 
 **Sentence 11. Approved unchanged** — [Elle est … de cette ville.](public/tei/FRA00501_Balzac.xml#L451) Retained one sentence and the final full stop with `unit="s"`.
+
+## Chapter 2 sentence and punctuation review
+
+- When a colon and dash introduce direct speech, encode them separately as `<pc unit="clause" type="speech-introduction">:</pc>` and `<pc unit="speech" type="opening">—</pc>`.
+- Keep independent clauses joined by a source comma within one `<s>` and mark the comma with `unit="clause"`.
+- Mark sentence-final exclamation marks and question marks with `unit="s"`.
+- Mark words that retain their foreign-language identity with `xml:lang` on `<w>`. Use `la` for Latin.
+- Preserve source italics by wrapping the italicised tokens in `<hi rend="italic">`. Keep punctuation outside the wrapper unless it is also italicised in the source.
+- Use `unit="phrase" type="list"` for commas separating items in a non-clausal enumeration.
+- Keep clauses separated by a semicolon within one sentence and mark the semicolon with `unit="clause"`.
+- An internal exclamation mark separating clauses takes `unit="clause"`.
+- Do not wrap comma-delimited insertions in `<seg>`.
+- Only wrap expressions enclosed in literal round parentheses in `<seg type="parenthetical">`. Encode each parenthesis as a separate `<pc unit="parenthetical">` inside the segment, with `pre="true"` for opening and `pre="false"` for closing.
+
+**Sentence 1. Approved and updated** — [Monsieur le baron … cette roche.](public/tei/FRA00501_Balzac.xml#L559) Retained one sentence and changed the commas after the first *Watteville*, *sec* and *esprit* to `unit="phrase"`.
+
+**Sentence 2. Approved and updated** — [Rupt vient évidemment de *rupes*.](public/tei/FRA00501_Balzac.xml#L645) Retained five word tokens and the sentence-final full stop. Marked *rupes* as Latin and italicised.
+
+**Sentence 3. Approved unchanged** — [Les savants observateurs … des de Rupt.](public/tei/FRA00501_Balzac.xml#L656) Retained the sentence boundary, word tokens and final full stop. The translation names Rosalie where the French has Philomène.
+
+**Sentence 4. Approved unchanged** — [Monsieur de Watteville … il tournait !](public/tei/FRA00501_Balzac.xml#L691) Retained one sentence, the clause-level comma and the sentence-final exclamation mark.
+
+**Sentence 5. Approved and updated** — [Comme complément … des collections.](public/tei/FRA00501_Balzac.xml#L713) Set `unit="phrase"` for the comma after *existence*.
+
+**Sentence 6. Approved and updated** — [Pour les médecins … les petites choses.](public/tei/FRA00501_Balzac.xml#L733) Set `unit="phrase"` after *folie* and retained `unit="clause"` after *mentale*.
+
+**Sentence 7. Approved and updated** — [Le baron de Watteville … de Besançon.](public/tei/FRA00501_Balzac.xml#L772) Set `unit="phrase" type="list"` after *coquillages*. The English translation omits *les insectes*.
+
+**Sentence 8. Approved and updated** — [Quelques contradicteurs … la bonne chère.](public/tei/FRA00501_Balzac.xml#L797) Retained one sentence. Marked the exclamation after *âme* as clause-level. Both comma-delimited phrases use `unit="phrase" type="parenthetical"` without a segment wrapper. Separated the colon and opening dash before direct speech.
