@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <!--<?xml-stylesheet href="style.css" type="text/css"?>-->
-<!--<?xml-stylesheet href="../reader.xsl" type="text/xsl"?>-->
+<!--<?xml-stylesheet
+href="../reader.xsl" type="text/xsl"?>-->
 <TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="fr" xml:id="FRA00501">
   <?xml-model href="../../Schemas/eltec-2_strict.rng" type="application/xml"  schematypens="http://relaxng.org/ns/structure/1.0"?>
   <?xml-model href="../../Schemas/eltec-2_strict.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
@@ -647,7 +648,9 @@
             <w pos="VERB" lemma="venir" msd="Tense=Pres">vient</w>
             <w pos="ADV" lemma="évidemment">évidemment</w>
             <w pos="ADP" lemma="de">de</w>
-            <hi rend="italic"><w pos="NOUN" lemma="rupes" xml:lang="la">rupes</w></hi>
+            <hi rend="italic">
+              <w pos="NOUN" lemma="rupes" xml:lang="la">rupes</w>
+            </hi>
             <pc unit="s">.</pc>
             <note type="translation" xml:lang="en">
               Rupt is obviously derived from rupes.
@@ -38354,6 +38357,9 @@
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="33">
+        <head>Lex Chavoncourt</head>
         <p>
           <s>
             <w pos="NOUN" lemma="monsieur">Monsieur</w>
@@ -39043,6 +39049,9 @@
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="34">
+        <head>Préparatifs</head>
         <p>
           <s>
             <w pos="DET" lemma="le">Les</w>
@@ -39949,6 +39958,9 @@
             <w pos="PUNCT" lemma="!" n="SENT">!</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="35">
+        <head>Albert à l’œuvre</head>
         <p>
           <s>
             <w pos="DET" lemma="le">L'</w>
@@ -41008,6 +41020,9 @@
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="36">
+        <head>La réunion préparatoire</head>
         <p>
           <s>
             <w pos="ADV" lemma="enfin">Enfin</w>
@@ -41760,6 +41775,13 @@
             <w pos="ADP" lemma="du">du</w>
             <w pos="NOUN" lemma="triomphe">triomphe</w>
             <pc unit="s">.</pc>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="37">
+        <head>Un prêtre st un ami sûr</head>
+        <p>
+          <s>
             <w pos="PRON" lemma="il">Il</w>
             <w pos="VERB" lemma="saisir">saisit</w>
             <w pos="DET" lemma="le">l'</w>
@@ -43095,6 +43117,9 @@
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="38">
+        <head>Inexplicable</head>
         <p>
           <s>
             <w pos="ADP" lemma="à">A</w>
@@ -44231,6 +44256,9 @@
             <w pos="PUNCT" lemma="!" n="SENT">!</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="39">
+        <head>Albert Savarus enlevé</head>
         <p>
           <s>
             <w pos="DET" lemma="le">Le</w>
@@ -45166,6 +45194,9 @@
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="40">
+        <head>Beaucoup d’événements</head>
         <p>
           <s>
             <w pos="ADP" lemma="au">Au</w>
@@ -46947,6 +46978,9 @@
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="41">
+        <head>Les crimes de Rosalie</head>
         <p>
           <s>
             <w pos="DET" lemma="un">Un</w>
