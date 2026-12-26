@@ -48331,6 +48331,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="42">
+        <head>Quelques lumières</head>
         <p>
           <s>
             <w pos="ADV" lemma="peu">Peu</w>
@@ -50055,6 +50058,8 @@ href="../reader.xsl" type="text/xsl"?>-->
             <pc unit="s">.</pc>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="43">
         <p>
           <s>
             <w pos="ADP" lemma="vers">Vers</w>
