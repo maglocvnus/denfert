@@ -554,9 +554,10 @@ Review the French narrative one expression at a time. Exclude chapter headings. 
 
 ### Linking a person to a word
 
-Put `corresp="person:KEY"` on the single `<w>` that heads the referring expression. The project prefix `person:` identifies a key in [persons.json](public/entities/persons.json). This records identity without encoding phrase boundaries. Omit phrase wrappers. Preserve the token’s grammatical attributes and any lexical sense in `@ana`.
+Put `corresp="person:KEY"` on one `<w>` per referring expression, normally its syntactic head. The project prefix `person:` identifies a key in [persons.json](public/entities/persons.json). This records identity without encoding phrase boundaries. Omit phrase wrappers. Preserve the token’s grammatical attributes and any lexical sense in `@ana`.
 
-- Use the overt determiner as the syntactic head, including *la* in *madame la baronne de Watteville*, *cette* in *cette dame* and *une* in *une fille*. Mark indefinite descriptions only when they introduce a specific individual.
+- When an honorific precedes an article and title, put `@corresp` on the honorific. In *madame la baronne de Watteville*, link *madame* and leave *la* unlinked.
+- Otherwise use the overt determiner as the syntactic head, including *cette* in *cette dame* and *une* in *une fille*. Mark indefinite descriptions only when they introduce a specific individual.
 - Keep contracted tokens intact. In *du baron de Watteville*, put the link on *du*.
 - In *son grand-oncle*, link *son* to the great-uncle. Do not separately annotate the possessor.
 - For names without an overt determiner, use the title when present, as in *Monsieur de Watteville* and *Mademoiselle de Rupt*. For a standalone personal name, use the name itself when it refers to an individual.
@@ -580,7 +581,7 @@ Put `corresp="person:KEY"` on the single `<w>` that heads the referring expressi
 
 **2. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L148) in *et celui qu’il affectionnait* reuses `archeveque-besancon`.
 
-**3. Approved and updated** — [*madame la baronne de Watteville*](public/tei/FRA00501_Balzac.xml#L154) links *la* to `baronne-de-watteville`.
+**3. Approved and updated** — [*madame la baronne de Watteville*](public/tei/FRA00501_Balzac.xml#L153) links *madame* to `baronne-de-watteville`.
 
 **4. Approved and updated** — [*cette dame*](public/tei/FRA00501_Balzac.xml#L169) reuses `baronne-de-watteville`. Corrected *cette* to `DET`.
 

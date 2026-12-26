@@ -150,8 +150,8 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
             <w pos="PRON" lemma="celui">celui</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="madame" msd="Number=Sing" ana="#madame-title">madame</w>
-            <w pos="DET" lemma="le" corresp="person:baronne-de-watteville">la</w>
+            <w pos="NOUN" lemma="madame" msd="Number=Sing" ana="#madame-title" corresp="person:baronne-de-watteville">madame</w>
+            <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="baronne" msd="Number=Sing" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
@@ -37555,7 +37555,7 @@ href="../reader.xsl" type="text/xsl"?>-->
           </s>
         </p>
       </div>
-      <div tyype="chapter" n="32">
+      <div type="chapter" n="32">
         <head>Fureur de fille</head>
         <p>
           <s>

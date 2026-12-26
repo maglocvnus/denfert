@@ -1,72 +1,34 @@
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref, watch } from 'vue';
 
 const props = defineProps({
-    chapters: {
-        type: Array,
-        required: true
-    }
+    chapters: { type: Array, required: true },
+    activeIndex: { type: Number, required: true }
 });
-
 const collapsed = ref(false);
-const activeChapter = ref(null);
-const emit = defineEmits(['toggle']);
-
-let observer = null;
+const contents = ref(null);
+const emit = defineEmits(['toggle', 'navigate']);
 
 function toggle() {
     collapsed.value = !collapsed.value;
     emit('toggle', collapsed.value);
 }
 
-function navigate(id) {
-    document.getElementById(id)?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-    });
-
-    activeChapter.value = id;
-}
-
-onMounted(async () => {
-
-    await nextTick();
-
-    observer = new IntersectionObserver(
-        entries => {
-
-            entries.forEach(entry => {
-
-                if (!entry.isIntersecting) return;
-
-                activeChapter.value = entry.target.id;
-
-            });
-
-        },
-        {
-            rootMargin: '-10% 0px -70% 0px',
-            threshold: 0
-        }
-    );
-
-    props.chapters.forEach(chapter => {
-        const element = document.getElementById(chapter.id);
-
-        if (element) {
-            observer.observe(element);
-        }
-    });
-});
-
-onUnmounted(() => {
-    observer?.disconnect();
-});
+// Keep the current link visible without scrolling the reading pane.
+watch([() => props.activeIndex, collapsed], () => {
+    const list = contents.value;
+    const link = list.querySelector('[aria-current]');
+    if (!link) return;
+    const bounds = list.getBoundingClientRect();
+    const item = link.getBoundingClientRect();
+    if (item.bottom > bounds.bottom) list.scrollTop += item.bottom - bounds.bottom;
+    if (item.top < bounds.top) list.scrollTop -= bounds.top - item.top;
+}, { flush: 'post' });
 </script>
 
 <template>
     <nav
-        id="toc"
+        id="toc" ref="contents"
         :class="{ collapsed }"
         aria-label="Table of contents"
     >
@@ -86,20 +48,20 @@ onUnmounted(() => {
 
         <ol v-if="!collapsed">
             <li
-                v-for="chapter in chapters"
+                v-for="(chapter, index) in chapters"
                 :key="chapter.id"
             >
                 <a
                     :href="`#${chapter.id}`"
                     :class="{
-                        active: activeChapter === chapter.id
+                        active: activeIndex === index
                     }"
                     :aria-current="
-                        activeChapter === chapter.id
+                        activeIndex === index
                             ? 'location'
                             : undefined
                     "
-                    @click.prevent="navigate(chapter.id)"
+                    @click.prevent="$emit('navigate', index)"
                 >
                     {{ chapter.title }}
                 </a>

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, inject } from 'vue';
 
 const props = defineProps({
     node: {
@@ -17,43 +17,7 @@ const emit = defineEmits(['select-word']);
 const TEI_NS = 'http://www.tei-c.org/ns/1.0';
 const showTranslation = ref(false);
     
-// Identify text nodes
-const isText = computed(() =>
-    props.node.nodeType === 3
-);
-
-// Identify XML elements
-const isElement = computed(() =>
-    props.node.nodeType === 1
-);
-
-// Get the TEI element name
-const teiName = computed(() => {
-    if (!isElement.value) return '';
-    return props.node.localName;
-});
-
-// Assign the correct HTML ID to each chapter
-const chapterId = computed(() => {
-    if (
-        teiName.value !== 'div' ||
-        props.node.getAttribute('type') !== 'chapter'
-    ) {
-        return null;
-    }
-    const XML_NS = 'http://www.w3.org/XML/1998/namespace';
-    const xmlId = props.node.getAttributeNS(XML_NS, 'id');
-    if (xmlId) return xmlId;
-    const chapters = [
-        ...props.node.ownerDocument.getElementsByTagNameNS(
-            TEI_NS,
-            'div'
-        )
-    ].filter(div =>
-        div.getAttribute('type') === 'chapter'
-    );
-    return `chapter-${chapters.indexOf(props.node) + 1}`;
-});
+const teiName = computed(() => props.node.localName);
 
 const translation = computed(() => {
     if (teiName.value !== 's') return null;
@@ -107,8 +71,16 @@ const htmlTag = computed(() => {
     return elementMap[teiName.value] || 'span';
 });
 
+const peopleMode = inject('peopleMode');
+const { mentions, persons, selectedGroup, toggle } = inject('personReferences');
+const group = computed(() => teiName.value === 'w' && peopleMode.value
+    ? mentions.value.get(props.node) : null);
+const highlighted = computed(() => !!group.value && group.value === selectedGroup.value);
+const person = computed(() => group.value?.first === props.node
+    ? persons.value?.[group.value.key] ?? {} : null);
+
 const isClickableWord = computed(() => {
-    if (teiName.value !== 'w') return false;
+    if (teiName.value !== 'w' || peopleMode.value) return false;
     const pos = props.node.getAttribute('pos');
     if (pos === 'VERB') {
         const lemma = props.node.getAttribute('lemma')?.toLowerCase();
@@ -122,6 +94,7 @@ const cssClasses = computed(() => {
 
     const classes = [`tei-${teiName.value}`];
 
+    if (highlighted.value) classes.push('person-highlight');
     if (isClickableWord.value) {
         classes.push('clickable');
         if (props.node === props.selectedNode) {
@@ -149,27 +122,33 @@ function handleClick(event) {
 </script>
 
 <template>
-    <!-- Text node -->
-    <template v-if="isText">
-        {{ node.nodeValue }}
-    </template>
-
     <!-- TEI element -->
     <component
-        v-else-if="isElement && node.namespaceURI === TEI_NS && !isHiddenNote"
+        v-if="node.namespaceURI === TEI_NS && !isHiddenNote"
         :is="htmlTag"
-        :id="chapterId"
         :lang="node.getAttribute('xml:lang')"
         :class="cssClasses"
+        :data-gender="group ? persons?.[group.key]?.gender : undefined"
         @click="handleClick"
     >
-        <TeiNode
-            v-for="(child, index) in children"
-            :key="index"
-            :node="child"
-            :selected-node="selectedNode"
-            @select-word="emit('select-word', $event)"
-        />
+        <button v-if="person" class="person-marker" type="button"
+            :aria-pressed="highlighted" aria-controls="person-info"
+            @click.stop="toggle(group)"
+            :aria-label="person.name || 'Person'" :title="person.name"
+        >
+            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="7" r="5" />
+                <path d="M2 21c0-5 4-7.5 10-7.5S22 16 22 21a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z" />
+            </svg>
+        </button>
+        <template v-for="(child, index) in children" :key="index">
+            <template v-if="child.nodeType === 3">{{ child.nodeValue }}</template>
+            <TeiNode v-else-if="child.nodeType === 1"
+                :node="child"
+                :selected-node="selectedNode"
+                @select-word="emit('select-word', $event)"
+            />
+        </template>
         <template v-if="teiName === 's' && translation">
             <button
                 type="button"

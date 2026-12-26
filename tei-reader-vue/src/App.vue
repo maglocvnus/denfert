@@ -1,5 +1,8 @@
 <script setup>
-import { ref, onMounted, computed, watch, nextTick } from 'vue';
+import { shallowRef, ref, onMounted, computed, watch, nextTick, provide } from 'vue';
+import PersonInfoPanel from './components/PersonInfoPanel.vue';
+import ReadingModeSelector from './components/ReadingModeSelector.vue';
+import { indexPersonMentions, loadPersons } from './services/persons.js';
 import DOMPurify from 'dompurify';
 import TeiNode from './components/TeiNode.vue';
 import TableOfContents from './components/TableOfContents.vue';
@@ -14,11 +17,14 @@ import {
 } from './services/teiParser.js';
 // Application state
 const title = ref('');
-const body = ref(null);
+const novelXml = shallowRef(null);
+const reader = ref(null);
+const chapterIndex = ref(0);
+const chapters = shallowRef([]);
+const chapter = computed(() => chapters.value[chapterIndex.value]);
 const loading = ref(true);
 const error = ref('');
 const selectedNode = ref(null);
-const chapters = ref([]);
 const tocCollapsed = ref(false);
 const novels = ref([]);
 const selectedNovel = ref(null);
@@ -26,6 +32,33 @@ const catalogueError = ref('');
 const lexicalEntry = ref(null);
 const lexicalLoading = ref(false);
 const lexicalError = ref('');
+const mode = ref('Reader');
+const peopleMode = computed(() => mode.value === 'People');
+const persons = ref(null);
+const mentions = computed(() => indexPersonMentions([chapter.value]));
+provide('peopleMode', peopleMode);
+const selectedGroup = shallowRef(null);
+const personsError = ref('');
+const selectedPerson = computed(() => persons.value?.[selectedGroup.value?.key]);
+provide('personReferences', {
+    mentions, persons, selectedGroup,
+    toggle(group) {
+        selectedGroup.value = selectedGroup.value === group ? null : group;
+    }
+});
+
+watch(mode, async () => {
+    selectedNode.value = null;
+    selectedGroup.value = null;
+    if (peopleMode.value && !persons.value) {
+        personsError.value = '';
+        try {
+            persons.value = await loadPersons();
+        } catch (err) {
+            personsError.value = err.message;
+        }
+    }
+});
 // Load the catalogue
 async function loadCatalogue() {
     try {
@@ -47,14 +80,21 @@ async function openNovel(novel) {
     loading.value = true;
     error.value = '';
     selectedNode.value = null;
-    body.value = null;
+    novelXml.value = null;
     chapters.value = [];
+    chapterIndex.value = 0;
+    selectedGroup.value = null;
+    tocCollapsed.value = false;
     selectedNovel.value = novel;
     try {
         const xml = await loadTEI(novel.file);
         title.value = getTitle(xml);
-        body.value = getBody(xml);
-        chapters.value = getChapters(xml);
+        novelXml.value = xml;
+        const body = getBody(novelXml.value);
+        const divisions = getChapters(body);
+        chapters.value = divisions.length ? divisions : [
+            { id: 'chapter-1', title: title.value, element: body }
+        ];
     } catch (err) {
         error.value = err.message;
     } finally {
@@ -65,13 +105,27 @@ async function openNovel(novel) {
 }
 /* Return to the catalogue */
 function returnToCatalogue() {
+    mode.value = 'Reader';
     selectedNovel.value = null;
     selectedNode.value = null;
-    body.value = null;
+    novelXml.value = null;
     chapters.value = [];
+    chapterIndex.value = 0;
+    selectedGroup.value = null;
+    tocCollapsed.value = false;
     error.value = '';
-    //await nextTick(); // this line causes an error
     window.scrollTo(0, 0);
+}
+async function navigateChapter(index) {
+    if (!chapters.value[index]) return;
+    if (chapterIndex.value !== index) {
+        selectedNode.value = null;
+        selectedGroup.value = null;
+        chapterIndex.value = index;
+    }
+    await nextTick();
+    reader.value?.focus({ preventScroll: true });
+    reader.value?.scrollIntoView({ block: 'start' });
 }
 // Handle selected words
 function selectWord(node) {
@@ -167,20 +221,31 @@ watch(wordInfo, async (word) => {
                 >
                     ← All novels
                 </button>
-                <h1>{{ title }}</h1>
-                <div class="reader-layout" :class="{ 'toc-collapsed': tocCollapsed }" >
+                <h1 class="novel-title">{{ title }}</h1>
+                <ReadingModeSelector v-model="mode" />
+                <div id="reading-panel" role="tabpanel" :aria-labelledby="'mode-' + mode" class="reader-layout" :class="{ 'toc-collapsed': tocCollapsed }" >
                     <!-- Table of contents -->
-                    <TableOfContents :chapters="chapters" @toggle="tocCollapsed = $event" />
+                    <TableOfContents :chapters="chapters" :active-index="chapterIndex"
+                        @navigate="navigateChapter" @toggle="tocCollapsed = $event" />
                     <!-- Novel -->
-                    <article id="reader">
+                    <article id="reader" ref="reader" tabindex="-1" :aria-label="chapter.title">
                         <TeiNode
-                            :node="body"
+                            :key="chapter.id"
+                            :id="chapter.id"
+                            :node="chapter.element"
                             :selected-node="selectedNode"
                             @select-word="selectWord"
                         />
+                        <nav v-if="chapters.length > 1" class="chapter-nav" aria-label="Chapter navigation">
+                            <button type="button" :disabled="chapterIndex === 0"
+                                @click="navigateChapter(chapterIndex - 1)">← Previous</button>
+                            <span>{{ chapterIndex + 1 }} / {{ chapters.length }}</span>
+                            <button type="button" :disabled="chapterIndex === chapters.length - 1"
+                                @click="navigateChapter(chapterIndex + 1)">Next →</button>
+                        </nav>
                     </article>
                     <!-- Word information -->
-                    <aside id="word-info">
+                    <aside v-if="!peopleMode" id="word-info">
                         <template v-if="!wordDescription">
                             <h2>Word information</h2>
                             <p>Click a word to inspect its annotations.</p>
@@ -223,6 +288,13 @@ watch(wordInfo, async (word) => {
                             </section>
                         </template>
                     </aside>
+                    <PersonInfoPanel v-else
+                        :active="!!selectedGroup"
+                        :person="selectedPerson"
+                        :loading="!persons && !personsError"
+                        :error="personsError"
+                        @close="selectedGroup = null"
+                    />
                 </div>
             </template>
         </template>
