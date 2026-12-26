@@ -1,13 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { describeWordMorphology } from '../src/utils/wordMorphology.js';
+import { readFile } from "node:fs/promises";
+import { describeWordFamily, describeWordMorphology } from '../src/utils/wordMorphology.js';
+
+test.before(() => {
+    test.mock.method(globalThis, 'fetch', async path =>
+        new Response(await readFile(new URL('../public' + path, import.meta.url))));
+});
 
 for (const [pos, label] of Object.entries({ NOUN: 'noun', ADJ: 'adjective', VERB: 'verb' })) {
     test(pos + ' describes its immediate base', async () => {
-        const base = { lemma: 'unir', pos: 'VERB' };
+        const base = { lemma: 'hériter', pos: 'VERB' };
         const result = await describeWordMorphology({ pos, morphology: { type: 'derived', base } });
         assert.equal(result.phrase, `This ${label} is derived from`);
-        assert.deepEqual(result.parts, [{ lemma: 'unir', label: 'verb' }]);
+        assert.deepEqual(result.parts, [{ lemma: 'hériter', pos: 'VERB', label: 'verb', available: true }]);
     });
 
     test(pos + ' preserves compound component order', async () => {
@@ -27,3 +33,13 @@ for (const [pos, label] of Object.entries({ NOUN: 'noun', ADJ: 'adjective', VERB
         assert.equal(await describeWordMorphology({ pos, morphology: { type: 'simple' } }), null);
     });
 }
+
+test('family links distinguish homographs and missing entries', async () => {
+    const noun = { lemma: 'héritier', pos: 'NOUN' };
+    const groups = await describeWordFamily({
+        derivatives: [noun],
+        compounds: [{ ...noun, pos: 'VERB' }]
+    });
+    assert.deepEqual(groups[0].words, [{ ...noun, label: 'masculine noun', available: true }]);
+    assert.equal(groups[1].words[0].available, false);
+});

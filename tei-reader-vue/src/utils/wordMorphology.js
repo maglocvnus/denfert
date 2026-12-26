@@ -3,11 +3,11 @@ import { lookupLemma } from '../services/lexicon.js';
 const labels = { NOUN: 'noun', ADJ: 'adjective', VERB: 'verb', DET: 'determiner' };
 
 async function describePart({ lemma, pos }) {
-    if (pos === 'NOUN') {
-        const noun = await lookupLemma(lemma, pos);
-        return { lemma, label: noun?.gender ? noun.gender + ' noun' : 'noun' };
-    }
-    return { lemma, label: labels[pos] || 'word' };
+    const entry = await lookupLemma(lemma, pos);
+    const label = pos === 'NOUN' && entry?.gender
+        ? entry.gender + ' noun'
+        : labels[pos] || 'word';
+    return { lemma, pos, label, available: !!entry };
 }
 
 export async function describeWordMorphology(entry) {
