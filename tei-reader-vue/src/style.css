@@ -27,6 +27,11 @@ h1 {
 .tei-w[data-gender="male"] { --person-color: #446d91; }
 .tei-w[data-gender="female"] { --person-color: #805994; }
 
+.event-highlight {
+    background: #ffe9a8;
+    border-radius: 3px;
+}
+
 .person-highlight {
     text-decoration: underline 1px var(--person-color);
     text-underline-offset: 4px;
@@ -73,6 +78,15 @@ h1 {
         50px
         minmax(0, 1fr)
         400px;
+}
+
+@media (min-width: 1101px) {
+    #reading-panel[aria-labelledby="mode-Events"] {
+        grid-template-columns: 220px minmax(0, 46rem);
+    }
+    #reading-panel.toc-collapsed[aria-labelledby="mode-Events"] {
+        grid-template-columns: 50px minmax(0, 46rem);
+    }
 }
 
 /* Novel text */

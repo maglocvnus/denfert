@@ -71,16 +71,16 @@ const htmlTag = computed(() => {
     return elementMap[teiName.value] || 'span';
 });
 
-const peopleMode = inject('peopleMode');
+const mode = inject('readingMode');
 const { mentions, persons, selectedGroup, toggle } = inject('personReferences');
-const group = computed(() => teiName.value === 'w' && peopleMode.value
+const group = computed(() => teiName.value === 'w' && mode.value === 'People'
     ? mentions.value.get(props.node) : null);
 const highlighted = computed(() => !!group.value && group.value === selectedGroup.value);
 const person = computed(() => group.value?.first === props.node
     ? persons.value?.[group.value.key] ?? {} : null);
 
 const isClickableWord = computed(() => {
-    if (teiName.value !== 'w' || peopleMode.value) return false;
+    if (teiName.value !== 'w' || mode.value !== 'Reader') return false;
     const pos = props.node.getAttribute('pos');
     if (pos === 'VERB') {
         const lemma = props.node.getAttribute('lemma')?.toLowerCase();
@@ -89,11 +89,21 @@ const isClickableWord = computed(() => {
     return pos === 'NOUN' || pos === 'ADJ';
 });
 
+function isSimplePast(word) {
+    if (word.getAttribute('pos') !== 'VERB') return false;
+    const features = word.getAttribute('msd')?.split('|') ?? [];
+    return features.includes('Tense=Past') &&
+        !features.some(feature => feature.startsWith('VerbForm=') && feature !== 'VerbForm=Fin');
+}
+
 // Create CSS classes from TEI names
 const cssClasses = computed(() => {
 
     const classes = [`tei-${teiName.value}`];
 
+    if (teiName.value === 'w' && mode.value === 'Events' && isSimplePast(props.node)) {
+        classes.push('event-highlight');
+    }
     if (highlighted.value) classes.push('person-highlight');
     if (isClickableWord.value) {
         classes.push('clickable');

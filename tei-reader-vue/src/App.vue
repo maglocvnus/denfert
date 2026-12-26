@@ -36,7 +36,7 @@ const mode = ref('Reader');
 const peopleMode = computed(() => mode.value === 'People');
 const persons = ref(null);
 const mentions = computed(() => indexPersonMentions([chapter.value]));
-provide('peopleMode', peopleMode);
+provide('readingMode', mode);
 const selectedGroup = shallowRef(null);
 const personsError = ref('');
 const selectedPerson = computed(() => persons.value?.[selectedGroup.value?.key]);
@@ -245,7 +245,7 @@ watch(wordInfo, async (word) => {
                         </nav>
                     </article>
                     <!-- Word information -->
-                    <aside v-if="!peopleMode" id="word-info">
+                    <aside v-if="mode === 'Reader'" id="word-info">
                         <template v-if="!wordDescription">
                             <h2>Word information</h2>
                             <p>Click a word to inspect its annotations.</p>
@@ -288,7 +288,7 @@ watch(wordInfo, async (word) => {
                             </section>
                         </template>
                     </aside>
-                    <PersonInfoPanel v-else
+                    <PersonInfoPanel v-else-if="peopleMode"
                         :active="!!selectedGroup"
                         :person="selectedPerson"
                         :loading="!persons && !personsError"

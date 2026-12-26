@@ -1,9 +1,15 @@
 <script setup>
 const mode = defineModel({ required: true });
-const modes = ['Reader', 'People'];
+const modes = ['Reader', 'People', 'Events'];
 
 function navigate(event, index) {
-    const targets = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 };
+    const count = modes.length;
+    const targets = {
+        ArrowLeft: (index + count - 1) % count,
+        ArrowRight: (index + 1) % count,
+        Home: 0,
+        End: count - 1
+    };
     if (!Object.hasOwn(targets, event.key)) return;
     event.preventDefault();
     const target = targets[event.key];
@@ -35,7 +41,7 @@ button {
     color: #65615b;
     border: none;
     border-bottom: 1px solid #cecac2;
-    padding: .65rem 1.6rem;
+    padding: .65rem min(4vw, 1.6rem);
     font: 500 .95rem system-ui, sans-serif;
     cursor: pointer;
 }
