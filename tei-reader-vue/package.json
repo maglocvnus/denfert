@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "lexicon:sync": "node scripts/sync-lexicon.js",
+    "predev": "npm run lexicon:sync",
+    "prebuild": "npm run lexicon:sync",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

@@ -7,6 +7,7 @@ import DOMPurify from 'dompurify';
 import TeiNode from './components/TeiNode.vue';
 import TableOfContents from './components/TableOfContents.vue';
 import NovelCatalogue from './components/NovelCatalogue.vue';
+import { describeWordMorphology, describeWordFamily } from './utils/wordMorphology.js';
 import { describeWord } from './utils/wordDescription.js';
 import { lookupLemma } from './services/lexicon.js';
 import {
@@ -30,6 +31,8 @@ const novels = ref([]);
 const selectedNovel = ref(null);
 const catalogueError = ref('');
 const lexicalEntry = ref(null);
+const morphology = ref(null);
+const wordFamily = ref([]);
 const lexicalLoading = ref(false);
 const lexicalError = ref('');
 const mode = ref('Reader');
@@ -169,6 +172,8 @@ let lookupVersion = 0;
 watch(wordInfo, async (word) => {
     const version = ++lookupVersion;
     lexicalEntry.value = null;
+    morphology.value = null;
+    wordFamily.value = [];
     lexicalError.value = '';
     if (!word?.lemma || !word?.pos) {
         lexicalLoading.value = false;
@@ -181,7 +186,14 @@ watch(wordInfo, async (word) => {
             word.pos
         );
         if (version !== lookupVersion) return;
+        const [explanation, family] = await Promise.all([
+            describeWordMorphology(entry),
+            describeWordFamily(entry)
+        ]);
+        if (version !== lookupVersion) return;
         lexicalEntry.value = entry;
+        morphology.value = explanation;
+        wordFamily.value = family;
     } catch (err) {
         if (version !== lookupVersion) return;
         lexicalError.value = err.message;
@@ -255,6 +267,21 @@ watch(wordInfo, async (word) => {
                                 <strong lang="fr"><em>{{ wordDescription.text }}</em></strong> is
                                 {{ wordDescription.phrase }}<template v-if="wordDescription.lemma">{{ ' ' }}<strong lang="fr">{{ wordDescription.lemma }}</strong></template>.
                             </p>
+                            <p v-if="morphology" class="word-morphology">
+                                {{ morphology.phrase }}<template v-for="(part, i) in morphology.parts" :key="i">
+                                    {{ i === 0 ? ' ' : i === morphology.parts.length - 1 ? ' and ' : ', ' }}the
+                                    {{ part.label }} <strong lang="fr">{{ part.lemma }}</strong>
+                                </template>.
+                            </p>
+                            <section v-for="group in wordFamily" :key="group.title" class="word-family">
+                                <h3>{{ group.title }}</h3>
+                                <ul>
+                                    <li v-for="word in group.words" :key="word.lemma + '|' + word.label">
+                                        <strong lang="fr">{{ word.lemma }}</strong>
+                                        <span> — {{ word.label }}</span>
+                                    </li>
+                                </ul>
+                            </section>
                             <section class="lexical-entry">
                                 <!-- <h3>Dictionary</h3> -->
                                 <p v-if="lexicalLoading">Loading dictionary entry...</p>

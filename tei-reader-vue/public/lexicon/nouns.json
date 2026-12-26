@@ -1,11 +1,12 @@
 {
-
   "salon": {
     "lemma": "salon",
     "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
     "gender": "masculine",
     "plural": "salons",
-    "countability": "countable",
     "etymology": "Italian <b>salone</b> <i>masc.</i> ‘a living/sitting room’; augmentative of <b>sala</b> <i>fem.</i> ‘a room, hall’; from Lombardic (West Germanic) <b>sala</b> <i>masc.</i> ‘a house, a room’.",
     "senses": [
       {
@@ -19,9 +20,15 @@
   "archevêque": {
     "lemma": "archevêque",
     "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "évêque",
+        "pos": "NOUN"
+      }
+    },
     "gender": "masculine",
     "plural": "archevêques",
-    "countability": "countable",
     "etymology": "Latin <b>archiepiscopus</b> <i>II. masc.</i> ‘an archibishop’; borrowed from Greek <b>ἀρχιεπίσκοπος</b> <i>II. masc.</i> ‘an archbishop’; <i>qv.</i> <b>ᾰ̓́ρχω</b> <i>vb.</i> ‘begin, lead, govern’; <b>ἐπίσκοπος</b> <i>II. masc.</i> ‘a watcher, guardian, overseer, bishop’; <b>ἐπῐ-</b> <i>prfx.</i> ‘on (top of), over’; <b>σκοπός</b> <i>II. masc.</i> ‘a watcher, a watchman, a lookout man’; <b>σκέπτομαι</b> <i>vb.</i> ‘look at, examine’.",
     "senses": [
       {
@@ -35,9 +42,17 @@
   "madame": {
     "lemma": "madame",
     "pos": "NOUN",
+    "morphology": {
+      "type": "compound",
+      "components": [
+        {
+          "lemma": "dame",
+          "pos": "NOUN"
+        }
+      ]
+    },
     "gender": "feminine",
     "plural": "mesdames",
-    "countability": "countable",
     "etymology": "French <b>ma</b> ‘my’ and <b>dame</b> <i>fem.</i> ‘lady’.",
     "senses": [
       {
@@ -51,9 +66,15 @@
   "restauration": {
     "lemma": "restauration",
     "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "restaurer",
+        "pos": "VERB"
+      }
+    },
     "gender": "feminine",
     "plural": "restaurations",
-    "countability": "countable and uncountable",
     "etymology": "Late Latin <b>restauratio, -onis</b> <i>III. fem.</i> ‘renewal, restoration’, from <b>restaurare</b> <i>vb.</i> ‘to restore, renew’.",
     "senses": [
       {
@@ -77,9 +98,15 @@
   "baronne": {
     "lemma": "baronne",
     "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "baron",
+        "pos": "NOUN"
+      }
+    },
     "gender": "feminine",
     "plural": "baronnes",
-    "countability": "countable",
     "etymology": "Feminine of French <b>baron</b> <i>masc.</i>, from Germanic <b>*baro</b> ‘a free man’.",
     "senses": [
       {
@@ -98,9 +125,11 @@
   "mot": {
     "lemma": "mot",
     "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
     "gender": "masculine",
     "plural": "mots",
-    "countability": "countable",
     "etymology": "Late Latin <b>muttum</b> <i>II. neut.</i> ‘a sound’, from <b>muttire</b> <i>vb.</i> ‘to mutter’.",
     "senses": [
       {
@@ -119,9 +148,11 @@
   "dame": {
     "lemma": "dame",
     "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
     "gender": "feminine",
     "plural": "dames",
-    "countability": "countable",
     "etymology": "Latin <b>domina</b> <i>I. fem.</i> ‘mistress of the household, lady’.",
     "senses": [
       {
@@ -134,15 +165,27 @@
         "definition": "a polite way of referring to a woman",
         "translations": ["lady"]
       }
+    ],
+    "compounds": [
+      {
+        "lemma": "madame",
+        "pos": "NOUN"
+      }
     ]
   },
 
   "personnage": {
     "lemma": "personnage",
     "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "personne",
+        "pos": "NOUN"
+      }
+    },
     "gender": "masculine",
     "plural": "personnages",
-    "countability": "countable",
     "etymology": "French <b>personne</b> <i>fem.</i> ‘a person’ with the suffix <b>-age</b>.",
     "senses": [
       {
@@ -154,6 +197,1322 @@
         "id": "personnage-character",
         "definition": "a person portrayed in a story or play",
         "translations": ["character"]
+      }
+    ]
+  },
+
+  "monsieur": {
+    "lemma": "monsieur",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "compound",
+      "components": [
+        {
+          "lemma": "sieur",
+          "pos": "NOUN"
+        }
+      ]
+    },
+    "gender": "masculine",
+    "plural": "messieurs"
+  },
+
+  "petit-neveu": {
+    "lemma": "petit-neveu",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "compound",
+      "components": [
+        {
+          "lemma": "petit",
+          "pos": "ADJ"
+        },
+        {
+          "lemma": "neveu",
+          "pos": "NOUN"
+        }
+      ]
+    },
+    "gender": "masculine",
+    "plural": "petits-neveux"
+  },
+
+  "meurtrier": {
+    "lemma": "meurtrier",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "meurtre",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "masculine",
+    "plural": "meurtriers"
+  },
+
+  "renégat": {
+    "lemma": "renégat",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "renégats"
+  },
+
+  "aventure": {
+    "lemma": "aventure",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "aventures"
+  },
+
+  "grand-oncle": {
+    "lemma": "grand-oncle",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "compound",
+      "components": [
+        {
+          "lemma": "grand",
+          "pos": "ADJ"
+        },
+        {
+          "lemma": "oncle",
+          "pos": "NOUN"
+        }
+      ]
+    },
+    "gender": "masculine",
+    "plural": "grands-oncles"
+  },
+
+  "comté": {
+    "lemma": "comté",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "comtés"
+  },
+
+  "cloporte": {
+    "lemma": "cloporte",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "cloportes"
+  },
+
+  "fente": {
+    "lemma": "fente",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "fendre",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "fentes"
+  },
+
+  "boiserie": {
+    "lemma": "boiserie",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "bois",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "feminine",
+    "plural": "boiseries"
+  },
+
+  "héritière": {
+    "lemma": "héritière",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "héritier",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "feminine",
+    "plural": "héritières"
+  },
+
+  "famille": {
+    "lemma": "famille",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "familles"
+  },
+
+  "mademoiselle": {
+    "lemma": "mademoiselle",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "compound",
+      "components": [
+        {
+          "lemma": "demoiselle",
+          "pos": "NOUN"
+        }
+      ]
+    },
+    "gender": "feminine",
+    "plural": "mesdemoiselles"
+  },
+
+  "franc": {
+    "lemma": "franc",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "francs"
+  },
+
+  "rente": {
+    "lemma": "rente",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "rentes"
+  },
+
+  "terre": {
+    "lemma": "terre",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "terres"
+  },
+
+  "bien-fonds": {
+    "lemma": "bien-fonds",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "compound",
+      "components": [
+        {
+          "lemma": "bien",
+          "pos": "NOUN"
+        },
+        {
+          "lemma": "fonds",
+          "pos": "NOUN"
+        }
+      ]
+    },
+    "gender": "masculine",
+    "plural": "biens-fonds"
+  },
+
+  "baron": {
+    "lemma": "baron",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "barons",
+    "derivatives": [
+      {
+        "lemma": "baronne",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "écusson": {
+    "lemma": "écusson",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "écu",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "masculine",
+    "plural": "écussons"
+  },
+
+  "gentilhomme": {
+    "lemma": "gentilhomme",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "compound",
+      "components": [
+        {
+          "lemma": "gentil",
+          "pos": "ADJ"
+        },
+        {
+          "lemma": "homme",
+          "pos": "NOUN"
+        }
+      ]
+    },
+    "gender": "masculine",
+    "plural": "gentilshommes"
+  },
+
+  "abîme": {
+    "lemma": "abîme",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "abîmes"
+  },
+
+  "mariage": {
+    "lemma": "mariage",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "marier",
+        "pos": "VERB"
+      }
+    },
+    "gender": "masculine",
+    "plural": "mariages"
+  },
+
+  "an": {
+    "lemma": "an",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "ans"
+  },
+
+  "naissance": {
+    "lemma": "naissance",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "naître",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "naissances"
+  },
+
+  "fille": {
+    "lemma": "fille",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "filles"
+  },
+
+  "parent": {
+    "lemma": "parent",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "parents"
+  },
+
+  "succession": {
+    "lemma": "succession",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "succéder",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "successions"
+  },
+
+  "maison": {
+    "lemma": "maison",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "maisons"
+  },
+
+  "rue": {
+    "lemma": "rue",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "rues"
+  },
+
+  "préfecture": {
+    "lemma": "préfecture",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "préfet",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "feminine",
+    "plural": "préfectures"
+  },
+
+  "hôtel": {
+    "lemma": "hôtel",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "hôtels"
+  },
+
+  "jardin": {
+    "lemma": "jardin",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "jardins"
+  },
+
+  "perron": {
+    "lemma": "perron",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "perrons"
+  },
+
+  "reine": {
+    "lemma": "reine",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "reines"
+  },
+
+  "confrérie": {
+    "lemma": "confrérie",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "confrère",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "feminine",
+    "plural": "confréries"
+  },
+
+  "société": {
+    "lemma": "société",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "social",
+        "pos": "ADJ"
+      }
+    },
+    "gender": "feminine",
+    "plural": "sociétés"
+  },
+
+  "air": {
+    "lemma": "air",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "airs"
+  },
+
+  "façon": {
+    "lemma": "façon",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "façons"
+  },
+
+  "harmonie": {
+    "lemma": "harmonie",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "harmonies"
+  },
+
+  "caractère": {
+    "lemma": "caractère",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "caractères"
+  },
+
+  "ville": {
+    "lemma": "ville",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "villes"
+  },
+
+  "homme": {
+    "lemma": "homme",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "hommes",
+    "compounds": [
+      {
+        "lemma": "gentilhomme",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "esprit": {
+    "lemma": "esprit",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "esprits"
+  },
+
+  "ignorance": {
+    "lemma": "ignorance",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "ignorant",
+        "pos": "ADJ"
+      }
+    },
+    "gender": "feminine",
+    "plural": "ignorances"
+  },
+
+  "femme": {
+    "lemma": "femme",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "femmes",
+    "derivatives": [
+      {
+        "lemma": "féminin",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "blond": {
+    "lemma": "blond",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "blond",
+        "pos": "ADJ"
+      }
+    },
+    "gender": "masculine",
+    "plural": "blonds"
+  },
+
+  "nature": {
+    "lemma": "nature",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "natures"
+  },
+
+  "plaisant": {
+    "lemma": "plaisant",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "plaisant",
+        "pos": "ADJ"
+      }
+    },
+    "gender": "masculine",
+    "plural": "plaisants"
+  },
+
+  "magistrature": {
+    "lemma": "magistrature",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "magistrat",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "feminine",
+    "plural": "magistratures"
+  },
+
+  "roche": {
+    "lemma": "roche",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "roches"
+  },
+
+  "observateur": {
+    "lemma": "observateur",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "observer",
+        "pos": "VERB"
+      }
+    },
+    "gender": "masculine",
+    "plural": "observateurs"
+  },
+
+  "fruit": {
+    "lemma": "fruit",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "fruits"
+  },
+
+  "vie": {
+    "lemma": "vie",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "vies"
+  },
+
+  "atelier": {
+    "lemma": "atelier",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "ateliers"
+  },
+
+  "tourneur": {
+    "lemma": "tourneur",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "tourner",
+        "pos": "VERB"
+      }
+    },
+    "gender": "masculine",
+    "plural": "tourneurs"
+  },
+
+  "complément": {
+    "lemma": "complément",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "compléments"
+  },
+
+  "existence": {
+    "lemma": "existence",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "exister",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "existences"
+  },
+
+  "fantaisie": {
+    "lemma": "fantaisie",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "fantaisies"
+  },
+
+  "collection": {
+    "lemma": "collection",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "collecter",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "collections"
+  },
+
+  "médecin": {
+    "lemma": "médecin",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "médecins"
+  },
+
+  "étude": {
+    "lemma": "étude",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "études"
+  },
+
+  "folie": {
+    "lemma": "folie",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "fou",
+        "pos": "ADJ"
+      }
+    },
+    "gender": "feminine",
+    "plural": "folies"
+  },
+
+  "tendance": {
+    "lemma": "tendance",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "tendre",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "tendances"
+  },
+
+  "degré": {
+    "lemma": "degré",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "degrés"
+  },
+
+  "aliénation": {
+    "lemma": "aliénation",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "aliéner",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "aliénations"
+  },
+
+  "chose": {
+    "lemma": "chose",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "choses"
+  },
+
+  "coquillage": {
+    "lemma": "coquillage",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "coquille",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "masculine",
+    "plural": "coquillages"
+  },
+
+  "insecte": {
+    "lemma": "insecte",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "insectes"
+  },
+
+  "fragment": {
+    "lemma": "fragment",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "fragments"
+  },
+
+  "territoire": {
+    "lemma": "territoire",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "territoires"
+  },
+
+  "contradicteur": {
+    "lemma": "contradicteur",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "contredire",
+        "pos": "VERB"
+      }
+    },
+    "gender": "masculine",
+    "plural": "contradicteurs"
+  },
+
+  "âme": {
+    "lemma": "âme",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "âmes"
+  },
+
+  "début": {
+    "lemma": "début",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "débuter",
+        "pos": "VERB"
+      }
+    },
+    "gender": "masculine",
+    "plural": "débuts"
+  },
+
+  "occupation": {
+    "lemma": "occupation",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "occuper",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "occupations"
+  },
+
+  "chère": {
+    "lemma": "chère",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "chères"
+  },
+
+  "évêque": {
+    "lemma": "évêque",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "évêques",
+    "derivatives": [
+      {
+        "lemma": "archevêque",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "personne": {
+    "lemma": "personne",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "personnes",
+    "derivatives": [
+      {
+        "lemma": "personnage",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "sieur": {
+    "lemma": "sieur",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "sieurs",
+    "compounds": [
+      {
+        "lemma": "monsieur",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "neveu": {
+    "lemma": "neveu",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "neveux",
+    "compounds": [
+      {
+        "lemma": "petit-neveu",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "meurtre": {
+    "lemma": "meurtre",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "meurtres",
+    "derivatives": [
+      {
+        "lemma": "meurtrier",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "oncle": {
+    "lemma": "oncle",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "oncles",
+    "compounds": [
+      {
+        "lemma": "grand-oncle",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "bois": {
+    "lemma": "bois",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "bois",
+    "derivatives": [
+      {
+        "lemma": "boiserie",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "héritier": {
+    "lemma": "héritier",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "hériter",
+        "pos": "VERB"
+      }
+    },
+    "gender": "masculine",
+    "plural": "héritiers",
+    "derivatives": [
+      {
+        "lemma": "héritière",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "demoiselle": {
+    "lemma": "demoiselle",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "demoiselles",
+    "compounds": [
+      {
+        "lemma": "mademoiselle",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "bien": {
+    "lemma": "bien",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "biens",
+    "compounds": [
+      {
+        "lemma": "bien-fonds",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "fonds": {
+    "lemma": "fonds",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "fonds",
+    "compounds": [
+      {
+        "lemma": "bien-fonds",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "écu": {
+    "lemma": "écu",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "écus",
+    "derivatives": [
+      {
+        "lemma": "écusson",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "préfet": {
+    "lemma": "préfet",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "préfets",
+    "derivatives": [
+      {
+        "lemma": "préfecture",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "confrère": {
+    "lemma": "confrère",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "frère",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "masculine",
+    "plural": "confrères",
+    "derivatives": [
+      {
+        "lemma": "confrérie",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "magistrat": {
+    "lemma": "magistrat",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "magistrats",
+    "derivatives": [
+      {
+        "lemma": "magistrature",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "coquille": {
+    "lemma": "coquille",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "coquilles",
+    "derivatives": [
+      {
+        "lemma": "coquillage",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "frère": {
+    "lemma": "frère",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "frères",
+    "derivatives": [
+      {
+        "lemma": "confrère",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "histoire": {
+    "lemma": "histoire",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "histoires",
+    "derivatives": [
+      {
+        "lemma": "historique",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "fame": {
+    "lemma": "fame",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "fames",
+    "derivatives": [
+      {
+        "lemma": "fameux",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "heur": {
+    "lemma": "heur",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "heurs",
+    "derivatives": [
+      {
+        "lemma": "heureux",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "Suisse": {
+    "lemma": "Suisse",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "Suisses",
+    "derivatives": [
+      {
+        "lemma": "suisse",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "affection": {
+    "lemma": "affection",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "affections",
+    "derivatives": [
+      {
+        "lemma": "affectionner",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "nom": {
+    "lemma": "nom",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "noms",
+    "derivatives": [
+      {
+        "lemma": "nommer",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "époux": {
+    "lemma": "époux",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "époux",
+    "derivatives": [
+      {
+        "lemma": "épouser",
+        "pos": "VERB"
       }
     ]
   }

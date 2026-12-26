@@ -10,6 +10,406 @@
         "definition": "Qui possède une taille importante.",
         "translations": ["big", "large", "tall"]
       }
+    ],
+    "morphology": {
+      "type": "simple"
+    },
+    "compounds": [
+      {
+        "lemma": "grand-oncle",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "petit": {
+    "lemma": "petit",
+    "pos": "ADJ",
+    "feminine": "petite",
+    "plural": "petits",
+    "compounds": [
+      {
+        "lemma": "petit-neveu",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "gentil": {
+    "lemma": "gentil",
+    "pos": "ADJ",
+    "feminine": "gentille",
+    "plural": "gentils",
+    "compounds": [
+      {
+        "lemma": "gentilhomme",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "social": {
+    "lemma": "social",
+    "pos": "ADJ",
+    "feminine": "sociale",
+    "plural": "sociaux",
+    "derivatives": [
+      {
+        "lemma": "société",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "blond": {
+    "lemma": "blond",
+    "pos": "ADJ",
+    "feminine": "blonde",
+    "plural": "blonds",
+    "derivatives": [
+      {
+        "lemma": "blond",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "plaisant": {
+    "lemma": "plaisant",
+    "pos": "ADJ",
+    "feminine": "plaisante",
+    "plural": "plaisants",
+    "derivatives": [
+      {
+        "lemma": "plaisant",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "ignorant": {
+    "lemma": "ignorant",
+    "pos": "ADJ",
+    "feminine": "ignorante",
+    "plural": "ignorants",
+    "derivatives": [
+      {
+        "lemma": "ignorance",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "fou": {
+    "lemma": "fou",
+    "pos": "ADJ",
+    "feminine": "folle",
+    "plural": "fous",
+    "derivatives": [
+      {
+        "lemma": "folie",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "féminin": {
+    "lemma": "féminin",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "femme",
+        "pos": "NOUN"
+      }
+    },
+    "feminine": "féminine",
+    "plural": "féminins"
+  },
+
+  "considérable": {
+    "lemma": "considérable",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "considérer",
+        "pos": "VERB"
+      }
+    },
+    "feminine": "considérable",
+    "plural": "considérables"
+  },
+
+  "fameux": {
+    "lemma": "fameux",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "fame",
+        "pos": "NOUN"
+      }
+    },
+    "feminine": "fameuse",
+    "plural": "fameux"
+  },
+
+  "heureux": {
+    "lemma": "heureux",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "heur",
+        "pos": "NOUN"
+      }
+    },
+    "feminine": "heureuse",
+    "plural": "heureux"
+  },
+
+  "illustre": {
+    "lemma": "illustre",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "illustre",
+    "plural": "illustres"
+  },
+
+  "extraordinaire": {
+    "lemma": "extraordinaire",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "ordinaire",
+        "pos": "ADJ"
+      }
+    },
+    "feminine": "extraordinaire",
+    "plural": "extraordinaires"
+  },
+
+  "historique": {
+    "lemma": "historique",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "histoire",
+        "pos": "NOUN"
+      }
+    },
+    "feminine": "historique",
+    "plural": "historiques"
+  },
+
+  "tranquille": {
+    "lemma": "tranquille",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "tranquille",
+    "plural": "tranquilles"
+  },
+
+  "turbulent": {
+    "lemma": "turbulent",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "turbulente",
+    "plural": "turbulents"
+  },
+
+  "célèbre": {
+    "lemma": "célèbre",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "célèbre",
+    "plural": "célèbres"
+  },
+
+  "suisse": {
+    "lemma": "suisse",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "Suisse",
+        "pos": "NOUN"
+      }
+    },
+    "feminine": "suisse",
+    "plural": "suisses"
+  },
+
+  "vieux": {
+    "lemma": "vieux",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "vieille",
+    "plural": "vieux"
+  },
+
+  "second": {
+    "lemma": "second",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "seconde",
+    "plural": "seconds"
+  },
+
+  "mort": {
+    "lemma": "mort",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "mourir",
+        "pos": "VERB"
+      }
+    },
+    "feminine": "morte",
+    "plural": "morts"
+  },
+
+  "beau": {
+    "lemma": "beau",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "belle",
+    "plural": "beaux"
+  },
+
+  "vaste": {
+    "lemma": "vaste",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "vaste",
+    "plural": "vastes"
+  },
+
+  "jeune": {
+    "lemma": "jeune",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "jeune",
+    "plural": "jeunes"
+  },
+
+  "dévot": {
+    "lemma": "dévot",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "dévote",
+    "plural": "dévots"
+  },
+
+  "saint": {
+    "lemma": "saint",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "sainte",
+    "plural": "saints"
+  },
+
+  "haut": {
+    "lemma": "haut",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "haute",
+    "plural": "hauts"
+  },
+
+  "sombre": {
+    "lemma": "sombre",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "sombre",
+    "plural": "sombres"
+  },
+
+  "prude": {
+    "lemma": "prude",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "prude",
+    "plural": "prudes"
+  },
+
+  "ordinaire": {
+    "lemma": "ordinaire",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "ordinaire",
+    "plural": "ordinaires",
+    "derivatives": [
+      {
+        "lemma": "extraordinaire",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "liquide": {
+    "lemma": "liquide",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "liquide",
+    "plural": "liquides",
+    "derivatives": [
+      {
+        "lemma": "liquider",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "stable": {
+    "lemma": "stable",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "stable",
+    "plural": "stables",
+    "derivatives": [
+      {
+        "lemma": "établir",
+        "pos": "VERB"
+      }
     ]
   }
 }

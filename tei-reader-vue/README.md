@@ -15,6 +15,15 @@ Key design principles:
 - Prefer incremental, targeted changes over replacing entire files.
 - Do not silently normalise or alter TEI source text.
 
+## Maintaining derivative and compound links
+
+- For a derived word, record its immediate base in `morphology.base`. The base entry lists the word in `derivatives`.
+- For a compound, list its constituents in `morphology.components`. Each recorded constituent lists the compound once in `compounds`. Omit the possessive determiners in *madame*, *monsieur* and *mademoiselle*.
+
+Use `lemma` and `pos` for each reference and add any missing lexical entries. Run `npm run lexicon:sync` before committing and include the updated lexicon files. The same sync runs automatically before `npm run dev` and `npm run build`.
+
+The script rebuilds both arrays across all four lexicons, removes obsolete links and omits empty arrays. Only direct morphology references create links. Avoid editing generated arrays by hand.
+
 ## History and development
 
 1. **Initial prototype:** TEI XML styled directly in the browser using CSS. CSS hover effects highlighted POS-tagged words and showed annotations.

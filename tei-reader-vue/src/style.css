@@ -156,6 +156,28 @@ h1 {
     margin-top: 0;
 }
 
+.word-family h3 {
+    font-weight: normal;
+    margin: 1rem 0 .35rem;
+    font-size: 1rem;
+}
+
+.word-family ul {
+    margin: 0 0 1rem;
+    padding-left: 1.3rem;
+    line-height: 1.6;
+}
+
+.word-family span {
+    color: #626262;
+    font-size: .9em;
+}
+
+.word-morphology {
+    font-size: .95rem;
+    line-height: 1.55;
+}
+
 .word-description {
     margin-top: 0;
     font-size: 1.05rem;
