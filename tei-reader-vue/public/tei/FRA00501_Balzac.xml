@@ -394,7 +394,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="maison" msd="Number=Sing">maison</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="monsieur" msd="Number=Sing">monsieur</w>
+            <w pos="NOUN" lemma="monsieur" msd="Number=Sing" corresp="person:monsieur-de-watteville">monsieur</w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <w pos="ADP" lemma="pour">pour</w>
@@ -430,7 +430,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             </note>
           </s>
           <s>
-            <w pos="NOUN" lemma="madame" msd="Number=Sing">Madame</w>
+            <w pos="NOUN" lemma="madame" msd="Number=Sing" corresp="person:baronne-de-watteville">Madame</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <pc unit="phrase">,</pc>
             <w pos="ADJ" lemma="jeune" msd="Number=Sing|Gender=Fem">jeune</w>
@@ -450,7 +450,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             </note>
           </s>
           <s>
-            <w pos="PRON" lemma="elle">Elle</w>
+            <w pos="PRON" lemma="elle" corresp="person:baronne-de-watteville">Elle</w>
             <w pos="VERB" lemma="être" msd="Tense=Pres">est</w>
             <w pos="DET" lemma="un">une</w>
             <w pos="ADP" lemma="du">des</w>
@@ -558,7 +558,7 @@ href="../reader.xsl" type="text/xsl"?>-->
         <head>Le baron</head>
         <p>
           <s>
-            <w pos="NOUN" lemma="monsieur" msd="Number=Sing">Monsieur</w>
+            <w pos="NOUN" lemma="monsieur" msd="Number=Sing" corresp="person:monsieur-de-watteville">Monsieur</w>
             <w pos="DET" lemma="le">le</w>
             <w pos="NOUN" lemma="baron" msd="Number=Sing">baron</w>
             <w pos="ADP" lemma="de">de</w>
@@ -584,7 +584,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="PRON" lemma="quoi">quoi</w>
             <pc unit="clause">,</pc>
             <w pos="CCONJ" lemma="car">car</w>
-            <w pos="PRON" lemma="il">il</w>
+            <w pos="PRON" lemma="il" corresp="person:monsieur-de-watteville">il</w>
             <w pos="VERB" lemma="jouir" msd="Tense=Imp">jouissait</w>
             <w pos="ADP" lemma="de">d'</w>
             <w pos="DET" lemma="un">une</w>

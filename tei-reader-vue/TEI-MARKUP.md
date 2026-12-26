@@ -550,7 +550,7 @@ Check `@pos`, `@lemma` and `@msd` for common nouns, proper nouns, verbs and adje
 
 ## Chapter 1 review of references to people
 
-Review the French narrative one expression at a time. Exclude chapter headings. Mark individuals, including those mentioned inside group descriptions or appositions. Skip groups and appositional descriptions themselves.
+Review the French narrative one expression at a time. Exclude chapter headings. Mark individuals, including those mentioned inside group descriptions or appositions. Skip groups and appositional descriptions themselves. Exclude predicative noun phrases that attribute a property, status or role to an already identified individual.
 
 ### Linking a person to a word
 
@@ -615,4 +615,18 @@ Put `corresp="person:KEY"` on one `<w>` per referring expression, normally its s
 
 **19. Approved and updated** — [*madame de Watteville*](public/tei/FRA00501_Balzac.xml#L375) reuses `baronne-de-watteville`. The grandparents are a group, so only the embedded name is marked. Added *Madame de Watteville* to `alternativeNames`.
 
-**20. Pending** — [*monsieur de Watteville*](public/tei/FRA00501_Balzac.xml#L397) in *la maison de monsieur de Watteville*. Proposed link on *monsieur* to `monsieur-de-watteville`.
+**20. Approved and updated** — [*monsieur de Watteville*](public/tei/FRA00501_Balzac.xml#L397) in *la maison de monsieur de Watteville*. Linked *monsieur* to `monsieur-de-watteville`.
+
+**21. Approved and updated** — [*Madame Watteville*](public/tei/FRA00501_Balzac.xml#L433). Linked *Madame* to `baronne-de-watteville` and added *Madame Watteville* to `alternativeNames`.
+
+**22. Approved and updated** — [*Elle*](public/tei/FRA00501_Balzac.xml#L453) in *Elle est une des reines* refers to `baronne-de-watteville`.
+
+**23. Skipped** — [*une des reines de la sainte confrérie*](public/tei/FRA00501_Balzac.xml#L455). This predicate describes the baroness’s social role.
+
+## Chapter 2 review of references to people
+
+**1. Approved and updated** — [*Monsieur le baron de Watteville*](public/tei/FRA00501_Balzac.xml#L561). Linked *Monsieur* to `monsieur-de-watteville` and added the full title to `alternativeNames`.
+
+**2. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L587) in *car il jouissait* refers to `monsieur-de-watteville`.
+
+**3. Pending** — [*sa femme*](public/tei/FRA00501_Balzac.xml#L596). Proposed link on *sa* to `baronne-de-watteville`.
