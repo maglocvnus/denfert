@@ -934,7 +934,13 @@
       }
     },
     "gender": "feminine",
-    "plural": "collections"
+    "plural": "collections",
+    "derivatives": [
+      {
+        "lemma": "collectionner",
+        "pos": "VERB"
+      }
+    ]
   },
 
   "médecin": {
@@ -1512,6 +1518,134 @@
     "derivatives": [
       {
         "lemma": "épouser",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "proverbe": {
+    "lemma": "proverbe",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "proverbes",
+    "derivatives": [
+      {
+        "lemma": "proverbial",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "pointe": {
+    "lemma": "pointe",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "pointes",
+    "derivatives": [
+      {
+        "lemma": "pointu",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "géologie": {
+    "lemma": "géologie",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "géologies",
+    "derivatives": [
+      {
+        "lemma": "géologique",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "philosophe": {
+    "lemma": "philosophe",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "philosophes",
+    "derivatives": [
+      {
+        "lemma": "philosophe",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "mécanique": {
+    "lemma": "mécanique",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "mécaniques",
+    "derivatives": [
+      {
+        "lemma": "mécanique",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "masse": {
+    "lemma": "masse",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "masses",
+    "derivatives": [
+      {
+        "lemma": "amasser",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "tour": {
+    "lemma": "tour",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "tours",
+    "derivatives": [
+      {
+        "lemma": "tourner",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "pas": {
+    "lemma": "pas",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "pas",
+    "derivatives": [
+      {
+        "lemma": "passer",
         "pos": "VERB"
       }
     ]

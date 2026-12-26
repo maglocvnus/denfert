@@ -104,6 +104,13 @@
   "tourner": {
     "lemma": "tourner",
     "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "tour",
+        "pos": "NOUN"
+      }
+    },
     "derivatives": [
       {
         "lemma": "tourneur",
@@ -126,6 +133,9 @@
   "collecter": {
     "lemma": "collecter",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "collection",
@@ -137,6 +147,9 @@
   "tendre": {
     "lemma": "tendre",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "tendance",
@@ -144,6 +157,10 @@
       },
       {
         "lemma": "étendre",
+        "pos": "VERB"
+      },
+      {
+        "lemma": "prétendre",
         "pos": "VERB"
       }
     ]
@@ -371,7 +388,13 @@
     "pos": "VERB",
     "morphology": {
       "type": "simple"
-    }
+    },
+    "derivatives": [
+      {
+        "lemma": "adonner",
+        "pos": "VERB"
+      }
+    ]
   },
 
   "unir": {
@@ -400,5 +423,241 @@
         "pos": "VERB"
       }
     ]
+  },
+
+  "user": {
+    "lemma": "user",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "usé",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "savoir": {
+    "lemma": "savoir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "savant",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "ardre": {
+    "lemma": "ardre",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "ardent",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "paraître": {
+    "lemma": "paraître",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "pouvoir": {
+    "lemma": "pouvoir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "jouir": {
+    "lemma": "jouir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "dire": {
+    "lemma": "dire",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "venir": {
+    "lemma": "venir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "devenir",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "manquer": {
+    "lemma": "manquer",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "porter": {
+    "lemma": "porter",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "emporter",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "voir": {
+    "lemma": "voir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "jeter": {
+    "lemma": "jeter",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "collectionner": {
+    "lemma": "collectionner",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "collection",
+        "pos": "NOUN"
+      }
+    }
+  },
+
+  "amasser": {
+    "lemma": "amasser",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "masse",
+        "pos": "NOUN"
+      }
+    }
+  },
+
+  "emporter": {
+    "lemma": "emporter",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "porter",
+        "pos": "VERB"
+      }
+    }
+  },
+
+  "devenir": {
+    "lemma": "devenir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "venir",
+        "pos": "VERB"
+      }
+    }
+  },
+
+  "prétendre": {
+    "lemma": "prétendre",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "tendre",
+        "pos": "VERB"
+      }
+    }
+  },
+
+  "passer": {
+    "lemma": "passer",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "pas",
+        "pos": "NOUN"
+      }
+    }
+  },
+
+  "marquer": {
+    "lemma": "marquer",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "remarquer",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "remarquer": {
+    "lemma": "remarquer",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "marquer",
+        "pos": "VERB"
+      }
+    }
+  },
+
+  "adonner": {
+    "lemma": "adonner",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "donner",
+        "pos": "VERB"
+      }
+    }
   }
 }

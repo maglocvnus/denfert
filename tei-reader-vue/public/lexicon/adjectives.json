@@ -32,7 +32,10 @@
         "lemma": "petit-neveu",
         "pos": "NOUN"
       }
-    ]
+    ],
+    "morphology": {
+      "type": "simple"
+    }
   },
 
   "gentil": {
@@ -58,7 +61,10 @@
         "lemma": "société",
         "pos": "NOUN"
       }
-    ]
+    ],
+    "morphology": {
+      "type": "simple"
+    }
   },
 
   "blond": {
@@ -411,5 +417,197 @@
         "pos": "VERB"
       }
     ]
+  },
+
+  "sec": {
+    "lemma": "sec",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "sèche",
+    "plural": "secs"
+  },
+
+  "maigre": {
+    "lemma": "maigre",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "maigre",
+    "plural": "maigres"
+  },
+
+  "usé": {
+    "lemma": "usé",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "user",
+        "pos": "VERB"
+      }
+    },
+    "feminine": "usée",
+    "plural": "usés"
+  },
+
+  "proverbial": {
+    "lemma": "proverbial",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "proverbe",
+        "pos": "NOUN"
+      }
+    },
+    "feminine": "proverbiale",
+    "plural": "proverbiaux"
+  },
+
+  "pointu": {
+    "lemma": "pointu",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "pointe",
+        "pos": "NOUN"
+      }
+    },
+    "feminine": "pointue",
+    "plural": "pointus"
+  },
+
+  "savant": {
+    "lemma": "savant",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "savoir",
+        "pos": "VERB"
+      }
+    },
+    "feminine": "savante",
+    "plural": "savants"
+  },
+
+  "unique": {
+    "lemma": "unique",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "unique",
+    "plural": "uniques"
+  },
+
+  "riche": {
+    "lemma": "riche",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "riche",
+    "plural": "riches"
+  },
+
+  "premier": {
+    "lemma": "premier",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "première",
+    "plural": "premiers"
+  },
+
+  "géologique": {
+    "lemma": "géologique",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "géologie",
+        "pos": "NOUN"
+      }
+    },
+    "feminine": "géologique",
+    "plural": "géologiques"
+  },
+
+  "bon": {
+    "lemma": "bon",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "bonne",
+    "plural": "bons"
+  },
+
+  "cras": {
+    "lemma": "cras",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "crasse",
+    "plural": "cras"
+  },
+
+  "ardent": {
+    "lemma": "ardent",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "ardre",
+        "pos": "VERB"
+      }
+    },
+    "feminine": "ardente",
+    "plural": "ardents"
+  },
+
+  "philosophe": {
+    "lemma": "philosophe",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "philosophe",
+        "pos": "NOUN"
+      }
+    },
+    "feminine": "philosophe",
+    "plural": "philosophes"
+  },
+
+  "mécanique": {
+    "lemma": "mécanique",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "mécanique",
+        "pos": "NOUN"
+      }
+    },
+    "feminine": "mécanique",
+    "plural": "mécaniques"
+  },
+
+  "mental": {
+    "lemma": "mental",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "mentale",
+    "plural": "mentaux"
   }
 }

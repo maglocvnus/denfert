@@ -589,7 +589,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="de">d'</w>
             <w pos="DET" lemma="un">une</w>
             <w pos="NOUN" lemma="ignorance" msd="Number=Sing">ignorance</w>
-            <w pos="ADJ" lemma="crasse" msd="Number=Sing|Gender=Fem">crasse</w>
+            <w pos="ADJ" lemma="cras" msd="Number=Sing|Gender=Fem">crasse</w>
             <pc unit="clause">;</pc>
             <w pos="CCONJ" lemma="mais">mais</w>
             <w pos="CCONJ" lemma="comme">comme</w>
