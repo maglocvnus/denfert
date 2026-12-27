@@ -41,11 +41,11 @@ const personConcepts = computed(() => {
 
 const conceptIntroduction = computed(() => {
     if (!props.embedded && !related.value) {
-        return 'In this context, the word denotes the following concept:';
+        return 'In this context, the concept denoted is:';
     }
     return personConcepts.value.length === 1
-        ? 'The word denotes the following concept:'
-        : 'The word denotes the following concepts:';
+        ? 'The concept denoted is:'
+        : 'The concepts denoted are:';
 });
 
 // format html tags in etymologies in lexicon

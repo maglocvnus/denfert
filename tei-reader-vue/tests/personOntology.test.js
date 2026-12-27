@@ -159,3 +159,10 @@ test('the reader follows each parent path and rejects cycles', () => {
     types.c.parents.push('type:person:c');
     assert.throws(view, /Circular/);
 });
+
+test('supertypes include only immediate parents and stop at the root', () => {
+    const ontology = { types: concepts, persons: {} };
+    const archbishop = describePersonType(ontology, 'type:person:archbishop');
+    assert.deepEqual(archbishop.parents.map(parent => parent.ref), ['type:person:bishop']);
+    assert.deepEqual(describePersonType(ontology, 'type:person:person').parents, []);
+});

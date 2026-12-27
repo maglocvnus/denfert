@@ -34,6 +34,7 @@ export function describePersonType({ types, persons }, reference, personKey) {
     const selectedPerson = personKey && `token:person:${personKey}`;
     return {
         ...type,
+        parents: type.parents.map(resolve),
         paths: pathsTo(type),
         children: type.children.map(resolve),
         instances: type.instances.filter(ref => ref !== selectedPerson).map(ref => {

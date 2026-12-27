@@ -30,24 +30,40 @@ watch(selected, async (reference, _, onCleanup) => {
         </button>
         <p v-if="error" role="alert">{{ error }}</p>
         <template v-else-if="details">
-            <h3 aria-live="polite">{{ details.label }}</h3>
+            <h3 :class="{ 'person-heading': personKey }" aria-live="polite">{{ details.label }}</h3>
             <p>{{ details.definition }}</p>
             <dl>
-                <dt>Classification</dt>
-                <dd v-for="(path, index) in details.paths" :key="index">
-                    <template v-for="(type, i) in path" :key="type.ref">
-                        <span v-if="i" class="separator"> › </span>
-                        <strong v-if="type.ref === selected">{{ type.label }}</strong>
-                        <button v-else type="button" @click="selected = type.ref">{{ type.label }}</button>
-                    </template>
-                </dd>
-                <template v-if="details.children.length">
-                    <dt>Subtypes</dt>
-                    <dd v-for="child in details.children" :key="child.ref">
-                        <button type="button" @click="selected = child.ref">{{ child.label }}</button>
+                <template v-if="personKey">
+                    <dt>Classification</dt>
+                    <dd v-for="(path, index) in details.paths" :key="index">
+                        <template v-for="(type, i) in path" :key="type.ref">
+                            <span v-if="i" class="separator"> › </span>
+                            <strong v-if="type.ref === selected">{{ type.label }}</strong>
+                            <button v-else type="button" @click="selected = type.ref">{{ type.label }}</button>
+                        </template>
                     </dd>
                 </template>
-                <template v-if="details.lexicalisations.length">
+                <template v-else-if="details.parents.length">
+                    <dt class="type-list inline-label">Supertypes:</dt>
+                    <dd>
+                        <ul>
+                            <li v-for="parent in details.parents" :key="parent.ref">
+                                <button type="button" @click="selected = parent.ref">{{ parent.label }}</button>
+                            </li>
+                        </ul>
+                    </dd>
+                </template>
+                <template v-if="details.children.length">
+                    <dt :class="{ 'type-list inline-label': !personKey }">{{ personKey ? 'Subtypes' : 'Subtypes:' }}</dt>
+                    <dd>
+                        <ul :class="{ 'plain-list': personKey }">
+                            <li v-for="child in details.children" :key="child.ref">
+                                <button type="button" @click="selected = child.ref">{{ child.label }}</button>
+                            </li>
+                        </ul>
+                    </dd>
+                </template>
+                <template v-if="personKey && details.lexicalisations.length">
                     <dt>Lexicalisations</dt>
                     <dd v-for="link in details.lexicalisations" :key="link.lang + ':' + link.sense">
                         <button v-if="link.lang === 'fr' && (link.lemma !== lemma || link.pos !== pos)"
@@ -59,7 +75,7 @@ watch(selected, async (reference, _, onCleanup) => {
                     </dd>
                 </template>
                 <template v-if="details.instances.length">
-                    <dt>{{ personKey ? 'Other individuals' : 'Individuals' }}</dt>
+                    <dt :class="{ 'type-list': !personKey }">{{ personKey ? 'Other individuals' : 'Individuals:' }}</dt>
                     <dd v-for="{ ref, person } in details.instances" :key="ref">
                         <details v-if="person">
                             <summary lang="fr">{{ person.name }}</summary>
@@ -83,11 +99,22 @@ watch(selected, async (reference, _, onCleanup) => {
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
-h3 { margin: 0; font-size: 1.1rem; }
-h3::first-letter { text-transform: uppercase; }
+h3 { margin: 0; font-size: inherit; font-weight: bold; }
+.person-heading { font-size: 1.1rem; }
+.person-heading::first-letter { text-transform: uppercase; }
 p { margin: .25rem 0 0; }
 dl, dd { margin: 0; }
 dt { margin-top: .65rem; font-size: .82rem; font-weight: 600; color: #47596c; }
+.type-list { font: inherit; color: inherit; }
+.inline-label, .inline-label + dd, .inline-label + dd ul, .inline-label + dd li {
+    display: inline;
+    margin: 0;
+    padding: 0;
+}
+.inline-label::before { content: ""; display: block; height: .65rem; }
+.inline-label::after { content: " "; }
+.inline-label + dd li:not(:last-child)::after { content: ", "; }
+.plain-list { list-style: none; margin: 0; padding: 0; }
 summary, button {
     background: none;
     border: none;

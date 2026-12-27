@@ -65,7 +65,7 @@
 
   "archbishop": {
     "label": "archbishop",
-    "definition": "a bishop who holds the rank of archbishop, often as the head of an archdiocese",
+    "definition": "a bishop of higher rank or office",
     "parents": ["type:person:bishop"],
     "children": [],
     "lexicalisations": [
