@@ -33,6 +33,21 @@ const senses = computed(() => {
     return all.filter(sense => sense.id === wordInfo.value?.senseId);
 });
 
+const personConcepts = computed(() => {
+    const references = senses.value.map(sense => sense.concept)
+        .filter(ref => ref?.startsWith('type:person:'));
+    return [...new Set(references)];
+});
+
+const conceptIntroduction = computed(() => {
+    if (!props.embedded && !related.value) {
+        return 'In this context, the word denotes the following concept:';
+    }
+    return personConcepts.value.length === 1
+        ? 'The word denotes the following concept:'
+        : 'The word denotes the following concepts:';
+});
+
 // format html tags in etymologies in lexicon
 function formatEtymology(html) {
     if (!html) return '';
@@ -115,21 +130,23 @@ watch(wordInfo, async (word) => {
                 <p v-if="lexicalLoading">Loading dictionary entry...</p>
                 <p v-else-if="lexicalError" class="error">{{ lexicalError }}</p>
                 <template v-else-if="lexicalEntry">
-                    <div v-for="sense in senses" :key="sense.id" class="lexical-sense">
+                    <div v-if="personConcepts.length" class="lexical-sense">
                         <hr/>
-                        <p class="definition">{{ sense.definition }}</p>
-                        <PersonConcept v-if="sense.concept?.startsWith('type:person:')"
-                            :concept="sense.concept" :lemma="wordInfo.lemma" :pos="wordInfo.pos"
+                        <p>{{ conceptIntroduction }}</p>
+                        <PersonConcept v-for="concept in personConcepts" :key="concept"
+                            :concept="concept" :lemma="wordInfo.lemma" :pos="wordInfo.pos"
                             @open="related = $event" />
                     </div>
                     <p v-if="!related && !senses.length">
                         {{ wordInfo.senseId ? 'Sense ' + wordInfo.senseId + ' not found' : 'No sense assigned to this word' }}
                     </p>
-                    <div v-if="lexicalEntry.etymology">
-                        <!-- <h4>Etymology</h4> -->
+                    <template v-if="lexicalEntry.etymology">
                         <hr/>
-                        <p v-html="formatEtymology(lexicalEntry.etymology)"></p>
-                    </div>
+                        <details>
+                            <summary>Etymology</summary>
+                            <p v-html="formatEtymology(lexicalEntry.etymology)"></p>
+                        </details>
+                    </template>
                 </template>
                 <p v-else>No dictionary entry available.</p>
             </section>
@@ -138,6 +155,15 @@ watch(wordInfo, async (word) => {
 </template>
 
 <style scoped>
+summary {
+    cursor: pointer;
+    color: #174a7e;
+    padding: .4rem 0;
+}
+summary:hover, summary:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
 .return-link {
     display: inline-block;
     margin-bottom: 1rem;

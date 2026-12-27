@@ -47,7 +47,7 @@ for (const [pos, file] of Object.entries({ NOUN: 'nouns', ADJ: 'adjectives', VER
 
             const description = await describeWordMorphology(word);
             assert.ok(description?.parts.length, lemma);
-            const title = type === 'derived' ? 'Derivatives' : 'Compounds';
+            const title = type === 'derived' ? 'Derivatives of this word are:' : 'Compounds of this word are:';
             for (const part of description.parts) {
                 const context = `${lemma} → ${part.lemma} (${part.pos})`;
                 assert.ok(part.available, context);

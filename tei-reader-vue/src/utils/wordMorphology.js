@@ -33,7 +33,7 @@ export async function describeWordMorphology(entry) {
 
 export async function describeWordFamily(entry) {
     const groups = [];
-    for (const [field, title] of [['derivatives', 'Derivatives'], ['compounds', 'Compounds']]) {
+    for (const [field, title] of [['derivatives', 'Derivatives of this word are:'], ['compounds', 'Compounds of this word are:']]) {
         if (!entry?.[field]?.length) continue;
         const words = await Promise.all(entry[field].map(describePart));
         words.sort((a, b) => a.lemma.localeCompare(b.lemma, 'fr'));

@@ -23,7 +23,6 @@ const chapter = computed(() => chapters.value[chapterIndex.value]);
 const loading = ref(true);
 const error = ref('');
 const selectedNode = shallowRef(null);
-const tocCollapsed = ref(false);
 const novels = ref([]);
 const selectedNovel = ref(null);
 const catalogueError = ref('');
@@ -79,7 +78,6 @@ async function openNovel(novel) {
     chapters.value = [];
     chapterIndex.value = 0;
     selectedGroup.value = null;
-    tocCollapsed.value = false;
     selectedNovel.value = novel;
     try {
         const xml = await loadTEI(novel.file);
@@ -107,7 +105,6 @@ function returnToCatalogue() {
     chapters.value = [];
     chapterIndex.value = 0;
     selectedGroup.value = null;
-    tocCollapsed.value = false;
     error.value = '';
     window.scrollTo(0, 0);
 }
@@ -163,19 +160,19 @@ const wordInfo = computed(() => {
             </p>
             
             <template v-else>
-                <button
-                    type="button"
-                    class="back-button"
-                    @click="returnToCatalogue"
-                >
+                <a href="./" class="back-link" @click.exact.prevent="returnToCatalogue">
                     ← All novels
-                </button>
+                </a>
                 <h1 class="novel-title">{{ title }}</h1>
+                <p v-if="selectedNovel.author || selectedNovel.year" class="novel-byline">
+                    {{ selectedNovel.author }}
+                    <span v-if="selectedNovel.year">({{ selectedNovel.year }})</span>
+                </p>
                 <ReadingModeSelector v-model="mode" />
-                <div id="reading-panel" role="tabpanel" :aria-labelledby="'mode-' + mode" class="reader-layout" :class="{ 'toc-collapsed': tocCollapsed }" >
+                <div id="reading-panel" role="tabpanel" :aria-labelledby="'mode-' + mode" class="reader-layout">
                     <!-- Table of contents -->
                     <TableOfContents :chapters="chapters" :active-index="chapterIndex"
-                        @navigate="navigateChapter" @toggle="tocCollapsed = $event" />
+                        @navigate="navigateChapter" />
                     <!-- Novel -->
                     <article id="reader" ref="reader" tabindex="-1" :aria-label="chapter.title">
                         <TeiNode
