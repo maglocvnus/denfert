@@ -50,8 +50,9 @@ watch(selected, async (reference, _, onCleanup) => {
                 <template v-if="details.lexicalisations.length">
                     <dt>Lexicalisations</dt>
                     <dd v-for="link in details.lexicalisations" :key="link.lang + ':' + link.sense">
-                        <button v-if="lemma && link.lang === 'fr' && (link.lemma !== lemma || link.pos !== pos)"
-                            type="button" lang="fr" @click="$emit('open', { ...link, senseId: link.sense })"
+                        <button v-if="link.lang === 'fr' && (link.lemma !== lemma || link.pos !== pos)"
+                            type="button" lang="fr"
+                            @click="$emit('open', { ...link, text: link.lemma, senseId: link.sense }, $event.currentTarget)"
                         >{{ link.lemma }}</button>
                         <span v-else :lang="link.lang">{{ link.lemma }}</span>
                         <span class="language"> ({{ link.lang }})</span>

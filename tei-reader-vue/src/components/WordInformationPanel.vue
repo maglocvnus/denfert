@@ -7,7 +7,7 @@ import { describeWordMorphology, describeWordFamily } from '../utils/wordMorphol
 import { describeWord } from '../utils/wordDescription.js';
 import { lookupLemma } from '../services/lexicon.js';
 
-const props = defineProps({ word: Object });
+const props = defineProps({ word: Object, embedded: Boolean });
 const panel = ref(null);
 const related = ref(null);
 const wordInfo = computed(() => related.value || props.word);
@@ -44,7 +44,8 @@ function formatEtymology(html) {
 // Watch the selected word
 let lookupVersion = 0;
 watch(wordInfo, async (word) => {
-    panel.value?.scrollTo(0, 0);
+    const scroller = props.embedded ? panel.value?.closest('aside') : panel.value;
+    scroller?.scrollTo(0, 0);
     const version = ++lookupVersion;
     lexicalEntry.value = null;
     morphology.value = null;
@@ -81,13 +82,13 @@ watch(wordInfo, async (word) => {
 </script>
 
 <template>
-    <aside ref="panel" id="word-info">
+    <component :is="embedded ? 'div' : 'aside'" ref="panel" :id="embedded ? 'word-entry' : 'word-info'">
         <template v-if="!wordDescription">
             <h2>Word information</h2>
             <p>Click a word to inspect its annotations.</p>
         </template>
         <template v-else>
-            <a v-if="related" class="return-link" href="#word-info" @click.prevent="related = null">
+            <a v-if="related" class="return-link" :href="embedded ? '#word-entry' : '#word-info'" @click.prevent="related = null">
                 ← Back to <em lang="fr">{{ word.text }}</em>
             </a>
             <p class="word-description" aria-live="polite">
@@ -133,7 +134,7 @@ watch(wordInfo, async (word) => {
                 <p v-else>No dictionary entry available.</p>
             </section>
         </template>
-    </aside>
+    </component>
 </template>
 
 <style scoped>
