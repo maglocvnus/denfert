@@ -15,6 +15,12 @@ Key design principles:
 - Prefer incremental, targeted changes over replacing entire files.
 - Do not silently normalise or alter TEI source text.
 
+## Person types and lexical senses
+
+The keys in [the person ontology](public/ontology/persons.json) identify concepts shared across words and languages. Each concept has an English label and definition. List only immediate parent IDs in `parents`. Every branch leads to `person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
+
+Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/lexicon/nouns.json). That sense points to `archbishop`, a subtype of `bishop`. Other senses can share this concept. Keep the separate `corresp="person:archeveque-besancon"` reference for the individual in [the person register](public/entities/persons.json).
+
 ## Maintaining derivative and compound links
 
 - For a derived word, record its immediate base in `morphology.base`. The base entry lists the word in `derivatives`.

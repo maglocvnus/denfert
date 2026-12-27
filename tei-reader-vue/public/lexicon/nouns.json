@@ -33,6 +33,7 @@
     "senses": [
       {
         "id": "archevêque-archbishop",
+        "concept": "archbishop",
         "definition": "an archbishop",
         "translations": ["archbishop"]
       }
@@ -1159,10 +1160,54 @@
     },
     "gender": "masculine",
     "plural": "évêques",
+    "senses": [
+      {
+        "id": "évêque-bishop",
+        "concept": "bishop",
+        "definition": "a bishop",
+        "translations": ["bishop"]
+      }
+    ],
     "derivatives": [
       {
         "lemma": "archevêque",
         "pos": "NOUN"
+      }
+    ]
+  },
+
+  "prêtre": {
+    "lemma": "prêtre",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "prêtres",
+    "senses": [
+      {
+        "id": "prêtre-priest",
+        "concept": "priest",
+        "definition": "a priest",
+        "translations": ["priest"]
+      }
+    ]
+  },
+
+  "clerc": {
+    "lemma": "clerc",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "clercs",
+    "senses": [
+      {
+        "id": "clerc-cleric",
+        "concept": "cleric",
+        "definition": "a member of the clergy",
+        "translations": ["cleric"]
       }
     ]
   },
@@ -1175,6 +1220,14 @@
     },
     "gender": "feminine",
     "plural": "personnes",
+    "senses": [
+      {
+        "id": "personne-person",
+        "concept": "person",
+        "definition": "a human individual",
+        "translations": ["person"]
+      }
+    ],
     "derivatives": [
       {
         "lemma": "personnage",

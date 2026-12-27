@@ -1,0 +1,31 @@
+{
+  "person": {
+    "label": "person",
+    "definition": "a human individual",
+    "parents": []
+  },
+
+  "cleric": {
+    "label": "cleric",
+    "definition": "a member of the clergy",
+    "parents": ["person"]
+  },
+
+  "priest": {
+    "label": "priest",
+    "definition": "a cleric ordained to the priesthood",
+    "parents": ["cleric"]
+  },
+
+  "bishop": {
+    "label": "bishop",
+    "definition": "a priest consecrated to the episcopate",
+    "parents": ["priest"]
+  },
+
+  "archbishop": {
+    "label": "archbishop",
+    "definition": "a bishop who holds the rank of archbishop, often as the head of an archdiocese",
+    "parents": ["bishop"]
+  }
+}
