@@ -13,6 +13,7 @@ const props = defineProps({
 });
 defineEmits(['close']);
 const word = ref(null);
+const wordTab = ref('Grammar');
 const backButton = ref(null);
 let opener;
 watch(() => props.personKey, () => {
@@ -55,7 +56,7 @@ async function returnToPerson() {
             <button ref="backButton" class="back" type="button" @click="returnToPerson">
                 ← Back to <span lang="fr">{{ person.name }}</span>
             </button>
-            <WordInformationPanel embedded :word="word" />
+            <WordInformationPanel embedded :word="word" v-model:active-tab="wordTab" />
         </template>
     </aside>
 </template>

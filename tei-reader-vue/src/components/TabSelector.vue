@@ -1,9 +1,14 @@
 <script setup>
 const mode = defineModel({ required: true });
-const modes = ['Reader', 'People', 'Events'];
+const props = defineProps({
+    tabs: { type: Array, required: true },
+    label: { type: String, required: true },
+    panelId: { type: String, required: true },
+    prefix: { type: String, required: true }
+});
 
 function navigate(event, index) {
-    const count = modes.length;
+    const count = props.tabs.length;
     const targets = {
         ArrowLeft: (index + count - 1) % count,
         ArrowRight: (index + 1) % count,
@@ -13,16 +18,16 @@ function navigate(event, index) {
     if (!Object.hasOwn(targets, event.key)) return;
     event.preventDefault();
     const target = targets[event.key];
-    mode.value = modes[target];
+    mode.value = props.tabs[target];
     event.currentTarget.parentElement.children[target].focus();
 }
 </script>
 
 <template>
-    <div class="reading-modes" role="tablist" aria-label="Reading mode">
-        <button v-for="(name, index) in modes" :key="name"
-            type="button" role="tab" :id="'mode-' + name"
-            aria-controls="reading-panel" :aria-selected="mode === name"
+    <div class="tabs" role="tablist" :aria-label="label">
+        <button v-for="(name, index) in tabs" :key="name"
+            type="button" role="tab" :id="prefix + '-' + name"
+            :aria-controls="panelId" :aria-selected="mode === name"
             :tabindex="mode === name ? 0 : -1"
             @keydown="navigate($event, index)" @click="mode = name">
             {{ name }}
@@ -31,10 +36,9 @@ function navigate(event, index) {
 </template>
 
 <style scoped>
-.reading-modes {
+.tabs {
     display: flex;
     justify-content: center;
-    margin: 0 auto 2rem;
 }
 button {
     background: transparent;

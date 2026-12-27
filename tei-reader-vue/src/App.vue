@@ -1,7 +1,7 @@
 <script setup>
 import { shallowRef, triggerRef, ref, onMounted, computed, watch, nextTick, provide } from 'vue';
 import PersonInfoPanel from './components/PersonInfoPanel.vue';
-import ReadingModeSelector from './components/ReadingModeSelector.vue';
+import TabSelector from './components/TabSelector.vue';
 import { indexPersonMentions, loadPersons } from './services/persons.js';
 import TeiNode from './components/TeiNode.vue';
 import TableOfContents from './components/TableOfContents.vue';
@@ -168,7 +168,8 @@ const wordInfo = computed(() => {
                     {{ selectedNovel.author }}
                     <span v-if="selectedNovel.year">({{ selectedNovel.year }})</span>
                 </p>
-                <ReadingModeSelector v-model="mode" />
+                <TabSelector v-model="mode" class="reading-modes" :tabs="['Reader', 'People', 'Events']"
+                    label="Reading mode" panel-id="reading-panel" prefix="mode" />
                 <div id="reading-panel" role="tabpanel" :aria-labelledby="'mode-' + mode" class="reader-layout">
                     <!-- Table of contents -->
                     <TableOfContents :chapters="chapters" :active-index="chapterIndex"

@@ -67,6 +67,10 @@ h1 {
 
 /* Reader layout */
 
+.reading-modes {
+    margin: 0 auto 2rem;
+}
+
 .reader-layout {
     display: grid;
     grid-template-columns: 36px minmax(0, 1fr) 480px;
