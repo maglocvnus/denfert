@@ -33,5 +33,38 @@
         "translations": ["with"]
       }
     ]
+  },
+
+  "sur|ADP": {
+    "lemma": "sur",
+    "pos": "ADP",
+    "compounds": [
+      {
+        "lemma": "surtout",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "tout|PRON": {
+    "lemma": "tout",
+    "pos": "PRON",
+    "compounds": [
+      {
+        "lemma": "surtout",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "très|ADV": {
+    "lemma": "très",
+    "pos": "ADV",
+    "compounds": [
+      {
+        "lemma": "très-intime",
+        "pos": "ADJ"
+      }
+    ]
   }
 }

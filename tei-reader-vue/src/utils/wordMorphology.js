@@ -1,6 +1,9 @@
 import { lookupLemma } from '../services/lexicon.js';
 
-const labels = { NOUN: 'noun', ADJ: 'adjective', VERB: 'verb', DET: 'determiner' };
+const labels = {
+    NOUN: 'noun', ADJ: 'adjective', VERB: 'verb', DET: 'determiner',
+    ADP: 'preposition', PRON: 'pronoun', ADV: 'adverb'
+};
 
 async function describePart({ lemma, pos }) {
     const entry = await lookupLemma(lemma, pos);

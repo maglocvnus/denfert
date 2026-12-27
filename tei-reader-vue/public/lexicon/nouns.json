@@ -36,6 +36,12 @@
         "definition": "an archbishop",
         "translations": ["archbishop"]
       }
+    ],
+    "derivatives": [
+      {
+        "lemma": "archevêché",
+        "pos": "NOUN"
+      }
     ]
   },
 
@@ -295,7 +301,11 @@
     "lemma": "comté",
     "pos": "NOUN",
     "morphology": {
-      "type": "simple"
+      "type": "derived",
+      "base": {
+        "lemma": "comte",
+        "pos": "NOUN"
+      }
     },
     "gender": "feminine",
     "plural": "comtés"
@@ -619,7 +629,11 @@
     "lemma": "perron",
     "pos": "NOUN",
     "morphology": {
-      "type": "simple"
+      "type": "derived",
+      "base": {
+        "lemma": "pierre",
+        "pos": "NOUN"
+      }
     },
     "gender": "masculine",
     "plural": "perrons"
@@ -736,7 +750,13 @@
       "type": "simple"
     },
     "gender": "masculine",
-    "plural": "esprits"
+    "plural": "esprits",
+    "derivatives": [
+      {
+        "lemma": "spirituel",
+        "pos": "ADJ"
+      }
+    ]
   },
 
   "ignorance": {
@@ -1646,6 +1666,729 @@
     "derivatives": [
       {
         "lemma": "passer",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "splendeur": {
+    "lemma": "splendeur",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "splendeurs"
+  },
+
+  "noblesse": {
+    "lemma": "noblesse",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "noble",
+        "pos": "ADJ"
+      }
+    },
+    "gender": "feminine",
+    "plural": "noblesses"
+  },
+
+  "luxe": {
+    "lemma": "luxe",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "luxes"
+  },
+
+  "mode": {
+    "lemma": "mode",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "modes"
+  },
+
+  "lustre": {
+    "lemma": "lustre",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "lustres"
+  },
+
+  "cristal": {
+    "lemma": "cristal",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "cristaux"
+  },
+
+  "forme": {
+    "lemma": "forme",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "formes"
+  },
+
+  "feuille": {
+    "lemma": "feuille",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "feuilles"
+  },
+
+  "lampas": {
+    "lemma": "lampas",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "lampas"
+  },
+
+  "damas": {
+    "lemma": "damas",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "damas"
+  },
+
+  "tapis": {
+    "lemma": "tapis",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "tapis"
+  },
+
+  "meuble": {
+    "lemma": "meuble",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "meuble",
+        "pos": "ADJ"
+      }
+    },
+    "gender": "masculine",
+    "plural": "meubles"
+  },
+
+  "livrée": {
+    "lemma": "livrée",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "livrer",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "livrées"
+  },
+
+  "domestique": {
+    "lemma": "domestique",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "domestique",
+        "pos": "ADJ"
+      }
+    },
+    "gender": "masculine",
+    "plural": "domestiques"
+  },
+
+  "argenterie": {
+    "lemma": "argenterie",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "argent",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "feminine",
+    "plural": "argenteries"
+  },
+
+  "surtout": {
+    "lemma": "surtout",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "compound",
+      "components": [
+        {
+          "lemma": "sur",
+          "pos": "ADP"
+        },
+        {
+          "lemma": "tout",
+          "pos": "PRON"
+        }
+      ]
+    },
+    "gender": "masculine",
+    "plural": "surtouts"
+  },
+
+  "glace": {
+    "lemma": "glace",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "glaces"
+  },
+
+  "porcelaine": {
+    "lemma": "porcelaine",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "porcelaines"
+  },
+
+  "vin": {
+    "lemma": "vin",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "vins"
+  },
+
+  "diversité": {
+    "lemma": "diversité",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "divers",
+        "pos": "ADJ"
+      }
+    },
+    "gender": "feminine",
+    "plural": "diversités"
+  },
+
+  "sommelier": {
+    "lemma": "sommelier",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "sommier",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "masculine",
+    "plural": "sommeliers"
+  },
+
+  "sorte": {
+    "lemma": "sorte",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "sortes"
+  },
+
+  "célébrité": {
+    "lemma": "célébrité",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "célèbre",
+        "pos": "ADJ"
+      }
+    },
+    "gender": "feminine",
+    "plural": "célébrités"
+  },
+
+  "fortune": {
+    "lemma": "fortune",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "fortunes"
+  },
+
+  "mari": {
+    "lemma": "mari",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "maris",
+    "derivatives": [
+      {
+        "lemma": "marier",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "livre": {
+    "lemma": "livre",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "livres"
+  },
+
+  "héritage": {
+    "lemma": "héritage",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "hériter",
+        "pos": "VERB"
+      }
+    },
+    "gender": "masculine",
+    "plural": "héritages"
+  },
+
+  "liaison": {
+    "lemma": "liaison",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "lier",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "liaisons"
+  },
+
+  "abbé": {
+    "lemma": "abbé",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "abbés"
+  },
+
+  "archevêché": {
+    "lemma": "archevêché",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "archevêque",
+        "pos": "NOUN"
+      }
+    },
+    "gender": "masculine",
+    "plural": "archevêchés"
+  },
+
+  "table": {
+    "lemma": "table",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "tables"
+  },
+
+  "dîner": {
+    "lemma": "dîner",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "dîner",
+        "pos": "VERB"
+      }
+    },
+    "gender": "masculine",
+    "plural": "dîners"
+  },
+
+  "apparat": {
+    "lemma": "apparat",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "apparats"
+  },
+
+  "noce": {
+    "lemma": "noce",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "noces"
+  },
+
+  "commencement": {
+    "lemma": "commencement",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "commencer",
+        "pos": "VERB"
+      }
+    },
+    "gender": "masculine",
+    "plural": "commencements"
+  },
+
+  "mois": {
+    "lemma": "mois",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "mois"
+  },
+
+  "septembre": {
+    "lemma": "septembre",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "septembres"
+  },
+
+  "moment": {
+    "lemma": "moment",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "moments"
+  },
+
+  "cercle": {
+    "lemma": "cercle",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "cercles"
+  },
+
+  "cheminée": {
+    "lemma": "cheminée",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "cheminées"
+  },
+
+  "groupe": {
+    "lemma": "groupe",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "groupes"
+  },
+
+  "croisée": {
+    "lemma": "croisée",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "croiser",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "croisées"
+  },
+
+  "acclamation": {
+    "lemma": "acclamation",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "acclamer",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "acclamations"
+  },
+
+  "vue": {
+    "lemma": "vue",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "voir",
+        "pos": "VERB"
+      }
+    },
+    "gender": "feminine",
+    "plural": "vues"
+  },
+
+  "argent": {
+    "lemma": "argent",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "argents",
+    "derivatives": [
+      {
+        "lemma": "argenterie",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "sommier": {
+    "lemma": "sommier",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "sommiers",
+    "senses": [
+      {
+        "id": "sommier-pack-animal",
+        "definition": "a pack animal (historical)",
+        "translations": ["pack animal"]
+      }
+    ],
+    "derivatives": [
+      {
+        "lemma": "sommelier",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "croix": {
+    "lemma": "croix",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "croix",
+    "derivatives": [
+      {
+        "lemma": "croiser",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "comte": {
+    "lemma": "comte",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "comtes",
+    "derivatives": [
+      {
+        "lemma": "comté",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "pierre": {
+    "lemma": "pierre",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "pierres",
+    "derivatives": [
+      {
+        "lemma": "perron",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "département": {
+    "lemma": "département",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "départir",
+        "pos": "VERB"
+      }
+    },
+    "gender": "masculine",
+    "plural": "départements",
+    "derivatives": [
+      {
+        "lemma": "départemental",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "or": {
+    "lemma": "or",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "ors",
+    "derivatives": [
+      {
+        "lemma": "dorer",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "collecte": {
+    "lemma": "collecte",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "collectes",
+    "derivatives": [
+      {
+        "lemma": "collecter",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "marque": {
+    "lemma": "marque",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "feminine",
+    "plural": "marques",
+    "derivatives": [
+      {
+        "lemma": "marquer",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "but": {
+    "lemma": "but",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "buts",
+    "derivatives": [
+      {
+        "lemma": "débuter",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "rang": {
+    "lemma": "rang",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "rangs",
+    "derivatives": [
+      {
+        "lemma": "ranger",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "patron": {
+    "lemma": "patron",
+    "pos": "NOUN",
+    "morphology": {
+      "type": "simple"
+    },
+    "gender": "masculine",
+    "plural": "patrons",
+    "derivatives": [
+      {
+        "lemma": "impatroniser",
         "pos": "VERB"
       }
     ]

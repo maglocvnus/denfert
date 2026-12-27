@@ -27,15 +27,15 @@
     "pos": "ADJ",
     "feminine": "petite",
     "plural": "petits",
+    "morphology": {
+      "type": "simple"
+    },
     "compounds": [
       {
         "lemma": "petit-neveu",
         "pos": "NOUN"
       }
-    ],
-    "morphology": {
-      "type": "simple"
-    }
+    ]
   },
 
   "gentil": {
@@ -43,6 +43,9 @@
     "pos": "ADJ",
     "feminine": "gentille",
     "plural": "gentils",
+    "morphology": {
+      "type": "simple"
+    },
     "compounds": [
       {
         "lemma": "gentilhomme",
@@ -56,15 +59,15 @@
     "pos": "ADJ",
     "feminine": "sociale",
     "plural": "sociaux",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "société",
         "pos": "NOUN"
       }
-    ],
-    "morphology": {
-      "type": "simple"
-    }
+    ]
   },
 
   "blond": {
@@ -72,6 +75,9 @@
     "pos": "ADJ",
     "feminine": "blonde",
     "plural": "blonds",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "blond",
@@ -85,6 +91,13 @@
     "pos": "ADJ",
     "feminine": "plaisante",
     "plural": "plaisants",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "plaire",
+        "pos": "VERB"
+      }
+    },
     "derivatives": [
       {
         "lemma": "plaisant",
@@ -98,6 +111,13 @@
     "pos": "ADJ",
     "feminine": "ignorante",
     "plural": "ignorants",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "ignorer",
+        "pos": "VERB"
+      }
+    },
     "derivatives": [
       {
         "lemma": "ignorance",
@@ -111,6 +131,9 @@
     "pos": "ADJ",
     "feminine": "folle",
     "plural": "fous",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "folie",
@@ -240,7 +263,13 @@
       "type": "simple"
     },
     "feminine": "célèbre",
-    "plural": "célèbres"
+    "plural": "célèbres",
+    "derivatives": [
+      {
+        "lemma": "célébrité",
+        "pos": "NOUN"
+      }
+    ]
   },
 
   "suisse": {
@@ -609,5 +638,241 @@
     },
     "feminine": "mentale",
     "plural": "mentaux"
+  },
+
+  "certain": {
+    "lemma": "certain",
+    "pos": "ADJ",
+    "feminine": "certaine",
+    "plural": "certains",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "digne": {
+    "lemma": "digne",
+    "pos": "ADJ",
+    "feminine": "digne",
+    "plural": "dignes",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "doré": {
+    "lemma": "doré",
+    "pos": "ADJ",
+    "feminine": "dorée",
+    "plural": "dorés",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "dorer",
+        "pos": "VERB"
+      }
+    }
+  },
+
+  "noir": {
+    "lemma": "noir",
+    "pos": "ADJ",
+    "feminine": "noire",
+    "plural": "noirs",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "exquis": {
+    "lemma": "exquis",
+    "pos": "ADJ",
+    "feminine": "exquise",
+    "plural": "exquis",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "propre": {
+    "lemma": "propre",
+    "pos": "ADJ",
+    "feminine": "propre",
+    "plural": "propres",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "départemental": {
+    "lemma": "départemental",
+    "pos": "ADJ",
+    "feminine": "départementale",
+    "plural": "départementaux",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "département",
+        "pos": "NOUN"
+      }
+    }
+  },
+
+  "inutile": {
+    "lemma": "inutile",
+    "pos": "ADJ",
+    "feminine": "inutile",
+    "plural": "inutiles",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "utile",
+        "pos": "ADJ"
+      }
+    }
+  },
+
+  "très-intime": {
+    "lemma": "très-intime",
+    "pos": "ADJ",
+    "feminine": "très-intime",
+    "plural": "très-intimes",
+    "morphology": {
+      "type": "compound",
+      "components": [
+        {
+          "lemma": "très",
+          "pos": "ADV"
+        },
+        {
+          "lemma": "intime",
+          "pos": "ADJ"
+        }
+      ]
+    }
+  },
+
+  "remarquable": {
+    "lemma": "remarquable",
+    "pos": "ADJ",
+    "feminine": "remarquable",
+    "plural": "remarquables",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "remarquer",
+        "pos": "VERB"
+      }
+    }
+  },
+
+  "spirituel": {
+    "lemma": "spirituel",
+    "pos": "ADJ",
+    "feminine": "spirituelle",
+    "plural": "spirituels",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "esprit",
+        "pos": "NOUN"
+      }
+    }
+  },
+
+  "noble": {
+    "lemma": "noble",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "noble",
+    "plural": "nobles",
+    "derivatives": [
+      {
+        "lemma": "noblesse",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "meuble": {
+    "lemma": "meuble",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "meuble",
+    "plural": "meubles",
+    "derivatives": [
+      {
+        "lemma": "meuble",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "domestique": {
+    "lemma": "domestique",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "domestique",
+    "plural": "domestiques",
+    "derivatives": [
+      {
+        "lemma": "domestique",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "divers": {
+    "lemma": "divers",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "diverse",
+    "plural": "divers",
+    "derivatives": [
+      {
+        "lemma": "diversité",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "intime": {
+    "lemma": "intime",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "intime",
+    "plural": "intimes",
+    "compounds": [
+      {
+        "lemma": "très-intime",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "utile": {
+    "lemma": "utile",
+    "pos": "ADJ",
+    "morphology": {
+      "type": "simple"
+    },
+    "feminine": "utile",
+    "plural": "utiles",
+    "derivatives": [
+      {
+        "lemma": "inutile",
+        "pos": "ADJ"
+      }
+    ]
   }
 }

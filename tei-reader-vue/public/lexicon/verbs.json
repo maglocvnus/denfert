@@ -38,6 +38,9 @@
   "restaurer": {
     "lemma": "restaurer",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "restauration",
@@ -49,6 +52,9 @@
   "fendre": {
     "lemma": "fendre",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "fente",
@@ -60,6 +66,13 @@
   "marier": {
     "lemma": "marier",
     "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "mari",
+        "pos": "NOUN"
+      }
+    },
     "derivatives": [
       {
         "lemma": "mariage",
@@ -71,6 +84,9 @@
   "naître": {
     "lemma": "naître",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "naissance",
@@ -82,6 +98,9 @@
   "succéder": {
     "lemma": "succéder",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "succession",
@@ -93,6 +112,9 @@
   "observer": {
     "lemma": "observer",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "observateur",
@@ -122,6 +144,9 @@
   "exister": {
     "lemma": "exister",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "existence",
@@ -134,7 +159,11 @@
     "lemma": "collecter",
     "pos": "VERB",
     "morphology": {
-      "type": "simple"
+      "type": "derived",
+      "base": {
+        "lemma": "collecte",
+        "pos": "NOUN"
+      }
     },
     "derivatives": [
       {
@@ -169,6 +198,9 @@
   "aliéner": {
     "lemma": "aliéner",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "aliénation",
@@ -180,6 +212,13 @@
   "contredire": {
     "lemma": "contredire",
     "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "dire",
+        "pos": "VERB"
+      }
+    },
     "derivatives": [
       {
         "lemma": "contradicteur",
@@ -191,6 +230,13 @@
   "débuter": {
     "lemma": "débuter",
     "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "but",
+        "pos": "NOUN"
+      }
+    },
     "derivatives": [
       {
         "lemma": "début",
@@ -202,6 +248,9 @@
   "occuper": {
     "lemma": "occuper",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "occupation",
@@ -213,9 +262,16 @@
   "hériter": {
     "lemma": "hériter",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "héritier",
+        "pos": "NOUN"
+      },
+      {
+        "lemma": "héritage",
         "pos": "NOUN"
       }
     ]
@@ -224,6 +280,9 @@
   "considérer": {
     "lemma": "considérer",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "considérable",
@@ -235,6 +294,9 @@
   "mourir": {
     "lemma": "mourir",
     "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
     "derivatives": [
       {
         "lemma": "mort",
@@ -496,7 +558,13 @@
     "pos": "VERB",
     "morphology": {
       "type": "simple"
-    }
+    },
+    "derivatives": [
+      {
+        "lemma": "contredire",
+        "pos": "VERB"
+      }
+    ]
   },
 
   "venir": {
@@ -540,7 +608,13 @@
     "pos": "VERB",
     "morphology": {
       "type": "simple"
-    }
+    },
+    "derivatives": [
+      {
+        "lemma": "vue",
+        "pos": "NOUN"
+      }
+    ]
   },
 
   "jeter": {
@@ -627,7 +701,11 @@
     "lemma": "marquer",
     "pos": "VERB",
     "morphology": {
-      "type": "simple"
+      "type": "derived",
+      "base": {
+        "lemma": "marque",
+        "pos": "NOUN"
+      }
     },
     "derivatives": [
       {
@@ -646,7 +724,13 @@
         "lemma": "marquer",
         "pos": "VERB"
       }
-    }
+    },
+    "derivatives": [
+      {
+        "lemma": "remarquable",
+        "pos": "ADJ"
+      }
+    ]
   },
 
   "adonner": {
@@ -659,5 +743,317 @@
         "pos": "VERB"
       }
     }
+  },
+
+  "ressentir": {
+    "lemma": "ressentir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "sentir",
+        "pos": "VERB"
+      }
+    }
+  },
+
+  "confondre": {
+    "lemma": "confondre",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "briller": {
+    "lemma": "briller",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "tailler": {
+    "lemma": "tailler",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "servir": {
+    "lemma": "servir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "orner": {
+    "lemma": "orner",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "choisir": {
+    "lemma": "choisir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "consister": {
+    "lemma": "consister",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "valoir": {
+    "lemma": "valoir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "augmenter": {
+    "lemma": "augmenter",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "impatroniser": {
+    "lemma": "impatroniser",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "patron",
+        "pos": "NOUN"
+      }
+    }
+  },
+
+  "haïr": {
+    "lemma": "haïr",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "rendre": {
+    "lemma": "rendre",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "ranger": {
+    "lemma": "ranger",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "rang",
+        "pos": "NOUN"
+      }
+    }
+  },
+
+  "annoncer": {
+    "lemma": "annoncer",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    }
+  },
+
+  "livrer": {
+    "lemma": "livrer",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "livrée",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "lier": {
+    "lemma": "lier",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "liaison",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "dîner": {
+    "lemma": "dîner",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "dîner",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "commencer": {
+    "lemma": "commencer",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "commencement",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "croiser": {
+    "lemma": "croiser",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "croix",
+        "pos": "NOUN"
+      }
+    },
+    "derivatives": [
+      {
+        "lemma": "croisée",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "acclamer": {
+    "lemma": "acclamer",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "acclamation",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "plaire": {
+    "lemma": "plaire",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "plaisant",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "ignorer": {
+    "lemma": "ignorer",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "ignorant",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "partir": {
+    "lemma": "partir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "départir",
+        "pos": "VERB"
+      }
+    ]
+  },
+
+  "départir": {
+    "lemma": "départir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "partir",
+        "pos": "VERB"
+      }
+    },
+    "derivatives": [
+      {
+        "lemma": "département",
+        "pos": "NOUN"
+      }
+    ]
+  },
+
+  "dorer": {
+    "lemma": "dorer",
+    "pos": "VERB",
+    "morphology": {
+      "type": "derived",
+      "base": {
+        "lemma": "or",
+        "pos": "NOUN"
+      }
+    },
+    "derivatives": [
+      {
+        "lemma": "doré",
+        "pos": "ADJ"
+      }
+    ]
+  },
+
+  "sentir": {
+    "lemma": "sentir",
+    "pos": "VERB",
+    "morphology": {
+      "type": "simple"
+    },
+    "derivatives": [
+      {
+        "lemma": "ressentir",
+        "pos": "VERB"
+      }
+    ]
   }
 }
