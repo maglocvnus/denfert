@@ -18,12 +18,12 @@
 
 ## Dialogue in narrative prose
 
-- Preserve the source paragraphs and sentences. A dash introducing a dialogue turn belongs directly inside `<p>`, before its first `<s>`. Encode it as `<pc unit="speech" type="opening">–</pc>`, preserving the printed dash character. This marks the dialogue paragraph without an additional paragraph attribute.
-- A dash introducing direct speech within a sentence stays inside that `<s>`, immediately before `<said>`. Keep any preceding introductory colon separate.
-- Wrap the spoken words and their punctuation in `<said direct="true" aloud="true">` inside each sentence. Keep the narrator’s reporting clauses and interventions outside `<said>`. If speech resumes, open a new `<said>` for the next spoken passage. Do not repeat the opening dash unless it appears in the source.
-- Mark punctuation ending a spoken sentence with `unit="s"` inside `<said>`, even when a reporting clause follows. Keep the utterance and its reporting clause in the same `<s>`, with the reporting clause and its final punctuation outside `<said>`.
-- For direct speech quoted within speech, nest `<said direct="true" aloud="true">` inside the outer `<said>`. Encode the guillemets as `<pc unit="speech" type="opening">«</pc>` and `<pc unit="speech" type="closing">»</pc>` inside the outer element, outside the inner speech.
-- When the outer speaker interrupts the quotation with a reporting clause, close the inner `<said>` after the preceding comma and reopen it after the clause’s closing comma. Keep the reporting clause in the outer speech. Keep a sentence-final ellipsis inside the quoted speech.
+- Preserve source paragraphs and sentence boundaries. In a dialogue paragraph, place the opening dash directly inside `<p>` as `<pc unit="speech" type="opening">–</pc>`, preserving the printed character. Follow it with one `<said direct="true" aloud="true">` containing all the turn’s `<s>` elements. Do not repeat the dash or reopen the turn at each sentence.
+- For speech introduced within a narrative sentence, keep the introductory punctuation and the following `<said>` inside that `<s>`. Leave independent narrative paragraphs outside dialogue turns.
+- Mark an intervention within a turn with `<seg type="intervention">` at its position in the sentence. Under this project convention, its voice belongs one level above the nearest enclosing `<said>`. In a dialogue turn this is the narrator. In a quotation within that turn it is the speaker doing the quoting.
+- Use `subtype="reporting"` for a speech attribution such as *dit naïvement monsieur de Watteville*. Use `subtype="narrative"` for a broader intervention that also describes a character, action or background event. Include the attribution and its accompanying description in the same segment.
+- Keep the utterance and its reporting clause in one `<s>`. Leave the preceding comma or sentence-ending punctuation with the spoken words. Mark punctuation ending a spoken sentence with `unit="s"`. Include the intervention’s closing comma or full stop inside its `<seg>`.
+- Enclose each embedded direct quotation in a single nested `<said direct="true" aloud="true">`. Keep `<pc unit="speech" type="opening">«</pc>` and `<pc unit="speech" type="closing">»</pc>` outside the nested element and the quoted sentence’s final punctuation inside. If the quoting speaker interrupts, mark the interruption as a segment inside the nested speech and resume the quotation after the segment.
 - Preserve word annotations and keep translation notes as direct children of `<s>`. Defer speaker identification and omit `@who`.
 
 ## Verb policy
@@ -378,7 +378,7 @@ Annotate only punctuation present in the source. Do not insert punctuation token
 - Keep clauses separated by a semicolon within one sentence and mark the semicolon with `unit="clause"`.
 - When a colon introduces an explanation or elaboration consisting of one or more clauses, keep the passage in one sentence and mark the colon with `unit="clause"`.
 - An internal exclamation mark separating clauses takes `unit="clause"`.
-- Do not wrap comma-delimited insertions in `<seg>`.
+- Commas alone do not warrant a `<seg>`. Mark changes of voice in dialogue according to the intervention policy above.
 - Only wrap expressions enclosed in literal round parentheses in `<seg type="parenthetical">`. Encode each parenthesis as a separate `<pc unit="parenthetical">` inside the segment, with `pre="true"` for opening and `pre="false"` for closing.
 
 **Sentence 1. Approved and updated** — [Monsieur le baron … cette roche.](public/tei/FRA00501_Balzac.xml#L559) Retained one sentence and changed the commas after the first *Watteville*, *sec* and *esprit* to `unit="phrase"`.
@@ -671,69 +671,69 @@ Put `corresp="person:KEY"` on one `<w>` per referring expression, normally its s
 
 **Sentence 8. Approved and updated** — [Dans un dîner … qu’on annonça.](public/tei/FRA00501_Balzac.xml#L1134) Set `unit="phrase"` after *croisées* to mark the end of the temporal phrase containing the relative clause introduced by *où*.
 
-**Sentence 9 (paragraph 3). Approved and updated** — [Eh bien ! le procès ? lui cria-t-on.](public/tei/FRA00501_Balzac.xml#L1209) Set `unit="clause"` on the internal exclamation mark after *bien*. Retained `unit="s"` on both the question mark ending the utterance and the full stop after the reporting clause. Corrected the lemma of *cria* to *crier* and separated both hyphens and the euphonic *t* from the word tokens.
+**Sentence 9 (paragraph 3). Approved and updated** — [Eh bien ! le procès ? lui cria-t-on.](public/tei/FRA00501_Balzac.xml#L1212) Set `unit="clause"` on the internal exclamation mark after *bien*. Retained `unit="s"` on both the question mark ending the utterance and the full stop after the reporting clause. Corrected the lemma of *cria* to *crier* and separated both hyphens and the euphonic *t* from the word tokens.
 
-**Sentence 10 (paragraph 4). Approved and updated** — [Gagné ! répondit le vicaire-général.](public/tei/FRA00501_Balzac.xml#L1231) Encoded the exclamation mark as `<pc unit="s">!</pc>` and retained the reporting clause in the same sentence.
+**Sentence 10 (paragraph 4). Approved and updated** — [Gagné ! répondit le vicaire-général.](public/tei/FRA00501_Balzac.xml#L1234) Encoded the exclamation mark as `<pc unit="s">!</pc>` and retained the reporting clause in the same sentence.
 
-**Sentence 11 (paragraph 4). Approved and updated** — [L’arrêt de la Cour … vous savez pourquoi...](public/tei/FRA00501_Balzac.xml#L1244) Retained both clause-level commas and encoded the suspension as `<pc unit="s" type="ellipsis">...</pc>`.
+**Sentence 11 (paragraph 4). Approved and updated** — [L’arrêt de la Cour … vous savez pourquoi...](public/tei/FRA00501_Balzac.xml#L1247) Retained both clause-level commas and encoded the suspension as `<pc unit="s" type="ellipsis">...</pc>`.
 
-**Sentence 12 (paragraph 5). Approved and updated** — [Ceci était une allusion … depuis 1830.](public/tei/FRA00501_Balzac.xml#L1268) Encoded *1830* as a cardinal numeral, separated the final full stop with `unit="s"` and marked the note as an English translation.
+**Sentence 12 (paragraph 5). Approved and updated** — [Ceci était une allusion … depuis 1830.](public/tei/FRA00501_Balzac.xml#L1270) Encoded *1830* as a cardinal numeral, separated the final full stop with `unit="s"` and marked the note as an English translation.
 
-**Sentence 13 (paragraph 5). Approved unchanged** — [Les légitimistes … leur démission.](public/tei/FRA00501_Balzac.xml#L1287) Retained the sentence boundary, word tokens and final full stop with `unit="s"`.
+**Sentence 13 (paragraph 5). Approved unchanged** — [Les légitimistes … leur démission.](public/tei/FRA00501_Balzac.xml#L1289) Retained the sentence boundary, word tokens and final full stop with `unit="s"`.
 
-**Sentence 14 (paragraph 6). Approved and updated** — [L’arrêt vient … de première instance.](public/tei/FRA00501_Balzac.xml#L1304) Marked the opening ellipsis inside `<said>` as the resumption of the speech interrupted after paragraph 4. Retained the clause-level comma after *points* and the final full stop.
+**Sentence 14 (paragraph 6). Approved and updated** — [L’arrêt vient … de première instance.](public/tei/FRA00501_Balzac.xml#L1307) Marked the opening ellipsis inside `<said>` as the resumption of the speech interrupted after paragraph 4. Retained the clause-level comma after *points* and the final full stop.
 
-**Sentence 15 (paragraph 7). Approved unchanged** — [Tout le monde vous croyait perdus.](public/tei/FRA00501_Balzac.xml#L1338) Retained one sentence, the opening dash before `<s>` and the final full stop inside `<said>`.
+**Sentence 15 (paragraph 7). Approved unchanged** — [Tout le monde vous croyait perdus.](public/tei/FRA00501_Balzac.xml#L1341) Retained one sentence, the opening dash before `<s>` and the final full stop inside `<said>`.
 
-**Sentence 16 (paragraph 8). Approved unchanged** — [Et nous l’étions sans moi.](public/tei/FRA00501_Balzac.xml#L1355) Retained one sentence, the opening dash before `<s>` and the final full stop inside `<said>`.
+**Sentence 16 (paragraph 8). Approved unchanged** — [Et nous l’étions sans moi.](public/tei/FRA00501_Balzac.xml#L1358) Retained one sentence, the opening dash before `<s>` and the final full stop inside `<said>`.
 
-**Sentence 17 (paragraph 8). Approved and updated** — [J’ai dit … un homme extraordinaire...](public/tei/FRA00501_Balzac.xml#L1369) Set `unit="phrase"` on the commas enclosing *au moment de la bataille* and introducing *un homme extraordinaire*. Encoded the final ellipsis as `<pc unit="s" type="ellipsis">...</pc>`.
+**Sentence 17 (paragraph 8). Approved and updated** — [J’ai dit … un homme extraordinaire...](public/tei/FRA00501_Balzac.xml#L1370) Set `unit="phrase"` on the commas enclosing *au moment de la bataille* and introducing *un homme extraordinaire*. Encoded the final ellipsis as `<pc unit="s" type="ellipsis">...</pc>`.
 
-**Sentence 18 (paragraph 9). Approved and updated** — [A Besançon ? dit naïvement monsieur de Watteville.](public/tei/FRA00501_Balzac.xml#L1421) Encoded the question mark inside `<said>` as `<pc unit="s">?</pc>` and retained the reporting clause in the same sentence.
+**Sentence 18 (paragraph 9). Approved and updated** — [A Besançon ? dit naïvement monsieur de Watteville.](public/tei/FRA00501_Balzac.xml#L1422) Encoded the question mark inside `<said>` as `<pc unit="s">?</pc>` and retained the reporting clause in the same sentence.
 
-**Sentence 19 (paragraph 10). Approved unchanged** — [A Besançon, répondit l’abbé de Grancey.](public/tei/FRA00501_Balzac.xml#L1440) Retained the clause-level comma inside `<said>` and the final full stop after the reporting clause.
+**Sentence 19 (paragraph 10). Approved unchanged** — [A Besançon, répondit l’abbé de Grancey.](public/tei/FRA00501_Balzac.xml#L1443) Retained the clause-level comma inside `<said>` and the final full stop after the reporting clause.
 
-**Sentence 20 (paragraph 11). Approved and updated** — [Ah ! oui, Savaron … nommé de Soulas.](public/tei/FRA00501_Balzac.xml#L1459) Encoded the exclamation mark after *Ah* as `<pc unit="clause">!</pc>` and set `unit="phrase"` on the comma after *oui*. Retained the clause-level comma before the reporting clause.
+**Sentence 20 (paragraph 11). Approved and updated** — [Ah ! oui, Savaron … nommé de Soulas.](public/tei/FRA00501_Balzac.xml#L1464) Encoded the exclamation mark after *Ah* as `<pc unit="clause">!</pc>` and set `unit="phrase"` on the comma after *oui*. Retained the clause-level comma before the reporting clause.
 
-**Sentence 21 (paragraph 12). Approved and updated** — [Il a passé … depuis vingt jours.](public/tei/FRA00501_Balzac.xml#L1491) Set `unit="phrase" type="list"` on the comma separating *les liasses* and *les dossiers*.
+**Sentence 21 (paragraph 12). Approved and updated** — [Il a passé … depuis vingt jours.](public/tei/FRA00501_Balzac.xml#L1498) Set `unit="phrase" type="list"` on the comma separating *les liasses* and *les dossiers*.
 
-**Sentence 22 (paragraph 12). Approved and updated** — [Enfin, monsieur Savaron … à Paris.](public/tei/FRA00501_Balzac.xml#L1549) Set `unit="phrase"` on the comma after the introductory adverb *Enfin*.
+**Sentence 22 (paragraph 12). Approved and updated** — [Enfin, monsieur Savaron … à Paris.](public/tei/FRA00501_Balzac.xml#L1556) Set `unit="phrase"` on the comma after the introductory adverb *Enfin*.
 
-**Sentence 23 (paragraph 12). Approved and updated** — [Ce jeune homme … au dire des Conseillers.](public/tei/FRA00501_Balzac.xml#L1577) Set `unit="phrase"` on the comma introducing the supplementary prepositional phrase *au dire des Conseillers*.
+**Sentence 23 (paragraph 12). Approved and updated** — [Ce jeune homme … au dire des Conseillers.](public/tei/FRA00501_Balzac.xml#L1582) Set `unit="phrase"` on the comma introducing the supplementary prepositional phrase *au dire des Conseillers*.
 
-**Sentence 24 (paragraph 12). Approved and updated** — [Ainsi, le Chapitre … notre hôtel de ville.](public/tei/FRA00501_Balzac.xml#L1596) Set `unit="phrase"` on the comma after *Ainsi* and encoded the explanatory colon after *vainqueur* as `<pc unit="clause">:</pc>`.
+**Sentence 24 (paragraph 12). Approved and updated** — [Ainsi, le Chapitre … notre hôtel de ville.](public/tei/FRA00501_Balzac.xml#L1599) Set `unit="phrase"` on the comma after *Ainsi* and encoded the explanatory colon after *vainqueur* as `<pc unit="clause">:</pc>`.
 
-**Sentence 25 (paragraph 12). Approved and updated** — [Nos adversaires … les archevêchés...](public/tei/FRA00501_Balzac.xml#L1639) Encoded both guillemets and the final ellipsis as punctuation. Split the nested quotation around *a dit notre avocat*, retaining the reporting clause in the outer speech.
+**Sentence 25 (paragraph 12). Approved and updated** — [Nos adversaires … les archevêchés...](public/tei/FRA00501_Balzac.xml#L1640) Encoded both guillemets and the final ellipsis as punctuation. Kept the quotation in one nested `<said>` and marked *a dit notre avocat* as a reporting intervention attributed to the outer voice.
 
-**Sentence 26 (paragraph 12). Approved unchanged** — [Le président … faire faire silence.](public/tei/FRA00501_Balzac.xml#L1677) Retained both occurrences of *faire* as separate tokens and the final full stop inside `<said>`.
+**Sentence 26 (paragraph 12). Approved unchanged** — [Le président … faire faire silence.](public/tei/FRA00501_Balzac.xml#L1676) Retained both occurrences of *faire* as separate tokens and the final full stop inside `<said>`.
 
-**Sentence 27 (paragraph 12). Approved unchanged** — [Tous les Bisontins ont applaudi.](public/tei/FRA00501_Balzac.xml#L1695) Retained one sentence, all five word tokens and the final full stop inside `<said>`.
+**Sentence 27 (paragraph 12). Approved unchanged** — [Tous les Bisontins ont applaudi.](public/tei/FRA00501_Balzac.xml#L1692) Retained one sentence, all five word tokens and the final full stop inside `<said>`.
 
-**Sentence 28 (paragraph 12). Approved unchanged** — [Ainsi la propriété … de Besançon.](public/tei/FRA00501_Balzac.xml#L1708) Preserved the source’s omission of a comma after *Ainsi* and retained the final full stop inside `<said>`.
+**Sentence 28 (paragraph 12). Approved unchanged** — [Ainsi la propriété … de Besançon.](public/tei/FRA00501_Balzac.xml#L1703) Preserved the source’s omission of a comma after *Ainsi* and retained the final full stop inside `<said>`.
 
-**Sentence 29 (paragraph 12). Approved unchanged** — [Monsieur Savaron … au sortir du palais.](public/tei/FRA00501_Balzac.xml#L1734) Retained one sentence, the unpunctuated *d’ailleurs* and the final full stop inside `<said>`.
+**Sentence 29 (paragraph 12). Approved unchanged** — [Monsieur Savaron … au sortir du palais.](public/tei/FRA00501_Balzac.xml#L1727) Retained one sentence, the unpunctuated *d’ailleurs* and the final full stop inside `<said>`.
 
-**Sentence 30 (paragraph 12). Approved and updated** — [En acceptant … sur son triomphe.](public/tei/FRA00501_Balzac.xml#L1759) Combined *celui-ci* into one pronoun. Encoded the introductory colon, both guillemets and the exclamation mark as punctuation. Nested the quoted words and exclamation mark in an inner `<said>`, leaving the guillemets in the outer speech.
+**Sentence 30 (paragraph 12). Approved and updated** — [En acceptant … sur son triomphe.](public/tei/FRA00501_Balzac.xml#L1750) Combined *celui-ci* into one pronoun. Encoded the introductory colon, both guillemets and the exclamation mark as punctuation. Nested the quoted words and exclamation mark in an inner `<said>`, leaving the guillemets in the outer speech.
 
-**Sentence 31 (paragraph 13). Approved and updated** — [Où donc avez-vous … de Watteville.](public/tei/FRA00501_Balzac.xml#L1798) Separated the inversion hyphen in *avez-vous* and marked the question mark inside `<said>` with `unit="s"`.
+**Sentence 31 (paragraph 13). Approved and updated** — [Où donc avez-vous … de Watteville.](public/tei/FRA00501_Balzac.xml#L1789) Separated the inversion hyphen in *avez-vous* and marked the question mark inside `<said>` with `unit="s"`.
 
-**Sentence 32 (paragraph 13). Approved and updated** — [Je n’ai jamais … ce nom-là.](public/tei/FRA00501_Balzac.xml#L1817) Encoded the hyphen between *nom* and *là* as a separate punctuation token with `join="both"`.
+**Sentence 32 (paragraph 13). Approved and updated** — [Je n’ai jamais … ce nom-là.](public/tei/FRA00501_Balzac.xml#L1808) Encoded the hyphen between *nom* and *là* as a separate punctuation token with `join="both"`.
 
-**Sentence 33 (paragraph 14). Approved unchanged** — [Mais vous pouvez … le vicaire-général.](public/tei/FRA00501_Balzac.xml#L1836) Retained the lexical hyphen in *vicaire-général* and the clause-level comma before the reporting clause.
+**Sentence 33 (paragraph 14). Approved unchanged** — [Mais vous pouvez … le vicaire-général.](public/tei/FRA00501_Balzac.xml#L1827) Retained the lexical hyphen in *vicaire-général* and the clause-level comma before the reporting clause.
 
-**Sentence 34 (paragraph 14). Approved unchanged** — [Monsieur Savaron … avec le vôtre.](public/tei/FRA00501_Balzac.xml#L1856) Retained both independent clauses in one sentence and the clause-level comma after *Perron*.
+**Sentence 34 (paragraph 14). Approved unchanged** — [Monsieur Savaron … avec le vôtre.](public/tei/FRA00501_Balzac.xml#L1847) Retained both independent clauses in one sentence and the clause-level comma after *Perron*.
 
-**Sentence 35 (paragraph 15). Approved unchanged** — [Il n’est pas de la Comté … monsieur de Watteville.](public/tei/FRA00501_Balzac.xml#L1885) Retained the clause-level comma inside `<said>` and the final full stop after the reporting clause.
+**Sentence 35 (paragraph 15). Approved unchanged** — [Il n’est pas de la Comté … monsieur de Watteville.](public/tei/FRA00501_Balzac.xml#L1876) Retained the clause-level comma inside `<said>` and the final full stop after the reporting clause.
 
-**Sentence 36 (paragraph 16). Approved unchanged** — [Il est si peu … madame de Chavoncourt.](public/tei/FRA00501_Balzac.xml#L1908) Retained both clause-level commas, one introducing the clause of consequence and the other preceding the reporting clause.
+**Sentence 36 (paragraph 16). Approved unchanged** — [Il est si peu … madame de Chavoncourt.](public/tei/FRA00501_Balzac.xml#L1901) Retained both clause-level commas, one introducing the clause of consequence and the other preceding the reporting clause.
 
-**Sentence 37 (paragraph 17). Approved and updated** — [Mais qu’est-il ? … salle à manger.](public/tei/FRA00501_Balzac.xml#L1941) Separated *est-il* into the present tense of *être*, an inversion hyphen and the pronoun *il*. Encoded the question mark inside `<said>` with `unit="s"`.
+**Sentence 37 (paragraph 17). Approved and updated** — [Mais qu’est-il ? … salle à manger.](public/tei/FRA00501_Balzac.xml#L1936) Separated *est-il* into the present tense of *être*, an inversion hyphen and the pronoun *il*. Encoded the question mark inside `<said>` with `unit="s"`.
 
-**Sentence 38 (paragraph 17). Approved and updated** — [S’il est étranger … à Besançon ?](public/tei/FRA00501_Balzac.xml#L1973) Applied the same tokenisation to *est-il* and marked the final question mark with `unit="s"`. Retained the clause-level comma after *étranger*.
+**Sentence 38 (paragraph 17). Approved and updated** — [S’il est étranger … à Besançon ?](public/tei/FRA00501_Balzac.xml#L1968) Applied the same tokenisation to *est-il* and marked the final question mark with `unit="s"`. Retained the clause-level comma after *étranger*.
 
-**Sentence 39 (paragraph 17). Approved unchanged** — [C’est une idée … pour un avocat.](public/tei/FRA00501_Balzac.xml#L1995) Retained one sentence, the elision in *C’est* and the final full stop inside `<said>`.
+**Sentence 39 (paragraph 17). Approved unchanged** — [C’est une idée … pour un avocat.](public/tei/FRA00501_Balzac.xml#L1988) Retained one sentence, the elision in *C’est* and the final full stop inside `<said>`.
 
-**Sentence 40 (paragraph 18). Approved and updated** — [Bien singulière ! … de cette histoire.](public/tei/FRA00501_Balzac.xml#L2015) Encoded the exclamation mark inside `<said>` as `<pc unit="s">!</pc>` and retained the reporting clause in the same sentence.
+**Sentence 40 (paragraph 18). Approved and updated** — [Bien singulière ! … de cette histoire.](public/tei/FRA00501_Balzac.xml#L2008) Encoded the exclamation mark inside `<said>` as `<pc unit="s">!</pc>` and retained the reporting clause in the same sentence.
 
 ## Chapter 3 POS and lemma review
 
