@@ -1,0 +1,124 @@
+{
+  "spouseOf": {
+    "label": "spouse of",
+    "category": "family",
+    "inverse": "spouseOf",
+    "relative": {
+      "male": "Husband",
+      "female": "Wife",
+      "default": "Spouse"
+    }
+  },
+  "parentOf": {
+    "label": "parent of",
+    "category": "family",
+    "inverse": "childOf",
+    "relative": {
+      "male": "Son",
+      "female": "Daughter",
+      "default": "Child"
+    }
+  },
+  "childOf": {
+    "label": "child of",
+    "category": "family",
+    "inverse": "parentOf",
+    "relative": {
+      "male": "Father",
+      "female": "Mother",
+      "default": "Parent"
+    }
+  },
+  "siblingOf": {
+    "label": "sibling of",
+    "category": "family",
+    "inverse": "siblingOf",
+    "relative": {
+      "male": "Brother",
+      "female": "Sister",
+      "default": "Sibling"
+    }
+  },
+  "grandparentOf": {
+    "label": "grandparent of",
+    "category": "family",
+    "inverse": "grandchildOf",
+    "relative": {
+      "male": "Grandson",
+      "female": "Granddaughter",
+      "default": "Grandchild"
+    }
+  },
+  "grandchildOf": {
+    "label": "grandchild of",
+    "category": "family",
+    "inverse": "grandparentOf",
+    "relative": {
+      "male": "Grandfather",
+      "female": "Grandmother",
+      "default": "Grandparent"
+    }
+  },
+  "greatNephewOf": {
+    "label": "great-nephew of",
+    "category": "family",
+    "inverse": {
+      "male": "greatUncleOf",
+      "female": "greatAuntOf"
+    },
+    "relative": {
+      "male": "Great-uncle",
+      "female": "Great-aunt",
+      "default": "Great-uncle or great-aunt"
+    }
+  },
+  "greatNieceOf": {
+    "label": "great-niece of",
+    "category": "family",
+    "inverse": {
+      "male": "greatUncleOf",
+      "female": "greatAuntOf"
+    },
+    "relative": {
+      "male": "Great-uncle",
+      "female": "Great-aunt",
+      "default": "Great-uncle or great-aunt"
+    }
+  },
+  "greatUncleOf": {
+    "label": "great-uncle of",
+    "category": "family",
+    "inverse": {
+      "male": "greatNephewOf",
+      "female": "greatNieceOf"
+    },
+    "relative": {
+      "male": "Great-nephew",
+      "female": "Great-niece",
+      "default": "Great-nephew or great-niece"
+    }
+  },
+  "greatAuntOf": {
+    "label": "great-aunt of",
+    "category": "family",
+    "inverse": {
+      "male": "greatNephewOf",
+      "female": "greatNieceOf"
+    },
+    "relative": {
+      "male": "Great-nephew",
+      "female": "Great-niece",
+      "default": "Great-nephew or great-niece"
+    }
+  },
+  "fictionalCounterpartOf": {
+    "label": "fictional counterpart of",
+    "category": "correspondence",
+    "inverse": "historicalCounterpartOf"
+  },
+  "historicalCounterpartOf": {
+    "label": "historical counterpart of",
+    "category": "correspondence",
+    "inverse": "fictionalCounterpartOf"
+  }
+}

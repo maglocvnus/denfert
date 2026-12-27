@@ -194,7 +194,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <pc unit="phrase">,</pc>
             <w pos="NOUN" lemma="petit-neveu" msd="Number=Sing">petit-neveu</w>
-            <w pos="ADP" lemma="du" corresp="token:person:jean-de-watteville">du</w>
+            <w pos="ADP" lemma="du" corresp="token:person:fameux-watteville">du</w>
             <w pos="ADJ" lemma="fameux" msd="Number=Sing|Gender=Masc">fameux</w>
             <w pos="PROPN" lemma="Watteville">Watteville</w>
             <pc unit="phrase">,</pc>
@@ -226,7 +226,7 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADV" lemma="aussi">aussi</w>
             <w pos="ADJ" lemma="tranquille" msd="Number=Sing|Gender=Masc">tranquille</w>
             <w pos="CCONJ" lemma="que">que</w>
-            <w pos="DET" lemma="son" corresp="token:person:jean-de-watteville">son</w>
+            <w pos="DET" lemma="son" corresp="token:person:fameux-watteville">son</w>
             <w pos="NOUN" lemma="grand-oncle" msd="Number=Sing">grand-oncle</w>
             <w pos="VERB" lemma="être" msd="Tense=Past">fut</w>
             <w pos="ADJ" lemma="turbulent" msd="Number=Sing|Gender=Masc">turbulent</w>

@@ -22,7 +22,7 @@ Use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual
 
 - Use `token:person:KEY` in `@corresp` for a person in the [person register](public/entities/persons.json). For example, the article in *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
 - Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `#archevêque-archbishop`. Its [lexical sense](public/lexicon/nouns.json) links to `type:person:archbishop` through `concept`. Several senses can share a type.
-- In the person register, list directly assigned types in the optional `instanceOf` array. For example, `archeveque-besancon` has `"instanceOf": ["type:person:archbishop"]`. The sync adds `token:person:archeveque-besancon` to the `instances` of `archbishop`. Follow `parents` to infer broader types.
+- In the person register, list directly assigned types in the optional `instanceOf` array. Both `archeveque-besancon` and `rohan-chabot` have `"instanceOf": ["type:person:archbishop-of-besancon"]`. The sync lists both under `instances` of `archbishop-of-besancon`. Follow `parents` to infer broader types such as `archbishop`.
 - Use qualified type references in the [ontology](public/ontology/persons.json) for immediate parents and children. For example, the local key `archbishop` has parent `type:person:bishop`. Edit `parents` and lexical sense links, then run `npm run lexicon:sync` to regenerate `children`, `instances` and language-specific `lexicalisations`.
 
 ## Dialogue in narrative prose
@@ -101,7 +101,7 @@ Review [FRA00501_Balzac.xml](public/tei/FRA00501_Balzac.xml#L125) in document or
 
 **19. Approved and updated** — [*petit-neveu*](public/tei/FRA00501_Balzac.xml#L193) in *petit-neveu du fameux Watteville*. Added `msd="Number=Sing"`.
 
-**20. Approved and updated** — [*fameux*](public/tei/FRA00501_Balzac.xml#L195) in *du fameux Watteville*. Added `msd="Number=Sing|Gender=Masc"`.
+**20. Approved and updated** — [*fameux*](public/tei/FRA00501_Balzac.xml#L197) in *du fameux Watteville*. Added `msd="Number=Sing|Gender=Masc"`.
 
 **21. Approved unchanged** — [*Watteville*](public/tei/FRA00501_Balzac.xml#L196) in *du fameux Watteville*. Current annotation is `pos="PROPN"` with no `@msd`.
 
@@ -129,7 +129,7 @@ Review [FRA00501_Balzac.xml](public/tei/FRA00501_Balzac.xml#L125) in document or
 
 **33. Approved and updated** — [*tranquille*](public/tei/FRA00501_Balzac.xml#L224) in *était aussi tranquille*. Added `msd="Number=Sing|Gender=Masc"`.
 
-**34. Approved and updated** — [*grand-oncle*](public/tei/FRA00501_Balzac.xml#L227) in *son grand-oncle fut turbulent*. Added `msd="Number=Sing"`.
+**34. Approved and updated** — [*grand-oncle*](public/tei/FRA00501_Balzac.xml#L229) in *son grand-oncle fut turbulent*. Added `msd="Number=Sing"`.
 
 **35. Approved unchanged** — [*fut*](public/tei/FRA00501_Balzac.xml#L228) in *son grand-oncle fut turbulent*. Current annotation is `pos="VERB"` and `msd="Tense=Past"`.
 
@@ -605,11 +605,29 @@ Put `corresp="token:person:KEY"` on one `<w>` per referring expression, normally
 
 ### Register and review decisions
 
+- For titled fictional characters, use the fullest conventional form of address attested in the text as the default `name`. Examples include *Monsieur le baron de Watteville* and *Madame la baronne de Watteville*.
 - Reuse the same key across changes of name, title or marital status. Record alternative names in the `alternativeNames` array in `persons.json`.
 - Assign a stable key even if the personal name is unknown. Keep conjectural historical identifications separate from the key.
-- In [persons.json](public/entities/persons.json), use the narrative designation as the entry name and record a proposed historical identity under `identification`, with its confidence in `identification.certainty`.
+- Give a fictional character and a corresponding historical individual separate, stable person keys. Use the narrative designation for the character. Point each textual mention of the character to the fictional entry, even if the historical counterpart is known. Record biographical dates on the historical entry alone. Assign each entry its own direct `instanceOf` types.
 
-**1. Approved and updated** — [*l’archevêque de Besançon*](public/tei/FRA00501_Balzac.xml#L137) links *l’* to `archeveque-besancon`. Historical identification remains uncertain. Louis-François-Auguste de Rohan-Chabot is a candidate given the [succession dates](https://catholic-hierarchy.org/diocese/dbesa.html) and the later references to the [late archbishop](public/tei/FRA00501_Balzac.xml#L6014) and [Philomène’s confirmation](public/tei/FRA00501_Balzac.xml#L8647).
+#### Historical and fictional counterparts
+
+- Use the `correspondence` category in the [relationship ontology](public/ontology/relationships.json). Read the predicate from the entry to its target. The fictional archbishop **is the fictional counterpart of** Rohan-Chabot.
+- Author each link once on the fictional entry under `relationships.fictionalCounterpartOf`. For example, the archbishop’s array contains `{"ref": "token:person:rohan-chabot", "certainty": "probable"}`. Each target must be historical. Record a required `certainty` for the correspondence and an optional `note` explaining the evidence. The link makes no claim about authorial intent.
+- Run `npm run lexicon:sync` to generate `inverseRelationships.historicalCounterpartOf` on the historical entry. The inverse points back to the fictional character and preserves the same certainty and note. Edit only the forward assertion.
+- For *Le fameux Watteville*, link `fameux-watteville` to `jean-de-watteville` with probable certainty. Keep the chronological difficulty in the correspondence note and the narrative kinship in the family category.
+
+#### Family relationships
+
+- Record kinship and marriage between person entities in [the register](public/entities/persons.json). Use the fictional characters for relationships stated in the novel. Do not transfer kinship to historical counterparts. Keep `@corresp` for mentions of people and `@ana` for lexical senses.
+- Record each assertion once under `relationships`, using a key from the [relationship ontology](public/ontology/relationships.json) and an array of objects with qualified `ref` values. Read each assertion from the entry to the target. For example, on the baron, `"parentOf": [{"ref": "token:person:philomene-de-watteville"}]` says he is Philomène’s parent.
+- Prefer `parentOf` for parentage. Enter symmetric relationships such as `spouseOf` only once. Use explicit more distant kinship when intervening relatives are unnamed. The baron is `greatNephewOf` the fictional `fameux-watteville`, as confirmed by *petit-neveu* and *grand-oncle*. The uncertainty concerns the historical identification alone.
+- Each family relationship type defines a label, category, inverse and display labels for the relative. An inverse may depend on the target’s gender. For example, `greatNephewOf` generates `greatUncleOf` on the male target. In People mode, `parentOf` points to a child and `childOf` points to a parent.
+- Run `npm run lexicon:sync` to rebuild `inverseRelationships` from authored links. Never edit the generated links. The sync copies relationship metadata and generates direct inverses only. It does not infer kinship through other relatives.
+
+#### Reviewed person mentions
+
+**1. Approved and updated** — [*l’archevêque de Besançon*](public/tei/FRA00501_Balzac.xml#L137) links *l’* to `archeveque-besancon`. This is the fictional character in *Albert Savarus*. Louis-François-Auguste de Rohan-Chabot (`rohan-chabot`) is a probable historical counterpart given the [succession dates](https://catholic-hierarchy.org/diocese/dbesa.html) and the later references to the [late archbishop](public/tei/FRA00501_Balzac.xml#L6014) and [Philomène’s confirmation](public/tei/FRA00501_Balzac.xml#L8647).
 
 **2. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L148) in *et celui qu’il affectionnait* reuses `archeveque-besancon`.
 
@@ -623,13 +641,13 @@ Put `corresp="token:person:KEY"` on one `<w>` per referring expression, normally
 
 **7. Skipped** — [*petit-neveu du fameux Watteville*](public/tei/FRA00501_Balzac.xml#L194) is an apposition.
 
-**8. Approved and updated** — [*du fameux Watteville*](public/tei/FRA00501_Balzac.xml#L195) links *du* to `jean-de-watteville`. The identification is probable despite the chronological difficulty with the stated kinship. See [Jean Gérard Joseph de Watteville](https://hls-dhs-dss.ch/fr/articles/045774/2013-05-16/).
+**8. Approved and updated** — [*du fameux Watteville*](public/tei/FRA00501_Balzac.xml#L197) links *du* to the fictional `fameux-watteville`. The correspondence with the historical `jean-de-watteville` is probable despite the chronological difficulty with the stated kinship. See [Jean Gérard Joseph de Watteville](https://hls-dhs-dss.ch/fr/articles/045774/2013-05-16/).
 
 **9. Skipped** — [*le plus heureux et le plus illustre des meurtriers et des renégats*](public/tei/FRA00501_Balzac.xml#L199) is an apposition.
 
 **10. Skipped** — [*dont*](public/tei/FRA00501_Balzac.xml#L211) is a relative pronoun.
 
-**11. Approved and updated** — [*son grand-oncle*](public/tei/FRA00501_Balzac.xml#L227) reuses `jean-de-watteville`.
+**11. Approved and updated** — [*son grand-oncle*](public/tei/FRA00501_Balzac.xml#L229) reuses `fameux-watteville`.
 
 **12. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L257) in *il avait épousé* reuses `monsieur-de-watteville`.
 
@@ -657,7 +675,7 @@ Put `corresp="token:person:KEY"` on one `<w>` per referring expression, normally
 
 ## Chapter 2 review of references to people
 
-**1. Approved and updated** — [*Monsieur le baron de Watteville*](public/tei/FRA00501_Balzac.xml#L561). Linked *Monsieur* to `monsieur-de-watteville` and added the full title to `alternativeNames`.
+**1. Approved and updated** — [*Monsieur le baron de Watteville*](public/tei/FRA00501_Balzac.xml#L561). Linked *Monsieur* to `monsieur-de-watteville` and used the full title as the default name. *Monsieur de Watteville* is recorded in `alternativeNames`.
 
 **2. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L587) in *car il jouissait* refers to `monsieur-de-watteville`.
 

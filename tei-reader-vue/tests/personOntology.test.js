@@ -19,8 +19,13 @@ test('published reverse links match the lexicons, person register and immediate 
     const persons = await readJSON('entities/persons.json');
     syncOntologyLinks(rebuilt, { fr: entries }, persons);
     assert.deepEqual(rebuilt, concepts);
-    assert.ok(persons['archeveque-besancon'].instanceOf.includes('type:person:archbishop'));
-    assert.ok(concepts.archbishop.instances.includes('token:person:archeveque-besancon'));
+    const office = 'type:person:archbishop-of-besancon';
+    assert.ok(concepts.archbishop.children.includes(office));
+    for (const key of ['archeveque-besancon', 'rohan-chabot']) {
+        assert.deepEqual(persons[key].instanceOf, [office]);
+        assert.ok(concepts['archbishop-of-besancon'].instances.includes('token:person:' + key));
+        assert.ok(!concepts.archbishop.instances.includes('token:person:' + key));
+    }
     assert.ok(concepts.bishop.children.includes('type:person:archbishop'));
     assert.ok(concepts.bishop.lexicalisations.some(link =>
         link.lang === 'fr' && link.lemma === 'évêque' && link.pos === 'NOUN' && link.sense === 'évêque-bishop'));
@@ -129,9 +134,17 @@ test('the reader resolves the archbishop path, French sense and registered indiv
     const result = describePersonType(ontology, 'type:person:archbishop');
     assert.deepEqual(result.paths[0].map(type => type.label),
         ['person', 'cleric', 'priest', 'bishop', 'archbishop']);
-    const archbishop = result.instances.find(item => item.ref === 'token:person:archeveque-besancon');
+    const office = describePersonType(ontology, 'type:person:archbishop-of-besancon');
+    assert.deepEqual(office.parents.map(parent => parent.ref), [result.ref]);
+    assert.ok(result.lexicalisations.some(link => link.lemma === 'archevêque'));
+    const archbishop = office.instances.find(item => item.ref === 'token:person:archeveque-besancon');
     assert.equal(archbishop.person, persons['archeveque-besancon']);
-    assert.equal(archbishop.person.identification.certainty, 'probable');
+    assert.equal(archbishop.person.type, 'fictional');
+    assert.equal(archbishop.person.identification, undefined);
+    const historical = office.instances.find(item => item.ref === 'token:person:rohan-chabot');
+    assert.equal(historical.person.type, 'historical');
+    assert.deepEqual(archbishop.person.relationships.fictionalCounterpartOf, [{ ref: historical.ref, certainty: 'probable' }]);
+    assert.deepEqual(historical.person.inverseRelationships.historicalCounterpartOf, [{ ref: archbishop.ref, certainty: 'probable' }]);
     const bishop = describePersonType(ontology, 'type:person:bishop');
     assert.ok(bishop.children.some(child => child.ref === result.ref));
     assert.ok(bishop.lexicalisations.some(link => link.sense === 'évêque-bishop'));
@@ -141,14 +154,10 @@ test('People mode follows the registered type and excludes only the selected ind
     const persons = await readJSON('entities/persons.json');
     const key = 'archeveque-besancon';
     const [reference] = persons[key].instanceOf;
-    const types = structuredClone(concepts);
-    types.archbishop.instances.push('token:person:other');
-    persons.other = { name: 'Another archbishop' };
-    const result = describePersonType({ types, persons }, reference, key);
-    assert.equal(result.label, 'archbishop');
-    assert.ok(result.lexicalisations.some(link => link.lemma === 'archevêque'));
+    const result = describePersonType({ types: concepts, persons }, reference, key);
+    assert.equal(result.label, 'archbishop of Besançon');
     assert.ok(result.instances.every(item => item.ref !== 'token:person:' + key));
-    assert.ok(result.instances.some(item => item.person === persons.other));
+    assert.ok(result.instances.some(item => item.person === persons['rohan-chabot']));
 });
 
 test('the reader follows each parent path and rejects cycles', () => {

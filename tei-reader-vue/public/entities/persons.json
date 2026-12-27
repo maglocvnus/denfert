@@ -1,50 +1,140 @@
 {
   "archeveque-besancon": {
     "name": "L'archevêque de Besançon",
-    "type": "historical",
-    "instanceOf": ["type:person:archbishop"],
-    "identification": {
-      "name": "Louis-François-Auguste de Rohan-Chabot",
-      "certainty": "probable",
-      "birth": 1788,
-      "death": 1833
-    },
-    "gender": "male"
+    "type": "fictional",
+    "gender": "male",
+    "instanceOf": ["type:person:archbishop-of-besancon"],
+    "relationships": {
+      "fictionalCounterpartOf": [
+        {
+          "ref": "token:person:rohan-chabot",
+          "certainty": "probable"
+        }
+      ]
+    }
   },
+
+  "rohan-chabot": {
+    "name": "Louis-François-Auguste de Rohan-Chabot",
+    "type": "historical",
+    "gender": "male",
+    "birth": 1788,
+    "death": 1833,
+    "instanceOf": ["type:person:archbishop-of-besancon"],
+    "inverseRelationships": {
+      "historicalCounterpartOf": [
+        {
+          "ref": "token:person:archeveque-besancon",
+          "certainty": "probable"
+        }
+      ]
+    }
+  },
+
   "baronne-de-watteville": {
     "name": "Madame la baronne de Watteville",
     "type": "fictional",
     "alternativeNames": [
-      "Mademoiselle de Rupt",
       "Madame de Watteville",
-      "Madame Watteville"
+      "Madame Watteville",
+      "Mademoiselle de Rupt"
     ],
-    "gender": "female"
+    "gender": "female",
+    "relationships": {
+      "parentOf": [
+        {
+          "ref": "token:person:philomene-de-watteville"
+        }
+      ]
+    },
+    "inverseRelationships": {
+      "spouseOf": [
+        {
+          "ref": "token:person:monsieur-de-watteville"
+        }
+      ]
+    }
   },
+
   "monsieur-de-watteville": {
-    "name": "Monsieur de Watteville",
+    "name": "Monsieur le baron de Watteville",
     "type": "fictional",
     "alternativeNames": [
-      "Baron de Watteville",
-      "Monsieur le baron de Watteville"
+      "Monsieur de Watteville",
+      "Baron de Watteville"
     ],
-    "gender": "male"
+    "gender": "male",
+    "relationships": {
+      "spouseOf": [
+        {
+          "ref": "token:person:baronne-de-watteville"
+        }
+      ],
+      "parentOf": [
+        {
+          "ref": "token:person:philomene-de-watteville"
+        }
+      ],
+      "greatNephewOf": [
+        {
+          "ref": "token:person:fameux-watteville"
+        }
+      ]
+    }
   },
-  "jean-de-watteville": {
-    "name": "Le fameux Watteville",
-    "type": "historical",
-    "identification": {
-      "name": "Jean Gérard Joseph de Watteville",
-      "certainty": "probable",
-      "birth": 1618,
-      "death": 1702,
-      "note": "Balzac calls the baron Watteville’s great-nephew (petit-neveu) and Watteville his great-uncle (grand-oncle). Jean died in 1702, a century before the baron’s marriage was arranged in 1802. The wedding took place in 1815. This makes the stated degree of kinship chronologically unlikely."
-    },
-    "gender": "male"
-  },
+
   "philomene-de-watteville": {
     "name": "Philomène de Watteville",
     "type": "fictional",
-    "gender": "female"
+    "gender": "female",
+    "inverseRelationships": {
+      "childOf": [
+        {
+          "ref": "token:person:baronne-de-watteville"
+        },
+        {
+          "ref": "token:person:monsieur-de-watteville"
+        }
+      ]
+    }
+  },
+
+  "fameux-watteville": {
+    "name": "Le fameux Watteville",
+    "type": "fictional",
+    "gender": "male",
+    "relationships": {
+      "fictionalCounterpartOf": [
+        {
+          "ref": "token:person:jean-de-watteville",
+          "certainty": "probable",
+          "note": "Balzac calls the baron Watteville’s great-nephew (petit-neveu) and Watteville his great-uncle (grand-oncle). Jean died in 1702, a century before the baron’s marriage was arranged in 1802. The wedding took place in 1815. This makes the stated degree of kinship chronologically unlikely."
+        }
+      ]
+    },
+    "inverseRelationships": {
+      "greatUncleOf": [
+        {
+          "ref": "token:person:monsieur-de-watteville"
+        }
+      ]
+    }
+  },
+
+  "jean-de-watteville": {
+    "name": "Jean Gérard Joseph de Watteville",
+    "type": "historical",
+    "gender": "male",
+    "birth": 1618,
+    "death": 1702,
+    "inverseRelationships": {
+      "historicalCounterpartOf": [
+        {
+          "ref": "token:person:fameux-watteville",
+          "certainty": "probable",
+          "note": "Balzac calls the baron Watteville’s great-nephew (petit-neveu) and Watteville his great-uncle (grand-oncle). Jean died in 1702, a century before the baron’s marriage was arranged in 1802. The wedding took place in 1815. This makes the stated degree of kinship chronologically unlikely."
+        }
+      ]
+    }
   }
 }

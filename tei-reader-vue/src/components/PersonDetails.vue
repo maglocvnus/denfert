@@ -7,7 +7,8 @@ const identity = computed(() => props.person.identification);
 
 <template>
     <div>
-        <p v-if="person.type" class="kind">{{ person.type }} person</p>
+        <p v-if="person.type" class="kind">{{ person.type === 'fictional' ? 'Fictional character' : 'Historical person' }}</p>
+        <p v-if="person.birth || person.death">{{ person.birth || '?' }}–{{ person.death || '?' }}</p>
         <template v-if="person.alternativeNames?.length">
             <h3>Also known as</h3>
             <ul lang="fr">

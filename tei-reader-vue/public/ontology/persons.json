@@ -67,7 +67,7 @@
     "label": "archbishop",
     "definition": "a bishop of higher rank or office",
     "parents": ["type:person:bishop"],
-    "children": [],
+    "children": ["type:person:archbishop-of-besancon"],
     "lexicalisations": [
       {
         "lang": "fr",
@@ -76,6 +76,15 @@
         "sense": "archevêque-archbishop"
       }
     ],
-    "instances": ["token:person:archeveque-besancon"]
+    "instances": []
+  },
+
+  "archbishop-of-besancon": {
+    "label": "archbishop of Besançon",
+    "definition": "an archbishop who heads the archdiocese of Besançon",
+    "parents": ["type:person:archbishop"],
+    "children": [],
+    "lexicalisations": [],
+    "instances": ["token:person:archeveque-besancon", "token:person:rohan-chabot"]
   }
 }

@@ -2,7 +2,7 @@
 import { shallowRef, triggerRef, ref, onMounted, computed, watch, nextTick, provide } from 'vue';
 import PersonInfoPanel from './components/PersonInfoPanel.vue';
 import TabSelector from './components/TabSelector.vue';
-import { indexPersonMentions, loadPersons } from './services/persons.js';
+import { indexPersonMentions, loadPersons, loadRelationshipTypes } from './services/persons.js';
 import TeiNode from './components/TeiNode.vue';
 import TableOfContents from './components/TableOfContents.vue';
 import NovelCatalogue from './components/NovelCatalogue.vue';
@@ -29,11 +29,11 @@ const catalogueError = ref('');
 const mode = ref('Reader');
 const peopleMode = computed(() => mode.value === 'People');
 const persons = ref(null);
+const relationshipTypes = ref(null);
 const mentions = computed(() => indexPersonMentions([chapter.value]));
 provide('readingMode', mode);
 const selectedGroup = shallowRef(null);
 const personsError = ref('');
-const selectedPerson = computed(() => persons.value?.[selectedGroup.value?.key]);
 provide('personReferences', {
     mentions, persons, selectedGroup,
     toggle(group) {
@@ -47,7 +47,9 @@ watch(mode, async () => {
     if (peopleMode.value && !persons.value) {
         personsError.value = '';
         try {
-            persons.value = await loadPersons();
+            const [register, types] = await Promise.all([loadPersons(), loadRelationshipTypes()]);
+            relationshipTypes.value = types;
+            persons.value = register;
         } catch (err) {
             personsError.value = err.message;
         }
@@ -196,7 +198,8 @@ const wordInfo = computed(() => {
                     <PersonInfoPanel v-else-if="peopleMode"
                         :active="!!selectedGroup"
                         :person-key="selectedGroup?.key"
-                        :person="selectedPerson"
+                        :persons="persons"
+                        :relationship-types="relationshipTypes"
                         :loading="!persons && !personsError"
                         :error="personsError"
                         @close="selectedGroup = null"

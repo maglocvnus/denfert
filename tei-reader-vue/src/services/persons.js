@@ -24,3 +24,26 @@ export function indexPersonMentions(chapters) {
     }
     return mentions;
 }
+
+export async function loadRelationshipTypes() {
+    const response = await fetch('/ontology/relationships.json');
+    if (!response.ok) throw new Error('Could not load relationship types.');
+    return response.json();
+}
+
+export function relatedPeople(person, persons, types, category) {
+    const results = [];
+    for (const group of [person.relationships, person.inverseRelationships]) {
+        for (const [kind, links] of Object.entries(group ?? {})) {
+            const type = types[kind];
+            if (type?.category !== category) continue;
+            for (const link of links) {
+                const key = link.ref.slice(PERSON_PREFIX.length);
+                const relative = persons[key];
+                const label = type.relative?.[relative.gender] ?? type.relative?.default;
+                results.push({ ...link, key, kind, name: relative.name, label });
+            }
+        }
+    }
+    return results;
+}

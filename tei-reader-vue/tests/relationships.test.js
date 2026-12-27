@@ -1,0 +1,102 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { syncRelationships } from '../scripts/ontology-links.js';
+import { relatedPeople } from '../src/services/persons.js';
+
+const read = path => readFile(new URL('../public/' + path, import.meta.url), 'utf8');
+const persons = JSON.parse(await read('entities/persons.json'));
+const types = JSON.parse(await read('ontology/relationships.json'));
+
+test('published family links regenerate and display from each relative’s perspective', () => {
+    const copy = structuredClone(persons);
+    syncRelationships(copy, types);
+    assert.deepEqual(copy, persons);
+    const family = key => Object.fromEntries(relatedPeople(persons[key], persons, types, 'family')
+        .map(({ label, key }) => [label, key]));
+    const father = 'monsieur-de-watteville';
+    const mother = 'baronne-de-watteville';
+    const daughter = 'philomene-de-watteville';
+    const uncle = 'fameux-watteville';
+    assert.deepEqual(family(father), { Wife: mother, Daughter: daughter, 'Great-uncle': uncle });
+    assert.deepEqual(family(mother), { Husband: father, Daughter: daughter });
+    assert.deepEqual(family(daughter), { Father: father, Mother: mother });
+    assert.deepEqual(family(uncle), { 'Great-nephew': father });
+    assert.deepEqual(family('jean-de-watteville'), {});
+});
+
+test('the two narrative mentions refer to the fictional great-uncle', async () => {
+    const xml = await read('tei/FRA00501_Balzac.xml');
+    assert.match(xml, /corresp="token:person:fameux-watteville">du<\/w>/);
+    assert.match(xml, /corresp="token:person:fameux-watteville">son<\/w>/);
+    assert.doesNotMatch(xml, /corresp="token:person:jean-de-watteville"/);
+    const [link] = persons['fameux-watteville'].relationships.fictionalCounterpartOf;
+    assert.equal(link.ref, 'token:person:jean-de-watteville');
+    assert.equal(link.certainty, 'probable');
+    assert.deepEqual(persons['jean-de-watteville'].inverseRelationships.historicalCounterpartOf,
+        [{ ...link, ref: 'token:person:fameux-watteville' }]);
+});
+
+test('inverse links preserve evidence and disappear when the assertion is removed', () => {
+    const people = {
+        a: { gender: 'male', relationships: { greatNephewOf: [{ ref: 'token:person:b', note: 'example' }] } },
+        b: { gender: 'female' }
+    };
+    syncRelationships(people, types);
+    assert.deepEqual(people.b.inverseRelationships.greatAuntOf, [{ ref: 'token:person:a', note: 'example' }]);
+    delete people.a.relationships;
+    syncRelationships(people, types);
+    assert.equal(people.b.inverseRelationships, undefined);
+});
+
+test('reject invalid targets, unknown types and duplicate symmetric or inverse assertions', () => {
+    const link = key => [{ ref: 'token:person:' + key }];
+    const sync = (a, b) => syncRelationships({ a: { relationships: a }, b: { relationships: b } }, types);
+    assert.throws(() => sync({ parentOf: link('a') }), /Invalid relative/);
+    assert.throws(() => sync({ parentOf: link('missing') }), /Invalid relative/);
+    assert.throws(() => sync({ unknown: link('b') }), /Invalid relationship/);
+    assert.throws(() => sync({ spouseOf: link('b') }, { spouseOf: link('a') }), /Duplicate/);
+    assert.throws(() => sync({ parentOf: link('b') }, { childOf: link('a') }), /Duplicate/);
+});
+
+test('correspondences preserve independent certainties and remove stale inverses', () => {
+    const character = certainty => ({
+        type: 'fictional',
+        relationships: { fictionalCounterpartOf: [{ ref: 'token:person:h', certainty }] }
+    });
+    const people = { a: character('probable'), b: character('possible'), h: { type: 'historical' } };
+    syncRelationships(people, types);
+    assert.deepEqual(people.h.inverseRelationships.historicalCounterpartOf, [
+        { ref: 'token:person:a', certainty: 'probable' },
+        { ref: 'token:person:b', certainty: 'possible' }
+    ]);
+    delete people.a.relationships;
+    people.b.relationships.fictionalCounterpartOf = [];
+    syncRelationships(people, types);
+    assert.equal(people.h.inverseRelationships, undefined);
+});
+
+test('correspondence requires fictional to historical direction, certainty and unique targets', () => {
+    const link = { ref: 'token:person:h', certainty: 'probable' };
+    const sync = (links, source = 'fictional', kind = 'fictionalCounterpartOf') =>
+        syncRelationships({
+            a: { type: source, relationships: { [kind]: links } },
+            h: { type: 'historical' }, f: { type: 'fictional' }
+        }, types);
+    assert.throws(() => sync([link], 'historical'), /fictional person/);
+    assert.throws(() => sync([link], 'fictional', 'historicalCounterpartOf'), /fictional person/);
+    assert.throws(() => sync([{ ...link, ref: 'token:person:f' }]), /historical target/);
+    assert.throws(() => sync([{ ref: link.ref }]), /certainty/);
+    assert.throws(() => sync([link, link]), /Duplicate/);
+});
+
+test('People mode resolves both correspondence directions independently of family', () => {
+    for (const [fictional, historical] of [
+        ['archeveque-besancon', 'rohan-chabot'], ['fameux-watteville', 'jean-de-watteville']
+    ]) {
+        const links = key => relatedPeople(persons[key], persons, types, 'correspondence');
+        assert.deepEqual(links(fictional).map(link => link.key), [historical]);
+        assert.deepEqual(links(historical).map(link => link.key), [fictional]);
+        assert.equal(links(fictional)[0].note, links(historical)[0].note);
+    }
+});

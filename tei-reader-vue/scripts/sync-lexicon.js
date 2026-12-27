@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { syncOntologyLinks } from './ontology-links.js';
+import { syncOntologyLinks, syncRelationships } from './ontology-links.js';
 
 const directory = new URL('../public/lexicon/', import.meta.url);
 const files = ['nouns', 'verbs', 'adjectives', 'other'].map(name => {
@@ -57,7 +57,12 @@ for (const entry of index.values()) {
 const ontologyPath = new URL('../public/ontology/persons.json', import.meta.url);
 const ontologySource = readFileSync(ontologyPath, 'utf8');
 const concepts = JSON.parse(ontologySource);
-const persons = JSON.parse(readFileSync(new URL('../public/entities/persons.json', import.meta.url), 'utf8'));
+const personsPath = new URL('../public/entities/persons.json', import.meta.url);
+const personsSource = readFileSync(personsPath, 'utf8');
+const persons = JSON.parse(personsSource);
+const relationshipPath = new URL('../public/ontology/relationships.json', import.meta.url);
+syncRelationships(persons, JSON.parse(readFileSync(relationshipPath, 'utf8')));
+files.push({ path: personsPath, source: personsSource, entries: persons });
 syncOntologyLinks(concepts, { fr: index.values() }, persons);
 files.push({ path: ontologyPath, source: ontologySource, entries: concepts });
 
@@ -66,7 +71,7 @@ for (const { path, source, entries } of files) {
     // Retain blank lines between entries and compact lists of strings.
     const output = JSON.stringify(entries, null, 2)
         .replace(/^  },$/gm, '  },\n')
-        .replace(/"(parents|children|instances)": \[\n([^]*?)\n    \]/g,
+        .replace(/"(parents|children|instances|instanceOf)": \[\n([^]*?)\n    \]/g,
             (_, field, items) => '"' + field + '": [' + items.trim().split(/,\n +/).join(', ') + ']')
         .replace(/"translations": \[\n([^]*?)\n        \]/g,
             (_, items) => '"translations": [' + items.trim().split(/,\n +/).join(', ') + ']');
