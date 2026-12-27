@@ -1,12 +1,61 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { syncOntologyLinks } from '../scripts/ontology-links.js';
 
 async function readJSON(path) {
     return JSON.parse(await readFile(new URL('../public/' + path, import.meta.url), 'utf8'));
 }
 
 const concepts = await readJSON('ontology/persons.json');
+
+test('the published reverse links match all four lexicons and immediate parents', async () => {
+    const entries = [];
+    for (const file of ['nouns', 'verbs', 'adjectives', 'other']) {
+        entries.push(...Object.values(await readJSON(`lexicon/${file}.json`)));
+    }
+    const rebuilt = structuredClone(concepts);
+    syncOntologyLinks(rebuilt, { fr: entries });
+    assert.deepEqual(rebuilt, concepts);
+    assert.ok(concepts.bishop.children.includes('type:person:archbishop'));
+    assert.ok(concepts.bishop.lexicalisations.some(link =>
+        link.lang === 'fr' && link.lemma === 'évêque' && link.pos === 'NOUN' && link.sense === 'évêque-bishop'));
+});
+
+test('identical lexical references in different languages remain distinct', () => {
+    const types = { guide: { parents: [] } };
+    const entry = { lemma: 'guide', pos: 'NOUN', senses: [{ id: 'guide-1', concept: 'type:person:guide' }] };
+    syncOntologyLinks(types, { fr: [entry], en: [entry] });
+    assert.deepEqual(types.guide.lexicalisations, [
+        { lang: 'fr', lemma: 'guide', pos: 'NOUN', sense: 'guide-1' },
+        { lang: 'en', lemma: 'guide', pos: 'NOUN', sense: 'guide-1' }
+    ]);
+});
+
+test('sync supports multiple parents and shared concepts, removing obsolete links', () => {
+    const types = { a: { parents: [] }, b: { parents: ['type:person:a'] }, c: { parents: ['type:person:a', 'type:person:b'] } };
+    const entries = [
+        { lemma: 'x', pos: 'NOUN', senses: [{ id: 'x1', concept: 'type:person:c' }, { id: 'x2' }] },
+        { lemma: 'y', pos: 'ADJ', senses: [{ id: 'y1', concept: 'type:person:c' }] }
+    ];
+    syncOntologyLinks(types, { fr: entries });
+    assert.deepEqual(types.a.children, ['type:person:b', 'type:person:c']);
+    assert.deepEqual(types.b.children, ['type:person:c']);
+    assert.deepEqual(types.c.lexicalisations.map(link => link.sense), ['x1', 'y1']);
+
+    types.c.parents = ['type:person:b'];
+    syncOntologyLinks(types, {});
+    assert.deepEqual(types.a.children, ['type:person:b']);
+    assert.deepEqual(types.b.children, ['type:person:c']);
+    assert.deepEqual(types.c.lexicalisations, []);
+});
+
+test('sync rejects unknown parents and sense targets', () => {
+    assert.throws(() => syncOntologyLinks({ a: { parents: ['type:person:missing'] } }, {}), /Unknown parent/);
+    assert.throws(() => syncOntologyLinks({}, { fr: [
+        { lemma: 'x', pos: 'NOUN', senses: [{ id: 'x1', concept: 'type:person:missing' }] }
+    ] }), /Unknown concept/);
+});
 
 test('every person type has a definition and all parent paths lead to person', () => {
     const checked = new Set();
@@ -18,7 +67,10 @@ test('every person type has a definition and all parent paths lead to person', (
         assert.ok(label?.trim() && definition?.trim(), id);
         assert.ok(Array.isArray(parents), id);
         assert.equal(parents.length === 0, id === 'person', id);
-        for (const parent of parents) visit(parent, [...path, id]);
+        for (const parent of parents) {
+            assert.match(parent, /^type:person:[^:]+$/);
+            visit(parent.slice('type:person:'.length), [...path, id]);
+        }
         checked.add(id);
     }
     visit('person');
@@ -31,7 +83,7 @@ test('French noun senses resolve to the corresponding person types', async () =>
         archevêque: 'archbishop', évêque: 'bishop', prêtre: 'priest', clerc: 'cleric', personne: 'person'
     })) {
         const sense = nouns[lemma].senses.find(s => s.id === `${lemma}-${id}`);
-        assert.equal(sense?.concept, id, lemma);
+        assert.equal(sense?.concept, `type:person:${id}`, lemma);
         assert.ok(Object.hasOwn(concepts, id), id);
     }
 });
@@ -39,7 +91,18 @@ test('French noun senses resolve to the corresponding person types', async () =>
 test('the archbishop hierarchy reaches person through bishop, priest and cleric', () => {
     let id = 'archbishop';
     for (const parent of ['bishop', 'priest', 'cleric', 'person']) {
-        assert.ok(concepts[id].parents.includes(parent), id);
+        assert.ok(concepts[id].parents.includes(`type:person:${parent}`), id);
         id = parent;
+    }
+});
+
+test('ontology references require a person type, even when the local key matches', () => {
+    for (const ref of ['bishop', 'token:person:bishop', 'type:place:bishop']) {
+        const types = { bishop: { parents: [] } };
+        assert.throws(() => syncOntologyLinks(types, { fr: [
+            { lemma: 'évêque', pos: 'NOUN', senses: [{ id: 'évêque-bishop', concept: ref }] }
+        ] }), /Unknown concept/);
+        types.archbishop = { parents: [ref] };
+        assert.throws(() => syncOntologyLinks(types, {}), /Unknown parent/);
     }
 });

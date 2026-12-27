@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
+import { syncOntologyLinks } from './ontology-links.js';
 
 const directory = new URL('../public/lexicon/', import.meta.url);
 const files = ['nouns', 'verbs', 'adjectives', 'other'].map(name => {
@@ -53,14 +54,23 @@ for (const entry of index.values()) {
     }
 }
 
+const ontologyPath = new URL('../public/ontology/persons.json', import.meta.url);
+const ontologySource = readFileSync(ontologyPath, 'utf8');
+const concepts = JSON.parse(ontologySource);
+syncOntologyLinks(concepts, { fr: index.values() });
+files.push({ path: ontologyPath, source: ontologySource, entries: concepts });
+
 for (const { path, source, entries } of files) {
     if (isDeepStrictEqual(JSON.parse(source), entries)) continue;
-    // Retain blank lines between entries and compact translation lists.
+    // Retain blank lines between entries and compact lists of strings.
     const output = JSON.stringify(entries, null, 2)
         .replace(/^  },$/gm, '  },\n')
+        .replace(/"(parents|children)": \[\n([^]*?)\n    \]/g,
+            (_, field, items) => '"' + field + '": [' + items.trim().split(/,\n +/).join(', ') + ']')
         .replace(/"translations": \[\n([^]*?)\n        \]/g,
             (_, items) => '"translations": [' + items.trim().split(/,\n +/).join(', ') + ']');
     if (!isDeepStrictEqual(JSON.parse(output), entries)) throw new Error('Formatting error in ' + path);
     writeFileSync(path, output + '\n');
 }
 console.log(`Synced ${counts.derivatives} derivative links and ${counts.compounds} compound links.`);
+console.log(`Synced children and lexicalisations for ${Object.keys(concepts).length} concepts.`);

@@ -17,9 +17,11 @@ Key design principles:
 
 ## Person types and lexical senses
 
-The keys in [the person ontology](public/ontology/persons.json) identify concepts shared across words and languages. Each concept has an English label and definition. List only immediate parent IDs in `parents`. Every branch leads to `person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
+The keys in [the person ontology](public/ontology/persons.json) identify concepts shared across words and languages. Each concept has an English label and definition. Keep JSON keys local and use qualified references for links. List only immediate parent references in `parents`. Every branch leads to `type:person:person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
 
-Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/lexicon/nouns.json). That sense points to `archbishop`, a subtype of `bishop`. Other senses can share this concept. Keep the separate `corresp="person:archeveque-besancon"` reference for the individual in [the person register](public/entities/persons.json).
+Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/lexicon/nouns.json). That sense points to `type:person:archbishop`, a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `corresp="token:person:archeveque-besancon"` reference for the individual in [the person register](public/entities/persons.json).
+
+Run `npm run lexicon:sync` after editing `parents` or a sense’s `concept`. The same sync runs before development and production builds. It regenerates each concept’s `children` (qualified immediate child references) and `lexicalisations` (the language tag, lemma, POS and sense ID of each referring sense). Each lexicalisation gets its BCP 47 `lang` tag from its source lexicon. The four current files share `fr`. Pass future lexicons under their own language tags in the same call to `syncOntologyLinks` so that all languages are indexed together. Commit the updated ontology with the source edits. Do not edit the reverse links by hand.
 
 ## Maintaining derivative and compound links
 

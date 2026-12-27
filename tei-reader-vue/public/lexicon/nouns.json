@@ -33,7 +33,7 @@
     "senses": [
       {
         "id": "archevêque-archbishop",
-        "concept": "archbishop",
+        "concept": "type:person:archbishop",
         "definition": "an archbishop",
         "translations": ["archbishop"]
       }
@@ -1163,7 +1163,7 @@
     "senses": [
       {
         "id": "évêque-bishop",
-        "concept": "bishop",
+        "concept": "type:person:bishop",
         "definition": "a bishop",
         "translations": ["bishop"]
       }
@@ -1187,7 +1187,7 @@
     "senses": [
       {
         "id": "prêtre-priest",
-        "concept": "priest",
+        "concept": "type:person:priest",
         "definition": "a priest",
         "translations": ["priest"]
       }
@@ -1205,7 +1205,7 @@
     "senses": [
       {
         "id": "clerc-cleric",
-        "concept": "cleric",
+        "concept": "type:person:cleric",
         "definition": "a member of the clergy",
         "translations": ["cleric"]
       }
@@ -1223,7 +1223,7 @@
     "senses": [
       {
         "id": "personne-person",
-        "concept": "person",
+        "concept": "type:person:person",
         "definition": "a human individual",
         "translations": ["person"]
       }

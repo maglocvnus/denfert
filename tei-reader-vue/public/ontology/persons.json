@@ -2,30 +2,75 @@
   "person": {
     "label": "person",
     "definition": "a human individual",
-    "parents": []
+    "parents": [],
+    "children": ["type:person:cleric"],
+    "lexicalisations": [
+      {
+        "lang": "fr",
+        "lemma": "personne",
+        "pos": "NOUN",
+        "sense": "personne-person"
+      }
+    ]
   },
 
   "cleric": {
     "label": "cleric",
     "definition": "a member of the clergy",
-    "parents": ["person"]
+    "parents": ["type:person:person"],
+    "children": ["type:person:priest"],
+    "lexicalisations": [
+      {
+        "lang": "fr",
+        "lemma": "clerc",
+        "pos": "NOUN",
+        "sense": "clerc-cleric"
+      }
+    ]
   },
 
   "priest": {
     "label": "priest",
     "definition": "a cleric ordained to the priesthood",
-    "parents": ["cleric"]
+    "parents": ["type:person:cleric"],
+    "children": ["type:person:bishop"],
+    "lexicalisations": [
+      {
+        "lang": "fr",
+        "lemma": "prêtre",
+        "pos": "NOUN",
+        "sense": "prêtre-priest"
+      }
+    ]
   },
 
   "bishop": {
     "label": "bishop",
     "definition": "a priest consecrated to the episcopate",
-    "parents": ["priest"]
+    "parents": ["type:person:priest"],
+    "children": ["type:person:archbishop"],
+    "lexicalisations": [
+      {
+        "lang": "fr",
+        "lemma": "évêque",
+        "pos": "NOUN",
+        "sense": "évêque-bishop"
+      }
+    ]
   },
 
   "archbishop": {
     "label": "archbishop",
     "definition": "a bishop who holds the rank of archbishop, often as the head of an archdiocese",
-    "parents": ["bishop"]
+    "parents": ["type:person:bishop"],
+    "children": [],
+    "lexicalisations": [
+      {
+        "lang": "fr",
+        "lemma": "archevêque",
+        "pos": "NOUN",
+        "sense": "archevêque-archbishop"
+      }
+    ]
   }
 }

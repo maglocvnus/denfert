@@ -16,6 +16,14 @@
 - For adjectives, record both gender and number whenever agreement can be determined, even when the form matches the lemma or the masculine and feminine forms are identical. For example, *féminin* in *le personnage féminin* takes `Number=Sing|Gender=Masc`.
 - Reader clickability is separate from grammatical annotation.
 
+## Types, individuals and lexical senses
+
+Use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual. Keep the keys in each JSON file local. An ontological token is the individual being referred to. A word token is one occurrence of a word in the TEI text.
+
+- Use `token:person:KEY` in `@corresp` for a person in the [person register](public/entities/persons.json). For example, the article in *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
+- Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `#archevêque-archbishop`. Its [lexical sense](public/lexicon/nouns.json) links to `type:person:archbishop` through `concept`. Several senses can share a type.
+- Use qualified type references in the [ontology](public/ontology/persons.json) for immediate parents and children. For example, the local key `archbishop` has parent `type:person:bishop`. Edit `parents` and lexical sense links, then run `npm run lexicon:sync` to regenerate `children` and language-specific `lexicalisations`.
+
 ## Dialogue in narrative prose
 
 - Enclose each continuous conversation in a `<div type="conversation">` with a unique `xml:id`. Include all dialogue paragraphs and any intervening narrative paragraphs that belong to the same exchange. Preserve paragraph boundaries, dialogue turns and sentences. In Chapter 3, [paragraphs 3–18](public/tei/FRA00501_Balzac.xml#L1209) form `conversation-3-1`. Paragraph 5 remains a narrative paragraph directly inside the division.
@@ -577,7 +585,7 @@ Review the French narrative one expression at a time. Exclude chapter headings. 
 
 ### Linking a person to a word
 
-Put `corresp="person:KEY"` on one `<w>` per referring expression, normally its syntactic head. The project prefix `person:` identifies a key in [persons.json](public/entities/persons.json). This records identity without encoding phrase boundaries. Omit phrase wrappers. Preserve the token’s grammatical attributes and any lexical sense in `@ana`.
+Put `corresp="token:person:KEY"` on one `<w>` per referring expression, normally its syntactic head. The project prefix `token:person:` identifies a key in [persons.json](public/entities/persons.json). This records identity without encoding phrase boundaries. Omit phrase wrappers. Preserve the token’s grammatical attributes and any lexical sense in `@ana`.
 
 - When an honorific precedes an article and title, put `@corresp` on the honorific. In *madame la baronne de Watteville*, link *madame* and leave *la* unlinked.
 - Otherwise use the overt determiner as the syntactic head, including *cette* in *cette dame* and *une* in *une fille*. Mark indefinite descriptions only when they introduce a specific individual.
@@ -588,7 +596,7 @@ Put `corresp="person:KEY"` on one `<w>` per referring expression, normally its s
 - When one description contains a separate reference to another individual, link each eligible head independently.
 
 ```xml
-<w pos="DET" lemma="le" corresp="person:archeveque-besancon">l'</w>
+<w pos="DET" lemma="le" corresp="token:person:archeveque-besancon">l'</w>
 <w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
 <w pos="ADP" lemma="de">de</w>
 <w pos="PROPN" lemma="Besançon">Besançon</w>
