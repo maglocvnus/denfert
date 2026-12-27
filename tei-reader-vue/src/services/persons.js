@@ -12,14 +12,15 @@ export function indexPersonMentions(chapters) {
     const mentions = new WeakMap();
     for (const { element } of chapters) {
         const groups = new Map();
-        for (const word of element.getElementsByTagNameNS(TEI_NS, 'w')) {
-            const reference = word.getAttribute('corresp');
+        for (const expression of element.getElementsByTagNameNS(TEI_NS, 'rs')) {
+            if (expression.getAttribute('type') !== 'person') continue;
+            const reference = expression.getAttribute('corresp');
             if (!reference?.startsWith(PERSON_PREFIX)) continue;
             const key = reference.slice(PERSON_PREFIX.length);
-            if (!key || word.closest('head, note')) continue;
+            if (!key || expression.closest('head, note')) continue;
             // All mentions in this chapter share one selection identity.
-            if (!groups.has(key)) groups.set(key, { key, first: word });
-            mentions.set(word, groups.get(key));
+            if (!groups.has(key)) groups.set(key, { key, first: expression });
+            mentions.set(expression, groups.get(key));
         }
     }
     return mentions;

@@ -20,7 +20,7 @@
 
 Use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual. Keep the keys in each JSON file local. An ontological token is the individual being referred to. A word token is one occurrence of a word in the TEI text.
 
-- Use `token:person:KEY` in `@corresp` for a person in the [person register](public/entities/persons.json). For example, the article in *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
+- Use `<rs type="person" corresp="token:person:KEY">` to enclose each reference to a person in the [person register](public/entities/persons.json). For example, the full expression *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
 - Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `#archevêque-archbishop`. Its [lexical sense](public/lexicon/nouns.json) links to `type:person:archbishop` through `concept`. Several senses can share a type.
 - In the person register, list directly assigned types in the optional `instanceOf` array. Both `archeveque-besancon` and `rohan-chabot` have `"instanceOf": ["type:person:archbishop-of-besancon"]`. The sync lists both under `instances` of `archbishop-of-besancon`. Follow `parents` to infer broader types such as `archbishop`.
 - Use qualified type references in the [ontology](public/ontology/persons.json) for immediate parents and children. For example, the local key `archbishop` has parent `type:person:bishop`. Edit `parents` and lexical sense links, then run `npm run lexicon:sync` to regenerate `children`, `instances` and language-specific `lexicalisations`.
@@ -584,23 +584,25 @@ Check `@pos`, `@lemma` and `@msd` for common nouns, proper nouns, verbs and adje
 
 Review the French narrative one expression at a time. Exclude chapter headings. Mark individuals, including those mentioned inside group descriptions or appositions. Skip groups and appositional descriptions themselves. Exclude predicative noun phrases that attribute a property, status or role to an already identified individual.
 
-### Linking a person to a word
+### Linking a person to a referring expression
 
-Put `corresp="token:person:KEY"` on one `<w>` per referring expression, normally its syntactic head. The project prefix `token:person:` identifies a key in [persons.json](public/entities/persons.json). This records identity without encoding phrase boundaries. Omit phrase wrappers. Preserve the token’s grammatical attributes and any lexical sense in `@ana`.
+Enclose each complete personal reference, including a single name or pronoun, in `<rs type="person" corresp="token:person:KEY">`. Resolve the key in [persons.json](public/entities/persons.json). Keep the person reference on the wrapper alone. Preserve the tokens, their grammatical attributes and lexical sense links in `@ana`.
 
-- When an honorific precedes an article and title, put `@corresp` on the honorific. In *madame la baronne de Watteville*, link *madame* and leave *la* unlinked.
-- Otherwise use the overt determiner as the syntactic head, including *cette* in *cette dame* and *une* in *une fille*. Mark indefinite descriptions only when they introduce a specific individual.
-- Keep contracted tokens intact. In *du baron de Watteville*, put the link on *du*.
-- In *son grand-oncle*, link *son* to the great-uncle. Do not separately annotate the possessor.
-- For names without an overt determiner, use the title when present, as in *Monsieur de Watteville* and *Mademoiselle de Rupt*. For a standalone personal name, use the name itself when it refers to an individual.
-- Link personal pronouns with identifiable individual antecedents directly on the pronoun. Skip relative pronouns and reflexives integral to lexicalised verbs such as *se* in *se produisait*.
-- When one description contains a separate reference to another individual, link each eligible head independently.
+- Include honorifics, determiners, titles, modifiers and identifying complements, as in *madame la baronne de Watteville* and *l’héritière de la célèbre famille de Rupt*. Keep contracted tokens intact, as in *du baron de Watteville*.
+- Stop before surrounding punctuation and appositions. In *Monsieur de Watteville, petit-neveu du fameux Watteville*, mark *Monsieur de Watteville* and *du fameux Watteville* separately.
+- Mark an indefinite description only when it introduces a specific individual. In *une fille qui fut nommée Philomène*, mark *une fille* alone. The naming clause supplies the name.
+- Include the possessive determiner in *son grand-oncle* and link the whole phrase to the great-uncle. Do not separately mark the possessor.
+- Wrap personal pronouns with identifiable individual antecedents. Skip relative pronouns and reflexives integral to lexicalised verbs such as *se* in *se produisait*.
+- Nest independently referring expressions when one contains another. In *la fille de la baronne de Watteville*, the outer `<rs>` identifies the daughter and the inner `<rs>` encloses *la baronne de Watteville*. In People mode, highlight the selected span including all its contents.
+- Defer crossing or discontinuous references for individual review. Do not force them into nested spans or duplicate tokens.
 
 ```xml
-<w pos="DET" lemma="le" corresp="token:person:archeveque-besancon">l'</w>
-<w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
-<w pos="ADP" lemma="de">de</w>
-<w pos="PROPN" lemma="Besançon">Besançon</w>
+<rs type="person" corresp="token:person:archeveque-besancon">
+  <w pos="DET" lemma="le">l'</w>
+  <w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
+  <w pos="ADP" lemma="de">de</w>
+  <w pos="PROPN" lemma="Besançon">Besançon</w>
+</rs>
 ```
 
 ### Register and review decisions
@@ -627,59 +629,59 @@ Put `corresp="token:person:KEY"` on one `<w>` per referring expression, normally
 
 #### Reviewed person mentions
 
-**1. Approved and updated** — [*l’archevêque de Besançon*](public/tei/FRA00501_Balzac.xml#L137) links *l’* to `archeveque-besancon`. This is the fictional character in *Albert Savarus*. Louis-François-Auguste de Rohan-Chabot (`rohan-chabot`) is a probable historical counterpart given the [succession dates](https://catholic-hierarchy.org/diocese/dbesa.html) and the later references to the [late archbishop](public/tei/FRA00501_Balzac.xml#L6014) and [Philomène’s confirmation](public/tei/FRA00501_Balzac.xml#L8647).
+**1. Approved and updated** — [*l’archevêque de Besançon*](public/tei/FRA00501_Balzac.xml#L137) links to `archeveque-besancon`. This is the fictional character in *Albert Savarus*. Louis-François-Auguste de Rohan-Chabot (`rohan-chabot`) is a probable historical counterpart given the [succession dates](https://catholic-hierarchy.org/diocese/dbesa.html) and the later references to the [late archbishop](public/tei/FRA00501_Balzac.xml#L6014) and [Philomène’s confirmation](public/tei/FRA00501_Balzac.xml#L8647).
 
 **2. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L148) in *et celui qu’il affectionnait* reuses `archeveque-besancon`.
 
-**3. Approved and updated** — [*madame la baronne de Watteville*](public/tei/FRA00501_Balzac.xml#L153) links *madame* to `baronne-de-watteville`.
+**3. Approved and updated** — [*madame la baronne de Watteville*](public/tei/FRA00501_Balzac.xml#L153) links to `baronne-de-watteville`.
 
-**4. Approved and updated** — [*cette dame*](public/tei/FRA00501_Balzac.xml#L169) reuses `baronne-de-watteville`. Corrected *cette* to `DET`.
+**4. Approved and updated** — [*cette dame*](public/tei/FRA00501_Balzac.xml#L171) reuses `baronne-de-watteville`. Corrected *cette* to `DET`.
 
-**5. Skipped** — [*le personnage féminin le plus considérable peut-être de Besançon*](public/tei/FRA00501_Balzac.xml#L172) is an apposition.
+**5. Skipped** — [*le personnage féminin le plus considérable peut-être de Besançon*](public/tei/FRA00501_Balzac.xml#L174) is an apposition.
 
-**6. Approved and updated** — [*Monsieur de Watteville*](public/tei/FRA00501_Balzac.xml#L190) links *Monsieur* to `monsieur-de-watteville`.
+**6. Approved and updated** — [*Monsieur de Watteville*](public/tei/FRA00501_Balzac.xml#L192) links to `monsieur-de-watteville`.
 
-**7. Skipped** — [*petit-neveu du fameux Watteville*](public/tei/FRA00501_Balzac.xml#L194) is an apposition.
+**7. Skipped** — [*petit-neveu du fameux Watteville*](public/tei/FRA00501_Balzac.xml#L196) is an apposition.
 
-**8. Approved and updated** — [*du fameux Watteville*](public/tei/FRA00501_Balzac.xml#L197) links *du* to the fictional `fameux-watteville`. The correspondence with the historical `jean-de-watteville` is probable despite the chronological difficulty with the stated kinship. See [Jean Gérard Joseph de Watteville](https://hls-dhs-dss.ch/fr/articles/045774/2013-05-16/).
+**8. Approved and updated** — [*du fameux Watteville*](public/tei/FRA00501_Balzac.xml#L197) links to the fictional `fameux-watteville`. The correspondence with the historical `jean-de-watteville` is probable despite the chronological difficulty with the stated kinship. See [Jean Gérard Joseph de Watteville](https://hls-dhs-dss.ch/fr/articles/045774/2013-05-16/).
 
-**9. Skipped** — [*le plus heureux et le plus illustre des meurtriers et des renégats*](public/tei/FRA00501_Balzac.xml#L199) is an apposition.
+**9. Skipped** — [*le plus heureux et le plus illustre des meurtriers et des renégats*](public/tei/FRA00501_Balzac.xml#L201) is an apposition.
 
-**10. Skipped** — [*dont*](public/tei/FRA00501_Balzac.xml#L211) is a relative pronoun.
+**10. Skipped** — [*dont*](public/tei/FRA00501_Balzac.xml#L213) is a relative pronoun.
 
 **11. Approved and updated** — [*son grand-oncle*](public/tei/FRA00501_Balzac.xml#L229) reuses `fameux-watteville`.
 
-**12. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L257) in *il avait épousé* reuses `monsieur-de-watteville`.
+**12. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L259) in *il avait épousé* reuses `monsieur-de-watteville`.
 
-**13. Approved and updated** — [*l’héritière de la célèbre famille de Rupt*](public/tei/FRA00501_Balzac.xml#L260) reuses `baronne-de-watteville`. The family receives no separate annotation because the review covers individuals only.
+**13. Approved and updated** — [*l’héritière de la célèbre famille de Rupt*](public/tei/FRA00501_Balzac.xml#L262) reuses `baronne-de-watteville`. The family receives no separate annotation because the review covers individuals only.
 
-**14. Approved and updated** — [*Mademoiselle de Rupt*](public/tei/FRA00501_Balzac.xml#L275) reuses `baronne-de-watteville`. Her maiden name is recorded in `persons.json`.
+**14. Approved and updated** — [*Mademoiselle de Rupt*](public/tei/FRA00501_Balzac.xml#L277) reuses `baronne-de-watteville`. Her maiden name is recorded in `persons.json`.
 
-**15. Approved and updated** — [*du baron de Watteville*](public/tei/FRA00501_Balzac.xml#L294) reuses `monsieur-de-watteville`. *Baron de Watteville* is recorded in `alternativeNames`.
+**15. Approved and updated** — [*du baron de Watteville*](public/tei/FRA00501_Balzac.xml#L298) reuses `monsieur-de-watteville`. *Baron de Watteville* is recorded in `alternativeNames`.
 
-**16. Approved and updated** — [*du gentilhomme suisse*](public/tei/FRA00501_Balzac.xml#L307) reuses `monsieur-de-watteville`.
+**16. Approved and updated** — [*du gentilhomme suisse*](public/tei/FRA00501_Balzac.xml#L311) reuses `monsieur-de-watteville`.
 
-**17. Approved and updated** — [*une fille*](public/tei/FRA00501_Balzac.xml#L363) introduces `philomene-de-watteville`.
+**17. Approved and updated** — [*une fille*](public/tei/FRA00501_Balzac.xml#L367) introduces `philomene-de-watteville`.
 
-**18. Skipped** — [*Philomène*](public/tei/FRA00501_Balzac.xml#L368) in *qui fut nommée Philomène*. Leave this occurrence without `@corresp`.
+**18. Skipped** — [*Philomène*](public/tei/FRA00501_Balzac.xml#L372) in *qui fut nommée Philomène*. Leave this occurrence without `@corresp`.
 
-**19. Approved and updated** — [*madame de Watteville*](public/tei/FRA00501_Balzac.xml#L375) reuses `baronne-de-watteville`. The grandparents are a group, so only the embedded name is marked. Added *Madame de Watteville* to `alternativeNames`.
+**19. Approved and updated** — [*madame de Watteville*](public/tei/FRA00501_Balzac.xml#L379) reuses `baronne-de-watteville`. The grandparents are a group, so only the embedded name is marked. Added *Madame de Watteville* to `alternativeNames`.
 
-**20. Approved and updated** — [*monsieur de Watteville*](public/tei/FRA00501_Balzac.xml#L397) in *la maison de monsieur de Watteville*. Linked *monsieur* to `monsieur-de-watteville`.
+**20. Approved and updated** — [*monsieur de Watteville*](public/tei/FRA00501_Balzac.xml#L401) in *la maison de monsieur de Watteville*. Linked the full name to `monsieur-de-watteville`.
 
-**21. Approved and updated** — [*Madame Watteville*](public/tei/FRA00501_Balzac.xml#L433). Linked *Madame* to `baronne-de-watteville` and added *Madame Watteville* to `alternativeNames`.
+**21. Approved and updated** — [*Madame Watteville*](public/tei/FRA00501_Balzac.xml#L437). Linked the full name to `baronne-de-watteville` and added *Madame Watteville* to `alternativeNames`.
 
-**22. Approved and updated** — [*Elle*](public/tei/FRA00501_Balzac.xml#L453) in *Elle est une des reines* refers to `baronne-de-watteville`.
+**22. Approved and updated** — [*Elle*](public/tei/FRA00501_Balzac.xml#L457) in *Elle est une des reines* refers to `baronne-de-watteville`.
 
-**23. Skipped** — [*une des reines de la sainte confrérie*](public/tei/FRA00501_Balzac.xml#L455). This predicate describes the baroness’s social role.
+**23. Skipped** — [*une des reines de la sainte confrérie*](public/tei/FRA00501_Balzac.xml#L459). This predicate describes the baroness’s social role.
 
 ## Chapter 2 review of references to people
 
-**1. Approved and updated** — [*Monsieur le baron de Watteville*](public/tei/FRA00501_Balzac.xml#L561). Linked *Monsieur* to `monsieur-de-watteville` and used the full title as the default name. *Monsieur de Watteville* is recorded in `alternativeNames`.
+**1. Approved and updated** — [*Monsieur le baron de Watteville*](public/tei/FRA00501_Balzac.xml#L565). Linked the full name to `monsieur-de-watteville` and used the full title as the default name. *Monsieur de Watteville* is recorded in `alternativeNames`.
 
-**2. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L587) in *car il jouissait* refers to `monsieur-de-watteville`.
+**2. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L591) in *car il jouissait* refers to `monsieur-de-watteville`.
 
-**3. Pending** — [*sa femme*](public/tei/FRA00501_Balzac.xml#L596). Proposed link on *sa* to `baronne-de-watteville`.
+**3. Pending** — [*sa femme*](public/tei/FRA00501_Balzac.xml#L600). Proposed link on the full expression to `baronne-de-watteville`.
 
 ## Chapter 3 sentence and punctuation review
 

@@ -28,9 +28,9 @@ h1 {
     text-align: center;
 }
 
-.tei-w { --person-color: #686868; }
-.tei-w[data-gender="male"] { --person-color: #446d91; }
-.tei-w[data-gender="female"] { --person-color: #805994; }
+.tei-rs { --person-color: #686868; }
+.tei-rs[data-gender="male"] { --person-color: #446d91; }
+.tei-rs[data-gender="female"] { --person-color: #805994; }
 
 .event-highlight {
     background: #ffe9a8;
@@ -59,10 +59,6 @@ h1 {
     font-size: .85em;
     line-height: 1;
     margin-right: .15em;
-}
-
-.tei-w:has(> .person-marker) {
-    white-space: nowrap;
 }
 
 /* Reader layout */

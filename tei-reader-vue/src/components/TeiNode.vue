@@ -49,6 +49,7 @@ const elementMap = {
     p: 'p',
     ab: 'div',
     s: 'span',
+    rs: 'span',
     w: 'span',
     pc: 'span',
     q: 'q',
@@ -73,7 +74,7 @@ const htmlTag = computed(() => {
 
 const mode = inject('readingMode');
 const { mentions, persons, selectedGroup, toggle } = inject('personReferences');
-const group = computed(() => teiName.value === 'w' && mode.value === 'People'
+const group = computed(() => teiName.value === 'rs' && mode.value === 'People'
     ? mentions.value.get(props.node) : null);
 const highlighted = computed(() => !!group.value && group.value === selectedGroup.value);
 const person = computed(() => group.value?.first === props.node

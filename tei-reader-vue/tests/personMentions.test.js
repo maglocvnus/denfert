@@ -3,22 +3,47 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { indexPersonMentions } from '../src/services/persons.js';
 
-test('People mode resolves individual references to local keys and groups repeated mentions', async () => {
-    const persons = JSON.parse(await readFile(new URL('../public/entities/persons.json', import.meta.url)));
-    const key = 'archeveque-besancon';
-    const words = [
-        'token:person:' + key, 'token:person:' + key, 'type:person:' + key,
-        'token:place:' + key, 'token:person:', null
-    ].map(ref => ({
-        getAttribute: name => name === 'corresp' ? ref : null,
-        closest: () => null
-    }));
-    const element = { getElementsByTagNameNS: () => words };
-    const mentions = indexPersonMentions([{ element }]);
-    const group = mentions.get(words[0]);
-    assert.equal(group.key, key);
-    assert.ok(Object.hasOwn(persons, group.key));
-    assert.equal(group.first, words[0]);
-    assert.equal(mentions.get(words[1]), group);
-    for (const word of words.slice(2)) assert.ok(!mentions.has(word));
+function expression(ref, type = 'person', excluded = false) {
+    return {
+        getAttribute: name => ({ type, corresp: ref })[name],
+        closest: selector => excluded && selector === 'head, note'
+    };
+}
+
+function chapter(...expressions) {
+    return { element: { getElementsByTagNameNS(ns, tag) {
+        assert.equal(ns, 'http://www.tei-c.org/ns/1.0');
+        assert.equal(tag, 'rs');
+        return expressions;
+    } } };
+}
+
+test('People mode groups expressions within a chapter and marks the first visible mention', () => {
+    const ref = 'token:person:baronne-de-watteville';
+    const excluded = [expression(ref, 'person', true), expression(ref, 'place'),
+        expression('type:person:baroness'), expression('token:person:'), expression(null)];
+    const first = expression(ref);
+    const pronoun = expression(ref);
+    const next = expression(ref);
+    const mentions = indexPersonMentions([chapter(...excluded, first, pronoun), chapter(next)]);
+    assert.equal(mentions.get(first).key, 'baronne-de-watteville');
+    assert.equal(mentions.get(pronoun).first, first);
+    assert.equal(mentions.get(first), mentions.get(pronoun));
+    assert.equal(mentions.get(next).first, next);
+    for (const item of excluded) assert.ok(!mentions.has(item));
+});
+
+test('Albert Savarus links complete expressions to registered people, preserving lexical senses', async () => {
+    const read = path => readFile(new URL('../public/' + path, import.meta.url), 'utf8');
+    const persons = JSON.parse(await read('entities/persons.json'));
+    const xml = await read('tei/FRA00501_Balzac.xml');
+    assert.doesNotMatch(xml, /<w\b[^>]*corresp="token:person:/);
+    const spans = [...xml.matchAll(/<rs type="person" corresp="token:person:([^"]+)">([\s\S]*?)<\/rs>/g)];
+    for (const [, key] of spans) assert.ok(Object.hasOwn(persons, key));
+    const phrases = spans.map(([, , body]) => body.replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' '));
+    assert.ok(phrases.includes('madame la baronne de Watteville'));
+    assert.ok(phrases.includes('Monsieur le baron de Watteville'));
+    assert.ok(phrases.includes('Elle'));
+    assert.ok(phrases.includes('une fille'));
+    assert.match(spans[0][2], /ana="#archevêque-archbishop"/);
 });
