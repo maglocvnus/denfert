@@ -197,6 +197,7 @@ const wordInfo = computed(() => {
                     <WordInformationPanel v-if="mode === 'Reader'" :word="wordInfo" />
                     <PersonInfoPanel v-else-if="peopleMode"
                         :active="!!selectedGroup"
+                        :person-key="selectedGroup?.key"
                         :person="selectedPerson"
                         :loading="!persons && !personsError"
                         :error="personsError"

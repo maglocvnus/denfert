@@ -137,6 +137,20 @@ test('the reader resolves the archbishop path, French sense and registered indiv
     assert.ok(bishop.lexicalisations.some(link => link.sense === 'évêque-bishop'));
 });
 
+test('People mode follows the registered type and excludes only the selected individual', async () => {
+    const persons = await readJSON('entities/persons.json');
+    const key = 'archeveque-besancon';
+    const [reference] = persons[key].instanceOf;
+    const types = structuredClone(concepts);
+    types.archbishop.instances.push('token:person:other');
+    persons.other = { name: 'Another archbishop' };
+    const result = describePersonType({ types, persons }, reference, key);
+    assert.equal(result.label, 'archbishop');
+    assert.ok(result.lexicalisations.some(link => link.lemma === 'archevêque'));
+    assert.ok(result.instances.every(item => item.ref !== 'token:person:' + key));
+    assert.ok(result.instances.some(item => item.person === persons.other));
+});
+
 test('the reader follows each parent path and rejects cycles', () => {
     const root = { parents: [], children: [], instances: [] };
     const types = { a: root, b: root, c: { ...root, parents: ['type:person:a', 'type:person:b'] } };

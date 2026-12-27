@@ -1,9 +1,11 @@
 <script setup>
 import PersonDetails from './PersonDetails.vue';
+import PersonConcept from './PersonConcept.vue';
 
 defineProps({
     active: Boolean,
     person: Object,
+    personKey: String,
     loading: Boolean,
     error: String
 });
@@ -21,9 +23,11 @@ defineEmits(['close']);
         </template>
         <p v-else-if="loading">Loading person information…</p>
         <p v-else-if="!person">No information is available for this person.</p>
-        <div v-else :key="person.name">
+        <div v-else :key="personKey">
             <h2 lang="fr">{{ person.name }}</h2>
             <PersonDetails :person="person" />
+            <PersonConcept v-for="concept in person.instanceOf" :key="concept"
+                :concept="concept" :person-key="personKey" />
         </div>
     </aside>
 </template>

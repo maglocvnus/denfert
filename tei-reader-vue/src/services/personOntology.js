@@ -16,7 +16,7 @@ export function loadPersonOntology() {
     return pending;
 }
 
-export function describePersonType({ types, persons }, reference) {
+export function describePersonType({ types, persons }, reference, personKey) {
     function resolve(ref) {
         const key = ref.startsWith('type:person:') && ref.slice('type:person:'.length);
         if (!key || !Object.hasOwn(types, key)) throw new Error('Unknown person type: ' + ref);
@@ -31,11 +31,12 @@ export function describePersonType({ types, persons }, reference) {
     }
 
     const type = resolve(reference);
+    const selectedPerson = personKey && `token:person:${personKey}`;
     return {
         ...type,
         paths: pathsTo(type),
         children: type.children.map(resolve),
-        instances: type.instances.map(ref => {
+        instances: type.instances.filter(ref => ref !== selectedPerson).map(ref => {
             const key = ref.slice('token:person:'.length);
             const person = ref.startsWith('token:person:') && Object.hasOwn(persons, key)
                 ? persons[key] : null;

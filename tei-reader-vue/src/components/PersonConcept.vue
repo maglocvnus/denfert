@@ -3,7 +3,7 @@ import { ref, shallowRef, watch } from 'vue';
 import PersonDetails from './PersonDetails.vue';
 import { describePersonType, loadPersonOntology } from '../services/personOntology.js';
 
-const props = defineProps({ concept: String, lemma: String, pos: String });
+const props = defineProps({ concept: String, lemma: String, pos: String, personKey: String });
 defineEmits(['open']);
 const selected = ref(props.concept);
 const details = shallowRef(null);
@@ -16,7 +16,7 @@ watch(selected, async (reference, _, onCleanup) => {
     error.value = '';
     try {
         const ontology = await loadPersonOntology();
-        if (active) details.value = describePersonType(ontology, reference);
+        if (active) details.value = describePersonType(ontology, reference, props.personKey);
     } catch (err) {
         if (active) error.value = err.message;
     }
@@ -50,7 +50,7 @@ watch(selected, async (reference, _, onCleanup) => {
                 <template v-if="details.lexicalisations.length">
                     <dt>Lexicalisations</dt>
                     <dd v-for="link in details.lexicalisations" :key="link.lang + ':' + link.sense">
-                        <button v-if="link.lang === 'fr' && (link.lemma !== lemma || link.pos !== pos)"
+                        <button v-if="lemma && link.lang === 'fr' && (link.lemma !== lemma || link.pos !== pos)"
                             type="button" lang="fr" @click="$emit('open', { ...link, senseId: link.sense })"
                         >{{ link.lemma }}</button>
                         <span v-else :lang="link.lang">{{ link.lemma }}</span>
@@ -58,7 +58,7 @@ watch(selected, async (reference, _, onCleanup) => {
                     </dd>
                 </template>
                 <template v-if="details.instances.length">
-                    <dt>Individuals</dt>
+                    <dt>{{ personKey ? 'Other individuals' : 'Individuals' }}</dt>
                     <dd v-for="{ ref, person } in details.instances" :key="ref">
                         <details v-if="person">
                             <summary lang="fr">{{ person.name }}</summary>
