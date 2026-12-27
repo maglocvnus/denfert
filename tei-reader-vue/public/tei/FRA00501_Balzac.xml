@@ -150,7 +150,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="VERB" lemma="être" msd="Tense=Imp">était</w>
             <w pos="PRON" lemma="celui">celui</w>
             <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="madame" msd="Number=Sing" ana="#madame-title" corresp="person:baronne-de-watteville">madame</w>
+            <w pos="NOUN" lemma="madame" msd="Number=Sing" ana="#madame-title"
+              corresp="person:baronne-de-watteville">madame
+            </w>
             <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="baronne" msd="Number=Sing" ana="#baronne-marriage">baronne</w>
             <w pos="ADP" lemma="de">de</w>
@@ -272,7 +274,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             </note>
           </s>
           <s>
-            <w pos="NOUN" lemma="mademoiselle" msd="Number=Sing" corresp="person:baronne-de-watteville">Mademoiselle</w>
+            <w pos="NOUN" lemma="mademoiselle" msd="Number=Sing"
+              corresp="person:baronne-de-watteville">Mademoiselle
+            </w>
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Rupt">Rupt</w>
             <w pos="VERB" lemma="réunir" msd="Tense=Past">réunit</w>
@@ -1232,6 +1236,11 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="DET" lemma="le">le</w>
             <w pos="NOUN" lemma="vicaire-général">vicaire-général</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “Won!” replied the Vicar-General.
+            </note>
+          </s>
+          <s>
             <w pos="DET" lemma="le">L'</w>
             <w pos="NOUN" lemma="arrêt">arrêt</w>
             <w pos="ADP" lemma="de">de</w>
@@ -1247,6 +1256,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="VERB" lemma="savoir">savez</w>
             <w pos="ADV" lemma="pourquoi">pourquoi</w>
             <w pos="PUNCT" lemma="..." n="PUN">...</w>
+            <note type="translation" xml:lang="en">
+              “The verdict of the Court, from which we had no hope, you know why⁠—”
+            </note>
           </s>
         </p>
         <p>
@@ -1264,6 +1276,11 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADJ" lemma="royal">royale</w>
             <w pos="ADP" lemma="depuis">depuis</w>
             <w pos="PRON" lemma="@ord@">1830.</w>
+            <note>
+              This was an allusion to the members of the First Court of Appeal of 1830.
+            </note>
+          </s>
+          <s>
             <w pos="DET" lemma="le">Les</w>
             <w pos="NOUN" lemma="légitimiste">légitimistes</w>
             <w pos="VERB" lemma="avoir">avaient</w>
@@ -1273,6 +1290,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="DET" lemma="leur">leur</w>
             <w pos="NOUN" lemma="démission">démission</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              The Legitimists had almost all withdrawn.
+            </note>
           </s>
         </p>
         <p>
@@ -1301,6 +1321,10 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="NUM" lemma="premier">première</w>
             <w pos="NOUN" lemma="instance">instance</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “The verdict is in our favor on every point, and reverses the decision of the Lower
+              Court.”
+            </note>
           </s>
         </p>
         <p>
@@ -1313,6 +1337,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="VERB" lemma="croire">croyait</w>
             <w pos="VERB" lemma="perdre">perdus</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “Everybody thought you were done for.”
+            </note>
           </s>
         </p>
         <p>
@@ -1325,6 +1352,11 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="sans">sans</w>
             <w pos="PRON" lemma="moi">moi</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “And we should have been, but for me.
+            </note>
+          </s>
+          <s>
             <w pos="PRON" lemma="je">J'</w>
             <w pos="VERB" lemma="avoir">ai</w>
             <w pos="VERB" lemma="dire">dit</w>
@@ -1366,6 +1398,10 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="NOUN" lemma="homme">homme</w>
             <w pos="ADJ" lemma="extraordinaire">extraordinaire</w>
             <w pos="PUNCT" lemma="..." n="PUN">...</w>
+            <note type="translation" xml:lang="en">
+              I told our advocate to be off to Paris, and at the crucial moment I was able to secure
+              a new pleader, to whom we owe our victory, a wonderful man⁠—”
+            </note>
           </s>
         </p>
         <p>
@@ -1380,6 +1416,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="watteville">Watteville</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “At Besançon?” said Monsieur de Watteville, guilelessly.
+            </note>
           </s>
         </p>
         <p>
@@ -1394,6 +1433,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="grancey">Grancey</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “At Besançon,” replied the Abbé de Grancey.
+            </note>
           </s>
         </p>
         <p>
@@ -1420,6 +1462,10 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="de">de</w>
             <w pos="NOUN" lemma="soulas">Soulas</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “Oh yes, Savaron,” said a handsome young man sitting near the Baroness, and named de
+              Soulas.
+            </note>
           </s>
         </p>
         <p>
@@ -1474,6 +1520,13 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="NUM" lemma="vingt">vingt</w>
             <w pos="NOUN" lemma="jour">jours</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “He spent five or six nights over it; he devoured documents and briefs; he had seven
+              or eight interviews of several hours with me,” continued Monsieur de Grancey, who had
+              just reappeared at the Hôtel de Rupt for the first time in three weeks.
+            </note>
+          </s>
+          <s>
             <w pos="ADV" lemma="enfin">Enfin</w>
             <pc unit="clause">,</pc>
             <w pos="NOUN" lemma="monsieur">monsieur</w>
@@ -1494,6 +1547,12 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="à">à</w>
             <w pos="PROPN" lemma="Paris">Paris</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “In short, Monsieur Savaron has just completely beaten the celebrated lawyer whom our
+              adversaries had sent for from Paris.
+            </note>
+          </s>
+          <s>
             <w pos="PRON" lemma="ce">Ce</w>
             <w pos="ADJ" lemma="jeune">jeune</w>
             <w pos="NOUN" lemma="homme">homme</w>
@@ -1506,6 +1565,11 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="du">des</w>
             <w pos="NOUN" lemma="conseiller">Conseillers</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              This young man is wonderful, the bigwigs say.
+            </note>
+          </s>
+          <s>
             <w pos="ADV" lemma="ainsi">Ainsi</w>
             <pc unit="clause">,</pc>
             <w pos="DET" lemma="le">le</w>
@@ -1540,6 +1604,13 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="de">de</w>
             <w pos="NOUN" lemma="ville">ville</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              Thus the chapter is twice victorious; it has triumphed in law and also in politics,
+              since it has vanquished Liberalism in the person of the Counsel of our
+              Municipality.
+            </note>
+          </s>
+          <s>
             <w pos="PUNCT" lemma="«" n="PUN:cit">«</w>
             <w pos="DET" lemma="notre">Nos</w>
             <w pos="NOUN" lemma="adversaire">adversaires</w>
@@ -1566,6 +1637,12 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="NOUN" lemma="archevêché">archevêchés</w>
             <w pos="PUNCT" lemma="..." n="PUN">...</w>
             <w pos="PUNCT" lemma="»" n="PUN:cit">»</w>
+            <note type="translation" xml:lang="en">
+              ⁠—‘Our adversaries,’ so our advocate said, ‘must not expect to find
+              readiness on all sides to ruin the Archbishoprics.’
+            </note>
+          </s>
+          <s>
             <w pos="DET" lemma="le">Le</w>
             <w pos="NOUN" lemma="président">président</w>
             <w pos="VERB" lemma="avoir">a</w>
@@ -1576,12 +1653,23 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="VERB" lemma="faire">faire</w>
             <w pos="NOUN" lemma="silence">silence</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              ⁠—The President was obliged to
+              enforce silence.
+            </note>
+          </s>
+          <s>
             <w pos="PRON" lemma="tout">Tous</w>
             <w pos="DET" lemma="le">les</w>
             <w pos="NOUN" lemma="bisontin">Bisontins</w>
             <w pos="VERB" lemma="avoir">ont</w>
             <w pos="VERB" lemma="applaudir">applaudi</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              All the townsfolk of Besançon applauded.
+            </note>
+          </s>
+          <s>
             <w pos="ADV" lemma="ainsi">Ainsi</w>
             <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="propriété">propriété</w>
@@ -1600,6 +1688,12 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="Besançon">Besançon</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              Thus the possession of the
+              buildings of the old convent remains with the Chapter of the Cathedral of Besançon.
+            </note>
+          </s>
+          <s>
             <w pos="NOUN" lemma="monsieur">Monsieur</w>
             <w pos="PROPN" lemma="savaron">Savaron</w>
             <w pos="VERB" lemma="avoir">a</w>
@@ -1617,6 +1711,12 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="du">du</w>
             <w pos="NOUN" lemma="palais">palais</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              Monsieur Savaron, however, invited his Parisian opponent to dine with him as they came
+              out of court.
+            </note>
+          </s>
+          <s>
             <w pos="PRON" lemma="en">En</w>
             <w pos="VERB" lemma="accepter">acceptant</w>
             <pc unit="clause">,</pc>
@@ -1644,6 +1744,10 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="DET" lemma="son">son</w>
             <w pos="NOUN" lemma="triomphe">triomphe</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              He accepted, saying, ‘Honor to every conqueror,’ and complimented him on
+              his success without bitterness.”
+            </note>
           </s>
         </p>
         <p>
@@ -1662,6 +1766,11 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="watteville">Watteville</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “And where did you unearth this lawyer?” said Madame de Watteville.
+            </note>
+          </s>
+          <s>
             <w pos="PRON" lemma="je">Je</w>
             <w pos="ADV" lemma="ne">n'</w>
             <w pos="VERB" lemma="avoir">ai</w>
@@ -1672,6 +1781,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="NOUN" lemma="nom">nom</w>
             <w pos="ADV" lemma="là">-là</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “I never heard his name before.”
+            </note>
           </s>
         </p>
         <p>
@@ -1690,6 +1802,11 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="DET" lemma="le">le</w>
             <w pos="NOUN" lemma="vicaire-général">vicaire-général</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “Why, you can see his windows from hence,” replied the Vicar-General.
+            </note>
+          </s>
+          <s>
             <w pos="NOUN" lemma="monsieur">Monsieur</w>
             <w pos="PROPN" lemma="savaron">Savaron</w>
             <w pos="VERB" lemma="demeurer">demeure</w>
@@ -1709,6 +1826,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="PRON" lemma="le">le</w>
             <w pos="PRON" lemma="vôtre">vôtre</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “Monsieur Savaron lives in the Rue du Perron; the garden of his house joins on to yours.”
+            </note>
           </s>
         </p>
         <p>
@@ -1727,6 +1847,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="watteville">Watteville</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “But he is not a native of the Comté,” said Monsieur de Watteville.
+            </note>
           </s>
         </p>
         <p>
@@ -1755,6 +1878,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="de">de</w>
             <w pos="PROPN" lemma="chavoncourt">Chavoncourt</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “So little is he a native of any place, that no one knows where he comes from,” said Madame de Chavoncourt.
+            </note>
           </s>
         </p>
         <p>
@@ -1785,6 +1911,11 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="à">à</w>
             <w pos="VERB" lemma="manger">manger</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “But who is he?” asked Madame de Watteville, taking the Abbé’s arm to go into the dining-room.
+            </note>
+          </s>
+          <s>
             <w pos="PRON" lemma="se">S'</w>
             <w pos="PRON" lemma="il">il</w>
             <w pos="VERB" lemma="être">est</w>
@@ -1800,6 +1931,11 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="ADP" lemma="à">à</w>
             <w pos="PROPN" lemma="Besançon">Besançon</w>
             <w pos="PUNCT" lemma="?" n="SENT">?</w>
+            <note type="translation" xml:lang="en">
+              “If he is a stranger, by what chance has he settled at Besançon?
+            </note>
+          </s>
+          <s>
             <w pos="PRON" lemma="ce">C'</w>
             <w pos="VERB" lemma="être">est</w>
             <w pos="DET" lemma="un">une</w>
@@ -1810,6 +1946,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="DET" lemma="un">un</w>
             <w pos="NOUN" lemma="avocat">avocat</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              It is a strange fancy for a barrister.”
+            </note>
           </s>
         </p>
         <p>
@@ -1836,6 +1975,9 @@ href="../reader.xsl" type="text/xsl"?>-->
             <w pos="PRON" lemma="ce">cette</w>
             <w pos="NOUN" lemma="histoire">histoire</w>
             <pc unit="s">.</pc>
+            <note type="translation" xml:lang="en">
+              “Very strange!” echoed Amédée de Soulas, whose biography is here necessary to the understanding of this tale.
+            </note>
           </s>
         </p>
       </div>
