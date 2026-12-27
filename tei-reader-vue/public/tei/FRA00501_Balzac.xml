@@ -1206,835 +1206,837 @@ href="../reader.xsl" type="text/xsl"?>-->
             </note>
           </s>
         </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="INTJ" lemma="eh">Eh</w>
-              <w pos="ADV" lemma="bien">bien</w>
-              <pc unit="clause">!</pc>
-              <w pos="DET" lemma="le">le</w>
-              <w pos="NOUN" lemma="procès">procès</w>
-              <pc unit="s">?</pc>
-              <seg type="intervention" subtype="reporting">
-                <w pos="PRON" lemma="lui">lui</w>
-                <w pos="VERB" lemma="crier" msd="Tense=Past">cria</w><pc type="hyphen" join="both">-</pc><c
-                  type="euphonic">t</c><pc type="hyphen" join="both">-</pc><w pos="PRON" lemma="on">on</w>
-                <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “Well, and the lawsuit?” they all cried.
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="VERB" lemma="gagner">Gagné</w>
-              <pc unit="s">!</pc>
-              <seg type="intervention" subtype="reporting">
-                <w pos="VERB" lemma="répondre">répondit</w>
+        <div type="conversation" xml:id="conversation-3-1">
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="INTJ" lemma="eh">Eh</w>
+                <w pos="ADV" lemma="bien">bien</w>
+                <pc unit="clause">!</pc>
                 <w pos="DET" lemma="le">le</w>
-                <w pos="NOUN" lemma="vicaire-général">vicaire-général</w>
-                <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “Won!” replied the Vicar-General.
-              </note>
-            </s>
+                <w pos="NOUN" lemma="procès">procès</w>
+                <pc unit="s">?</pc>
+                <seg type="intervention" subtype="reporting">
+                  <w pos="PRON" lemma="lui">lui</w>
+                  <w pos="VERB" lemma="crier" msd="Tense=Past">cria</w><pc type="hyphen" join="both">-</pc><c
+                    type="euphonic">t</c><pc type="hyphen" join="both">-</pc><w pos="PRON" lemma="on">on</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “Well, and the lawsuit?” they all cried.
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="VERB" lemma="gagner">Gagné</w>
+                <pc unit="s">!</pc>
+                <seg type="intervention" subtype="reporting">
+                  <w pos="VERB" lemma="répondre">répondit</w>
+                  <w pos="DET" lemma="le">le</w>
+                  <w pos="NOUN" lemma="vicaire-général">vicaire-général</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “Won!” replied the Vicar-General.
+                </note>
+              </s>
+              <s>
+                <w pos="DET" lemma="le">L'</w>
+                <w pos="NOUN" lemma="arrêt">arrêt</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="DET" lemma="le">la</w>
+                <w pos="NOUN" lemma="cour">Cour</w>
+                <pc unit="clause">,</pc>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="PRON" lemma="lequel">laquelle</w>
+                <w pos="PRON" lemma="nous">nous</w>
+                <w pos="VERB" lemma="désespérer">désespérions</w>
+                <pc unit="clause">,</pc>
+                <w pos="PRON" lemma="vous">vous</w>
+                <w pos="VERB" lemma="savoir">savez</w>
+                <w pos="ADV" lemma="pourquoi">pourquoi</w>
+                <pc unit="s" type="ellipsis">...</pc>
+                <note type="translation" xml:lang="en">
+                  “The verdict of the Court, from which we had no hope, you know why⁠—”
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
             <s>
-              <w pos="DET" lemma="le">L'</w>
-              <w pos="NOUN" lemma="arrêt">arrêt</w>
+              <w pos="PRON" lemma="ceci">Ceci</w>
+              <w pos="VERB" lemma="être">était</w>
+              <w pos="DET" lemma="un">une</w>
+              <w pos="NOUN" lemma="allusion">allusion</w>
+              <w pos="ADP" lemma="à">à</w>
+              <w pos="DET" lemma="le">la</w>
+              <w pos="NOUN" lemma="composition">composition</w>
               <w pos="ADP" lemma="de">de</w>
               <w pos="DET" lemma="le">la</w>
               <w pos="NOUN" lemma="cour">Cour</w>
-              <pc unit="clause">,</pc>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="PRON" lemma="lequel">laquelle</w>
-              <w pos="PRON" lemma="nous">nous</w>
-              <w pos="VERB" lemma="désespérer">désespérions</w>
-              <pc unit="clause">,</pc>
-              <w pos="PRON" lemma="vous">vous</w>
-              <w pos="VERB" lemma="savoir">savez</w>
-              <w pos="ADV" lemma="pourquoi">pourquoi</w>
-              <pc unit="s" type="ellipsis">...</pc>
+              <w pos="ADJ" lemma="royal">royale</w>
+              <w pos="ADP" lemma="depuis">depuis</w>
+              <w pos="NUM" lemma="@card@">1830</w>
+              <pc unit="s">.</pc>
               <note type="translation" xml:lang="en">
-                “The verdict of the Court, from which we had no hope, you know why⁠—”
+                This was an allusion to the members of the First Court of Appeal of 1830.
               </note>
             </s>
-          </said>
-        </p>
-        <p>
-          <s>
-            <w pos="PRON" lemma="ceci">Ceci</w>
-            <w pos="VERB" lemma="être">était</w>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="allusion">allusion</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="composition">composition</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="cour">Cour</w>
-            <w pos="ADJ" lemma="royal">royale</w>
-            <w pos="ADP" lemma="depuis">depuis</w>
-            <w pos="NUM" lemma="@card@">1830</w>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              This was an allusion to the members of the First Court of Appeal of 1830.
-            </note>
-          </s>
-          <s>
-            <w pos="DET" lemma="le">Les</w>
-            <w pos="NOUN" lemma="légitimiste">légitimistes</w>
-            <w pos="VERB" lemma="avoir">avaient</w>
-            <w pos="ADV" lemma="presque">presque</w>
-            <w pos="PRON" lemma="tout">tous</w>
-            <w pos="VERB" lemma="donner">donné</w>
-            <w pos="DET" lemma="leur">leur</w>
-            <w pos="NOUN" lemma="démission">démission</w>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              The Legitimists had almost all withdrawn.
-            </note>
-          </s>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
             <s>
-              <pc unit="speech" type="resumption">...</pc>
-              <w pos="DET" lemma="le">L'</w>
-              <w pos="NOUN" lemma="arrêt">arrêt</w>
-              <w pos="VERB" lemma="venir">vient</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="PRON" lemma="nous">nous</w>
-              <w pos="VERB" lemma="donner">donner</w>
-              <w pos="NOUN" lemma="gain">gain</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="NOUN" lemma="cause">cause</w>
-              <w pos="ADP" lemma="sur">sur</w>
+              <w pos="DET" lemma="le">Les</w>
+              <w pos="NOUN" lemma="légitimiste">légitimistes</w>
+              <w pos="VERB" lemma="avoir">avaient</w>
+              <w pos="ADV" lemma="presque">presque</w>
               <w pos="PRON" lemma="tout">tous</w>
-              <w pos="DET" lemma="le">les</w>
-              <w pos="NOUN" lemma="point">points</w>
-              <pc unit="clause">,</pc>
-              <w pos="CCONJ" lemma="et">et</w>
-              <w pos="VERB" lemma="réformer">réforme</w>
-              <w pos="DET" lemma="le">le</w>
-              <w pos="NOUN" lemma="jugement">jugement</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="NUM" lemma="premier">première</w>
-              <w pos="NOUN" lemma="instance">instance</w>
+              <w pos="VERB" lemma="donner">donné</w>
+              <w pos="DET" lemma="leur">leur</w>
+              <w pos="NOUN" lemma="démission">démission</w>
               <pc unit="s">.</pc>
               <note type="translation" xml:lang="en">
-                “The verdict is in our favor on every point, and reverses the decision of the Lower
-                Court.”
+                The Legitimists had almost all withdrawn.
               </note>
             </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="ADV" lemma="tout">Tout</w>
-              <w pos="DET" lemma="le">le</w>
-              <w pos="NOUN" lemma="monde">monde</w>
-              <w pos="PRON" lemma="vous">vous</w>
-              <w pos="VERB" lemma="croire">croyait</w>
-              <w pos="VERB" lemma="perdre">perdus</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                “Everybody thought you were done for.”
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="CCONJ" lemma="et">Et</w>
-              <w pos="PRON" lemma="nous">nous</w>
-              <w pos="PRON" lemma="la|le">l'</w>
-              <w pos="VERB" lemma="être">étions</w>
-              <w pos="ADP" lemma="sans">sans</w>
-              <w pos="PRON" lemma="moi">moi</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                “And we should have been, but for me.
-              </note>
-            </s>
-            <s>
-              <w pos="PRON" lemma="je">J'</w>
-              <w pos="VERB" lemma="avoir">ai</w>
-              <w pos="VERB" lemma="dire">dit</w>
-              <w pos="ADP" lemma="à">à</w>
-              <w pos="DET" lemma="notre">notre</w>
-              <w pos="NOUN" lemma="avocat">avocat</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="PRON" lemma="se">s'</w>
-              <w pos="ADP" lemma="en">en</w>
-              <w pos="VERB" lemma="aller">aller</w>
-              <w pos="ADP" lemma="à">à</w>
-              <w pos="PROPN" lemma="Paris">Paris</w>
-              <pc unit="clause">,</pc>
-              <w pos="CCONJ" lemma="et">et</w>
-              <w pos="PRON" lemma="je">j'</w>
-              <w pos="VERB" lemma="avoir">ai</w>
-              <w pos="VERB" lemma="pouvoir">pu</w>
-              <w pos="VERB" lemma="prendre">prendre</w>
-              <pc unit="phrase">,</pc>
-              <w pos="ADP" lemma="au">au</w>
-              <w pos="NOUN" lemma="moment">moment</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="DET" lemma="le">la</w>
-              <w pos="NOUN" lemma="bataille">bataille</w>
-              <pc unit="phrase">,</pc>
-              <w pos="DET" lemma="un">un</w>
-              <w pos="ADJ" lemma="nouveau">nouvel</w>
-              <w pos="NOUN" lemma="avocat">avocat</w>
-              <w pos="ADP" lemma="à">à</w>
-              <w pos="PRON" lemma="qui">qui</w>
-              <w pos="PRON" lemma="nous">nous</w>
-              <w pos="VERB" lemma="devoir">devons</w>
-              <w pos="DET" lemma="le">le</w>
-              <w pos="NOUN" lemma="gain">gain</w>
-              <w pos="ADP" lemma="du">du</w>
-              <w pos="NOUN" lemma="procès">procès</w>
-              <pc unit="phrase">,</pc>
-              <w pos="DET" lemma="un">un</w>
-              <w pos="NOUN" lemma="homme">homme</w>
-              <w pos="ADJ" lemma="extraordinaire">extraordinaire</w>
-              <pc unit="s" type="ellipsis">...</pc>
-              <note type="translation" xml:lang="en">
-                I told our advocate to be off to Paris, and at the crucial moment I was able to secure
-                a new pleader, to whom we owe our victory, a wonderful man⁠—”
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="ADP" lemma="à">A</w>
-              <w pos="PROPN" lemma="Besançon">Besançon</w>
-              <pc unit="s">?</pc>
-              <seg type="intervention" subtype="reporting">
-                <w pos="VERB" lemma="dire">dit</w>
-                <w pos="ADV" lemma="naïvement">naïvement</w>
-                <w pos="NOUN" lemma="monsieur">monsieur</w>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <pc unit="speech" type="resumption">...</pc>
+                <w pos="DET" lemma="le">L'</w>
+                <w pos="NOUN" lemma="arrêt">arrêt</w>
+                <w pos="VERB" lemma="venir">vient</w>
                 <w pos="ADP" lemma="de">de</w>
-                <w pos="PROPN" lemma="watteville">Watteville</w>
-                <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “At Besançon?” said Monsieur de Watteville, guilelessly.
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="ADP" lemma="à">A</w>
-              <w pos="PROPN" lemma="Besançon">Besançon</w>
-              <pc unit="clause">,</pc>
-              <seg type="intervention" subtype="reporting">
-                <w pos="VERB" lemma="répondre">répondit</w>
-                <w pos="DET" lemma="le">l'</w>
-                <w pos="NOUN" lemma="abbé">abbé</w>
+                <w pos="PRON" lemma="nous">nous</w>
+                <w pos="VERB" lemma="donner">donner</w>
+                <w pos="NOUN" lemma="gain">gain</w>
                 <w pos="ADP" lemma="de">de</w>
-                <w pos="PROPN" lemma="grancey">Grancey</w>
-                <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “At Besançon,” replied the Abbé de Grancey.
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="INTJ" lemma="ah">Ah</w>
-              <pc unit="clause">!</pc>
-              <w pos="INTJ" lemma="oui">oui</w>
-              <pc unit="phrase">,</pc>
-              <w pos="PROPN" lemma="savaron">Savaron</w>
-              <pc unit="clause">,</pc>
-              <seg type="intervention" subtype="narrative">
-                <w pos="VERB" lemma="dire">dit</w>
-                <w pos="DET" lemma="un">un</w>
-                <w pos="ADJ" lemma="beau">beau</w>
-                <w pos="ADJ" lemma="jeune">jeune</w>
-                <w pos="NOUN" lemma="homme">homme</w>
-                <w pos="VERB" lemma="asseoir">assis</w>
-                <w pos="ADV" lemma="près">près</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="DET" lemma="le">la</w>
-                <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+                <w pos="NOUN" lemma="cause">cause</w>
+                <w pos="ADP" lemma="sur">sur</w>
+                <w pos="PRON" lemma="tout">tous</w>
+                <w pos="DET" lemma="le">les</w>
+                <w pos="NOUN" lemma="point">points</w>
+                <pc unit="clause">,</pc>
                 <w pos="CCONJ" lemma="et">et</w>
-                <w pos="VERB" lemma="nommer">nommé</w>
+                <w pos="VERB" lemma="réformer">réforme</w>
+                <w pos="DET" lemma="le">le</w>
+                <w pos="NOUN" lemma="jugement">jugement</w>
                 <w pos="ADP" lemma="de">de</w>
-                <w pos="NOUN" lemma="soulas">Soulas</w>
-                <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “Oh yes, Savaron,” said a handsome young man sitting near the Baroness, and named de
-                Soulas.
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="PRON" lemma="il">Il</w>
-              <w pos="VERB" lemma="avoir">a</w>
-              <w pos="VERB" lemma="passer">passé</w>
-              <w pos="NUM" lemma="cinq">cinq</w>
-              <w pos="ADP" lemma="à">à</w>
-              <w pos="NUM" lemma="six">six</w>
-              <w pos="NOUN" lemma="nuit">nuits</w>
-              <pc unit="clause">,</pc>
-              <w pos="PRON" lemma="il">il</w>
-              <w pos="VERB" lemma="avoir">a</w>
-              <w pos="VERB" lemma="dévorer">dévoré</w>
-              <w pos="DET" lemma="le">les</w>
-              <w pos="NOUN" lemma="liasse">liasses</w>
-              <pc unit="phrase" type="list">,</pc>
-              <w pos="DET" lemma="le">les</w>
-              <w pos="NOUN" lemma="dossier">dossiers</w>
-              <pc unit="clause">;</pc>
-              <w pos="PRON" lemma="il">il</w>
-              <w pos="VERB" lemma="avoir">a</w>
-              <w pos="VERB" lemma="avoir">eu</w>
-              <w pos="NUM" lemma="sept">sept</w>
-              <w pos="ADP" lemma="à">à</w>
-              <w pos="NUM" lemma="huit">huit</w>
-              <w pos="NOUN" lemma="conférence">conférences</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="PRON" lemma="plusieurs">plusieurs</w>
-              <w pos="NOUN" lemma="heure">heures</w>
-              <w pos="ADP" lemma="avec">avec</w>
-              <w pos="PRON" lemma="moi">moi</w>
-              <pc unit="clause">,</pc>
-              <seg type="intervention" subtype="narrative">
-                <w pos="VERB" lemma="reprendre">reprit</w>
-                <w pos="NOUN" lemma="monsieur">monsieur</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="PROPN" lemma="grancey">Grancey</w>
-                <w pos="PRON" lemma="qui">qui</w>
-                <w pos="VERB" lemma="reparaître">reparaissait</w>
-                <w pos="ADP" lemma="à">à</w>
-                <w pos="DET" lemma="le">l'</w>
-                <w pos="NOUN" lemma="hôtel">hôtel</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="NOUN" lemma="rupt">Rupt</w>
-                <w pos="ADP" lemma="pour">pour</w>
-                <w pos="DET" lemma="le">la</w>
                 <w pos="NUM" lemma="premier">première</w>
-                <w pos="NOUN" lemma="fois">fois</w>
-                <w pos="ADP" lemma="depuis">depuis</w>
-                <w pos="NUM" lemma="vingt">vingt</w>
-                <w pos="NOUN" lemma="jour">jours</w>
+                <w pos="NOUN" lemma="instance">instance</w>
                 <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “He spent five or six nights over it; he devoured documents and briefs; he had seven
-                or eight interviews of several hours with me,” continued Monsieur de Grancey, who had
-                just reappeared at the Hôtel de Rupt for the first time in three weeks.
-              </note>
-            </s>
-            <s>
-              <w pos="ADV" lemma="enfin">Enfin</w>
-              <pc unit="phrase">,</pc>
-              <w pos="NOUN" lemma="monsieur">monsieur</w>
-              <w pos="PROPN" lemma="savaron">Savaron</w>
-              <w pos="VERB" lemma="venir">vient</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="VERB" lemma="battre">battre</w>
-              <w pos="NOUN" lemma="complétement">complétement</w>
-              <w pos="DET" lemma="le">le</w>
-              <w pos="ADJ" lemma="célèbre">célèbre</w>
-              <w pos="NOUN" lemma="avocat">avocat</w>
-              <w pos="CCONJ" lemma="que">que</w>
-              <w pos="DET" lemma="notre">nos</w>
-              <w pos="NOUN" lemma="adversaire">adversaires</w>
-              <w pos="VERB" lemma="être">étaient</w>
-              <w pos="VERB" lemma="aller">allés</w>
-              <w pos="VERB" lemma="chercher">chercher</w>
-              <w pos="ADP" lemma="à">à</w>
-              <w pos="PROPN" lemma="Paris">Paris</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                “In short, Monsieur Savaron has just completely beaten the celebrated lawyer whom our
-                adversaries had sent for from Paris.
-              </note>
-            </s>
-            <s>
-              <w pos="PRON" lemma="ce">Ce</w>
-              <w pos="ADJ" lemma="jeune">jeune</w>
-              <w pos="NOUN" lemma="homme">homme</w>
-              <w pos="VERB" lemma="avoir">a</w>
-              <w pos="VERB" lemma="être">été</w>
-              <w pos="ADJ" lemma="merveilleux">merveilleux</w>
-              <pc unit="phrase">,</pc>
-              <w pos="ADP" lemma="au">au</w>
-              <w pos="NOUN" lemma="dire">dire</w>
-              <w pos="ADP" lemma="du">des</w>
-              <w pos="NOUN" lemma="conseiller">Conseillers</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                This young man is wonderful, the bigwigs say.
-              </note>
-            </s>
-            <s>
-              <w pos="ADV" lemma="ainsi">Ainsi</w>
-              <pc unit="phrase">,</pc>
-              <w pos="DET" lemma="le">le</w>
-              <w pos="NOUN" lemma="chapitre">Chapitre</w>
-              <w pos="VERB" lemma="être">est</w>
-              <w pos="NUM" lemma="deux">deux</w>
-              <w pos="NOUN" lemma="fois">fois</w>
-              <w pos="NOUN" lemma="vainqueur">vainqueur</w>
-              <pc unit="clause">:</pc>
-              <w pos="PRON" lemma="il">il</w>
-              <w pos="VERB" lemma="avoir">a</w>
-              <w pos="VERB" lemma="vaincre">vaincu</w>
-              <w pos="ADP" lemma="en">en</w>
-              <w pos="NOUN" lemma="droit">Droit</w>
-              <pc unit="clause">,</pc>
-              <w pos="ADV" lemma="puis">puis</w>
-              <w pos="ADP" lemma="en">en</w>
-              <w pos="NOUN" lemma="politique">Politique</w>
-              <w pos="PRON" lemma="il">il</w>
-              <w pos="VERB" lemma="avoir">a</w>
-              <w pos="VERB" lemma="vaincre">vaincu</w>
-              <w pos="DET" lemma="le">le</w>
-              <w pos="NOUN" lemma="libéralisme">libéralisme</w>
-              <w pos="ADP" lemma="dans">dans</w>
-              <w pos="DET" lemma="le">la</w>
-              <w pos="NOUN" lemma="personne">personne</w>
-              <w pos="ADP" lemma="du">du</w>
-              <w pos="NOUN" lemma="défenseur">défenseur</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="DET" lemma="notre">notre</w>
-              <w pos="NOUN" lemma="hôtel">hôtel</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="NOUN" lemma="ville">ville</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                Thus the chapter is twice victorious; it has triumphed in law and also in politics,
-                since it has vanquished Liberalism in the person of the Counsel of our
-                Municipality.
-              </note>
-            </s>
-            <s>
-              <pc unit="speech" type="opening">«</pc>
-              <said direct="true" aloud="true">
-                <w pos="DET" lemma="notre">Nos</w>
-                <w pos="NOUN" lemma="adversaire">adversaires</w>
+                <note type="translation" xml:lang="en">
+                  “The verdict is in our favor on every point, and reverses the decision of the Lower
+                  Court.”
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="ADV" lemma="tout">Tout</w>
+                <w pos="DET" lemma="le">le</w>
+                <w pos="NOUN" lemma="monde">monde</w>
+                <w pos="PRON" lemma="vous">vous</w>
+                <w pos="VERB" lemma="croire">croyait</w>
+                <w pos="VERB" lemma="perdre">perdus</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  “Everybody thought you were done for.”
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="CCONJ" lemma="et">Et</w>
+                <w pos="PRON" lemma="nous">nous</w>
+                <w pos="PRON" lemma="la|le">l'</w>
+                <w pos="VERB" lemma="être">étions</w>
+                <w pos="ADP" lemma="sans">sans</w>
+                <w pos="PRON" lemma="moi">moi</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  “And we should have been, but for me.
+                </note>
+              </s>
+              <s>
+                <w pos="PRON" lemma="je">J'</w>
+                <w pos="VERB" lemma="avoir">ai</w>
+                <w pos="VERB" lemma="dire">dit</w>
+                <w pos="ADP" lemma="à">à</w>
+                <w pos="DET" lemma="notre">notre</w>
+                <w pos="NOUN" lemma="avocat">avocat</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="PRON" lemma="se">s'</w>
+                <w pos="ADP" lemma="en">en</w>
+                <w pos="VERB" lemma="aller">aller</w>
+                <w pos="ADP" lemma="à">à</w>
+                <w pos="PROPN" lemma="Paris">Paris</w>
+                <pc unit="clause">,</pc>
+                <w pos="CCONJ" lemma="et">et</w>
+                <w pos="PRON" lemma="je">j'</w>
+                <w pos="VERB" lemma="avoir">ai</w>
+                <w pos="VERB" lemma="pouvoir">pu</w>
+                <w pos="VERB" lemma="prendre">prendre</w>
+                <pc unit="phrase">,</pc>
+                <w pos="ADP" lemma="au">au</w>
+                <w pos="NOUN" lemma="moment">moment</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="DET" lemma="le">la</w>
+                <w pos="NOUN" lemma="bataille">bataille</w>
+                <pc unit="phrase">,</pc>
+                <w pos="DET" lemma="un">un</w>
+                <w pos="ADJ" lemma="nouveau">nouvel</w>
+                <w pos="NOUN" lemma="avocat">avocat</w>
+                <w pos="ADP" lemma="à">à</w>
+                <w pos="PRON" lemma="qui">qui</w>
+                <w pos="PRON" lemma="nous">nous</w>
+                <w pos="VERB" lemma="devoir">devons</w>
+                <w pos="DET" lemma="le">le</w>
+                <w pos="NOUN" lemma="gain">gain</w>
+                <w pos="ADP" lemma="du">du</w>
+                <w pos="NOUN" lemma="procès">procès</w>
+                <pc unit="phrase">,</pc>
+                <w pos="DET" lemma="un">un</w>
+                <w pos="NOUN" lemma="homme">homme</w>
+                <w pos="ADJ" lemma="extraordinaire">extraordinaire</w>
+                <pc unit="s" type="ellipsis">...</pc>
+                <note type="translation" xml:lang="en">
+                  I told our advocate to be off to Paris, and at the crucial moment I was able to secure
+                  a new pleader, to whom we owe our victory, a wonderful man⁠—”
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="ADP" lemma="à">A</w>
+                <w pos="PROPN" lemma="Besançon">Besançon</w>
+                <pc unit="s">?</pc>
+                <seg type="intervention" subtype="reporting">
+                  <w pos="VERB" lemma="dire">dit</w>
+                  <w pos="ADV" lemma="naïvement">naïvement</w>
+                  <w pos="NOUN" lemma="monsieur">monsieur</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="PROPN" lemma="watteville">Watteville</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “At Besançon?” said Monsieur de Watteville, guilelessly.
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="ADP" lemma="à">A</w>
+                <w pos="PROPN" lemma="Besançon">Besançon</w>
                 <pc unit="clause">,</pc>
                 <seg type="intervention" subtype="reporting">
-                  <w pos="VERB" lemma="avoir">a</w>
-                  <w pos="VERB" lemma="dire">dit</w>
-                  <w pos="DET" lemma="notre">notre</w>
-                  <w pos="NOUN" lemma="avocat">avocat</w>
-                  <pc unit="clause">,</pc>
+                  <w pos="VERB" lemma="répondre">répondit</w>
+                  <w pos="DET" lemma="le">l'</w>
+                  <w pos="NOUN" lemma="abbé">abbé</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="PROPN" lemma="grancey">Grancey</w>
+                  <pc unit="s">.</pc>
                 </seg>
-                <w pos="ADV" lemma="ne">ne</w>
-                <w pos="VERB" lemma="devoir">doivent</w>
-                <w pos="ADV" lemma="pas">pas</w>
-                <w pos="PRON" lemma="se">s'</w>
-                <w pos="VERB" lemma="attendre">attendre</w>
+                <note type="translation" xml:lang="en">
+                  “At Besançon,” replied the Abbé de Grancey.
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="INTJ" lemma="ah">Ah</w>
+                <pc unit="clause">!</pc>
+                <w pos="INTJ" lemma="oui">oui</w>
+                <pc unit="phrase">,</pc>
+                <w pos="PROPN" lemma="savaron">Savaron</w>
+                <pc unit="clause">,</pc>
+                <seg type="intervention" subtype="narrative">
+                  <w pos="VERB" lemma="dire">dit</w>
+                  <w pos="DET" lemma="un">un</w>
+                  <w pos="ADJ" lemma="beau">beau</w>
+                  <w pos="ADJ" lemma="jeune">jeune</w>
+                  <w pos="NOUN" lemma="homme">homme</w>
+                  <w pos="VERB" lemma="asseoir">assis</w>
+                  <w pos="ADV" lemma="près">près</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="DET" lemma="le">la</w>
+                  <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+                  <w pos="CCONJ" lemma="et">et</w>
+                  <w pos="VERB" lemma="nommer">nommé</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="NOUN" lemma="soulas">Soulas</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “Oh yes, Savaron,” said a handsome young man sitting near the Baroness, and named de
+                  Soulas.
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="PRON" lemma="il">Il</w>
+                <w pos="VERB" lemma="avoir">a</w>
+                <w pos="VERB" lemma="passer">passé</w>
+                <w pos="NUM" lemma="cinq">cinq</w>
                 <w pos="ADP" lemma="à">à</w>
-                <w pos="VERB" lemma="trouver">trouver</w>
-                <w pos="ADV" lemma="partout">partout</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="DET" lemma="le">la</w>
-                <w pos="NOUN" lemma="complaisance">complaisance</w>
-                <w pos="ADP" lemma="pour">pour</w>
-                <w pos="VERB" lemma="ruiner">ruiner</w>
+                <w pos="NUM" lemma="six">six</w>
+                <w pos="NOUN" lemma="nuit">nuits</w>
+                <pc unit="clause">,</pc>
+                <w pos="PRON" lemma="il">il</w>
+                <w pos="VERB" lemma="avoir">a</w>
+                <w pos="VERB" lemma="dévorer">dévoré</w>
                 <w pos="DET" lemma="le">les</w>
-                <w pos="NOUN" lemma="archevêché">archevêchés</w>
-                <pc unit="s" type="ellipsis">...</pc>
-              </said>
-              <pc unit="speech" type="closing">»</pc>
-              <note type="translation" xml:lang="en">
-                ⁠—‘Our adversaries,’ so our advocate said, ‘must not expect to find
-                readiness on all sides to ruin the Archbishoprics.’
-              </note>
-            </s>
-            <s>
-              <w pos="DET" lemma="le">Le</w>
-              <w pos="NOUN" lemma="président">président</w>
-              <w pos="VERB" lemma="avoir">a</w>
-              <w pos="VERB" lemma="être">été</w>
-              <w pos="VERB" lemma="forcer">forcé</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="VERB" lemma="faire">faire</w>
-              <w pos="VERB" lemma="faire">faire</w>
-              <w pos="NOUN" lemma="silence">silence</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                ⁠—The President was obliged to
-                enforce silence.
-              </note>
-            </s>
-            <s>
-              <w pos="PRON" lemma="tout">Tous</w>
-              <w pos="DET" lemma="le">les</w>
-              <w pos="NOUN" lemma="bisontin">Bisontins</w>
-              <w pos="VERB" lemma="avoir">ont</w>
-              <w pos="VERB" lemma="applaudir">applaudi</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                All the townsfolk of Besançon applauded.
-              </note>
-            </s>
-            <s>
-              <w pos="ADV" lemma="ainsi">Ainsi</w>
-              <w pos="DET" lemma="le">la</w>
-              <w pos="NOUN" lemma="propriété">propriété</w>
-              <w pos="ADP" lemma="du">des</w>
-              <w pos="NOUN" lemma="bâtiment">bâtiments</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="DET" lemma="le">l'</w>
-              <w pos="ADJ" lemma="ancien">ancien</w>
-              <w pos="NOUN" lemma="couvent">couvent</w>
-              <w pos="VERB" lemma="rester">reste</w>
-              <w pos="ADP" lemma="au">au</w>
-              <w pos="NOUN" lemma="chapitre">Chapitre</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="DET" lemma="le">la</w>
-              <w pos="NOUN" lemma="cathédrale">cathédrale</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="PROPN" lemma="Besançon">Besançon</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                Thus the possession of the
-                buildings of the old convent remains with the Chapter of the Cathedral of Besançon.
-              </note>
-            </s>
-            <s>
-              <w pos="NOUN" lemma="monsieur">Monsieur</w>
-              <w pos="PROPN" lemma="savaron">Savaron</w>
-              <w pos="VERB" lemma="avoir">a</w>
-              <w pos="ADP" lemma="de">d'</w>
-              <w pos="ADV" lemma="ailleurs">ailleurs</w>
-              <w pos="VERB" lemma="inviter">invité</w>
-              <w pos="DET" lemma="son">son</w>
-              <w pos="NOUN" lemma="confrère">confrère</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="PROPN" lemma="Paris">Paris</w>
-              <w pos="ADP" lemma="à">à</w>
-              <w pos="VERB" lemma="dîner">dîner</w>
-              <w pos="ADP" lemma="au">au</w>
-              <w pos="NOUN" lemma="sortir">sortir</w>
-              <w pos="ADP" lemma="du">du</w>
-              <w pos="NOUN" lemma="palais">palais</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                Monsieur Savaron, however, invited his Parisian opponent to dine with him as they came
-                out of court.
-              </note>
-            </s>
-            <s>
-              <w pos="PRON" lemma="en">En</w>
-              <w pos="VERB" lemma="accepter">acceptant</w>
-              <pc unit="clause">,</pc>
-              <w pos="PRON" lemma="celui-ci">celui-ci</w>
-              <w pos="PRON" lemma="lui">lui</w>
-              <w pos="VERB" lemma="avoir">a</w>
-              <w pos="VERB" lemma="dire">dit</w>
-              <pc unit="clause" type="speech-introduction">:</pc>
-              <pc unit="speech" type="opening">«</pc>
-              <said direct="true" aloud="true">
-                <w pos="ADP" lemma="à">A</w>
-                <w pos="PRON" lemma="tout">tout</w>
-                <w pos="NOUN" lemma="vainqueur">vainqueur</w>
-                <w pos="ADV" lemma="tout">tout</w>
-                <w pos="NOUN" lemma="honneur">honneur</w>
-                <pc unit="s">!</pc>
-              </said>
-              <pc unit="speech" type="closing">»</pc>
-              <w pos="CCONJ" lemma="et">et</w>
-              <w pos="PRON" lemma="la|le">l'</w>
-              <w pos="VERB" lemma="avoir">a</w>
-              <w pos="VERB" lemma="féliciter">félicité</w>
-              <w pos="ADP" lemma="sans">sans</w>
-              <w pos="NOUN" lemma="rancune">rancune</w>
-              <w pos="ADP" lemma="sur">sur</w>
-              <w pos="DET" lemma="son">son</w>
-              <w pos="NOUN" lemma="triomphe">triomphe</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                He accepted, saying, ‘Honor to every conqueror,’ and complimented him on
-                his success without bitterness.”
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="PRON" lemma="où">Où</w>
-              <w pos="ADV" lemma="donc">donc</w>
-              <w pos="VERB" lemma="avoir">avez</w><pc type="hyphen" join="both">-</pc><w pos="PRON" lemma="vous">vous</w>
-              <w pos="VERB" lemma="dénicher">déniché</w>
-              <w pos="PRON" lemma="ce">cet</w>
-              <w pos="NOUN" lemma="avocat">avocat</w>
-              <pc unit="s">?</pc>
-              <seg type="intervention" subtype="reporting">
-                <w pos="VERB" lemma="dire">dit</w>
-                <w pos="NOUN" lemma="madame">madame</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="PROPN" lemma="watteville">Watteville</w>
-                <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “And where did you unearth this lawyer?” said Madame de Watteville.
-              </note>
-            </s>
-            <s>
-              <w pos="PRON" lemma="je">Je</w>
-              <w pos="ADV" lemma="ne">n'</w>
-              <w pos="VERB" lemma="avoir">ai</w>
-              <w pos="ADV" lemma="jamais">jamais</w>
-              <w pos="VERB" lemma="entendre">entendu</w>
-              <w pos="VERB" lemma="prononcer">prononcer</w>
-              <w pos="PRON" lemma="ce">ce</w>
-              <w pos="NOUN" lemma="nom">nom</w><pc type="hyphen" join="both">-</pc><w pos="ADV" lemma="là">là</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                “I never heard his name before.”
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="CCONJ" lemma="mais">Mais</w>
-              <w pos="PRON" lemma="vous">vous</w>
-              <w pos="VERB" lemma="pouvoir">pouvez</w>
-              <w pos="VERB" lemma="voir">voir</w>
-              <w pos="DET" lemma="son">ses</w>
-              <w pos="NOUN" lemma="fenêtre">fenêtres</w>
-              <w pos="ADP" lemma="de">d'</w>
-              <w pos="ADV" lemma="ici">ici</w>
-              <pc unit="clause">,</pc>
-              <seg type="intervention" subtype="reporting">
-                <w pos="VERB" lemma="répondre">répondit</w>
-                <w pos="DET" lemma="le">le</w>
-                <w pos="NOUN" lemma="vicaire-général">vicaire-général</w>
-                <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “Why, you can see his windows from hence,” replied the Vicar-General.
-              </note>
-            </s>
-            <s>
-              <w pos="NOUN" lemma="monsieur">Monsieur</w>
-              <w pos="PROPN" lemma="savaron">Savaron</w>
-              <w pos="VERB" lemma="demeurer">demeure</w>
-              <w pos="NOUN" lemma="rue">rue</w>
-              <w pos="ADP" lemma="du">du</w>
-              <w pos="NOUN" lemma="perron">Perron</w>
-              <pc unit="clause">,</pc>
-              <w pos="DET" lemma="le">le</w>
-              <w pos="NOUN" lemma="jardin">jardin</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="DET" lemma="son">sa</w>
-              <w pos="NOUN" lemma="maison">maison</w>
-              <w pos="VERB" lemma="être">est</w>
-              <w pos="NOUN" lemma="mur">mur</w>
-              <w pos="ADJ" lemma="mitoyen">mitoyen</w>
-              <w pos="ADP" lemma="avec">avec</w>
-              <w pos="PRON" lemma="le">le</w>
-              <w pos="PRON" lemma="vôtre">vôtre</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                “Monsieur Savaron lives in the Rue du Perron; the garden of his house joins on to yours.”
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="PRON" lemma="il">Il</w>
-              <w pos="ADV" lemma="ne">n'</w>
-              <w pos="VERB" lemma="être">est</w>
-              <w pos="ADV" lemma="pas">pas</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="DET" lemma="le">la</w>
-              <w pos="NOUN" lemma="comté">Comté</w>
-              <pc unit="clause">,</pc>
-              <seg type="intervention" subtype="reporting">
-                <w pos="VERB" lemma="dire">dit</w>
-                <w pos="NOUN" lemma="monsieur">monsieur</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="PROPN" lemma="watteville">Watteville</w>
-                <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “But he is not a native of the Comté,” said Monsieur de Watteville.
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="PRON" lemma="il">Il</w>
-              <w pos="VERB" lemma="être">est</w>
-              <w pos="ADV" lemma="si">si</w>
-              <w pos="ADV" lemma="peu">peu</w>
-              <w pos="ADP" lemma="de">de</w>
-              <w pos="PRON" lemma="quelque">quelque</w>
-              <w pos="NOUN" lemma="part">part</w>
-              <pc unit="clause">,</pc>
-              <w pos="CCONJ" lemma="que">qu'</w>
-              <w pos="PRON" lemma="on">on</w>
-              <w pos="ADV" lemma="ne">ne</w>
-              <w pos="VERB" lemma="savoir">sait</w>
-              <w pos="ADV" lemma="pas">pas</w>
-              <w pos="ADP" lemma="de">d'</w>
-              <w pos="PRON" lemma="où">où</w>
-              <w pos="PRON" lemma="il">il</w>
-              <w pos="VERB" lemma="être">est</w>
-              <pc unit="clause">,</pc>
-              <seg type="intervention" subtype="reporting">
-                <w pos="VERB" lemma="dire">dit</w>
-                <w pos="NOUN" lemma="madame">madame</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="PROPN" lemma="chavoncourt">Chavoncourt</w>
-                <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “So little is he a native of any place, that no one knows where he comes from,” said Madame de Chavoncourt.
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="CCONJ" lemma="mais">Mais</w>
-              <w pos="CCONJ" lemma="que">qu'</w>
-              <w pos="VERB" lemma="être" msd="Tense=Pres">est</w><pc type="hyphen" join="both">-</pc><w pos="PRON" lemma="il">il</w>
-              <pc unit="s">?</pc>
-              <seg type="intervention" subtype="narrative">
-                <w pos="VERB" lemma="demander">demanda</w>
-                <w pos="NOUN" lemma="madame">madame</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="PROPN" lemma="watteville">Watteville</w>
-                <w pos="ADP" lemma="en">en</w>
-                <w pos="VERB" lemma="prendre">prenant</w>
-                <w pos="DET" lemma="le">le</w>
-                <w pos="NOUN" lemma="bras">bras</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="NOUN" lemma="monsieur">monsieur</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="NOUN" lemma="soulas">Soulas</w>
-                <w pos="ADP" lemma="pour">pour</w>
-                <w pos="PRON" lemma="se">se</w>
-                <w pos="VERB" lemma="rendre">rendre</w>
+                <w pos="NOUN" lemma="liasse">liasses</w>
+                <pc unit="phrase" type="list">,</pc>
+                <w pos="DET" lemma="le">les</w>
+                <w pos="NOUN" lemma="dossier">dossiers</w>
+                <pc unit="clause">;</pc>
+                <w pos="PRON" lemma="il">il</w>
+                <w pos="VERB" lemma="avoir">a</w>
+                <w pos="VERB" lemma="avoir">eu</w>
+                <w pos="NUM" lemma="sept">sept</w>
                 <w pos="ADP" lemma="à">à</w>
-                <w pos="DET" lemma="le">la</w>
-                <w pos="NOUN" lemma="salle">salle</w>
-                <w pos="ADP" lemma="à">à</w>
-                <w pos="VERB" lemma="manger">manger</w>
-                <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “But who is he?” asked Madame de Watteville, taking the Abbé’s arm to go into the dining-room.
-              </note>
-            </s>
-            <s>
-              <w pos="PRON" lemma="se">S'</w>
-              <w pos="PRON" lemma="il">il</w>
-              <w pos="VERB" lemma="être">est</w>
-              <w pos="ADJ" lemma="étranger">étranger</w>
-              <pc unit="clause">,</pc>
-              <w pos="ADP" lemma="par">par</w>
-              <w pos="PRON" lemma="quel">quel</w>
-              <w pos="NOUN" lemma="hasard">hasard</w>
-              <w pos="VERB" lemma="être" msd="Tense=Pres">est</w><pc type="hyphen" join="both">-</pc><w pos="PRON" lemma="il">il</w>
-              <w pos="VERB" lemma="venir">venu</w>
-              <w pos="PRON" lemma="se">s'</w>
-              <w pos="VERB" lemma="établir">établir</w>
-              <w pos="ADP" lemma="à">à</w>
-              <w pos="PROPN" lemma="Besançon">Besançon</w>
-              <pc unit="s">?</pc>
-              <note type="translation" xml:lang="en">
-                “If he is a stranger, by what chance has he settled at Besançon?
-              </note>
-            </s>
-            <s>
-              <w pos="PRON" lemma="ce">C'</w>
-              <w pos="VERB" lemma="être">est</w>
-              <w pos="DET" lemma="un">une</w>
-              <w pos="NOUN" lemma="idée">idée</w>
-              <w pos="ADV" lemma="bien">bien</w>
-              <w pos="ADJ" lemma="singulier">singulière</w>
-              <w pos="ADP" lemma="pour">pour</w>
-              <w pos="DET" lemma="un">un</w>
-              <w pos="NOUN" lemma="avocat">avocat</w>
-              <pc unit="s">.</pc>
-              <note type="translation" xml:lang="en">
-                It is a strange fancy for a barrister.”
-              </note>
-            </s>
-          </said>
-        </p>
-        <p>
-          <pc unit="speech" type="opening">–</pc>
-          <said direct="true" aloud="true">
-            <s>
-              <w pos="ADV" lemma="bien">Bien</w>
-              <w pos="ADJ" lemma="singulier">singulière</w>
-              <pc unit="s">!</pc>
-              <seg type="intervention" subtype="narrative">
-                <w pos="VERB" lemma="répéter">répéta</w>
+                <w pos="NUM" lemma="huit">huit</w>
+                <w pos="NOUN" lemma="conférence">conférences</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="PRON" lemma="plusieurs">plusieurs</w>
+                <w pos="NOUN" lemma="heure">heures</w>
+                <w pos="ADP" lemma="avec">avec</w>
+                <w pos="PRON" lemma="moi">moi</w>
+                <pc unit="clause">,</pc>
+                <seg type="intervention" subtype="narrative">
+                  <w pos="VERB" lemma="reprendre">reprit</w>
+                  <w pos="NOUN" lemma="monsieur">monsieur</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="PROPN" lemma="grancey">Grancey</w>
+                  <w pos="PRON" lemma="qui">qui</w>
+                  <w pos="VERB" lemma="reparaître">reparaissait</w>
+                  <w pos="ADP" lemma="à">à</w>
+                  <w pos="DET" lemma="le">l'</w>
+                  <w pos="NOUN" lemma="hôtel">hôtel</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="NOUN" lemma="rupt">Rupt</w>
+                  <w pos="ADP" lemma="pour">pour</w>
+                  <w pos="DET" lemma="le">la</w>
+                  <w pos="NUM" lemma="premier">première</w>
+                  <w pos="NOUN" lemma="fois">fois</w>
+                  <w pos="ADP" lemma="depuis">depuis</w>
+                  <w pos="NUM" lemma="vingt">vingt</w>
+                  <w pos="NOUN" lemma="jour">jours</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “He spent five or six nights over it; he devoured documents and briefs; he had seven
+                  or eight interviews of several hours with me,” continued Monsieur de Grancey, who had
+                  just reappeared at the Hôtel de Rupt for the first time in three weeks.
+                </note>
+              </s>
+              <s>
+                <w pos="ADV" lemma="enfin">Enfin</w>
+                <pc unit="phrase">,</pc>
+                <w pos="NOUN" lemma="monsieur">monsieur</w>
+                <w pos="PROPN" lemma="savaron">Savaron</w>
+                <w pos="VERB" lemma="venir">vient</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="VERB" lemma="battre">battre</w>
+                <w pos="NOUN" lemma="complétement">complétement</w>
                 <w pos="DET" lemma="le">le</w>
+                <w pos="ADJ" lemma="célèbre">célèbre</w>
+                <w pos="NOUN" lemma="avocat">avocat</w>
+                <w pos="CCONJ" lemma="que">que</w>
+                <w pos="DET" lemma="notre">nos</w>
+                <w pos="NOUN" lemma="adversaire">adversaires</w>
+                <w pos="VERB" lemma="être">étaient</w>
+                <w pos="VERB" lemma="aller">allés</w>
+                <w pos="VERB" lemma="chercher">chercher</w>
+                <w pos="ADP" lemma="à">à</w>
+                <w pos="PROPN" lemma="Paris">Paris</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  “In short, Monsieur Savaron has just completely beaten the celebrated lawyer whom our
+                  adversaries had sent for from Paris.
+                </note>
+              </s>
+              <s>
+                <w pos="PRON" lemma="ce">Ce</w>
                 <w pos="ADJ" lemma="jeune">jeune</w>
-                <w pos="PROPN" lemma="Amédée">Amédée</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="NOUN" lemma="soulas">Soulas</w>
-                <w pos="PRON" lemma="dont">dont</w>
-                <w pos="DET" lemma="le">la</w>
-                <w pos="NOUN" lemma="biographie">biographie</w>
-                <w pos="VERB" lemma="devenir">devient</w>
-                <w pos="ADJ" lemma="nécessaire">nécessaire</w>
-                <w pos="ADP" lemma="à">à</w>
-                <w pos="DET" lemma="le">l'</w>
-                <w pos="NOUN" lemma="intelligence">intelligence</w>
-                <w pos="ADP" lemma="de">de</w>
-                <w pos="PRON" lemma="ce">cette</w>
-                <w pos="NOUN" lemma="histoire">histoire</w>
+                <w pos="NOUN" lemma="homme">homme</w>
+                <w pos="VERB" lemma="avoir">a</w>
+                <w pos="VERB" lemma="être">été</w>
+                <w pos="ADJ" lemma="merveilleux">merveilleux</w>
+                <pc unit="phrase">,</pc>
+                <w pos="ADP" lemma="au">au</w>
+                <w pos="NOUN" lemma="dire">dire</w>
+                <w pos="ADP" lemma="du">des</w>
+                <w pos="NOUN" lemma="conseiller">Conseillers</w>
                 <pc unit="s">.</pc>
-              </seg>
-              <note type="translation" xml:lang="en">
-                “Very strange!” echoed Amédée de Soulas, whose biography is here necessary to the understanding of this tale.
-              </note>
-            </s>
-          </said>
-        </p>
+                <note type="translation" xml:lang="en">
+                  This young man is wonderful, the bigwigs say.
+                </note>
+              </s>
+              <s>
+                <w pos="ADV" lemma="ainsi">Ainsi</w>
+                <pc unit="phrase">,</pc>
+                <w pos="DET" lemma="le">le</w>
+                <w pos="NOUN" lemma="chapitre">Chapitre</w>
+                <w pos="VERB" lemma="être">est</w>
+                <w pos="NUM" lemma="deux">deux</w>
+                <w pos="NOUN" lemma="fois">fois</w>
+                <w pos="NOUN" lemma="vainqueur">vainqueur</w>
+                <pc unit="clause">:</pc>
+                <w pos="PRON" lemma="il">il</w>
+                <w pos="VERB" lemma="avoir">a</w>
+                <w pos="VERB" lemma="vaincre">vaincu</w>
+                <w pos="ADP" lemma="en">en</w>
+                <w pos="NOUN" lemma="droit">Droit</w>
+                <pc unit="clause">,</pc>
+                <w pos="ADV" lemma="puis">puis</w>
+                <w pos="ADP" lemma="en">en</w>
+                <w pos="NOUN" lemma="politique">Politique</w>
+                <w pos="PRON" lemma="il">il</w>
+                <w pos="VERB" lemma="avoir">a</w>
+                <w pos="VERB" lemma="vaincre">vaincu</w>
+                <w pos="DET" lemma="le">le</w>
+                <w pos="NOUN" lemma="libéralisme">libéralisme</w>
+                <w pos="ADP" lemma="dans">dans</w>
+                <w pos="DET" lemma="le">la</w>
+                <w pos="NOUN" lemma="personne">personne</w>
+                <w pos="ADP" lemma="du">du</w>
+                <w pos="NOUN" lemma="défenseur">défenseur</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="DET" lemma="notre">notre</w>
+                <w pos="NOUN" lemma="hôtel">hôtel</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="NOUN" lemma="ville">ville</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  Thus the chapter is twice victorious; it has triumphed in law and also in politics,
+                  since it has vanquished Liberalism in the person of the Counsel of our
+                  Municipality.
+                </note>
+              </s>
+              <s>
+                <pc unit="speech" type="opening">«</pc>
+                <said direct="true" aloud="true">
+                  <w pos="DET" lemma="notre">Nos</w>
+                  <w pos="NOUN" lemma="adversaire">adversaires</w>
+                  <pc unit="clause">,</pc>
+                  <seg type="intervention" subtype="reporting">
+                    <w pos="VERB" lemma="avoir">a</w>
+                    <w pos="VERB" lemma="dire">dit</w>
+                    <w pos="DET" lemma="notre">notre</w>
+                    <w pos="NOUN" lemma="avocat">avocat</w>
+                    <pc unit="clause">,</pc>
+                  </seg>
+                  <w pos="ADV" lemma="ne">ne</w>
+                  <w pos="VERB" lemma="devoir">doivent</w>
+                  <w pos="ADV" lemma="pas">pas</w>
+                  <w pos="PRON" lemma="se">s'</w>
+                  <w pos="VERB" lemma="attendre">attendre</w>
+                  <w pos="ADP" lemma="à">à</w>
+                  <w pos="VERB" lemma="trouver">trouver</w>
+                  <w pos="ADV" lemma="partout">partout</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="DET" lemma="le">la</w>
+                  <w pos="NOUN" lemma="complaisance">complaisance</w>
+                  <w pos="ADP" lemma="pour">pour</w>
+                  <w pos="VERB" lemma="ruiner">ruiner</w>
+                  <w pos="DET" lemma="le">les</w>
+                  <w pos="NOUN" lemma="archevêché">archevêchés</w>
+                  <pc unit="s" type="ellipsis">...</pc>
+                </said>
+                <pc unit="speech" type="closing">»</pc>
+                <note type="translation" xml:lang="en">
+                  ⁠—‘Our adversaries,’ so our advocate said, ‘must not expect to find
+                  readiness on all sides to ruin the Archbishoprics.’
+                </note>
+              </s>
+              <s>
+                <w pos="DET" lemma="le">Le</w>
+                <w pos="NOUN" lemma="président">président</w>
+                <w pos="VERB" lemma="avoir">a</w>
+                <w pos="VERB" lemma="être">été</w>
+                <w pos="VERB" lemma="forcer">forcé</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="VERB" lemma="faire">faire</w>
+                <w pos="VERB" lemma="faire">faire</w>
+                <w pos="NOUN" lemma="silence">silence</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  ⁠—The President was obliged to
+                  enforce silence.
+                </note>
+              </s>
+              <s>
+                <w pos="PRON" lemma="tout">Tous</w>
+                <w pos="DET" lemma="le">les</w>
+                <w pos="NOUN" lemma="bisontin">Bisontins</w>
+                <w pos="VERB" lemma="avoir">ont</w>
+                <w pos="VERB" lemma="applaudir">applaudi</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  All the townsfolk of Besançon applauded.
+                </note>
+              </s>
+              <s>
+                <w pos="ADV" lemma="ainsi">Ainsi</w>
+                <w pos="DET" lemma="le">la</w>
+                <w pos="NOUN" lemma="propriété">propriété</w>
+                <w pos="ADP" lemma="du">des</w>
+                <w pos="NOUN" lemma="bâtiment">bâtiments</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="DET" lemma="le">l'</w>
+                <w pos="ADJ" lemma="ancien">ancien</w>
+                <w pos="NOUN" lemma="couvent">couvent</w>
+                <w pos="VERB" lemma="rester">reste</w>
+                <w pos="ADP" lemma="au">au</w>
+                <w pos="NOUN" lemma="chapitre">Chapitre</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="DET" lemma="le">la</w>
+                <w pos="NOUN" lemma="cathédrale">cathédrale</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="PROPN" lemma="Besançon">Besançon</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  Thus the possession of the
+                  buildings of the old convent remains with the Chapter of the Cathedral of Besançon.
+                </note>
+              </s>
+              <s>
+                <w pos="NOUN" lemma="monsieur">Monsieur</w>
+                <w pos="PROPN" lemma="savaron">Savaron</w>
+                <w pos="VERB" lemma="avoir">a</w>
+                <w pos="ADP" lemma="de">d'</w>
+                <w pos="ADV" lemma="ailleurs">ailleurs</w>
+                <w pos="VERB" lemma="inviter">invité</w>
+                <w pos="DET" lemma="son">son</w>
+                <w pos="NOUN" lemma="confrère">confrère</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="PROPN" lemma="Paris">Paris</w>
+                <w pos="ADP" lemma="à">à</w>
+                <w pos="VERB" lemma="dîner">dîner</w>
+                <w pos="ADP" lemma="au">au</w>
+                <w pos="NOUN" lemma="sortir">sortir</w>
+                <w pos="ADP" lemma="du">du</w>
+                <w pos="NOUN" lemma="palais">palais</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  Monsieur Savaron, however, invited his Parisian opponent to dine with him as they came
+                  out of court.
+                </note>
+              </s>
+              <s>
+                <w pos="PRON" lemma="en">En</w>
+                <w pos="VERB" lemma="accepter">acceptant</w>
+                <pc unit="clause">,</pc>
+                <w pos="PRON" lemma="celui-ci">celui-ci</w>
+                <w pos="PRON" lemma="lui">lui</w>
+                <w pos="VERB" lemma="avoir">a</w>
+                <w pos="VERB" lemma="dire">dit</w>
+                <pc unit="clause" type="speech-introduction">:</pc>
+                <pc unit="speech" type="opening">«</pc>
+                <said direct="true" aloud="true">
+                  <w pos="ADP" lemma="à">A</w>
+                  <w pos="PRON" lemma="tout">tout</w>
+                  <w pos="NOUN" lemma="vainqueur">vainqueur</w>
+                  <w pos="ADV" lemma="tout">tout</w>
+                  <w pos="NOUN" lemma="honneur">honneur</w>
+                  <pc unit="s">!</pc>
+                </said>
+                <pc unit="speech" type="closing">»</pc>
+                <w pos="CCONJ" lemma="et">et</w>
+                <w pos="PRON" lemma="la|le">l'</w>
+                <w pos="VERB" lemma="avoir">a</w>
+                <w pos="VERB" lemma="féliciter">félicité</w>
+                <w pos="ADP" lemma="sans">sans</w>
+                <w pos="NOUN" lemma="rancune">rancune</w>
+                <w pos="ADP" lemma="sur">sur</w>
+                <w pos="DET" lemma="son">son</w>
+                <w pos="NOUN" lemma="triomphe">triomphe</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  He accepted, saying, ‘Honor to every conqueror,’ and complimented him on
+                  his success without bitterness.”
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="PRON" lemma="où">Où</w>
+                <w pos="ADV" lemma="donc">donc</w>
+                <w pos="VERB" lemma="avoir">avez</w><pc type="hyphen" join="both">-</pc><w pos="PRON" lemma="vous">vous</w>
+                <w pos="VERB" lemma="dénicher">déniché</w>
+                <w pos="PRON" lemma="ce">cet</w>
+                <w pos="NOUN" lemma="avocat">avocat</w>
+                <pc unit="s">?</pc>
+                <seg type="intervention" subtype="reporting">
+                  <w pos="VERB" lemma="dire">dit</w>
+                  <w pos="NOUN" lemma="madame">madame</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="PROPN" lemma="watteville">Watteville</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “And where did you unearth this lawyer?” said Madame de Watteville.
+                </note>
+              </s>
+              <s>
+                <w pos="PRON" lemma="je">Je</w>
+                <w pos="ADV" lemma="ne">n'</w>
+                <w pos="VERB" lemma="avoir">ai</w>
+                <w pos="ADV" lemma="jamais">jamais</w>
+                <w pos="VERB" lemma="entendre">entendu</w>
+                <w pos="VERB" lemma="prononcer">prononcer</w>
+                <w pos="PRON" lemma="ce">ce</w>
+                <w pos="NOUN" lemma="nom">nom</w><pc type="hyphen" join="both">-</pc><w pos="ADV" lemma="là">là</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  “I never heard his name before.”
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="CCONJ" lemma="mais">Mais</w>
+                <w pos="PRON" lemma="vous">vous</w>
+                <w pos="VERB" lemma="pouvoir">pouvez</w>
+                <w pos="VERB" lemma="voir">voir</w>
+                <w pos="DET" lemma="son">ses</w>
+                <w pos="NOUN" lemma="fenêtre">fenêtres</w>
+                <w pos="ADP" lemma="de">d'</w>
+                <w pos="ADV" lemma="ici">ici</w>
+                <pc unit="clause">,</pc>
+                <seg type="intervention" subtype="reporting">
+                  <w pos="VERB" lemma="répondre">répondit</w>
+                  <w pos="DET" lemma="le">le</w>
+                  <w pos="NOUN" lemma="vicaire-général">vicaire-général</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “Why, you can see his windows from hence,” replied the Vicar-General.
+                </note>
+              </s>
+              <s>
+                <w pos="NOUN" lemma="monsieur">Monsieur</w>
+                <w pos="PROPN" lemma="savaron">Savaron</w>
+                <w pos="VERB" lemma="demeurer">demeure</w>
+                <w pos="NOUN" lemma="rue">rue</w>
+                <w pos="ADP" lemma="du">du</w>
+                <w pos="NOUN" lemma="perron">Perron</w>
+                <pc unit="clause">,</pc>
+                <w pos="DET" lemma="le">le</w>
+                <w pos="NOUN" lemma="jardin">jardin</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="DET" lemma="son">sa</w>
+                <w pos="NOUN" lemma="maison">maison</w>
+                <w pos="VERB" lemma="être">est</w>
+                <w pos="NOUN" lemma="mur">mur</w>
+                <w pos="ADJ" lemma="mitoyen">mitoyen</w>
+                <w pos="ADP" lemma="avec">avec</w>
+                <w pos="PRON" lemma="le">le</w>
+                <w pos="PRON" lemma="vôtre">vôtre</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  “Monsieur Savaron lives in the Rue du Perron; the garden of his house joins on to yours.”
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="PRON" lemma="il">Il</w>
+                <w pos="ADV" lemma="ne">n'</w>
+                <w pos="VERB" lemma="être">est</w>
+                <w pos="ADV" lemma="pas">pas</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="DET" lemma="le">la</w>
+                <w pos="NOUN" lemma="comté">Comté</w>
+                <pc unit="clause">,</pc>
+                <seg type="intervention" subtype="reporting">
+                  <w pos="VERB" lemma="dire">dit</w>
+                  <w pos="NOUN" lemma="monsieur">monsieur</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="PROPN" lemma="watteville">Watteville</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “But he is not a native of the Comté,” said Monsieur de Watteville.
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="PRON" lemma="il">Il</w>
+                <w pos="VERB" lemma="être">est</w>
+                <w pos="ADV" lemma="si">si</w>
+                <w pos="ADV" lemma="peu">peu</w>
+                <w pos="ADP" lemma="de">de</w>
+                <w pos="PRON" lemma="quelque">quelque</w>
+                <w pos="NOUN" lemma="part">part</w>
+                <pc unit="clause">,</pc>
+                <w pos="CCONJ" lemma="que">qu'</w>
+                <w pos="PRON" lemma="on">on</w>
+                <w pos="ADV" lemma="ne">ne</w>
+                <w pos="VERB" lemma="savoir">sait</w>
+                <w pos="ADV" lemma="pas">pas</w>
+                <w pos="ADP" lemma="de">d'</w>
+                <w pos="PRON" lemma="où">où</w>
+                <w pos="PRON" lemma="il">il</w>
+                <w pos="VERB" lemma="être">est</w>
+                <pc unit="clause">,</pc>
+                <seg type="intervention" subtype="reporting">
+                  <w pos="VERB" lemma="dire">dit</w>
+                  <w pos="NOUN" lemma="madame">madame</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="PROPN" lemma="chavoncourt">Chavoncourt</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “So little is he a native of any place, that no one knows where he comes from,” said Madame de Chavoncourt.
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="CCONJ" lemma="mais">Mais</w>
+                <w pos="CCONJ" lemma="que">qu'</w>
+                <w pos="VERB" lemma="être" msd="Tense=Pres">est</w><pc type="hyphen" join="both">-</pc><w pos="PRON" lemma="il">il</w>
+                <pc unit="s">?</pc>
+                <seg type="intervention" subtype="narrative">
+                  <w pos="VERB" lemma="demander">demanda</w>
+                  <w pos="NOUN" lemma="madame">madame</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="PROPN" lemma="watteville">Watteville</w>
+                  <w pos="ADP" lemma="en">en</w>
+                  <w pos="VERB" lemma="prendre">prenant</w>
+                  <w pos="DET" lemma="le">le</w>
+                  <w pos="NOUN" lemma="bras">bras</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="NOUN" lemma="monsieur">monsieur</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="NOUN" lemma="soulas">Soulas</w>
+                  <w pos="ADP" lemma="pour">pour</w>
+                  <w pos="PRON" lemma="se">se</w>
+                  <w pos="VERB" lemma="rendre">rendre</w>
+                  <w pos="ADP" lemma="à">à</w>
+                  <w pos="DET" lemma="le">la</w>
+                  <w pos="NOUN" lemma="salle">salle</w>
+                  <w pos="ADP" lemma="à">à</w>
+                  <w pos="VERB" lemma="manger">manger</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “But who is he?” asked Madame de Watteville, taking the Abbé’s arm to go into the dining-room.
+                </note>
+              </s>
+              <s>
+                <w pos="PRON" lemma="se">S'</w>
+                <w pos="PRON" lemma="il">il</w>
+                <w pos="VERB" lemma="être">est</w>
+                <w pos="ADJ" lemma="étranger">étranger</w>
+                <pc unit="clause">,</pc>
+                <w pos="ADP" lemma="par">par</w>
+                <w pos="PRON" lemma="quel">quel</w>
+                <w pos="NOUN" lemma="hasard">hasard</w>
+                <w pos="VERB" lemma="être" msd="Tense=Pres">est</w><pc type="hyphen" join="both">-</pc><w pos="PRON" lemma="il">il</w>
+                <w pos="VERB" lemma="venir">venu</w>
+                <w pos="PRON" lemma="se">s'</w>
+                <w pos="VERB" lemma="établir">établir</w>
+                <w pos="ADP" lemma="à">à</w>
+                <w pos="PROPN" lemma="Besançon">Besançon</w>
+                <pc unit="s">?</pc>
+                <note type="translation" xml:lang="en">
+                  “If he is a stranger, by what chance has he settled at Besançon?
+                </note>
+              </s>
+              <s>
+                <w pos="PRON" lemma="ce">C'</w>
+                <w pos="VERB" lemma="être">est</w>
+                <w pos="DET" lemma="un">une</w>
+                <w pos="NOUN" lemma="idée">idée</w>
+                <w pos="ADV" lemma="bien">bien</w>
+                <w pos="ADJ" lemma="singulier">singulière</w>
+                <w pos="ADP" lemma="pour">pour</w>
+                <w pos="DET" lemma="un">un</w>
+                <w pos="NOUN" lemma="avocat">avocat</w>
+                <pc unit="s">.</pc>
+                <note type="translation" xml:lang="en">
+                  It is a strange fancy for a barrister.”
+                </note>
+              </s>
+            </said>
+          </p>
+          <p>
+            <pc unit="speech" type="opening">–</pc>
+            <said direct="true" aloud="true">
+              <s>
+                <w pos="ADV" lemma="bien">Bien</w>
+                <w pos="ADJ" lemma="singulier">singulière</w>
+                <pc unit="s">!</pc>
+                <seg type="intervention" subtype="narrative">
+                  <w pos="VERB" lemma="répéter">répéta</w>
+                  <w pos="DET" lemma="le">le</w>
+                  <w pos="ADJ" lemma="jeune">jeune</w>
+                  <w pos="PROPN" lemma="Amédée">Amédée</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="NOUN" lemma="soulas">Soulas</w>
+                  <w pos="PRON" lemma="dont">dont</w>
+                  <w pos="DET" lemma="le">la</w>
+                  <w pos="NOUN" lemma="biographie">biographie</w>
+                  <w pos="VERB" lemma="devenir">devient</w>
+                  <w pos="ADJ" lemma="nécessaire">nécessaire</w>
+                  <w pos="ADP" lemma="à">à</w>
+                  <w pos="DET" lemma="le">l'</w>
+                  <w pos="NOUN" lemma="intelligence">intelligence</w>
+                  <w pos="ADP" lemma="de">de</w>
+                  <w pos="PRON" lemma="ce">cette</w>
+                  <w pos="NOUN" lemma="histoire">histoire</w>
+                  <pc unit="s">.</pc>
+                </seg>
+                <note type="translation" xml:lang="en">
+                  “Very strange!” echoed Amédée de Soulas, whose biography is here necessary to the understanding of this tale.
+                </note>
+              </s>
+            </said>
+          </p>
+        </div>
       </div>
       <div type="chapter" n="4">
         <head>Le lion de province</head>
