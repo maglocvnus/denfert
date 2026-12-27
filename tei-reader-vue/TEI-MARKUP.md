@@ -23,6 +23,7 @@
 - In compound tenses, annotate each component separately. Record the auxiliary’s own tense and the participle’s own morphology.
 - Use `Tense=Past` for the *passé simple*. The reader should display “simple past tense” for finite forms. Past participles also carry `VerbForm=Part`.
 - Tag verbal past participles as `VERB`. Record `VerbForm=Part|Tense=Past`. Add number and gender only when the participle agrees with a subject or object. Omit both when there is no agreement, as in *avoir vécu*.
+- Tag present participles as `VERB` with `VerbForm=Part|Tense=Pres`. Omit gender and number because present participles are invariable. Tag verbal adjectives as `ADJ` and record their agreement features.
 - Mark infinitives explicitly with `msd="VerbForm=Inf"`, including auxiliary infinitives.
 - Tag *être* and *avoir* as `VERB` in auxiliary, copular and independent uses. Apply the same morphological conventions as for other verbs.
 - For the simple conditional, use `Mood=Cnd` alone, including when it expresses the future viewed from the past.
@@ -630,3 +631,37 @@ Put `corresp="person:KEY"` on one `<w>` per referring expression, normally its s
 **2. Approved and updated** — [*il*](public/tei/FRA00501_Balzac.xml#L587) in *car il jouissait* refers to `monsieur-de-watteville`.
 
 **3. Pending** — [*sa femme*](public/tei/FRA00501_Balzac.xml#L596). Proposed link on *sa* to `baronne-de-watteville`.
+
+## Chapter 3 sentence and punctuation review
+
+**Sentence 1. Approved and updated** — [L’hôtel de Rupt … confondues en 1815.](public/tei/FRA00501_Balzac.xml#L869) Retained one sentence and both clause-level commas. Encoded *1815* as a cardinal numeral and separated the final full stop with `unit="s"`.
+
+**Sentence 2. Approved unchanged** — [Il y brillait … de mode.](public/tei/FRA00501_Balzac.xml#L907) Retained one sentence, all 13 word tokens and the final full stop with `unit="s"`.
+
+**Sentence 3. Approved and updated** — [Les lustres … les vieux domestiques.](public/tei/FRA00501_Balzac.xml#L923) Set `unit="phrase" type="list"` on the four commas separating items and `unit="phrase"` alone on the comma before the resumptive pronoun *tout*.
+
+**Sentence 4. Approved and updated** — [Quoique servie … la chère y était exquise.](public/tei/FRA00501_Balzac.xml#L967) Set `unit="phrase"` after *famille* and retained `unit="clause"` after *Saxe* to close the introductory concessive clause.
+
+**Sentence 5. Approved unchanged** — [Les vins choisis … célébrité départementale.](public/tei/FRA00501_Balzac.xml#L1000) Retained one sentence and both pairs of clause-level commas around the relative clause and the infinitival clause of purpose within it.
+
+**Sentence 6. Approved unchanged** — [La fortune de madame … aucun héritage.](public/tei/FRA00501_Balzac.xml#L1042) Retained one sentence, the clause-level comma before *car*, both clause-level commas around the relative clause and separate tokens for *dix mille*.
+
+**Sentence 7. Approved unchanged** — [Il est inutile … la table.](public/tei/FRA00501_Balzac.xml#L1086) Retained one sentence, the internal hyphen in *très-intime* and the final full stop with `unit="s"`.
+
+**Sentence 8. Approved and updated** — [Dans un dîner … qu’on annonça.](public/tei/FRA00501_Balzac.xml#L1134) Set `unit="phrase"` after *croisées* to mark the end of the temporal phrase containing the relative clause introduced by *où*.
+
+## Chapter 3 POS and lemma review
+
+**Paragraphs 1–2. Approved and updated** — Corrected 17 tokens in sentences 1–8. Restored proper-name capitalisation and tagged *Rupt* as a proper noun. Corrected *cristaux*, *les lampasses*, the article before *tapis*, *vieux domestiques*, *environ*, *aucun*, *quelle noce* and *mois*. Preserved the printed form *lampasses* with the noun lemma `lampas`.
+
+**Approved and updated** — Treat [*très-intime*](public/tei/FRA00501_Balzac.xml#L1096) as a single compound adjective. Preserve the full hyphenated lemma `très-intime` and record feminine singular agreement with *liaison*.
+
+**Pending** — Retained the existing `CCONJ` convention for *Quoique* and *que* pending a project-wide decision.
+
+**Paragraph 2. Approved unchanged on recheck** — [Sentence 8](public/tei/FRA00501_Balzac.xml#L1134) retains all 57 POS and lemma annotations following the corrections above.
+
+## Chapter 3 morphology review
+
+**Paragraphs 1–2. Nouns and adjectives approved** — Added number to 61 common nouns (43 singular and 18 plural) and number and gender to 15 adjectives. Retained the existing feminine singular agreement on *très-intime*.
+
+**Paragraphs 1–2. Verbs approved** — Added morphology to nine past participles, four infinitives, *sais* and *valant*. In *s’était fait son propre sommelier*, *fait* agrees with the preceding direct object *s’* (masculine singular). The present participle *valant* is invariable.
