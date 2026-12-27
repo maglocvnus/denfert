@@ -1,3 +1,4 @@
+import { describePersonType } from '../src/services/personOntology.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -120,4 +121,25 @@ test('ontology references require a person type, even when the local key matches
         types.archbishop = { parents: [ref] };
         assert.throws(() => syncOntologyLinks(types, {}), /Unknown parent/);
     }
+});
+
+test('the reader resolves the archbishop path, French sense and registered individual', async () => {
+    const persons = await readJSON('entities/persons.json');
+    const ontology = { types: concepts, persons };
+    const result = describePersonType(ontology, 'type:person:archbishop');
+    assert.deepEqual(result.paths[0].map(type => type.label),
+        ['person', 'cleric', 'priest', 'bishop', 'archbishop']);
+    assert.ok(result.instances.some(person => person.name === persons['archeveque-besancon'].name));
+    const bishop = describePersonType(ontology, 'type:person:bishop');
+    assert.ok(bishop.children.some(child => child.ref === result.ref));
+    assert.ok(bishop.lexicalisations.some(link => link.sense === 'évêque-bishop'));
+});
+
+test('the reader follows each parent path and rejects cycles', () => {
+    const root = { parents: [], children: [], instances: [] };
+    const types = { a: root, b: root, c: { ...root, parents: ['type:person:a', 'type:person:b'] } };
+    const view = () => describePersonType({ types, persons: {} }, 'type:person:c');
+    assert.equal(view().paths.length, 2);
+    types.c.parents.push('type:person:c');
+    assert.throws(view, /Circular/);
 });

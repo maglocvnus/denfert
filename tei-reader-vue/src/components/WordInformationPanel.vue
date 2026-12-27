@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import LexicalLink from './LexicalLink.vue';
+import PersonConcept from './PersonConcept.vue';
 import DOMPurify from 'dompurify';
 import { describeWordMorphology, describeWordFamily } from '../utils/wordMorphology.js';
 import { describeWord } from '../utils/wordDescription.js';
@@ -28,8 +29,8 @@ const wordDescription = computed(() => {
 
 const senses = computed(() => {
     const all = lexicalEntry.value?.senses || [];
-    if (related.value) return all;
-    return all.filter(sense => sense.id === props.word?.senseId);
+    if (related.value && !related.value.senseId) return all;
+    return all.filter(sense => sense.id === wordInfo.value?.senseId);
 });
 
 // format html tags in etymologies in lexicon
@@ -116,6 +117,9 @@ watch(wordInfo, async (word) => {
                     <div v-for="sense in senses" :key="sense.id" class="lexical-sense">
                         <hr/>
                         <p class="definition">{{ sense.definition }}</p>
+                        <PersonConcept v-if="sense.concept?.startsWith('type:person:')"
+                            :concept="sense.concept" :lemma="wordInfo.lemma" :pos="wordInfo.pos"
+                            @open="related = $event" />
                     </div>
                     <p v-if="!related && !senses.length">
                         {{ wordInfo.senseId ? 'Sense ' + wordInfo.senseId + ' not found' : 'No sense assigned to this word' }}

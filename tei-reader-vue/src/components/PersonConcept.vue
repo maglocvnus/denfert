@@ -1,0 +1,96 @@
+<script setup>
+import { ref, shallowRef, watch } from 'vue';
+import { describePersonType, loadPersonOntology } from '../services/personOntology.js';
+
+const props = defineProps({ concept: String, lemma: String, pos: String });
+defineEmits(['open']);
+const selected = ref(props.concept);
+const details = shallowRef(null);
+const error = ref('');
+
+watch(() => props.concept, value => { selected.value = value; });
+watch(selected, async (reference, _, onCleanup) => {
+    let active = true;
+    onCleanup(() => { active = false; });
+    error.value = '';
+    try {
+        const ontology = await loadPersonOntology();
+        if (active) details.value = describePersonType(ontology, reference);
+    } catch (err) {
+        if (active) error.value = err.message;
+    }
+}, { immediate: true });
+</script>
+
+<template>
+    <section class="concept" aria-label="Person type">
+        <button v-if="selected !== concept" class="reset" type="button" @click="selected = concept">
+            ← Back to the original concept
+        </button>
+        <p v-if="error" role="alert">{{ error }}</p>
+        <template v-else-if="details">
+            <h3 aria-live="polite">{{ details.label }}</h3>
+            <p>{{ details.definition }}</p>
+            <dl>
+                <dt>Classification</dt>
+                <dd v-for="(path, index) in details.paths" :key="index">
+                    <template v-for="(type, i) in path" :key="type.ref">
+                        <span v-if="i" class="separator"> › </span>
+                        <strong v-if="type.ref === selected">{{ type.label }}</strong>
+                        <button v-else type="button" @click="selected = type.ref">{{ type.label }}</button>
+                    </template>
+                </dd>
+                <template v-if="details.children.length">
+                    <dt>Subtypes</dt>
+                    <dd v-for="child in details.children" :key="child.ref">
+                        <button type="button" @click="selected = child.ref">{{ child.label }}</button>
+                    </dd>
+                </template>
+                <template v-if="details.lexicalisations.length">
+                    <dt>Lexicalisations</dt>
+                    <dd v-for="link in details.lexicalisations" :key="link.lang + ':' + link.sense">
+                        <button v-if="link.lang === 'fr' && (link.lemma !== lemma || link.pos !== pos)"
+                            type="button" lang="fr" @click="$emit('open', { ...link, senseId: link.sense })"
+                        >{{ link.lemma }}</button>
+                        <span v-else :lang="link.lang">{{ link.lemma }}</span>
+                        <span class="language"> ({{ link.lang }})</span>
+                    </dd>
+                </template>
+                <template v-if="details.instances.length">
+                    <dt>Individuals</dt>
+                    <dd v-for="person in details.instances" :key="person.ref" lang="fr">{{ person.name }}</dd>
+                </template>
+            </dl>
+        </template>
+        <p v-else>Loading concept…</p>
+    </section>
+</template>
+
+<style scoped>
+.concept {
+    border-left: 3px solid #8caecc;
+    background: #f3f6fa;
+    padding: .9rem 1rem;
+    margin: 1rem 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+h3 { margin: 0; font-size: 1.1rem; }
+h3::first-letter { text-transform: uppercase; }
+p { margin: .25rem 0 0; }
+dl, dd { margin: 0; }
+dt { margin-top: .65rem; font-size: .82rem; font-weight: 600; color: #47596c; }
+button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: #174a7e;
+    cursor: pointer;
+    text-decoration: underline #86a9c8;
+    text-underline-offset: .18em;
+}
+button:hover, button:focus-visible { text-decoration-color: currentColor; }
+.reset { font-size: .88rem; margin-bottom: .6rem; }
+.separator, .language { color: #596b7d; }
+</style>
