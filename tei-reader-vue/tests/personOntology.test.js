@@ -9,17 +9,32 @@ async function readJSON(path) {
 
 const concepts = await readJSON('ontology/persons.json');
 
-test('the published reverse links match all four lexicons and immediate parents', async () => {
+test('published reverse links match the lexicons, person register and immediate parents', async () => {
     const entries = [];
     for (const file of ['nouns', 'verbs', 'adjectives', 'other']) {
         entries.push(...Object.values(await readJSON(`lexicon/${file}.json`)));
     }
     const rebuilt = structuredClone(concepts);
-    syncOntologyLinks(rebuilt, { fr: entries });
+    const persons = await readJSON('entities/persons.json');
+    syncOntologyLinks(rebuilt, { fr: entries }, persons);
     assert.deepEqual(rebuilt, concepts);
+    assert.ok(persons['archeveque-besancon'].instanceOf.includes('type:person:archbishop'));
+    assert.ok(concepts.archbishop.instances.includes('token:person:archeveque-besancon'));
     assert.ok(concepts.bishop.children.includes('type:person:archbishop'));
     assert.ok(concepts.bishop.lexicalisations.some(link =>
         link.lang === 'fr' && link.lemma === 'évêque' && link.pos === 'NOUN' && link.sense === 'évêque-bishop'));
+});
+
+test('instances are direct, unique and removed when the register changes', () => {
+    const types = { a: { parents: [] }, b: { parents: ['type:person:a'] } };
+    const person = { instanceOf: ['type:person:b', 'type:person:b'] };
+    syncOntologyLinks(types, {}, { example: person });
+    assert.deepEqual(types.a.instances, []);
+    assert.deepEqual(types.b.instances, ['token:person:example']);
+    syncOntologyLinks(types, {}, { example: {} });
+    assert.deepEqual(types.b.instances, []);
+    person.instanceOf = ['token:person:b'];
+    assert.throws(() => syncOntologyLinks(types, {}, { example: person }), /Unknown type/);
 });
 
 test('identical lexical references in different languages remain distinct', () => {

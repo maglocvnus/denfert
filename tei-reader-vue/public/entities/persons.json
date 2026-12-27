@@ -2,6 +2,7 @@
   "archeveque-besancon": {
     "name": "L'archevêque de Besançon",
     "type": "historical",
+    "instanceOf": ["type:person:archbishop"],
     "identification": {
       "name": "Louis-François-Auguste de Rohan-Chabot",
       "certainty": "probable",

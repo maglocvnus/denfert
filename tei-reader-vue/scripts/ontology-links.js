@@ -1,10 +1,11 @@
-// Only parents and sense.concept are authored. Rebuild both indexes on every sync.
-export function syncOntologyLinks(concepts, lexicons) {
+// Rebuild reverse links from parents, sense.concept and person.instanceOf.
+export function syncOntologyLinks(concepts, lexicons, persons = {}) {
     const types = new Map();
     for (const [key, concept] of Object.entries(concepts)) {
         types.set(`type:person:${key}`, concept);
         concept.children = [];
         concept.lexicalisations = [];
+        concept.instances = [];
     }
 
     for (const [id, { parents }] of types) {
@@ -20,6 +21,15 @@ export function syncOntologyLinks(concepts, lexicons) {
     for (const [language, entries] of Object.entries(lexicons)) {
         const [lang] = Intl.getCanonicalLocales(language);
         addLexicalisations(types, lang, entries);
+    }
+
+    for (const [key, { instanceOf = [] }] of Object.entries(persons)) {
+        const token = `token:person:${key}`;
+        if (!Array.isArray(instanceOf)) throw new Error(`Expected instanceOf array for ${token}`);
+        for (const type of new Set(instanceOf)) {
+            if (!types.has(type)) throw new Error(`Unknown type ${type} for ${token}`);
+            types.get(type).instances.push(token);
+        }
     }
 }
 

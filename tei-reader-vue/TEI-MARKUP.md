@@ -22,7 +22,8 @@ Use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual
 
 - Use `token:person:KEY` in `@corresp` for a person in the [person register](public/entities/persons.json). For example, the article in *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
 - Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `#archevêque-archbishop`. Its [lexical sense](public/lexicon/nouns.json) links to `type:person:archbishop` through `concept`. Several senses can share a type.
-- Use qualified type references in the [ontology](public/ontology/persons.json) for immediate parents and children. For example, the local key `archbishop` has parent `type:person:bishop`. Edit `parents` and lexical sense links, then run `npm run lexicon:sync` to regenerate `children` and language-specific `lexicalisations`.
+- In the person register, list directly assigned types in the optional `instanceOf` array. For example, `archeveque-besancon` has `"instanceOf": ["type:person:archbishop"]`. The sync adds `token:person:archeveque-besancon` to the `instances` of `archbishop`. Follow `parents` to infer broader types.
+- Use qualified type references in the [ontology](public/ontology/persons.json) for immediate parents and children. For example, the local key `archbishop` has parent `type:person:bishop`. Edit `parents` and lexical sense links, then run `npm run lexicon:sync` to regenerate `children`, `instances` and language-specific `lexicalisations`.
 
 ## Dialogue in narrative prose
 

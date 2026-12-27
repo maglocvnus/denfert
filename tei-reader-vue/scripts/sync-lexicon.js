@@ -57,7 +57,8 @@ for (const entry of index.values()) {
 const ontologyPath = new URL('../public/ontology/persons.json', import.meta.url);
 const ontologySource = readFileSync(ontologyPath, 'utf8');
 const concepts = JSON.parse(ontologySource);
-syncOntologyLinks(concepts, { fr: index.values() });
+const persons = JSON.parse(readFileSync(new URL('../public/entities/persons.json', import.meta.url), 'utf8'));
+syncOntologyLinks(concepts, { fr: index.values() }, persons);
 files.push({ path: ontologyPath, source: ontologySource, entries: concepts });
 
 for (const { path, source, entries } of files) {
@@ -65,7 +66,7 @@ for (const { path, source, entries } of files) {
     // Retain blank lines between entries and compact lists of strings.
     const output = JSON.stringify(entries, null, 2)
         .replace(/^  },$/gm, '  },\n')
-        .replace(/"(parents|children)": \[\n([^]*?)\n    \]/g,
+        .replace(/"(parents|children|instances)": \[\n([^]*?)\n    \]/g,
             (_, field, items) => '"' + field + '": [' + items.trim().split(/,\n +/).join(', ') + ']')
         .replace(/"translations": \[\n([^]*?)\n        \]/g,
             (_, items) => '"translations": [' + items.trim().split(/,\n +/).join(', ') + ']');
@@ -73,4 +74,4 @@ for (const { path, source, entries } of files) {
     writeFileSync(path, output + '\n');
 }
 console.log(`Synced ${counts.derivatives} derivative links and ${counts.compounds} compound links.`);
-console.log(`Synced children and lexicalisations for ${Object.keys(concepts).length} concepts.`);
+console.log(`Synced children, lexicalisations and instances for ${Object.keys(concepts).length} concepts.`);

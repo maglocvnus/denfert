@@ -11,7 +11,8 @@
         "pos": "NOUN",
         "sense": "personne-person"
       }
-    ]
+    ],
+    "instances": []
   },
 
   "cleric": {
@@ -26,7 +27,8 @@
         "pos": "NOUN",
         "sense": "clerc-cleric"
       }
-    ]
+    ],
+    "instances": []
   },
 
   "priest": {
@@ -41,7 +43,8 @@
         "pos": "NOUN",
         "sense": "prêtre-priest"
       }
-    ]
+    ],
+    "instances": []
   },
 
   "bishop": {
@@ -56,7 +59,8 @@
         "pos": "NOUN",
         "sense": "évêque-bishop"
       }
-    ]
+    ],
+    "instances": []
   },
 
   "archbishop": {
@@ -71,6 +75,7 @@
         "pos": "NOUN",
         "sense": "archevêque-archbishop"
       }
-    ]
+    ],
+    "instances": ["token:person:archeveque-besancon"]
   }
 }
