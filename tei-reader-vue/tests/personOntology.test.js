@@ -129,7 +129,9 @@ test('the reader resolves the archbishop path, French sense and registered indiv
     const result = describePersonType(ontology, 'type:person:archbishop');
     assert.deepEqual(result.paths[0].map(type => type.label),
         ['person', 'cleric', 'priest', 'bishop', 'archbishop']);
-    assert.ok(result.instances.some(person => person.name === persons['archeveque-besancon'].name));
+    const archbishop = result.instances.find(item => item.ref === 'token:person:archeveque-besancon');
+    assert.equal(archbishop.person, persons['archeveque-besancon']);
+    assert.equal(archbishop.person.identification.certainty, 'probable');
     const bishop = describePersonType(ontology, 'type:person:bishop');
     assert.ok(bishop.children.some(child => child.ref === result.ref));
     assert.ok(bishop.lexicalisations.some(link => link.sense === 'évêque-bishop'));

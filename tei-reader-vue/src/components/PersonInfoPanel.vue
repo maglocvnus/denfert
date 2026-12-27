@@ -1,14 +1,13 @@
 <script setup>
-import { computed } from 'vue';
+import PersonDetails from './PersonDetails.vue';
 
-const props = defineProps({
+defineProps({
     active: Boolean,
     person: Object,
     loading: Boolean,
     error: String
 });
 defineEmits(['close']);
-const identity = computed(() => props.person?.identification);
 </script>
 
 <template>
@@ -24,19 +23,7 @@ const identity = computed(() => props.person?.identification);
         <p v-else-if="!person">No information is available for this person.</p>
         <div v-else :key="person.name">
             <h2 lang="fr">{{ person.name }}</h2>
-            <p v-if="person.type" class="kind">{{ person.type }} person</p>
-            <template v-if="person.alternativeNames?.length">
-                <h3>Also known as</h3>
-                <ul lang="fr">
-                    <li v-for="name in person.alternativeNames" :key="name">{{ name }}</li>
-                </ul>
-            </template>
-            <template v-if="identity">
-                <h3>{{ identity.certainty }} identification</h3>
-                <p lang="fr">{{ identity.name }}</p>
-                <p v-if="identity.birth || identity.death">{{ identity.birth || '?' }}–{{ identity.death || '?' }}</p>
-                <p v-if="identity.note" class="note">{{ identity.note }}</p>
-            </template>
+            <PersonDetails :person="person" />
         </div>
     </aside>
 </template>
@@ -52,12 +39,7 @@ button {
     color: #555;
 }
 h2 { font: bold 1.45rem/1.25 Georgia, serif; margin-bottom: .4rem; }
-h3 { font-size: 1rem; margin: 1.3rem 0 .3rem; }
-.kind { color: #666; font-style: italic; }
-.kind::first-letter, h3::first-letter { text-transform: uppercase; }
-ul { padding-left: 1.2rem; }
-p, ul { margin: .25rem 0; }
-.note { margin-top: 1rem; }
+p { margin: .25rem 0; }
 @media (max-width: 1100px) {
     #person-info { display: none; }
     #person-info.active {

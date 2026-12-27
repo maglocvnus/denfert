@@ -37,7 +37,9 @@ export function describePersonType({ types, persons }, reference) {
         children: type.children.map(resolve),
         instances: type.instances.map(ref => {
             const key = ref.slice('token:person:'.length);
-            return { ref, name: persons[key]?.name || ref };
+            const person = ref.startsWith('token:person:') && Object.hasOwn(persons, key)
+                ? persons[key] : null;
+            return { ref, person };
         })
     };
 }

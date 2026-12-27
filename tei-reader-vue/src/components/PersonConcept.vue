@@ -1,5 +1,6 @@
 <script setup>
 import { ref, shallowRef, watch } from 'vue';
+import PersonDetails from './PersonDetails.vue';
 import { describePersonType, loadPersonOntology } from '../services/personOntology.js';
 
 const props = defineProps({ concept: String, lemma: String, pos: String });
@@ -58,7 +59,13 @@ watch(selected, async (reference, _, onCleanup) => {
                 </template>
                 <template v-if="details.instances.length">
                     <dt>Individuals</dt>
-                    <dd v-for="person in details.instances" :key="person.ref" lang="fr">{{ person.name }}</dd>
+                    <dd v-for="{ ref, person } in details.instances" :key="ref">
+                        <details v-if="person">
+                            <summary lang="fr">{{ person.name }}</summary>
+                            <PersonDetails :person="person" />
+                        </details>
+                        <span v-else>{{ ref }}</span>
+                    </dd>
                 </template>
             </dl>
         </template>
@@ -80,7 +87,7 @@ h3::first-letter { text-transform: uppercase; }
 p { margin: .25rem 0 0; }
 dl, dd { margin: 0; }
 dt { margin-top: .65rem; font-size: .82rem; font-weight: 600; color: #47596c; }
-button {
+summary, button {
     background: none;
     border: none;
     padding: 0;
@@ -90,7 +97,9 @@ button {
     text-decoration: underline #86a9c8;
     text-underline-offset: .18em;
 }
-button:hover, button:focus-visible { text-decoration-color: currentColor; }
+summary:hover, summary:focus-visible, button:hover, button:focus-visible { text-decoration-color: currentColor; }
+details[open] summary { font-weight: 600; }
+details[open] > div { margin-top: .35rem; padding: .5rem .75rem; background: white; }
 .reset { font-size: .88rem; margin-bottom: .6rem; }
 .separator, .language { color: #596b7d; }
 </style>
