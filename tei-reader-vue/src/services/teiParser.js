@@ -44,6 +44,13 @@ export function getBody(xml) {
     return bodies[0];
 }
 
+function heading(div) {
+    const head = [...div.children].find(el =>
+        el.localName === 'head' && el.namespaceURI === TEI_NS
+    );
+    return head?.textContent.trim().replace(/\s+/g, ' ').replace(/(['’]) /g, '$1') || '';
+}
+
 // Find the chapter divisions
 export function getChapters(xml) {
     const TEI_NS = 'http://www.tei-c.org/ns/1.0';
@@ -54,17 +61,14 @@ export function getChapters(xml) {
     return divisions
         .filter(div => div.getAttribute('type') === 'chapter')
         .map((div, index) => {
-            const heading = [...div.children].find(el =>
-                el.localName === 'head' &&
-                el.namespaceURI === TEI_NS
-            );
+            const group = div.parentElement;
+            const part = group?.getAttribute('type') === 'group' ? heading(group) : '';
+            const label = [part, heading(div)].filter(Boolean).join(' — ');
             const xmlId = div.getAttributeNS(XML_NS, 'id');
             const id = xmlId || `chapter-${index + 1}`;
             return {
                 id,
-                title: heading
-                    ? heading.textContent.trim()
-                    : `Chapter ${index + 1}`,
+                title: label || `Chapter ${index + 1}`,
                 element: div
             };
         });

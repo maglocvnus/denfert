@@ -120,7 +120,7 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         document.title = novel.title + ' · Denfert';
         const xml = await loadTEI('/' + language.value + '/corpus/' + novel.file);
         if (cancelled) return;
-        title.value = getTitle(xml);
+        title.value = novel.title || getTitle(xml);
         novelXml.value = xml;
         const body = getBody(novelXml.value);
         const divisions = getChapters(body);

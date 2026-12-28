@@ -116,7 +116,16 @@ const cssClasses = computed(() => {
     return classes;
 });
 
-// Child nodes, including text nodes
+// ELTeC indents each token on a separate line, including punctuation.
+function displayText(node) {
+    if (!/^\s*\n\s*$/.test(node.nodeValue)) return node.nodeValue;
+    const left = node.previousSibling;
+    const right = node.nextSibling;
+    if (left?.localName === 'w' && /['’(]$/.test(left.textContent)) return '';
+    if (['w', 'pc'].includes(right?.localName) && /^[.,…)\]]/.test(right.textContent)) return '';
+    return node.nodeValue;
+}
+
 const children = computed(() =>
     Array.from(props.node.childNodes || [])
 );
@@ -153,7 +162,7 @@ function handleClick(event) {
             </svg>
         </button>
         <template v-for="(child, index) in children" :key="index">
-            <template v-if="child.nodeType === 3">{{ child.nodeValue }}</template>
+            <template v-if="child.nodeType === 3">{{ displayText(child) }}</template>
             <TeiNode v-else-if="child.nodeType === 1"
                 :node="child"
                 :selected-node="selectedNode"

@@ -31,5 +31,49 @@
         },
         "year": "1839",
         "file": "balzac/FRA00503_Balzac.xml"
+    },
+    {
+        "id": "FRA01301_Flaubert",
+        "title": "L'Éducation sentimentale",
+        "author": {
+            "id": "flaubert",
+            "name": "Gustave Flaubert",
+            "label": "Flaubert"
+        },
+        "year": "1869",
+        "file": "flaubert/FRA01301_Flaubert.xml"
+    },
+    {
+        "id": "FRA01302_Flaubert",
+        "title": "Madame Bovary",
+        "author": {
+            "id": "flaubert",
+            "name": "Gustave Flaubert",
+            "label": "Flaubert"
+        },
+        "year": "1857",
+        "file": "flaubert/FRA01302_Flaubert.xml"
+    },
+    {
+        "id": "FRA01303_Flaubert",
+        "title": "Salammbô",
+        "author": {
+            "id": "flaubert",
+            "name": "Gustave Flaubert",
+            "label": "Flaubert"
+        },
+        "year": "1862",
+        "file": "flaubert/FRA01303_Flaubert.xml"
+    },
+    {
+        "id": "FRA03601_Proust",
+        "title": "Du côté de chez Swann",
+        "author": {
+            "id": "proust",
+            "name": "Marcel Proust",
+            "label": "Proust"
+        },
+        "year": "1913",
+        "file": "proust/FRA03601_Proust.xml"
     }
 ]
