@@ -1,8 +1,9 @@
 <script setup>
-import { ref, shallowRef, watch } from 'vue';
+import { inject, ref, shallowRef, watch } from 'vue';
 import PersonDetails from './PersonDetails.vue';
 import { describePersonType, loadPersonOntology } from '../services/personOntology.js';
 
+const language = inject('language');
 const props = defineProps({ concept: String, lemma: String, pos: String, personKey: String });
 defineEmits(['open']);
 const selected = ref(props.concept);
@@ -66,8 +67,8 @@ watch(selected, async (reference, _, onCleanup) => {
                 <template v-if="personKey && details.lexicalisations.length">
                     <dt>Lexicalisations</dt>
                     <dd v-for="link in details.lexicalisations" :key="link.lang + ':' + link.sense">
-                        <button v-if="link.lang === 'fr' && (link.lemma !== lemma || link.pos !== pos)"
-                            type="button" lang="fr"
+                        <button v-if="link.lang === language && (link.lemma !== lemma || link.pos !== pos)"
+                            type="button" :lang="language"
                             @click="$emit('open', { ...link, text: link.lemma, senseId: link.sense }, $event.currentTarget)"
                         >{{ link.lemma }}</button>
                         <span v-else :lang="link.lang">{{ link.lemma }}</span>
@@ -78,7 +79,7 @@ watch(selected, async (reference, _, onCleanup) => {
                     <dt :class="{ 'type-list': !personKey }">{{ personKey ? 'Other individuals' : 'Individuals:' }}</dt>
                     <dd v-for="{ ref, person } in details.instances" :key="ref">
                         <details v-if="person">
-                            <summary lang="fr">{{ person.name }}</summary>
+                            <summary :lang="language">{{ person.name }}</summary>
                             <PersonDetails :person="person" />
                         </details>
                         <span v-else>{{ ref }}</span>

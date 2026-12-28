@@ -6,6 +6,11 @@ const routes = [];
 for (const [key, meta] of destinations) {
     const path = publicPath(key);
     routes.push({ path, name: key || 'home', component: App, meta });
+    if (key.endsWith('/texts')) {
+        const name = key + '/entry';
+        routes.push({ path: path + '/:id', name, component: App, meta });
+        routes.push({ path: '/' + key + '/:id', redirect: { name } });
+    }
     if (path !== '/' + key) {
         routes.push({ path: '/' + key, redirect: path });
     }
@@ -15,11 +20,6 @@ routes.push(
     { path: '/words', redirect: '/languages' }
 );
 routes.push({
-    path: '/fr/texts/:id', redirect: { name: 'corpus-entry' }
-}, {
-    path: publicPath('fr/texts') + '/:id', name: 'corpus-entry', component: App,
-    meta: destinations.get('fr/texts')
-}, {
     path: '/:pathMatch(.*)*', component: App,
     meta: { item: { title: 'Page not found' }, parent: '' }
 });

@@ -1,12 +1,14 @@
 <script setup>
+import { inject } from 'vue';
+const language = inject('language');
 defineProps({ word: { type: Object, required: true } });
 defineEmits(['open']);
 </script>
 
 <template>
-    <button v-if="word.available" type="button" lang="fr"
+    <button v-if="word.available" type="button" :lang="language"
         @click="$emit('open', word)">{{ word.lemma }}</button>
-    <strong v-else lang="fr">{{ word.lemma }}</strong>
+    <strong v-else :lang="language">{{ word.lemma }}</strong>
 </template>
 
 <style scoped>

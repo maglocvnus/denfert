@@ -13,7 +13,7 @@ const concepts = await readJSON('ontology/persons.json');
 test('published reverse links match the lexicons, person register and immediate parents', async () => {
     const entries = [];
     for (const file of ['nouns', 'verbs', 'adjectives', 'other']) {
-        entries.push(...Object.values(await readJSON(`lexicon/${file}.json`)));
+        entries.push(...Object.values(await readJSON(`fr/lexicon/${file}.json`)));
     }
     const rebuilt = structuredClone(concepts);
     const persons = await readJSON('entities/persons.json');
@@ -99,7 +99,7 @@ test('every person type has a definition and all parent paths lead to person', (
 });
 
 test('French noun senses resolve to the corresponding person types', async () => {
-    const nouns = await readJSON('lexicon/nouns.json');
+    const nouns = await readJSON('fr/lexicon/nouns.json');
     for (const [lemma, id] of Object.entries({
         archevêque: 'archbishop', évêque: 'bishop', prêtre: 'priest', clerc: 'cleric', personne: 'person'
     })) {

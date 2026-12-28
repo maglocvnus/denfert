@@ -19,7 +19,7 @@ Key design principles:
 
 The keys in [the person ontology](public/ontology/persons.json) identify concepts shared across words and languages. Each concept has an English label and definition. Keep JSON keys local and use qualified references for links. List only immediate parent references in `parents`. Every branch leads to `type:person:person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
 
-Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/lexicon/nouns.json). That sense points to `type:person:archbishop`, a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `corresp="token:person:archeveque-besancon"` reference for the individual in [the person register](public/entities/persons.json).
+Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.json). That sense points to `type:person:archbishop`, a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `corresp="token:person:archeveque-besancon"` reference for the individual in [the person register](public/entities/persons.json).
 
 Run `npm run lexicon:sync` after editing `parents`, a sense’s `concept` or a person’s `instanceOf`. The same sync runs before development and production builds. It regenerates each concept’s `children` (qualified immediate child references), `instances` (directly classified individuals) and `lexicalisations` (the language tag, lemma, POS and sense ID of each referring sense). Each lexicalisation gets its BCP 47 `lang` tag from its source lexicon. The four current files share `fr`. Pass future lexicons under their own language tags in the same call to `syncOntologyLinks` so that all languages are indexed together. Commit the updated ontology with the source edits. Do not edit the reverse links by hand.
 
@@ -69,15 +69,13 @@ tei-reader-vue/
 ├── package.json
 ├── vite.config.js
 ├── public/
-│   ├── catalogue.json
-│   ├── lexicon/
-│   │   ├── verbs.json
-│   │   ├── nouns.json
-│   │   ├── adjectives.json
-│   │   └── other.json
-│   └── tei/
-│       ├── FRA00501_Balzac.xml             # initial example; actual names vary
-│       └── ...
+│   ├── fr/
+│   │   ├── catalogue.json
+│   │   ├── lexicon/
+│   │   └── tei/balzac/FRA00501_Balzac.xml
+│   ├── de/                         # same layout, initially empty
+│   ├── ontology/
+│   └── entities/
 └── src/
     ├── main.js
     ├── App.vue
@@ -91,7 +89,7 @@ tei-reader-vue/
         └── lexicon.js
 ```
 
-`public/` files are served at root URLs: `public/tei/example.xml` becomes `/tei/example.xml`; `public/lexicon/verbs.json` becomes `/lexicon/verbs.json`.
+`public/` files are served at root URLs: `public/fr/tei/balzac/example.xml` becomes `/fr/tei/balzac/example.xml`; `public/fr/lexicon/verbs.json` becomes `/fr/lexicon/verbs.json`.
 
 ## Architecture and data flow
 
@@ -120,7 +118,7 @@ catalogue.json → NovelCatalogue.vue → App.vue (selected novel)
 - **`src/services/teiParser.js`**: `loadTEI(url)` fetches XML and checks parsing; `getTitle(xml)`, `getBody(xml)`, `getChapters(xml)` extract relevant TEI nodes and metadata using namespace-aware methods (`http://www.tei-c.org/ns/1.0`).
 - **`src/components/TeiNode.vue`**: recursive component receives an XML DOM node, renders text nodes and maps TEI elements to HTML. Emits `select-word` on a `w` click; applies selected-word class; hides English translation notes from ordinary rendering; provides per-sentence translation toggles (proposed implementation).
 - **`src/components/TableOfContents.vue`**: lists chapters, scrolls to them, highlights the active chapter, emits collapsed state so the CSS Grid can reclaim horizontal space.
-- **`src/components/NovelCatalogue.vue`**: renders entries from `catalogue.json` and emits the selected novel.
+- **`src/components/NovelCatalogue.vue`**: renders entries from `catalogue.json` and links to each novel.
 - **`src/App.vue`**: owns selected novel, parsed body, chapters, selected XML word, and lexical lookup state; switches between catalogue and reader; renders the word-information sidebar.
 - **`src/services/lexicon.js`**: maps POS to one of four JSON files; lazily fetches and caches them; returns an entry for the selected lemma/POS.
 
@@ -251,7 +249,7 @@ The following have been designed or supplied as code in conversation, but **must
 
 ## Suggested first actions for Codex
 
-1. Inspect `package.json`, `src/App.vue`, `src/components/`, `src/services/`, `public/catalogue.json`, and `public/lexicon/`; compare actual implementation with this README.
+1. Inspect `package.json`, `src/App.vue`, `src/components/`, `src/services/`, `public/fr/catalogue.json`, and `public/fr/lexicon/`; compare actual implementation with this README.
 2. Run `npm install` if necessary, `npm run dev`, and `npm run build`; inspect console and network errors. Do not assume the example novels are present.
 3. Trace a single real TEI `w` click from `TeiNode.vue` through selected-word state, lexical lookup, `@ana` sense selection, and panel rendering.
 4. Test an English `s/note[@xml:lang='en']` toggle and verify the original note does not also appear.
@@ -270,6 +268,16 @@ The following have been designed or supplied as code in conversation, but **must
 
 *This handover records the intended system and decisions made during development. The source code in the repository is the final authority for what is actually implemented.*
 
+
+## Adding a work
+
+Use the language's catalogue, such as `public/fr/catalogue.json`. Each work
+has an `id`, `title`, `year`, `file` and an `author` object. For example,
+`{"id":"balzac","name":"Honoré de Balzac","label":"Balzac"}` supplies the
+stable author URL segment, full byline and sidebar label. Reuse the same
+metadata for each work by that author. Author IDs and work IDs share a URL
+namespace within each language. The file path is relative to the language
+directory, for example `tei/balzac/FRA00501_Balzac.xml`.
 
 ## Browser navigation
 

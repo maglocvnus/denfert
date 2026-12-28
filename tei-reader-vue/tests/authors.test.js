@@ -1,23 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
 import { catalogueAuthors, worksBy } from '../src/authors.js';
+import { loadCatalogue } from '../src/services/catalogue.js';
+import { lookupLemma } from '../src/services/lexicon.js';
 
-test('authors appear once, sorted by surname, and filter the catalogue', () => {
-    const books = ['Émile Zola', 'Honoré de Balzac', 'Marcel Proust', 'Honoré de Balzac']
-        .map((author, id) => ({ author, id: String(id) }));
-    const authors = catalogueAuthors(books);
-    assert.deepEqual(authors.map(item => item.label), ['Balzac', 'Proust', 'Zola']);
-    assert.equal(authors[0].id, 'balzac');
-    assert.deepEqual(worksBy(books, authors[0]), [books[1], books[3]]);
+test('authors use stable IDs and explicit labels, including compound surnames', () => {
+    const first = { id: 'lafayette', name: 'Madame de La Fayette', label: 'La Fayette' };
+    const second = { id: 'dupont', name: 'Jean Dupont', label: 'Dupont' };
+    const books = [{ author: first }, { author: second }, { author: { ...first } }];
+    assert.deepEqual(catalogueAuthors(books), [second, first]);
+    assert.deepEqual(worksBy(books, first), [books[0], books[2]]);
     assert.equal(worksBy(books), books);
 });
 
-test('shared surnames and existing book IDs remain distinct', () => {
-    const authors = catalogueAuthors([
-        { author: 'Jean Dupont', id: 'jean-dupont' },
-        { author: 'Marie Dupont', id: 'dupont' },
-        { id: 'unknown' }
-    ]);
-    assert.deepEqual(authors.map(item => item.label), ['Jean Dupont', 'Marie Dupont']);
-    assert.deepEqual(authors.map(item => item.id), ['jean-dupont-2', 'marie-dupont']);
+test('catalogues resolve their own TEI files and lexicons by language', async t => {
+    t.mock.method(globalThis, 'fetch', async path =>
+        new Response(await readFile(new URL('../public' + path, import.meta.url))));
+    const fr = await loadCatalogue('fr');
+    const de = await loadCatalogue('de');
+    assert.notEqual(fr, de);
+    for (const [language, books] of Object.entries({ fr, de })) {
+        for (const book of books) {
+            assert.ok(book.file.startsWith('tei/' + book.author.id + '/'));
+            await access(new URL('../public/' + language + '/' + book.file, import.meta.url));
+        }
+    }
+    assert.ok(await lookupLemma('archevêque', 'NOUN', 'fr'));
+    assert.equal(await lookupLemma('archevêque', 'NOUN', 'de'), null);
 });

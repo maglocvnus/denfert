@@ -1,4 +1,4 @@
-const languages = [
+export const languages = [
     { code: 'fr', label: 'French' },
     { code: 'de', label: 'German' }
 ];
@@ -9,8 +9,8 @@ const collections = [
 
 function resource(language, collection) {
     return {
-        // The French corpus opens a menu populated from the live catalogue.
-        children: language.code === 'fr' && collection.path === 'texts' ? [] : undefined,
+        language: language.code,
+        children: collection.path === 'texts' ? [] : undefined,
         label: collection.label,
         title: language.label + ' ' + collection.label,
         path: language.code + '/' + collection.path

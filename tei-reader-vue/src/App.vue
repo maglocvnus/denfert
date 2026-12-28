@@ -1,6 +1,7 @@
 <script setup>
 import { shallowRef, triggerRef, ref, computed, watch, nextTick, provide } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { loadCatalogue } from './services/catalogue.js';
 import { catalogueAuthors, worksBy } from './authors.js';
 import { menus } from './navigation.js';
 import PersonInfoPanel from './components/PersonInfoPanel.vue';
@@ -20,7 +21,9 @@ import {
 const route = useRoute();
 const router = useRouter();
 const destination = computed(() => route.meta.item);
-const corpus = computed(() => destination.value.path === 'fr/texts');
+const corpus = computed(() => destination.value.path?.endsWith('/texts'));
+const language = computed(() => destination.value.language);
+provide('language', language);
 const overview = computed(() => destination.value.children && !corpus.value);
 const collapsed = ref(false);
 const compact = window.matchMedia('(max-width: 760px)');
@@ -31,13 +34,13 @@ const menu = computed(() => {
 });
 
 function browse(path) {
-    if (path === 'fr/texts') return router.push({ name: path });
+    if (path.endsWith('/texts')) return router.push({ name: path });
     if (overview.value || (corpus.value && !route.params.id)) return router.push('/' + path);
     return router.push({ path: route.path, query: { ...route.query, menu: path } });
 }
 
 function selectDestination(item) {
-    if (item.id) return router.push({ name: 'corpus-entry', params: { id: item.id } });
+    if (item.id) return router.push({ name: destination.value.path + '/entry', params: { id: item.id } });
     router.push({ name: item.path || 'home', state: { sidebar: menu.value.at(-1).path } });
 }
 
@@ -86,19 +89,6 @@ watch(mode, async () => {
         }
     }
 });
-// Load the catalogue
-async function loadCatalogue() {
-    try {
-        const response = await fetch('/catalogue.json');
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-        novels.value = await response.json();
-    } catch (err) {
-        catalogueError.value = err.message;
-    }
-}
-const catalogueReady = loadCatalogue();
 watch(() => route.path, async (_, previous, onCleanup) => {
     let cancelled = false;
     onCleanup(() => { cancelled = true; });
@@ -109,15 +99,18 @@ watch(() => route.path, async (_, previous, onCleanup) => {
     if (previous && !overview.value) {
         nextTick(() => document.querySelector('main').focus({ preventScroll: true }));
     }
-    if (!id) return;
+    catalogueError.value = '';
+    novels.value = [];
+    if (!corpus.value) return;
     loading.value = true;
     try {
-        await catalogueReady;
+        const books = await loadCatalogue(language.value);
         if (cancelled) return;
-        if (catalogueError.value) throw new Error(catalogueError.value);
+        novels.value = books;
+        if (!id) return;
         if (author.value) {
             collapsed.value = false;
-            document.title = author.value.title + ' · Denfert';
+            document.title = author.value.name + ' · Denfert';
             return;
         }
         const novel = novels.value.find(entry => entry.id === id);
@@ -125,7 +118,7 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         collapsed.value = true;
         selectedNovel.value = novel;
         document.title = novel.title + ' · Denfert';
-        const xml = await loadTEI(new URL(novel.file, window.location.origin).href);
+        const xml = await loadTEI('/' + language.value + '/' + novel.file);
         if (cancelled) return;
         title.value = getTitle(xml);
         novelXml.value = xml;
@@ -135,7 +128,9 @@ watch(() => route.path, async (_, previous, onCleanup) => {
             { id: 'chapter-1', title: title.value, element: body }
         ];
     } catch (err) {
-        if (!cancelled) error.value = err.message;
+        if (cancelled) return;
+        if (id) error.value = err.message;
+        else catalogueError.value = err.message;
     } finally {
         if (!cancelled) loading.value = false;
     }
@@ -185,7 +180,7 @@ const wordInfo = computed(() => {
 
 <template>
     <div class="workspace" :class="{ collapsed }">
-    <SlidingSidebar :stack="menu" @browse="browse" :authors="authors" :active="author?.path ?? destination.path" :collapsed="collapsed"
+    <SlidingSidebar :stack="menu" @browse="browse" :authors="authors" :active="author?.id ?? destination.path" :collapsed="collapsed"
         @toggle="collapsed = !collapsed" @select="selectDestination" />
     <main tabindex="-1">
         <section v-if="overview" class="welcome">
@@ -194,7 +189,7 @@ const wordInfo = computed(() => {
             <p v-else>Choose from {{ destination.children.map(item => item.label).join(', ') }} in the menu.</p>
             <button v-if="collapsed" @click="collapsed = false">Open navigation</button>
         </section>
-        <section v-else-if="destination.path !== 'fr/texts'" class="welcome">
+        <section v-else-if="!corpus" class="welcome">
             <h1>{{ destination.title }}</h1>
             <RouterLink v-if="!destination.path" to="/">Return home</RouterLink>
             <p v-else>This section is not yet available.</p>
@@ -203,15 +198,17 @@ const wordInfo = computed(() => {
             <p v-if="catalogueError" class="error">
                 Could not load catalogue: {{ catalogueError }}
             </p>
+            <p v-else-if="loading">Loading catalogue…</p>
             <NovelCatalogue
+                :corpus="destination.path"
                 v-else
                 :novels="visibleNovels"
-                :heading="author?.title ?? destination.title"
+                :heading="author?.name ?? destination.title"
                 :sidebar="menu.at(-1).path"
             />
         </template>
         <template v-else>
-            <RouterLink class="back-link" :to="{ name: 'fr/texts', state: { sidebar: menu.at(-1).path } }">← All novels</RouterLink>
+            <RouterLink class="back-link" :to="{ name: destination.path, state: { sidebar: menu.at(-1).path } }">← All novels</RouterLink>
             <p v-if="loading">
                 Loading novel...
             </p>
@@ -222,7 +219,7 @@ const wordInfo = computed(() => {
             <template v-else>
                 <h1 class="novel-title">{{ title }}</h1>
                 <p v-if="selectedNovel.author || selectedNovel.year" class="novel-byline">
-                    {{ selectedNovel.author }}
+                    {{ selectedNovel.author?.name }}
                     <span v-if="selectedNovel.year">({{ selectedNovel.year }})</span>
                 </p>
                 <TabSelector v-model="mode" class="reading-modes" :tabs="['Reader', 'People', 'Events']"

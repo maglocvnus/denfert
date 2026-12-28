@@ -2,56 +2,70 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { syncOntologyLinks, syncRelationships } from './ontology-links.js';
 
-const directory = new URL('../public/lexicon/', import.meta.url);
-const files = ['nouns', 'verbs', 'adjectives', 'other'].map(name => {
-    const path = new URL(name + '.json', directory);
-    const source = readFileSync(path, 'utf8');
-    return { path, source, entries: JSON.parse(source) };
-});
+import { languages } from '../src/navigation.js';
 
-function id({ lemma, pos }) {
-    return JSON.stringify([lemma, pos]);
-}
-
-const index = new Map();
-for (const { entries } of files) {
-    for (const entry of Object.values(entries)) {
-        const key = id(entry);
-        if (index.has(key)) throw new Error('Duplicate lexical entry ' + key);
-        index.set(key, entry);
-        delete entry.derivatives;
-        delete entry.compounds;
-    }
-}
-
-// Rebuild both reverse indexes from the explicit morphology references.
 const counts = { derivatives: 0, compounds: 0 };
-function link(entry, reference, field) {
-    const target = reference && index.get(id(reference));
-    if (!target) throw new Error('Missing lexical reference for ' + id(entry) + ': ' + JSON.stringify(reference));
-    target[field] ??= [];
-    target[field].push({ lemma: entry.lemma, pos: entry.pos });
-    counts[field]++;
-}
+function syncLanguage(code) {
+    const directory = new URL('../public/' + code + '/lexicon/', import.meta.url);
+    const files = ['nouns', 'verbs', 'adjectives', 'other'].map(name => {
+        const path = new URL(name + '.json', directory);
+        const source = readFileSync(path, 'utf8');
+        return { path, source, entries: JSON.parse(source) };
+    });
 
-for (const entry of index.values()) {
-    const morphology = entry.morphology;
-    if (morphology?.type === 'derived') {
-        link(entry, morphology.base, 'derivatives');
-    } else if (morphology?.type === 'compound') {
-        const { components } = morphology;
-        if (!Array.isArray(components) || !components.length) {
-            throw new Error('Missing components for ' + id(entry));
-        }
-        // A repeated component still belongs to this compound only once.
-        const seen = new Set();
-        for (const component of components) {
-            const key = id(component);
-            if (seen.has(key)) continue;
-            seen.add(key);
-            link(entry, component, 'compounds');
+    function id({ lemma, pos }) {
+        return JSON.stringify([lemma, pos]);
+    }
+
+    const index = new Map();
+    for (const { entries } of files) {
+        for (const entry of Object.values(entries)) {
+            const key = id(entry);
+            if (index.has(key)) throw new Error('Duplicate lexical entry ' + key);
+            index.set(key, entry);
+            delete entry.derivatives;
+            delete entry.compounds;
         }
     }
+
+    // Rebuild both reverse indexes from the explicit morphology references.
+    function link(entry, reference, field) {
+        const target = reference && index.get(id(reference));
+        if (!target) throw new Error('Missing lexical reference for ' + id(entry) + ': ' + JSON.stringify(reference));
+        target[field] ??= [];
+        target[field].push({ lemma: entry.lemma, pos: entry.pos });
+        counts[field]++;
+    }
+
+    for (const entry of index.values()) {
+        const morphology = entry.morphology;
+        if (morphology?.type === 'derived') {
+            link(entry, morphology.base, 'derivatives');
+        } else if (morphology?.type === 'compound') {
+            const { components } = morphology;
+            if (!Array.isArray(components) || !components.length) {
+                throw new Error('Missing components for ' + id(entry));
+            }
+            // A repeated component still belongs to this compound only once.
+            const seen = new Set();
+            for (const component of components) {
+                const key = id(component);
+                if (seen.has(key)) continue;
+                seen.add(key);
+                link(entry, component, 'compounds');
+            }
+        }
+    }
+
+    return { files, entries: index.values() };
+}
+
+const files = [];
+const lexicons = {};
+for (const { code } of languages) {
+    const result = syncLanguage(code);
+    files.push(...result.files);
+    lexicons[code] = result.entries;
 }
 
 const ontologyPath = new URL('../public/ontology/persons.json', import.meta.url);
@@ -63,7 +77,7 @@ const persons = JSON.parse(personsSource);
 const relationshipPath = new URL('../public/ontology/relationships.json', import.meta.url);
 syncRelationships(persons, JSON.parse(readFileSync(relationshipPath, 'utf8')));
 files.push({ path: personsPath, source: personsSource, entries: persons });
-syncOntologyLinks(concepts, { fr: index.values() }, persons);
+syncOntologyLinks(concepts, lexicons, persons);
 files.push({ path: ontologyPath, source: ontologySource, entries: concepts });
 
 for (const { path, source, entries } of files) {

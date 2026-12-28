@@ -26,7 +26,7 @@ test('published family links regenerate and display from each relative’s persp
 });
 
 test('the two narrative mentions refer to the fictional great-uncle', async () => {
-    const xml = await read('tei/FRA00501_Balzac.xml');
+    const xml = await read('fr/tei/balzac/FRA00501_Balzac.xml');
     const mentions = [...xml.matchAll(/<rs type="person" corresp="token:person:fameux-watteville">([\s\S]*?)<\/rs>/g)];
     const phrases = mentions.map(([, content]) => content.replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' '));
     assert.deepEqual(phrases, ['du fameux Watteville', 'son grand-oncle']);

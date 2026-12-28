@@ -37,7 +37,7 @@ for (const [pos, label] of Object.entries({ NOUN: 'noun', ADJ: 'adjective', VERB
 
 for (const [pos, file] of Object.entries({ NOUN: 'nouns', ADJ: 'adjectives', VERB: 'verbs' })) {
     test(pos + ' entries have morphology and their bases or components link back', async () => {
-        const entries = JSON.parse(await readFile(new URL(`../public/lexicon/${file}.json`, import.meta.url)));
+        const entries = JSON.parse(await readFile(new URL(`../public/fr/lexicon/${file}.json`, import.meta.url)));
         for (const [lemma, word] of Object.entries(entries)) {
             assert.equal(word.pos, pos, lemma);
             assert.equal(word.lemma, lemma);

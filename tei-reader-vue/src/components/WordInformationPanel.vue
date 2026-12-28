@@ -1,11 +1,12 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { inject, computed, ref, watch } from 'vue';
 import TabSelector from './TabSelector.vue';
 import GrammarPanel from './GrammarPanel.vue';
 import MeaningPanel from './MeaningPanel.vue';
 import EtymologyPanel from './EtymologyPanel.vue';
 import { lookupLemma } from '../services/lexicon.js';
 
+const language = inject('language');
 const props = defineProps({ word: Object, embedded: Boolean });
 const panel = ref(null);
 const related = ref(null);
@@ -32,7 +33,7 @@ watch(wordInfo, async (word) => {
     }
     lexicalLoading.value = true;
     try {
-        const entry = await lookupLemma(word.lemma, word.pos);
+        const entry = await lookupLemma(word.lemma, word.pos, language.value);
         if (version === lookupVersion) lexicalEntry.value = entry;
     } catch (err) {
         if (version !== lookupVersion) return;
@@ -53,9 +54,9 @@ watch(wordInfo, async (word) => {
         </template>
         <template v-else>
             <a v-if="related" class="return-link" :href="embedded ? '#word-entry' : '#word-info'" @click.prevent="related = null">
-                ← Back to <em lang="fr">{{ word.text }}</em>
+                ← Back to <em :lang="language">{{ word.text }}</em>
             </a>
-            <h2 lang="fr" aria-live="polite">{{ standalone ? wordInfo.lemma : wordInfo.text }}</h2>
+            <h2 :lang="language" aria-live="polite">{{ standalone ? wordInfo.lemma : wordInfo.text }}</h2>
             <TabSelector v-model="activeTab" class="word-tabs" :tabs="['Grammar', 'Meaning', 'Etymology']"
                 label="Word information" panel-id="word-panel" prefix="word-tab" />
             <section id="word-panel" role="tabpanel" :aria-labelledby="'word-tab-' + activeTab" tabindex="0">

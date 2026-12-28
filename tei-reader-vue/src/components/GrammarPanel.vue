@@ -1,9 +1,10 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { inject, computed, ref, watch } from 'vue';
 import LexicalLink from './LexicalLink.vue';
 import { describeWordMorphology, describeWordFamily } from '../utils/wordMorphology.js';
 import { describeWord } from '../utils/wordDescription.js';
 
+const language = inject('language');
 const props = defineProps({ word: Object, entry: Object, standalone: Boolean });
 defineEmits(['open']);
 const morphology = ref(null);
@@ -25,8 +26,8 @@ watch(() => props.entry, async (entry, _, onCleanup) => {
     if (!entry) return;
     try {
         const [explanation, family] = await Promise.all([
-            describeWordMorphology(entry),
-            describeWordFamily(entry)
+            describeWordMorphology(entry, language.value),
+            describeWordFamily(entry, language.value)
         ]);
         if (!active) return;
         morphology.value = explanation;
@@ -39,8 +40,8 @@ watch(() => props.entry, async (entry, _, onCleanup) => {
 
 <template>
     <p class="word-description" aria-live="polite">
-        <strong lang="fr"><template v-if="standalone">{{ wordDescription.text }}</template><em v-else>{{ wordDescription.text }}</em></strong> is
-        {{ wordDescription.phrase }}<template v-if="wordDescription.lemma">{{ ' ' }}<strong lang="fr">{{ wordDescription.lemma }}</strong></template>.
+        <strong :lang="language"><template v-if="standalone">{{ wordDescription.text }}</template><em v-else>{{ wordDescription.text }}</em></strong> is
+        {{ wordDescription.phrase }}<template v-if="wordDescription.lemma">{{ ' ' }}<strong :lang="language">{{ wordDescription.lemma }}</strong></template>.
     </p>
     <p v-if="morphology" class="word-morphology">
         {{ morphology.phrase }}<template v-for="(part, i) in morphology.parts" :key="i">

@@ -1,13 +1,13 @@
 const lexiconFiles = {
-    VERB: '/lexicon/verbs.json',
-    NOUN: '/lexicon/nouns.json',
-    ADJ: '/lexicon/adjectives.json'
+    VERB: 'verbs.json',
+    NOUN: 'nouns.json',
+    ADJ: 'adjectives.json'
 };
 
 const cache = new Map();
 
 function getLexiconFile(pos) {
-    return lexiconFiles[pos] || '/lexicon/other.json';
+    return lexiconFiles[pos] || 'other.json';
 }
 
 async function loadLexiconFile(file) {
@@ -30,11 +30,11 @@ async function loadLexiconFile(file) {
     return cache.get(file);
 }
 
-export async function lookupLemma(lemma, pos) {
+export async function lookupLemma(lemma, pos, language = 'fr') {
 
     if (!lemma || !pos) return null;
 
-    const file = getLexiconFile(pos);
+    const file = '/' + language + '/lexicon/' + getLexiconFile(pos);
 
     const lexicon = await loadLexiconFile(file);
 
