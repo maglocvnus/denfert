@@ -2,10 +2,11 @@
 import { computed, ref, watch } from 'vue';
 import { mainMenu } from '../navigation.js';
 
-const props = defineProps({ stack: Array, active: String, collapsed: Boolean });
+const props = defineProps({ stack: Array, authors: Array, active: String, collapsed: Boolean });
 const emit = defineEmits(['select', 'toggle', 'browse']);
 
 const current = computed(() => props.stack.at(-1));
+const choices = computed(() => current.value.path === 'fr/texts' ? props.authors : current.value.children);
 const parent = computed(() => props.stack.at(-2));
 const direction = ref('forward');
 const panel = ref(null);
@@ -42,7 +43,7 @@ watch(current, (item, previous) => {
                         <span aria-hidden="true">‹</span> {{ parent.label }}
                     </button>
                     <h2>{{ current.label }}</h2>
-                    <button v-for="item in current.children" :key="item.label" class="choice"
+                    <button v-for="item in choices" :key="item.path" class="choice"
                         :aria-current="!item.children && active === item.path ? 'page' : undefined"
                         @click="item.children ? emit('browse', item.path) : emit('select', item)">
                         {{ item.label }} <span v-if="item.children" aria-hidden="true">›</span>

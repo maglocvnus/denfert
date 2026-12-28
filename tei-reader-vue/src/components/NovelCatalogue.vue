@@ -1,6 +1,7 @@
 <script setup>
 defineProps({
     sidebar: String,
+    heading: String,
     novels: {
         type: Array,
         required: true
@@ -11,7 +12,7 @@ defineProps({
 
 <template>
     <section class="catalogue">
-        <h1>French Novel Collection</h1>
+        <h1>{{ heading }}</h1>
         <p>Select a novel to begin reading.</p>
         <div class="novel-list">
             <article
@@ -26,7 +27,7 @@ defineProps({
                         ({{ novel.year }})
                     </span>
                 </p>
-                <RouterLink :to="{ name: 'novel', params: { id: novel.id }, state: { sidebar } }">
+                <RouterLink :to="{ name: 'corpus-entry', params: { id: novel.id }, state: { sidebar } }">
                     Read novel
                 </RouterLink>
             </article>

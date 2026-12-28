@@ -2,13 +2,18 @@ const languages = [
     { code: 'fr', label: 'French' },
     { code: 'de', label: 'German' }
 ];
-const collections = ['Texts', 'Words'];
+const collections = [
+    { path: 'texts', label: 'Corpus' },
+    { path: 'words', label: 'Lexicon' }
+];
 
-function resource(language, collection, label) {
+function resource(language, collection) {
     return {
-        label,
-        title: language.label + ' ' + collection.toLowerCase(),
-        path: language.code + '/' + collection.toLowerCase()
+        // The French corpus opens a menu populated from the live catalogue.
+        children: language.code === 'fr' && collection.path === 'texts' ? [] : undefined,
+        label: collection.label,
+        title: language.label + ' ' + collection.label,
+        path: language.code + '/' + collection.path
     };
 }
 
@@ -19,15 +24,11 @@ export const mainMenu = {
             label: 'Languages', path: 'languages',
             children: languages.map(language => ({
                 label: language.label, path: language.code,
-                children: collections.map(name => resource(language, name, name))
+                children: collections.map(collection => resource(language, collection))
             }))
         },
-        ...collections.map(name => ({
-            label: name, path: name.toLowerCase(),
-            children: languages.map(language => resource(language, name, language.label))
-        })),
-        { label: 'Ontology', title: 'Ontology', path: 'ontology' },
-        { label: 'Entities', title: 'Entities', path: 'entities' }
+        { label: 'Thesaurus', title: 'Thesaurus', path: 'ontology' },
+        { label: 'Encyclopædia', title: 'Encyclopædia', path: 'entities' }
     ]
 };
 
@@ -45,3 +46,14 @@ function indexMenu(item, ancestors = []) {
     }
 }
 indexMenu(mainMenu);
+
+const publicSegments = {
+    texts: 'corpus',
+    words: 'lexicon',
+    ontology: 'thesaurus',
+    entities: 'encyclopaedia'
+};
+
+export function publicPath(key) {
+    return '/' + key.split('/').map(segment => publicSegments[segment] ?? segment).join('/');
+}

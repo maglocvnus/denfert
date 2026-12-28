@@ -1,12 +1,23 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { destinations } from './navigation.js';
+import { destinations, publicPath } from './navigation.js';
 import App from './App.vue';
 
-const routes = Array.from(destinations, ([path, meta]) => ({
-    path: '/' + path, component: App, meta
-}));
+const routes = [];
+for (const [key, meta] of destinations) {
+    const path = publicPath(key);
+    routes.push({ path, name: key || 'home', component: App, meta });
+    if (path !== '/' + key) {
+        routes.push({ path: '/' + key, redirect: path });
+    }
+}
+routes.push(
+    { path: '/texts', redirect: '/languages' },
+    { path: '/words', redirect: '/languages' }
+);
 routes.push({
-    path: '/fr/texts/:id', name: 'novel', component: App,
+    path: '/fr/texts/:id', redirect: { name: 'corpus-entry' }
+}, {
+    path: publicPath('fr/texts') + '/:id', name: 'corpus-entry', component: App,
     meta: destinations.get('fr/texts')
 }, {
     path: '/:pathMatch(.*)*', component: App,

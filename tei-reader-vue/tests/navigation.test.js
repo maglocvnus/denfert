@@ -1,22 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { destinations, menus } from '../src/navigation.js';
+import { destinations, menus, publicPath } from '../src/navigation.js';
 
 test('every overview and resource has a unique canonical path', () => {
     assert.deepEqual([...destinations.keys()].sort(), [
         '', 'de', 'de/texts', 'de/words', 'entities', 'fr', 'fr/texts',
-        'fr/words', 'languages', 'ontology', 'texts', 'words'
+        'fr/words', 'languages', 'ontology'
     ]);
 });
 
-test('both sidebar paths lead to the same resource with a language-first default', () => {
+test('texts and words are available under each language only', () => {
+    const labels = path => menus.get(path).at(-1).children.map(item => item.label);
+    assert.deepEqual(labels(''), ['Languages', 'Thesaurus', 'Encyclopædia']);
     for (const language of ['fr', 'de']) {
-        for (const collection of ['texts', 'words']) {
-            const path = language + '/' + collection;
-            for (const menu of [language, collection]) {
-                assert.ok(menus.get(menu).at(-1).children.some(item => item.path === path));
-            }
-            assert.equal(destinations.get(path).parent, language);
-        }
+        assert.deepEqual(labels(language), ['Corpus', 'Lexicon']);
+        assert.equal(destinations.get(language + '/texts').item.label, 'Corpus');
+        assert.equal(destinations.get(language + '/words').item.label, 'Lexicon');
+        assert.equal(destinations.get(language).parent, 'languages');
+    }
+});
+
+test('public paths use scholarly labels while resource keys stay stable', () => {
+    assert.equal(publicPath(''), '/');
+    assert.equal(publicPath('ontology'), '/thesaurus');
+    assert.equal(publicPath('entities'), '/encyclopaedia');
+    for (const language of ['fr', 'de']) {
+        assert.equal(publicPath(language + '/texts'), '/' + language + '/corpus');
+        assert.equal(publicPath(language + '/words'), '/' + language + '/lexicon');
     }
 });
