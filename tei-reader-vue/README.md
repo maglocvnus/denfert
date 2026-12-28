@@ -83,8 +83,7 @@ tei-reader-vue/
     ├── style.css
     ├── components/
     │   ├── TeiNode.vue
-    │   ├── SlidingSidebar.vue
-    │   └── NovelCatalogue.vue
+    │   └── SlidingSidebar.vue
     └── services/
         ├── teiParser.js
         └── lexicon.js
@@ -95,7 +94,7 @@ tei-reader-vue/
 ## Architecture and data flow
 
 ```text
-catalogue.json → NovelCatalogue.vue → App.vue (selected novel)
+catalogue.json → SlidingSidebar.vue → App.vue (selected novel)
                                           │
                                           ▼
                              fetch TEI → DOMParser
@@ -119,7 +118,6 @@ catalogue.json → NovelCatalogue.vue → App.vue (selected novel)
 - **`src/services/teiParser.js`**: `loadTEI(url)` fetches XML and checks parsing; `getTitle(xml)`, `getBody(xml)`, `getContents(body, title)` extract relevant TEI nodes and metadata using namespace-aware methods (`http://www.tei-c.org/ns/1.0`).
 - **`src/components/TeiNode.vue`**: recursive component receives an XML DOM node, renders text nodes and maps TEI elements to HTML. Emits `select-word` on a `w` click; applies selected-word class; hides English translation notes from ordinary rendering; provides per-sentence translation toggles (proposed implementation).
 - **`src/components/SlidingSidebar.vue`** displays the author, novel and TEI contents menus.
-- **`src/components/NovelCatalogue.vue`**: renders entries from `catalogue.json` and links to each novel.
 - **`src/App.vue`**: owns selected novel, parsed body, chapters, selected XML word, and lexical lookup state; switches between catalogue and reader; renders the word-information sidebar.
 - **`src/services/lexicon.js`**: maps POS to one of four JSON files; lazily fetches and caches them; returns an entry for the selected lemma/POS.
 
@@ -143,7 +141,7 @@ A typical annotated sentence:
 - `w/@msd`: morphological features in pipe-delimited `Key=Value` form; the earlier interface included a human-readable parser, but confirm whether it was migrated to Vue.
 - `w/@ana`: conventionally a reference such as `#dire-2` selecting a lexical sense. The Vue code removes the leading `#` and matches `sense.id`. **TEI interoperability caveat:** an `@ana` reference ideally resolves to an actual analysis or URI; the current JSON linkage is an application convention, not a fully resolved TEI stand-off reference.
 - `s/note[@xml:lang='en']`: English sentence translation. The normal renderer should suppress this note and instead offer an individual **EN / Hide EN** toggle. The note is expected as a direct child of `s` in the proposed implementation.
-- Use nested TEI `<div>` elements with `type="part"`, `type="chapter"` and `type="section"`. Levels may be omitted. ELTeC `group` is treated as a part. Each menu entry shows its type and direct `<head>`, falling back to `n` or a running number. Previous and Next follow the innermost divisions in document order.
+- Use nested TEI `<div>` elements with `type="part"`, `type="chapter"` and `type="section"`. Levels may be omitted. ELTeC `group` is treated as a part. Each menu entry shows its type followed by the explicit `n` value, if present. The direct `<head>` supplies the title. Previous and Next follow the innermost divisions in document order.
 
 **Important:** The sample translation and morphology above are demonstration data, not assertions about any particular novel or UD analysis.
 
@@ -199,7 +197,7 @@ The panel heading was changed to the **lemma** (`wordInfo?.lemma || 'Word inform
 
 ## Reader UI and styling
 
-The sliding sidebar contains the table of contents. Open a novel to browse its parts, chapters and sections. The reader opens at the first readable division. The URL records the sidebar level in `menu` and the selected reading position in `division` (starting at 1). Moving between menus leaves the open text in place. The annotation panel moves below the reader on narrower screens.
+The sliding sidebar contains the table of contents. Open a novel to browse its parts, chapters and sections. The novel URL opens a title page. Selecting a chapter or section opens the reader. The URL records the sidebar level in `menu` and the selected reading position in `division` (starting at 1). Moving between menus leaves the open text in place. The annotation panel moves below the reader on narrower screens.
 
 Sentence translations: each `TeiNode` instance representing `s` can hold `showTranslation = ref(false)` and find its direct English `note`. An **EN** button reveals the translation and **Hide EN** conceals it. The underlying note remains hidden from the ordinary recursive rendering. **Potential layout issue:** block-styled translations nested inside inline sentence spans may disrupt paragraph flow; revisit after verifying actual output.
 

@@ -56,41 +56,84 @@ const levels = new Map([
     ['group', 'Part'], ['part', 'Part'], ['chapter', 'Chapter'], ['section', 'Section']
 ]);
 
+function readerCaption(nodes) {
+    return nodes.filter(({ number, label }, index) => {
+        if (!number) return false;
+        if (index < nodes.length - 1) return true;
+        const start = label.replace(/^(part|partie|chapter|chapitre|section)\s+/i, '');
+        return !start.startsWith(number) || !/^(?:$|[\s.:)–—-])/.test(start.slice(number.length));
+    }).map(node => node.caption).join(' · ');
+}
+
 export function getContents(body, title) {
+    return buildContents(title, [{ body }]);
+}
+
+// Reserve the same global division numbers before and after a part loads.
+export function buildContents(title, sources) {
     const chapters = [];
     const stacks = new Map();
     function populate(element, stack) {
         const parent = stack.at(-1);
-        const counts = new Map();
         stacks.set(parent.path, stack);
         for (const div of element.children) {
             if (div.namespaceURI !== TEI_NS || div.localName !== 'div') continue;
             const kind = levels.get(div.getAttribute('type'));
             if (!kind) continue;
-            const count = (counts.get(kind) || 0) + 1;
-            counts.set(kind, count);
-            const number = div.getAttribute('n') || count;
-            const label = heading(div) || String(number);
+            const number = div.getAttribute('n');
+            const caption = number ? kind + ' ' + number : kind;
+            const head = heading(div);
+            let label = head;
+            if (!head && !number && kind === 'Section') {
+                const paragraph = [...div.children].find(child => child.localName === 'p');
+                const opening = paragraph?.textContent.trim().replace(/\s+/g, ' ')
+                    .replace(/(['’]) /g, '$1').replace(/ ([,.])/g, '$1');
+                if (opening) {
+                    const excerpt = opening.split(' ').slice(0, 6).join(' ').replace(/ de$/, '');
+                    label = excerpt.replace(/^(.{16,}?),.*$/, '$1').replace(/[.,;:!?]+$/, '') + '…';
+                }
+            }
             const path = parent.path + '/' + (parent.children.length + 1);
-            const item = { path, kind, label, children: [] };
+            const item = { path, kind, number, caption, label, children: [] };
             parent.children.push(item);
             populate(div, [...stack, item]);
             if (!item.children.length) {
                 stacks.delete(path);
                 delete item.children;
                 item.index = chapters.length;
+                const hierarchy = [...stack.slice(1), item];
                 chapters.push({
+                    caption: readerCaption(hierarchy),
+                    hasHeading: Boolean(head),
                     id: div.getAttribute('xml:id') || path.replaceAll('/', '-'),
-                    title: [...stack.slice(1).map(node => node.label), label].join(' — '),
+                    title: hierarchy.map(node => node.label || node.caption).join(' — '),
                     element: div, path, menu: parent.path
                 });
             }
         }
     }
     const root = { label: title, path: 'contents', children: [] };
-    populate(body, [root]);
+    for (const { body, part } of sources) {
+        const start = chapters.length;
+        if (body) {
+            populate(body, [root]);
+            if (part && chapters.length - start !== part.divisions) {
+                throw new Error('Incorrect division count for ' + part.title);
+            }
+            continue;
+        }
+        const path = 'contents/' + (root.children.length + 1);
+        const item = { path, kind: 'Part', number: part.n, caption: 'Part ' + part.n, label: part.title };
+        if (part.divisions === 1) item.index = start;
+        else item.children = [];
+        root.children.push(item);
+        for (let i = 0; i < part.divisions; i++) {
+            chapters.push({ menu: part.divisions === 1 ? root.path : path, file: part.file });
+        }
+    }
+    stacks.set(root.path, [root]);
     if (!chapters.length) {
-        chapters.push({ id: 'chapter-1', title, element: body, menu: root.path, path: 'contents/1' });
+        chapters.push({ id: 'chapter-1', title, element: sources[0].body, menu: root.path, path: 'contents/1' });
         root.children.push({ label: title, index: 0, path: 'contents/1' });
     }
     return { chapters, stacks };

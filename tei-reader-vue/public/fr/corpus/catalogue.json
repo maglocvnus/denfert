@@ -74,6 +74,25 @@
             "label": "Proust"
         },
         "year": "1913",
-        "file": "proust/FRA03601_Proust.xml"
+        "parts": [
+            {
+                "n": "I",
+                "title": "Combray",
+                "file": "proust/du-cote-de-chez-swann/combray.xml",
+                "divisions": 5
+            },
+            {
+                "n": "II",
+                "title": "Un amour de Swann",
+                "file": "proust/du-cote-de-chez-swann/un-amour-de-swann.xml",
+                "divisions": 1
+            },
+            {
+                "n": "III",
+                "title": "Noms de pays : le nom",
+                "file": "proust/du-cote-de-chez-swann/noms-de-pays-le-nom.xml",
+                "divisions": 1
+            }
+        ]
     }
 ]

@@ -2,6 +2,7 @@
 import { computed, ref, inject } from 'vue';
 
 const props = defineProps({
+    caption: String,
     node: {
         type: Object,
         required: true
@@ -151,6 +152,9 @@ function handleClick(event) {
         :data-gender="group ? persons?.[group.key]?.gender : undefined"
         @click="handleClick"
     >
+        <span v-if="teiName === 'milestone' && node.getAttribute('rend') === 'asterisk'"
+            class="asterism" role="separator">⁂</span>
+        <small v-if="caption && teiName === 'head'" class="division-caption">{{ caption }}</small>
         <button v-if="person" class="person-marker" type="button"
             :aria-pressed="highlighted" aria-controls="person-info"
             @click.stop="toggle(group)"
@@ -165,6 +169,7 @@ function handleClick(event) {
             <template v-if="child.nodeType === 3">{{ displayText(child) }}</template>
             <TeiNode v-else-if="child.nodeType === 1"
                 :node="child"
+                :caption="child.localName === 'head' ? caption : undefined"
                 :selected-node="selectedNode"
                 @select-word="emit('select-word', $event)"
             />

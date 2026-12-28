@@ -2,18 +2,17 @@
 import { shallowRef, triggerRef, ref, computed, watch, nextTick, provide } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { loadCatalogue } from './services/catalogue.js';
-import { authorMenus, worksBy } from './authors.js';
+import { authorMenus } from './authors.js';
 import { menus } from './navigation.js';
 import PersonInfoPanel from './components/PersonInfoPanel.vue';
 import TabSelector from './components/TabSelector.vue';
 import { indexPersonMentions, loadPersons, loadRelationshipTypes } from './services/persons.js';
 import TeiNode from './components/TeiNode.vue';
 import SlidingSidebar from './components/SlidingSidebar.vue';
-import NovelCatalogue from './components/NovelCatalogue.vue';
 import WordInformationPanel from './components/WordInformationPanel.vue';
 import {
     loadTEI,
-    getTitle,
+    buildContents,
     getBody,
     getContents
 } from './services/teiParser.js';
@@ -26,11 +25,16 @@ provide('language', language);
 const overview = computed(() => destination.value.children && !corpus.value);
 const collapsed = ref(false);
 const compact = window.matchMedia('(max-width: 760px)');
-const menu = computed(() => {
+const menu = computed(previous => {
     if (corpus.value) {
         const requested = route.query.menu;
+        // Keep the title list mounted until the new book's contents are ready.
+        if (loading.value && route.params.id && requested == null && previous?.at(-1).id) {
+            return previous;
+        }
         const owner = author.value ?? selectedNovel.value?.author;
         const contents = contentsStacks.value.get(requested ?? 'contents');
+        if (!contents && selectedNovel.value?.parts && previous && loading.value) return previous;
         if (selectedNovel.value && contents) {
             const writer = authors.value.find(item => item.id === owner?.id);
             return [...menus.get(destination.value.path), ...(writer ? [writer] : []), ...contents];
@@ -45,49 +49,48 @@ const menu = computed(() => {
 });
 
 function browse(path) {
-    if (path.endsWith('/texts') && !(selectedNovel.value && path === destination.value.path)) {
-        return router.push({ name: path });
-    }
-    if (!selectedNovel.value) {
-        const writer = authors.value.find(item => item.path === path);
-        if (writer) return selectDestination(writer);
-        if (overview.value || corpus.value) return router.push('/' + path);
-    }
+    if (path.endsWith('/texts')) return router.push({ name: path });
+    const writer = authors.value.find(item => item.path === path);
+    if (writer) return selectDestination(writer);
+    if (overview.value || (corpus.value && !selectedNovel.value)) return router.push('/' + path);
     return router.push({ path: route.path, query: { ...route.query, menu: path } });
 }
 
 function selectDestination(item) {
     if (item.index != null) return navigateChapter(item.index);
-    if (item.id && item.id === selectedNovel.value?.id) return browse('contents');
     if (item.id) return router.push({ name: destination.value.path + '/entry', params: { id: item.id } });
     router.push({ name: item.path || 'home', state: { sidebar: menu.value.at(-1).path } });
 }
 
 // Application state
 const title = ref('');
-const novelXml = shallowRef(null);
+const partBodies = new Map();
 const reader = ref(null);
 const contentsStacks = shallowRef(new Map());
 const chapterIndex = computed(() => {
-    const index = Number(route.query.division) - 1;
-    return Number.isInteger(index) && chapters.value[index] ? index : 0;
+    const division = route.query.division;
+    if (typeof division !== 'string' || !/^[1-9]\d*$/.test(division)) return -1;
+    const index = Number(division) - 1;
+    return chapters.value[index] ? index : -1;
 });
 const chapters = shallowRef([]);
-const chapter = computed(() => chapters.value[chapterIndex.value]);
+const chapter = computed(() => {
+    const current = chapters.value[chapterIndex.value];
+    return current?.element ? current : null;
+});
 const loading = ref(true);
 const error = ref('');
 const selectedNode = shallowRef(null);
 const novels = ref([]);
 const authors = computed(() => authorMenus(novels.value, language.value));
 const author = computed(() => authors.value.find(item => item.id === route.params.id));
-const visibleNovels = computed(() => worksBy(novels.value, author.value));
 const selectedNovel = ref(null);
 const catalogueError = ref('');
 const mode = ref('Reader');
 const peopleMode = computed(() => mode.value === 'People');
 const persons = ref(null);
 const relationshipTypes = ref(null);
-const mentions = computed(() => indexPersonMentions([chapter.value]));
+const mentions = computed(() => indexPersonMentions(chapter.value ? [chapter.value] : []));
 provide('readingMode', mode);
 const selectedGroup = shallowRef(null);
 const personsError = ref('');
@@ -143,12 +146,15 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         collapsed.value = false;
         selectedNovel.value = novel;
         document.title = novel.title + ' · Denfert';
-        const xml = await loadTEI('/' + language.value + '/corpus/' + novel.file);
-        if (cancelled) return;
-        title.value = novel.title || getTitle(xml);
-        novelXml.value = xml;
-        const body = getBody(novelXml.value);
-        const contents = getContents(body, title.value);
+        title.value = novel.title;
+        let contents;
+        if (novel.parts) {
+            contents = volumeContents(novel);
+        } else {
+            const xml = await loadTEI('/' + language.value + '/corpus/' + novel.file);
+            if (cancelled) return;
+            contents = getContents(getBody(xml), title.value);
+        }
         chapters.value = contents.chapters;
         contentsStacks.value = contents.stacks;
     } catch (err) {
@@ -160,26 +166,83 @@ watch(() => route.path, async (_, previous, onCleanup) => {
     }
 }, { immediate: true });
 
+function volumeContents(novel) {
+    return buildContents(novel.title, novel.parts.map(part => ({ part, body: partBodies.get(part.file) })));
+}
+
+watch([selectedNovel, () => route.query.menu, chapterIndex], async ([novel, menuPath, index], _, onCleanup) => {
+    if (!novel?.parts) return;
+    const match = typeof menuPath === 'string' && /^contents\/(\d+)(?:\/|$)/.exec(menuPath);
+    const menuPart = match && novel.parts[Number(match[1]) - 1];
+    const files = [...new Set([menuPart?.file, chapters.value[index]?.file])]
+        .filter(file => file && !partBodies.has(file));
+    error.value = '';
+    loading.value = files.length > 0;
+    if (!files.length) return;
+    let cancelled = false;
+    onCleanup(() => { cancelled = true; });
+    try {
+        const bodies = await Promise.all(files.map(async file =>
+            getBody(await loadTEI('/' + language.value + '/corpus/' + file))));
+        if (cancelled) return;
+        files.forEach((file, i) => partBodies.set(file, bodies[i]));
+        const contents = volumeContents(novel);
+        chapters.value = contents.chapters;
+        contentsStacks.value = contents.stacks;
+        loading.value = false;
+        await nextTick();
+        if (cancelled) return;
+        reader.value?.focus({ preventScroll: true });
+        reader.value?.scrollIntoView({ block: 'start' });
+    } catch (err) {
+        if (!cancelled) error.value = err.message;
+    } finally {
+        if (!cancelled) loading.value = false;
+    }
+});
+
 function resetReader() {
     mode.value = 'Reader';
     selectedNovel.value = null;
     selectedNode.value = null;
-    novelXml.value = null;
+    partBodies.clear();
     chapters.value = [];
     contentsStacks.value = new Map();
     selectedGroup.value = null;
     error.value = '';
 
 }
-watch(chapterIndex, () => {
+watch(chapterIndex, index => {
     selectedNode.value = null;
     selectedGroup.value = null;
+    if (index === -1) {
+        mode.value = 'Reader';
+        collapsed.value = false;
+        window.scrollTo(0, 0);
+        return;
+    }
     nextTick(() => reader.value?.scrollIntoView({ block: 'start' }));
 });
 
 async function navigateChapter(index) {
-    const target = chapters.value[index];
+    let target = chapters.value[index];
     if (!target) return;
+    // Previous can enter an unopened part at its last nested section.
+    if (target.file && target.menu !== 'contents') {
+        const from = route.fullPath;
+        try {
+            const body = getBody(await loadTEI('/' + language.value + '/corpus/' + target.file));
+            if (route.fullPath !== from) return;
+            partBodies.set(target.file, body);
+            const contents = volumeContents(selectedNovel.value);
+            contentsStacks.value = contents.stacks;
+            chapters.value = contents.chapters;
+            target = chapters.value[index];
+        } catch (err) {
+            if (route.fullPath === from) error.value = err.message;
+            return;
+        }
+    }
     if (compact.matches) collapsed.value = true;
     await router.push({ path: route.path, query: {
         ...route.query, division: String(index + 1), menu: target.menu
@@ -229,13 +292,13 @@ const wordInfo = computed(() => {
                 Could not load catalogue: {{ catalogueError }}
             </p>
             <p v-else-if="loading">Loading catalogue…</p>
-            <NovelCatalogue
-                :corpus="destination.path"
-                v-else
-                :novels="visibleNovels"
-                :heading="author?.name ?? destination.title"
-                :sidebar="menu.at(-1).path"
-            />
+            <section v-else class="welcome">
+                <h1>{{ author?.name ?? destination.title }}</h1>
+                <p v-if="author">Choose a title to see its contents.</p>
+                <p v-else-if="!authors.length">No works are available yet.</p>
+                <p v-else>Choose an author from the menu to explore their works.</p>
+                <button v-if="collapsed" @click="collapsed = false">Open navigation</button>
+            </section>
         </template>
         <template v-else>
             <p v-if="loading">
@@ -244,7 +307,13 @@ const wordInfo = computed(() => {
             <p v-else-if="error" class="error">
                 {{ error }}
             </p>
-            
+            <section v-else-if="!chapter" class="welcome title-page">
+                <p v-if="selectedNovel.author">{{ selectedNovel.author.name }}</p>
+                <h1>{{ title }}</h1>
+                <p v-if="selectedNovel.year">{{ selectedNovel.year }}</p>
+                <p class="reading-hint">Choose a chapter or section from the table of contents to begin reading.</p>
+                <button v-if="collapsed" @click="collapsed = false">Show contents</button>
+            </section>
             <template v-else>
                 <h1 class="novel-title">{{ title }}</h1>
                 <p v-if="selectedNovel.author || selectedNovel.year" class="novel-byline">
@@ -256,7 +325,9 @@ const wordInfo = computed(() => {
                 <div id="reading-panel" role="tabpanel" :aria-labelledby="'mode-' + mode" class="reader-layout">
                     <!-- Novel -->
                     <article id="reader" ref="reader" tabindex="-1" :aria-label="chapter.title">
+                        <h2 v-if="chapter.caption && !chapter.hasHeading" class="tei-head">{{ chapter.caption }}</h2>
                         <TeiNode
+                            :caption="chapter.hasHeading ? chapter.caption : undefined"
                             :key="chapter.id"
                             :id="chapter.id"
                             :node="chapter.element"

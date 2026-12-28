@@ -41,9 +41,12 @@ watch(current, (item, previous) => {
             <Transition :name="direction" @before-leave="el => el.inert = true">
                 <section ref="panel" :key="current.path">
                     <button v-if="parent" class="back" @click="emit('browse', parent.path)">
-                        <span aria-hidden="true">‹</span> {{ parent.label }}
+                        <span aria-hidden="true">‹</span> {{ parent.label || parent.caption }}
                     </button>
-                    <h2>{{ current.kind ? current.kind + " · " : "" }}{{ current.label }}</h2>
+                    <h2>
+                        <template v-if="current.kind">{{ current.kind }}<span v-if="current.number" class="number">&nbsp;{{ current.number }}</span>{{ current.label ? ' · ' : '' }}</template>
+                        {{ current.label }}
+                    </h2>
                     <button v-for="item in choices" :key="item.id ?? item.path" class="choice"
                         :aria-current="item.index != null ? (division === item.path ? 'location' : undefined)
                             : active === (item.id ?? item.path) ? 'page' : undefined"
@@ -51,7 +54,7 @@ watch(current, (item, previous) => {
                         @click="item.children ? emit('browse', item.path) : emit('select', item)">
                         <em v-if="current.id">{{ item.label }}</em>
                         <span v-else-if="item.kind" class="division">
-                            <small>{{ item.kind }}</small>{{ item.label }}
+                            <small>{{ item.kind }}<span v-if="item.number" class="number">&nbsp;{{ item.number }}</span></small>{{ item.label }}
                         </span>
                         <template v-else>{{ item.label }}</template>
                         <span v-if="item.children || current.id" aria-hidden="true">›</span>
@@ -96,6 +99,7 @@ h2 { margin: 1.25rem 12px .75rem; font-size: .75rem; text-transform: uppercase; 
 .back { gap: 10px; font-size: .88rem; }
 span[aria-hidden] { font: 1.5rem Georgia, serif; }
 .division { padding: 8px 0; overflow-wrap: anywhere; }
+.number { text-transform: none; }
 .division small { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; }
 .ancestor, [aria-current] { background: #dae5ef; color: #123f6b; font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
