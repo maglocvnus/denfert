@@ -49,6 +49,14 @@
           <pubPlace>Paris</pubPlace>
           <date>1851-1853</date>
         </bibl>
+        <bibl xml:id="petion1847">
+          <author>Honoré de Balzac</author>
+          <title>Le Cousin Pons</title>, dans Les Parents pauvres,
+          <pubPlace>Paris</pubPlace>, <publisher>Pétion</publisher>,
+          <date when="1847">1848 [paru en 1847]</date>, t. VII (p. 177 et suiv.) à XII.
+          <ref target="https://www.ebalzac.com/edition/46b-cousin-pons/petion">eBalzac, ANR Phœbus</ref>
+          <ref target="https://github.com/ebalzac/CH-autres/blob/e0efea53c385e88b30f9600dc09fc619d0fb66c3/balzac-46b-P-cousin-pons.xml">Transcription XML/TEI, Karolina Suchecka et Alessia Testa</ref>
+        </bibl>
       </sourceDesc>
     </fileDesc>
     <encodingDesc n="eltec-2">
@@ -71,6 +79,13 @@
       </textDesc>
     </profileDesc>
     <revisionDesc>
+      <change when="2026-12-28" xml:lang="en">Restored chapter boundaries and headings from
+        <ref target="#petion1847">Pétion</ref> in the ELTeC running text. Split 18 paragraph
+        and sentence containers at chapter breaks without changing the annotated tokens.
+        Numbered chapters in sequence using Arabic numerals, correcting the transcription’s
+        XXXXIX between XXXVIII and XL to 39. Conclusion is chapter 78. The six volume
+        boundaries are not narrative divisions. Chapter 76 follows eBalzac’s corrected
+        spelling Gaudissard. The original source descriptions are retained.</change>
       <change when="2021-07-17">Generated level2 tagging  </change>
       <change when="2021-04-09">Converted by checkUp script for new release</change>
       <change when="2020-11-14">Converted by checkUp script for new release</change>
@@ -82,7 +97,8 @@
   </teiHeader>
   <text xmlns="http://www.tei-c.org/ns/1.0" xmlns:xi="http://www.w3.org/2001/XInclude">
     <body>
-      <div type="chapter">
+      <div type="chapter" n="1" source="#petion1847">
+        <head>Un glorieux débris de l’Empire</head>
         <p>
           <s>
             <w pos="ADP" lemma="vers">Vers</w>
@@ -1190,6 +1206,9 @@
             <w pos="PUNCT" lemma="!" n="SENT">!</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="2" source="#petion1847">
+        <head>Un costume comme on en voit peu</head>
         <p>
           <s>
             <w pos="PRON" lemma="ce">Cet</w>
@@ -1825,6 +1844,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="3" source="#petion1847">
+        <head>La fin d’un grand prix de Rome</head>
         <p>
           <s>
             <w pos="ADP" lemma="de">D'</w>
@@ -4160,6 +4182,13 @@
             <w pos="ADJ" lemma="petit">petit</w>
             <w pos="NOUN" lemma="bal">bal</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="4" source="#petion1847">
+        <head>Où l’on voit qu’un bienfait est quelquefois perdu</head>
+        <p>
+          <s>
             <w pos="DET" lemma="le">Les</w>
             <w pos="ADV" lemma="plus">plus</w>
             <w pos="ADJ" lemma="beau">beaux</w>
@@ -5973,6 +6002,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="5" source="#petion1847">
+        <head>Les deux casse-noisettes</head>
         <p>
           <s>
             <w pos="ADP" lemma="en">En</w>
@@ -7943,6 +7975,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="6" source="#petion1847">
+        <head>Un homme exploité comme on en voit tant</head>
         <p>
           <s>
             <w pos="ADP" lemma="au">Au</w>
@@ -10257,6 +10292,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="7" source="#petion1847">
+        <head>Une des mille jouissances des collectionneurs</head>
         <p>
           <s>
             <w pos="DET" lemma="le">Le</w>
@@ -11123,6 +11161,13 @@
             <w pos="ADJ" lemma="supérieur">supérieur</w>
             <w pos="NOUN" lemma="malheureux">malheureux</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="8" source="#petion1847">
+        <head>Où l’infortuné cousin se trouve très-mal reçu.</head>
+        <p>
+          <s>
             <w pos="ADP" lemma="à">A</w>
             <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="fois">fois</w>
@@ -12637,6 +12682,13 @@
             <w pos="ADP" lemma="du">des</w>
             <w pos="NOUN" lemma="arrêt">arrêts</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="9" source="#petion1847">
+        <head>Une bonne trouvaille</head>
+        <p>
+          <s>
             <w pos="PRON" lemma="ce">Ces</w>
             <w pos="NOUN" lemma="mécompte">mécomptes</w>
             <w pos="PUNCT" lemma="," n="PUN">,</w>
@@ -14985,6 +15037,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="10" source="#petion1847">
+        <head>Une fille à marier</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
@@ -16263,6 +16318,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="11" source="#petion1847">
+        <head>Une des mille avanies que doit essuyer un pique-assiettes</head>
         <p>
           <s>
             <w pos="PROPN" lemma="Madeleine">Madeleine</w>
@@ -17143,6 +17201,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="12" source="#petion1847">
+        <head>Spécimen de portier (mâle et femelle)</head>
         <p>
           <s>
             <w pos="DET" lemma="le">La</w>
@@ -18572,6 +18633,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="13" source="#petion1847">
+        <head>Profond étonnement</head>
         <p>
           <s>
             <w pos="CCONJ" lemma="lorsque">Lorsqu'</w>
@@ -19434,6 +19498,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="14" source="#petion1847">
+        <head>Un vivant exemplaire de la fable des deux pigeons</head>
         <p>
           <s>
             <w pos="ADP" lemma="au">Au</w>
@@ -21563,6 +21630,13 @@
             <w pos="PROPN" lemma="Fontaine">Fontaine</w>
             <w pos="PUNCT" lemma="!" n="SENT">!</w>
             <w pos="PUNCT" lemma="..." n="PUN">...</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="15" source="#petion1847">
+        <head>Une chasse au testament</head>
+        <p>
+          <s>
             <w pos="NOUN" lemma="Madame">Madame</w>
             <w pos="PROPN" lemma="Fontaine">Fontaine</w>
             <w pos="VERB" lemma="tirer">tirait</w>
@@ -22650,6 +22724,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="16" source="#petion1847">
+        <head>Un type Allemand</head>
         <p>
           <s>
             <w pos="ADP" lemma="dans">Dans</w>
@@ -23602,6 +23679,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="17" source="#petion1847">
+        <head>Où l’on voit que les enfants prodigues finissent par devenir banquiers et millionnaires, quand ils sont de Francfort-sur-Mein</head>
         <p>
           <s>
             <w pos="NOUN" lemma="monsieur">Monsieur</w>
@@ -25676,6 +25756,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="18" source="#petion1847">
+        <head>Comment on fait fortune</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
@@ -26384,6 +26467,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="19" source="#petion1847">
+        <head>À propos d’un éventail</head>
         <p>
           <s>
             <w pos="DET" lemma="le">Le</w>
@@ -28076,6 +28162,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="20" source="#petion1847">
+        <head>Retour des beaux jours</head>
         <p>
           <s>
             <w pos="DET" lemma="le">Le</w>
@@ -29432,6 +29521,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="21" source="#petion1847">
+        <head>Ce que coûte une femme</head>
         <p>
           <s>
             <w pos="PRON" lemma="en">En</w>
@@ -31035,6 +31127,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="22" source="#petion1847">
+        <head>Où Pons apporte à la présidente un objet d’art un peu plus précieux qu’un éventail</head>
         <p>
           <s>
             <w pos="DET" lemma="le">Le</w>
@@ -32734,6 +32829,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="23" source="#petion1847">
+        <head>Une idée allemande</head>
         <p>
           <s>
             <w pos="ADV" lemma="assez">Assez</w>
@@ -34261,6 +34359,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="24" source="#petion1847">
+        <head>Chateaux en Espagne</head>
         <p>
           <s>
             <w pos="DET" lemma="le">Le</w>
@@ -37384,6 +37485,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="25" source="#petion1847">
+        <head>Pons enseveli sous le gravier</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
@@ -38952,6 +39056,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="26" source="#petion1847">
+        <head>Le dernier coup</head>
         <p>
           <s>
             <w pos="DET" lemma="un">Un</w>
@@ -40821,6 +40928,13 @@
             <w pos="ADP" lemma="du">du</w>
             <w pos="NOUN" lemma="quartier">quartier</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="27" source="#petion1847">
+        <head>Le chagrin passé à l’état de jaunisse</head>
+        <p>
+          <s>
             <w pos="ADP" lemma="à">A</w>
             <w pos="PROPN" lemma="Paris">Paris</w>
             <w pos="PUNCT" lemma="," n="PUN">,</w>
@@ -41899,6 +42013,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="28" source="#petion1847">
+        <head>L’or est une chimère, (paroles de M. Scribe, musique de Meyer-Beer, décors de Rémonencq)</head>
         <p>
           <s>
             <w pos="DET" lemma="un">Un</w>
@@ -43128,6 +43245,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="29" source="#petion1847">
+        <head>Iconographie du genre brocanteur</head>
         <p>
           <s>
             <w pos="VERB" lemma="venir">Venu</w>
@@ -45027,6 +45147,13 @@
             <w pos="ADP" lemma="de">de</w>
             <w pos="NOUN" lemma="recette">recettes</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="30" source="#petion1847">
+        <head>Où la Cibot commence sa première attaque</head>
+        <p>
+          <s>
             <w pos="DET" lemma="un">Une</w>
             <w pos="NOUN" lemma="foule">foule</w>
             <w pos="ADP" lemma="de">d'</w>
@@ -46577,6 +46704,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="31" source="#petion1847">
+        <head>Beau trait de continence</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
@@ -47840,6 +47970,9 @@
             <w pos="PUNCT" lemma="..." n="PUN">...</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="32" source="#petion1847">
+        <head>Traité des sciences occultes</head>
         <p>
           <s>
             <w pos="CCONJ" lemma="et">Et</w>
@@ -50572,6 +50705,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="33" source="#petion1847">
+        <head>Le grand jeu</head>
         <p>
           <s>
             <w pos="DET" lemma="le">La</w>
@@ -51507,6 +51643,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="34" source="#petion1847">
+        <head>Un personnage des contes d’Hoffmann</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
@@ -53800,6 +53939,13 @@
             <w pos="DET" lemma="son">ses</w>
             <w pos="NOUN" lemma="dépense">dépenses</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="35" source="#petion1847">
+        <head>Où l’on voit que les connaisseurs en peinture ne sont pas tous de l’Académie des Beaux-Arts</head>
+        <p>
+          <s>
             <w pos="PRON" lemma="aucun">Aucune</w>
             <w pos="NOUN" lemma="existence">existence</w>
             <w pos="ADV" lemma="ne">n'</w>
@@ -55994,6 +56140,13 @@
             <w pos="PRON" lemma="le">le</w>
             <w pos="VERB" lemma="voir">voir</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="36" source="#petion1847">
+        <head>Ragots et politiques des vieilles portières</head>
+        <p>
+          <s>
             <w pos="VERB" lemma="effrayer">Effrayée</w>
             <w pos="ADP" lemma="par">par</w>
             <w pos="DET" lemma="le">la</w>
@@ -58068,6 +58221,9 @@
             <w pos="PUNCT" lemma="..." n="PUN">...</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="37" source="#petion1847">
+        <head>Où l’on voit l’effet d’un beau bras</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
@@ -59761,6 +59917,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="38" source="#petion1847">
+        <head>Exode par insinuation</head>
         <p>
           <s>
             <w pos="PROPN" lemma="pons">Pons</w>
@@ -61286,6 +61445,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="39" source="#petion1847">
+        <head>Corruption parlementée</head>
         <p>
           <s>
             <w pos="DET" lemma="le">Le</w>
@@ -63040,6 +63202,13 @@
             <w pos="VERB" lemma="dire">dit</w>
             <w pos="NOUN" lemma="adieu">adieu</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="40" source="#petion1847">
+        <head>Assaut d’astuce</head>
+        <p>
+          <s>
             <w pos="CCONJ" lemma="quand">Quand</w>
             <w pos="DET" lemma="le">le</w>
             <w pos="NOUN" lemma="juif">Juif</w>
@@ -64523,6 +64692,13 @@
             <w pos="ADP" lemma="à">à</w>
             <w pos="VERB" lemma="manger">manger</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="41" source="#petion1847">
+        <head>Où le nœud se resserre</head>
+        <p>
+          <s>
             <w pos="DET" lemma="le">La</w>
             <w pos="PROPN" lemma="cibot">Cibot</w>
             <w pos="VERB" lemma="apercevoir">aperçut</w>
@@ -65851,6 +66027,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="42" source="#petion1847">
+        <head>Histoire de tous les débuts à Paris</head>
         <p>
           <s>
             <w pos="DET" lemma="le">Le</w>
@@ -68469,6 +68648,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="43" source="#petion1847">
+        <head>Tout vient à point à qui sait attendre</head>
         <p>
           <s>
             <w pos="PRON" lemma="en">En</w>
@@ -70703,6 +70885,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="44" source="#petion1847">
+        <head>Un homme de loi</head>
         <p>
           <s>
             <w pos="DET" lemma="le">L'</w>
@@ -71917,6 +72102,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="45" source="#petion1847">
+        <head>Un intérieur peu recommandable</head>
         <p>
           <s>
             <w pos="DET" lemma="le">L'</w>
@@ -73392,6 +73580,13 @@
             <w pos="PRON" lemma="lui">lui</w>
             <w pos="VERB" lemma="inspirer">inspirer</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="46" source="#petion1847">
+        <head>Consultation non gratuite</head>
+        <p>
+          <s>
             <w pos="CCONJ" lemma="quand">Quand</w>
             <w pos="DET" lemma="le">la</w>
             <w pos="PROPN" lemma="cibot">Cibot</w>
@@ -75091,6 +75286,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="47" source="#petion1847">
+        <head>Le fin mot de Fraisier</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
@@ -77231,6 +77429,13 @@
             <w pos="NOUN" lemma="main">main</w>
             <w pos="ADV" lemma="mutuellement">mutuellement</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="48" source="#petion1847">
+        <head>Où la Cibot est prise dans ses propres filets</head>
+        <p>
+          <s>
             <w pos="DET" lemma="le">La</w>
             <w pos="NOUN" lemma="nuit">nuit</w>
             <w pos="VERB" lemma="avoir">avait</w>
@@ -78701,6 +78906,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="49" source="#petion1847">
+        <head>La Cibot au théâtre</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
@@ -80318,6 +80526,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="50" source="#petion1847">
+        <head>Une entreprise théâtrale fructueuse</head>
         <p>
           <s>
             <w pos="PRON" lemma="ce">Cet</w>
@@ -82877,6 +83088,9 @@
             <w pos="PUNCT" lemma="!" n="SENT">!</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="51" source="#petion1847">
+        <head>Châteaux en Espagne</head>
         <p>
           <s>
             <w pos="DET" lemma="le">La</w>
@@ -84897,6 +85111,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="52" source="#petion1847">
+        <head>Le Fraisier en fleurs</head>
         <p>
           <s>
             <w pos="DET" lemma="un">Un</w>
@@ -86972,6 +87189,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="53" source="#petion1847">
+        <head>Conditions du marché</head>
         <p>
           <s>
             <w pos="DET" lemma="le">La</w>
@@ -89494,6 +89714,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="54" source="#petion1847">
+        <head>Avis aux vieux garçons</head>
         <p>
           <s>
             <w pos="NUM" lemma="trois">Trois</w>
@@ -91783,6 +92006,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="55" source="#petion1847">
+        <head>La Cibot se pose en victime</head>
         <p>
           <s>
             <w pos="ADP" lemma="en">En</w>
@@ -94033,6 +94259,13 @@
             <w pos="ADP" lemma="de">de</w>
             <w pos="NOUN" lemma="schmucke">Schmucke</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="56" source="#petion1847">
+        <head>La part du lion</head>
+        <p>
+          <s>
             <w pos="VERB" lemma="élier">Élie</w>
             <w pos="PROPN" lemma="magus">Magus</w>
             <w pos="PUNCT" lemma="," n="PUN">,</w>
@@ -96314,6 +96547,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="57" source="#petion1847">
+        <head>Où Schmucke s’élève jusqu’au trône de Dieu</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
@@ -99226,6 +99462,13 @@
             <w pos="ADV" lemma="voici">voici</w>
             <w pos="ADV" lemma="pourquoi">pourquoi</w>
             <w pos="PUNCT" lemma="..." n="PUN">...</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="58" source="#petion1847">
+        <head>Un crime impunissable</head>
+        <p>
+          <s>
             <w pos="PROPN" lemma="rémonencq">Rémonencq</w>
             <w pos="PUNCT" lemma="," n="PUN">,</w>
             <w pos="ADP" lemma="depuis">depuis</w>
@@ -102006,6 +102249,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="59" source="#petion1847">
+        <head>Les ruses d’un testateur</head>
         <p>
           <s>
             <w pos="CCONJ" lemma="lorsque">Lorsque</w>
@@ -104082,6 +104328,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="60" source="#petion1847">
+        <head>Le testament postiche</head>
         <p>
           <s>
             <w pos="DET" lemma="le">La</w>
@@ -106605,6 +106854,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="61" source="#petion1847">
+        <head>Profond désappointement</head>
         <p>
           <s>
             <w pos="NOUN" lemma="schmucke">Schmucke</w>
@@ -108841,6 +109093,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="62" source="#petion1847">
+        <head>Première catastrophe</head>
         <p>
           <s>
             <w pos="ADP" lemma="dès">Dès</w>
@@ -110346,6 +110601,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="63" source="#petion1847">
+        <head>Propositions fallacieuses</head>
         <p>
           <s>
             <w pos="ADP" lemma="au">Au</w>
@@ -112054,6 +112312,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="64" source="#petion1847">
+        <head>Où la femme Sauvage reparaît</head>
         <p>
           <s>
             <w pos="CCONJ" lemma="quand">Quand</w>
@@ -113740,6 +114001,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="65" source="#petion1847">
+        <head>La mort comme elle est</head>
         <p>
           <s>
             <w pos="ADP" lemma="pendant">Pendant</w>
@@ -115471,6 +115735,13 @@
             <w pos="DET" lemma="le">la</w>
             <w pos="NOUN" lemma="vie">vie</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="66" source="#petion1847">
+        <head>Sensibilité d’une garde-malade</head>
+        <p>
+          <s>
             <w pos="ADP" lemma="après">Après</w>
             <w pos="VERB" lemma="avoir">avoir</w>
             <w pos="VERB" lemma="faire">fait</w>
@@ -117129,6 +117400,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="67" source="#petion1847">
+        <head>Où l’on voit qu’il n’y a que les morts qu’on ne tourmente pas</head>
         <p>
           <s>
             <w pos="PRON" lemma="on">On</w>
@@ -118551,6 +118825,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="68" source="#petion1847">
+        <head>Où l’on apprendra comment l’ont meurt à Paris</head>
         <p>
           <s>
             <w pos="DET" lemma="un">Une</w>
@@ -120645,6 +120922,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="69" source="#petion1847">
+        <head>Un convoi de vieux garçon</head>
         <p>
           <s>
             <w pos="PUNCT" lemma="--" n="PUN">--</w>
@@ -121866,6 +122146,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="70" source="#petion1847">
+        <head>La mort est un abreuvoir pour bien des gens à Paris</head>
         <p>
           <s>
             <w pos="PRON" lemma="ce">Ces</w>
@@ -123019,6 +123302,13 @@
             <w pos="PRON" lemma="se">s'</w>
             <w pos="VERB" lemma="évanouir">évanouit</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="71" source="#petion1847">
+        <head>Pour ouvrir une succession on ferme toutes les portes</head>
+        <p>
+          <s>
             <w pos="PROPN" lemma="topinard">Topinard</w>
             <w pos="PUNCT" lemma="," n="PUN">,</w>
             <w pos="VERB" lemma="aider">aidé</w>
@@ -125111,6 +125401,9 @@
             <w pos="PUNCT" lemma="»" n="PUN:cit">»</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="72" source="#petion1847">
+        <head>Du danger de se mêler des affaires de la justice</head>
         <p>
           <s>
             <w pos="PUNCT" lemma="--" n="PUN">--</w>
@@ -126317,6 +126610,13 @@
             <w pos="ADV" lemma="rien">rien</w>
             <w pos="VERB" lemma="manger">manger</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="73" source="#petion1847">
+        <head>Apparition de trois hommes noirs</head>
+        <p>
+          <s>
             <w pos="ADV" lemma="tout">Tout</w>
             <w pos="ADP" lemma="à">à</w>
             <w pos="NOUN" lemma="coup">coup</w>
@@ -127852,6 +128152,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="74" source="#petion1847">
+        <head>Les fruits du Fraisier</head>
         <p>
           <s>
             <w pos="NOUN" lemma="–">–</w>
@@ -129741,6 +130044,13 @@
             <w pos="VERB" lemma="pouvoir">pouvaient</w>
             <w pos="VERB" lemma="atteindre">atteindre</w>
             <w pos="PUNCT" lemma="." n="SENT">.</w>
+          </s>
+        </p>
+      </div>
+      <div type="chapter" n="75" source="#petion1847">
+        <head>Un intérieur peu confortable</head>
+        <p>
+          <s>
             <w pos="DET" lemma="le">Les</w>
             <w pos="NOUN" lemma="riche">riches</w>
             <w pos="ADV" lemma="ne">n'</w>
@@ -131289,6 +131599,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="76" source="#petion1847">
+        <head>Où le Gaudissard se montre généreux</head>
         <p>
           <s>
             <w pos="PROPN" lemma="gaudissard">Gaudissard</w>
@@ -132428,6 +132741,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="77" source="#petion1847">
+        <head>Manière de rattraper une succession</head>
         <p>
           <s>
             <w pos="VERB" lemma="schmucke">Schmucke</w>
@@ -134473,6 +134789,9 @@
             <w pos="PUNCT" lemma="." n="SENT">.</w>
           </s>
         </p>
+      </div>
+      <div type="chapter" n="78" source="#petion1847">
+        <head>Conclusion</head>
         <p>
           <s>
             <w pos="ADP" lemma="à">A</w>
