@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { mainMenu } from '../navigation.js';
 
-const props = defineProps({ stack: Array, authors: Array, active: String, collapsed: Boolean });
+const props = defineProps({ stack: Array, authors: Array, active: String, division: String, collapsed: Boolean });
 const emit = defineEmits(['select', 'toggle', 'browse']);
 
 const current = computed(() => props.stack.at(-1));
@@ -16,7 +16,8 @@ watch(() => props.stack, (next, previous) => {
 });
 watch(current, (item, previous) => {
     if (!panel.value) return;
-    const index = item.children.indexOf(previous);
+    const index = choices.value.findIndex(choice => choice.path === previous.path ||
+        (previous.path === 'contents' && choice.id === props.active));
     const target = index < 0 ? panel.value.querySelector('.back')
         : panel.value.querySelectorAll('.choice')[index];
     target?.focus({ preventScroll: true });
@@ -38,15 +39,22 @@ watch(current, (item, previous) => {
         </header>
         <div v-if="!collapsed" class="viewport">
             <Transition :name="direction" @before-leave="el => el.inert = true">
-                <section ref="panel" :key="current.label">
+                <section ref="panel" :key="current.path">
                     <button v-if="parent" class="back" @click="emit('browse', parent.path)">
                         <span aria-hidden="true">‹</span> {{ parent.label }}
                     </button>
-                    <h2>{{ current.label }}</h2>
+                    <h2>{{ current.kind ? current.kind + " · " : "" }}{{ current.label }}</h2>
                     <button v-for="item in choices" :key="item.id ?? item.path" class="choice"
-                        :aria-current="!item.children && active === (item.id ?? item.path) ? 'page' : undefined"
+                        :aria-current="item.index != null ? (division === item.path ? 'location' : undefined)
+                            : active === (item.id ?? item.path) ? 'page' : undefined"
+                        :class="{ ancestor: item.kind && division?.startsWith(item.path + '/') }"
                         @click="item.children ? emit('browse', item.path) : emit('select', item)">
-                        {{ item.label }} <span v-if="item.children" aria-hidden="true">›</span>
+                        <em v-if="current.id">{{ item.label }}</em>
+                        <span v-else-if="item.kind" class="division">
+                            <small>{{ item.kind }}</small>{{ item.label }}
+                        </span>
+                        <template v-else>{{ item.label }}</template>
+                        <span v-if="item.children || current.id" aria-hidden="true">›</span>
                     </button>
                 </section>
             </Transition>
@@ -83,10 +91,13 @@ button:focus-visible { outline: 2px solid #174a7e; outline-offset: -2px; }
 .viewport { position: relative; overflow: hidden; height: calc(100% - 78px); }
 section { position: absolute; inset: 0; overflow-y: auto; padding: 1rem; }
 h2 { margin: 1.25rem 12px .75rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
-.choice { width: 100%; }
+.choice { width: 100%; text-align: left; }
+.choice em { font-family: Georgia, serif; overflow-wrap: anywhere; padding: 6px 0; }
 .back { gap: 10px; font-size: .88rem; }
-span { font: 1.5rem Georgia, serif; }
-[aria-current] { background: #dae5ef; color: #123f6b; font-weight: 600; }
+span[aria-hidden] { font: 1.5rem Georgia, serif; }
+.division { padding: 8px 0; overflow-wrap: anywhere; }
+.division small { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; }
+.ancestor, [aria-current] { background: #dae5ef; color: #123f6b; font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
     section { transition: transform 230ms ease-in-out; }
     .forward-enter-from, .backward-leave-to { transform: translateX(100%); }

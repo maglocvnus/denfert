@@ -9,3 +9,13 @@ export function catalogueAuthors(novels) {
 export function worksBy(novels, author) {
     return author ? novels.filter(book => book.author?.id === author.id) : novels;
 }
+
+export function authorMenus(novels, language) {
+    return catalogueAuthors(novels).map(author => ({
+        ...author,
+        path: language + '/texts/' + author.id,
+        children: worksBy(novels, author)
+            .sort((a, b) => a.title.localeCompare(b.title, language))
+            .map(({ id, title }) => ({ id, label: title }))
+    }));
+}

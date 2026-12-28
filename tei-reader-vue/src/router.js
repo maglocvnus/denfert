@@ -16,8 +16,9 @@ for (const [key, meta] of destinations) {
     }
 }
 routes.push(
-    { path: '/texts', redirect: '/languages' },
-    { path: '/words', redirect: '/languages' }
+    { path: '/languages', redirect: '/' },
+    { path: '/texts', redirect: '/' },
+    { path: '/words', redirect: '/' }
 );
 routes.push({
     path: '/:pathMatch(.*)*', component: App,

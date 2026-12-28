@@ -51,26 +51,47 @@ function heading(div) {
     return head?.textContent.trim().replace(/\s+/g, ' ').replace(/(['’]) /g, '$1') || '';
 }
 
-// Find the chapter divisions
-export function getChapters(xml) {
-    const TEI_NS = 'http://www.tei-c.org/ns/1.0';
-    const XML_NS = 'http://www.w3.org/XML/1998/namespace';
-    const divisions = [
-        ...xml.getElementsByTagNameNS(TEI_NS, 'div')
-    ];
-    return divisions
-        .filter(div => div.getAttribute('type') === 'chapter')
-        .map((div, index) => {
-            const group = div.parentElement;
-            const part = group?.getAttribute('type') === 'group' ? heading(group) : '';
-            const label = [part, heading(div)].filter(Boolean).join(' — ');
-            const xmlId = div.getAttributeNS(XML_NS, 'id');
-            const id = xmlId || `chapter-${index + 1}`;
-            return {
-                id,
-                title: label || `Chapter ${index + 1}`,
-                element: div
-            };
-        });
-}
+// ELTeC uses group for parts. Other divs, e.g. conversations, stay in the text.
+const levels = new Map([
+    ['group', 'Part'], ['part', 'Part'], ['chapter', 'Chapter'], ['section', 'Section']
+]);
 
+export function getContents(body, title) {
+    const chapters = [];
+    const stacks = new Map();
+    function populate(element, stack) {
+        const parent = stack.at(-1);
+        const counts = new Map();
+        stacks.set(parent.path, stack);
+        for (const div of element.children) {
+            if (div.namespaceURI !== TEI_NS || div.localName !== 'div') continue;
+            const kind = levels.get(div.getAttribute('type'));
+            if (!kind) continue;
+            const count = (counts.get(kind) || 0) + 1;
+            counts.set(kind, count);
+            const number = div.getAttribute('n') || count;
+            const label = heading(div) || String(number);
+            const path = parent.path + '/' + (parent.children.length + 1);
+            const item = { path, kind, label, children: [] };
+            parent.children.push(item);
+            populate(div, [...stack, item]);
+            if (!item.children.length) {
+                stacks.delete(path);
+                delete item.children;
+                item.index = chapters.length;
+                chapters.push({
+                    id: div.getAttribute('xml:id') || path.replaceAll('/', '-'),
+                    title: [...stack.slice(1).map(node => node.label), label].join(' — '),
+                    element: div, path, menu: parent.path
+                });
+            }
+        }
+    }
+    const root = { label: title, path: 'contents', children: [] };
+    populate(body, [root]);
+    if (!chapters.length) {
+        chapters.push({ id: 'chapter-1', title, element: body, menu: root.path, path: 'contents/1' });
+        root.children.push({ label: title, index: 0, path: 'contents/1' });
+    }
+    return { chapters, stacks };
+}

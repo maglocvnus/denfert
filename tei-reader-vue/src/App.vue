@@ -2,13 +2,12 @@
 import { shallowRef, triggerRef, ref, computed, watch, nextTick, provide } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { loadCatalogue } from './services/catalogue.js';
-import { catalogueAuthors, worksBy } from './authors.js';
+import { authorMenus, worksBy } from './authors.js';
 import { menus } from './navigation.js';
 import PersonInfoPanel from './components/PersonInfoPanel.vue';
 import TabSelector from './components/TabSelector.vue';
 import { indexPersonMentions, loadPersons, loadRelationshipTypes } from './services/persons.js';
 import TeiNode from './components/TeiNode.vue';
-import TableOfContents from './components/TableOfContents.vue';
 import SlidingSidebar from './components/SlidingSidebar.vue';
 import NovelCatalogue from './components/NovelCatalogue.vue';
 import WordInformationPanel from './components/WordInformationPanel.vue';
@@ -16,7 +15,7 @@ import {
     loadTEI,
     getTitle,
     getBody,
-    getChapters
+    getContents
 } from './services/teiParser.js';
 const route = useRoute();
 const router = useRouter();
@@ -28,18 +27,38 @@ const overview = computed(() => destination.value.children && !corpus.value);
 const collapsed = ref(false);
 const compact = window.matchMedia('(max-width: 760px)');
 const menu = computed(() => {
+    if (corpus.value) {
+        const requested = route.query.menu;
+        const owner = author.value ?? selectedNovel.value?.author;
+        const contents = contentsStacks.value.get(requested ?? 'contents');
+        if (selectedNovel.value && contents) {
+            const writer = authors.value.find(item => item.id === owner?.id);
+            return [...menus.get(destination.value.path), ...(writer ? [writer] : []), ...contents];
+        }
+        const submenu = authors.value.find(item => requested == null
+            ? item.id === owner?.id : item.path === requested);
+        if (submenu) return [...menus.get(destination.value.path), submenu];
+    }
     const path = route.query.menu ?? (destination.value.children
         ? destination.value.path : history.state?.sidebar ?? route.meta.parent);
     return menus.get(path) ?? menus.get(route.meta.parent) ?? menus.get('');
 });
 
 function browse(path) {
-    if (path.endsWith('/texts')) return router.push({ name: path });
-    if (overview.value || (corpus.value && !route.params.id)) return router.push('/' + path);
+    if (path.endsWith('/texts') && !(selectedNovel.value && path === destination.value.path)) {
+        return router.push({ name: path });
+    }
+    if (!selectedNovel.value) {
+        const writer = authors.value.find(item => item.path === path);
+        if (writer) return selectDestination(writer);
+        if (overview.value || corpus.value) return router.push('/' + path);
+    }
     return router.push({ path: route.path, query: { ...route.query, menu: path } });
 }
 
 function selectDestination(item) {
+    if (item.index != null) return navigateChapter(item.index);
+    if (item.id && item.id === selectedNovel.value?.id) return browse('contents');
     if (item.id) return router.push({ name: destination.value.path + '/entry', params: { id: item.id } });
     router.push({ name: item.path || 'home', state: { sidebar: menu.value.at(-1).path } });
 }
@@ -48,14 +67,18 @@ function selectDestination(item) {
 const title = ref('');
 const novelXml = shallowRef(null);
 const reader = ref(null);
-const chapterIndex = ref(0);
+const contentsStacks = shallowRef(new Map());
+const chapterIndex = computed(() => {
+    const index = Number(route.query.division) - 1;
+    return Number.isInteger(index) && chapters.value[index] ? index : 0;
+});
 const chapters = shallowRef([]);
 const chapter = computed(() => chapters.value[chapterIndex.value]);
 const loading = ref(true);
 const error = ref('');
 const selectedNode = shallowRef(null);
 const novels = ref([]);
-const authors = computed(() => catalogueAuthors(novels.value));
+const authors = computed(() => authorMenus(novels.value, language.value));
 const author = computed(() => authors.value.find(item => item.id === route.params.id));
 const visibleNovels = computed(() => worksBy(novels.value, author.value));
 const selectedNovel = ref(null);
@@ -89,6 +112,7 @@ watch(mode, async () => {
         }
     }
 });
+let catalogueLanguage;
 watch(() => route.path, async (_, previous, onCleanup) => {
     let cancelled = false;
     onCleanup(() => { cancelled = true; });
@@ -100,7 +124,8 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         nextTick(() => document.querySelector('main').focus({ preventScroll: true }));
     }
     catalogueError.value = '';
-    novels.value = [];
+    if (!corpus.value || catalogueLanguage !== language.value) novels.value = [];
+    catalogueLanguage = language.value;
     if (!corpus.value) return;
     loading.value = true;
     try {
@@ -115,7 +140,7 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         }
         const novel = novels.value.find(entry => entry.id === id);
         if (!novel) throw new Error('Author or novel not found.');
-        collapsed.value = true;
+        collapsed.value = false;
         selectedNovel.value = novel;
         document.title = novel.title + ' · Denfert';
         const xml = await loadTEI('/' + language.value + '/corpus/' + novel.file);
@@ -123,10 +148,9 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         title.value = novel.title || getTitle(xml);
         novelXml.value = xml;
         const body = getBody(novelXml.value);
-        const divisions = getChapters(body);
-        chapters.value = divisions.length ? divisions : [
-            { id: 'chapter-1', title: title.value, element: body }
-        ];
+        const contents = getContents(body, title.value);
+        chapters.value = contents.chapters;
+        contentsStacks.value = contents.stacks;
     } catch (err) {
         if (cancelled) return;
         if (id) error.value = err.message;
@@ -142,18 +166,24 @@ function resetReader() {
     selectedNode.value = null;
     novelXml.value = null;
     chapters.value = [];
-    chapterIndex.value = 0;
+    contentsStacks.value = new Map();
     selectedGroup.value = null;
     error.value = '';
 
 }
+watch(chapterIndex, () => {
+    selectedNode.value = null;
+    selectedGroup.value = null;
+    nextTick(() => reader.value?.scrollIntoView({ block: 'start' }));
+});
+
 async function navigateChapter(index) {
-    if (!chapters.value[index]) return;
-    if (chapterIndex.value !== index) {
-        selectedNode.value = null;
-        selectedGroup.value = null;
-        chapterIndex.value = index;
-    }
+    const target = chapters.value[index];
+    if (!target) return;
+    if (compact.matches) collapsed.value = true;
+    await router.push({ path: route.path, query: {
+        ...route.query, division: String(index + 1), menu: target.menu
+    } });
     await nextTick();
     reader.value?.focus({ preventScroll: true });
     reader.value?.scrollIntoView({ block: 'start' });
@@ -180,12 +210,12 @@ const wordInfo = computed(() => {
 
 <template>
     <div class="workspace" :class="{ collapsed }">
-    <SlidingSidebar :stack="menu" @browse="browse" :authors="authors" :active="author?.id ?? destination.path" :collapsed="collapsed"
+    <SlidingSidebar :stack="menu" @browse="browse" :authors="authors" :active="route.params.id ?? destination.path" :division="chapter?.path" :collapsed="collapsed"
         @toggle="collapsed = !collapsed" @select="selectDestination" />
     <main tabindex="-1">
         <section v-if="overview" class="welcome">
             <h1>{{ destination.path ? destination.label : 'Explore Denfert' }}</h1>
-            <p v-if="!destination.path">Choose a language to browse its Corpus and Lexicon, or explore the Thesaurus and Encyclopædia.</p>
+            <p v-if="!destination.path">Choose French or German to browse the Corpus and Lexicon, or explore the Thesaurus and Encyclopædia.</p>
             <p v-else>Choose from {{ destination.children.map(item => item.label).join(', ') }} in the menu.</p>
             <button v-if="collapsed" @click="collapsed = false">Open navigation</button>
         </section>
@@ -208,7 +238,6 @@ const wordInfo = computed(() => {
             />
         </template>
         <template v-else>
-            <RouterLink class="back-link" :to="{ name: destination.path, state: { sidebar: menu.at(-1).path } }">← All novels</RouterLink>
             <p v-if="loading">
                 Loading novel...
             </p>
@@ -225,9 +254,6 @@ const wordInfo = computed(() => {
                 <TabSelector v-model="mode" class="reading-modes" :tabs="['Reader', 'People', 'Events']"
                     label="Reading mode" panel-id="reading-panel" prefix="mode" />
                 <div id="reading-panel" role="tabpanel" :aria-labelledby="'mode-' + mode" class="reader-layout">
-                    <!-- Table of contents -->
-                    <TableOfContents :chapters="chapters" :active-index="chapterIndex"
-                        @navigate="navigateChapter" />
                     <!-- Novel -->
                     <article id="reader" ref="reader" tabindex="-1" :aria-label="chapter.title">
                         <TeiNode

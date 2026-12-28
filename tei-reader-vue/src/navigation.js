@@ -20,13 +20,10 @@ function resource(language, collection) {
 export const mainMenu = {
     label: 'Main menu', path: '',
     children: [
-        {
-            label: 'Languages', path: 'languages',
-            children: languages.map(language => ({
-                label: language.label, path: language.code,
-                children: collections.map(collection => resource(language, collection))
-            }))
-        },
+        ...languages.map(language => ({
+            label: language.label, path: language.code,
+            children: collections.map(collection => resource(language, collection))
+        })),
         { label: 'Thesaurus', title: 'Thesaurus', path: 'ontology' },
         { label: 'Encyclopædia', title: 'Encyclopædia', path: 'entities' }
     ]

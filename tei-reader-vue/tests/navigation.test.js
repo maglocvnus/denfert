@@ -5,18 +5,18 @@ import { destinations, menus, publicPath } from '../src/navigation.js';
 test('every overview and resource has a unique canonical path', () => {
     assert.deepEqual([...destinations.keys()].sort(), [
         '', 'de', 'de/texts', 'de/words', 'entities', 'fr', 'fr/texts',
-        'fr/words', 'languages', 'ontology'
+        'fr/words', 'ontology'
     ]);
 });
 
 test('texts and words are available under each language only', () => {
     const labels = path => menus.get(path).at(-1).children.map(item => item.label);
-    assert.deepEqual(labels(''), ['Languages', 'Thesaurus', 'Encyclopædia']);
+    assert.deepEqual(labels(''), ['French', 'German', 'Thesaurus', 'Encyclopædia']);
     for (const language of ['fr', 'de']) {
         assert.deepEqual(labels(language), ['Corpus', 'Lexicon']);
         assert.equal(destinations.get(language + '/texts').item.label, 'Corpus');
         assert.equal(destinations.get(language + '/words').item.label, 'Lexicon');
-        assert.equal(destinations.get(language).parent, 'languages');
+        assert.equal(destinations.get(language).parent, '');
     }
 });
 
