@@ -118,7 +118,7 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         collapsed.value = true;
         selectedNovel.value = novel;
         document.title = novel.title + ' · Denfert';
-        const xml = await loadTEI('/' + language.value + '/' + novel.file);
+        const xml = await loadTEI('/' + language.value + '/corpus/' + novel.file);
         if (cancelled) return;
         title.value = getTitle(xml);
         novelXml.value = xml;

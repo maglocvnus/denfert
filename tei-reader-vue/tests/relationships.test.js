@@ -5,8 +5,8 @@ import { syncRelationships } from '../scripts/ontology-links.js';
 import { relatedPeople } from '../src/services/persons.js';
 
 const read = path => readFile(new URL('../public/' + path, import.meta.url), 'utf8');
-const persons = JSON.parse(await read('entities/persons.json'));
-const types = JSON.parse(await read('ontology/relationships.json'));
+const persons = JSON.parse(await read('encyclopaedia/persons.json'));
+const types = JSON.parse(await read('thesaurus/relationships.json'));
 
 test('published family links regenerate and display from each relative’s perspective', () => {
     const copy = structuredClone(persons);
@@ -26,7 +26,7 @@ test('published family links regenerate and display from each relative’s persp
 });
 
 test('the two narrative mentions refer to the fictional great-uncle', async () => {
-    const xml = await read('fr/tei/balzac/FRA00501_Balzac.xml');
+    const xml = await read('fr/corpus/balzac/FRA00501_Balzac.xml');
     const mentions = [...xml.matchAll(/<rs type="person" corresp="token:person:fameux-watteville">([\s\S]*?)<\/rs>/g)];
     const phrases = mentions.map(([, content]) => content.replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' '));
     assert.deepEqual(phrases, ['du fameux Watteville', 'son grand-oncle']);

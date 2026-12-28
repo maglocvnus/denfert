@@ -4,7 +4,7 @@ let pending;
 
 export function loadPersonOntology() {
     pending ??= Promise.all([
-        fetch('/ontology/persons.json').then(response => {
+        fetch('/thesaurus/persons.json').then(response => {
             if (!response.ok) throw new Error('Could not load the person ontology.');
             return response.json();
         }),

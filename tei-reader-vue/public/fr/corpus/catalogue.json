@@ -8,7 +8,7 @@
             "label": "Balzac"
         },
         "year": "1842",
-        "file": "tei/balzac/FRA00501_Balzac.xml"
+        "file": "balzac/FRA00501_Balzac.xml"
     },
     {
         "id": "FRA00502_Balzac",
@@ -19,7 +19,7 @@
             "label": "Balzac"
         },
         "year": "1847",
-        "file": "tei/balzac/FRA00502_Balzac.xml"
+        "file": "balzac/FRA00502_Balzac.xml"
     },
     {
         "id": "FRA00503_Balzac",
@@ -30,6 +30,6 @@
             "label": "Balzac"
         },
         "year": "1839",
-        "file": "tei/balzac/FRA00503_Balzac.xml"
+        "file": "balzac/FRA00503_Balzac.xml"
     }
 ]

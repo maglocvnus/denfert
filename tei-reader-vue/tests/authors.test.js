@@ -22,8 +22,8 @@ test('catalogues resolve their own TEI files and lexicons by language', async t 
     assert.notEqual(fr, de);
     for (const [language, books] of Object.entries({ fr, de })) {
         for (const book of books) {
-            assert.ok(book.file.startsWith('tei/' + book.author.id + '/'));
-            await access(new URL('../public/' + language + '/' + book.file, import.meta.url));
+            assert.ok(book.file.startsWith(book.author.id + '/'));
+            await access(new URL('../public/' + language + '/corpus/' + book.file, import.meta.url));
         }
     }
     assert.ok(await lookupLemma('archevêque', 'NOUN', 'fr'));

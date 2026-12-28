@@ -68,13 +68,13 @@ for (const { code } of languages) {
     lexicons[code] = result.entries;
 }
 
-const ontologyPath = new URL('../public/ontology/persons.json', import.meta.url);
+const ontologyPath = new URL('../public/thesaurus/persons.json', import.meta.url);
 const ontologySource = readFileSync(ontologyPath, 'utf8');
 const concepts = JSON.parse(ontologySource);
-const personsPath = new URL('../public/entities/persons.json', import.meta.url);
+const personsPath = new URL('../public/encyclopaedia/persons.json', import.meta.url);
 const personsSource = readFileSync(personsPath, 'utf8');
 const persons = JSON.parse(personsSource);
-const relationshipPath = new URL('../public/ontology/relationships.json', import.meta.url);
+const relationshipPath = new URL('../public/thesaurus/relationships.json', import.meta.url);
 syncRelationships(persons, JSON.parse(readFileSync(relationshipPath, 'utf8')));
 files.push({ path: personsPath, source: personsSource, entries: persons });
 syncOntologyLinks(concepts, lexicons, persons);

@@ -3,7 +3,7 @@ const TEI_NS = 'http://www.tei-c.org/ns/1.0';
 const PERSON_PREFIX = 'token:person:';
 
 export async function loadPersons() {
-    const response = await fetch('/entities/persons.json');
+    const response = await fetch('/encyclopaedia/persons.json');
     if (!response.ok) throw new Error('Could not load the person register.');
     return response.json();
 }
@@ -27,7 +27,7 @@ export function indexPersonMentions(chapters) {
 }
 
 export async function loadRelationshipTypes() {
-    const response = await fetch('/ontology/relationships.json');
+    const response = await fetch('/thesaurus/relationships.json');
     if (!response.ok) throw new Error('Could not load relationship types.');
     return response.json();
 }

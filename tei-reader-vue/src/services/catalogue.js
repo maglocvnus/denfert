@@ -2,7 +2,7 @@ const catalogues = new Map();
 
 export function loadCatalogue(language) {
     if (!catalogues.has(language)) {
-        const request = fetch('/' + language + '/catalogue.json').then(async response => {
+        const request = fetch('/' + language + '/corpus/catalogue.json').then(async response => {
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const books = await response.json();
             const ids = new Set(books.map(book => book.id));
