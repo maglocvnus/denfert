@@ -1,11 +1,12 @@
 <script setup>
 defineProps({
+    sidebar: String,
     novels: {
         type: Array,
         required: true
     }
 });
-const emit = defineEmits(['select-novel']);
+
 </script>
 
 <template>
@@ -25,12 +26,9 @@ const emit = defineEmits(['select-novel']);
                         ({{ novel.year }})
                     </span>
                 </p>
-                <button
-                    type="button"
-                    @click="emit('select-novel', novel)"
-                >
+                <RouterLink :to="{ name: 'novel', params: { id: novel.id }, state: { sidebar } }">
                     Read novel
-                </button>
+                </RouterLink>
             </article>
         </div>
     </section>

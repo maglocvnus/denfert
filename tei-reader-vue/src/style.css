@@ -2,7 +2,7 @@
 
 body {
     margin: 0;
-    padding: 30px;
+    padding: 0;
     background: #f8f7f4;
     color: #242424;
     font-family: Georgia, serif;
@@ -389,7 +389,9 @@ h1 {
     color: #666;
 }
 
-.novel-card button {
+.novel-card a {
+    display: inline-block;
+    text-decoration: none;
     cursor: pointer;
 
     padding: 10px 16px;
@@ -405,7 +407,7 @@ h1 {
     color: white;
 }
 
-.novel-card button:hover {
+.novel-card a:hover {
     background: #0f3358;
 }
 
@@ -452,4 +454,51 @@ h1 {
     #toc-drawer {
         transition: none;
     }
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+}
+.workspace.collapsed { grid-template-columns: 56px minmax(0, 1fr); }
+.workspace main {
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    padding: clamp(15px, 3vw, 30px);
+    outline: none;
+}
+.welcome {
+    max-width: 32rem;
+    margin: 18vh auto 0;
+    text-align: center;
+    font-size: 1.15rem;
+    line-height: 1.65;
+}
+.welcome h1 { margin-bottom: 1rem; color: #243c54; }
+.back-link, .welcome button {
+    font-family: system-ui, sans-serif;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #174a7e;
+}
+@media (max-width: 1340px) {
+    .workspace:not(.collapsed) .reader-layout {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 12px;
+    }
+    .workspace:not(.collapsed) :is(#word-info, #person-info) {
+        position: static;
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 760px) {
+    body { padding: 0; }
+    .workspace, .workspace.collapsed { display: block; }
+    .workspace > nav { position: relative; height: min(390px, 85dvh); }
+    .workspace.collapsed > nav { height: auto; }
+    .welcome { margin-top: 2rem; }
+    .novel-list { grid-template-columns: minmax(0, 1fr); }
 }

@@ -270,3 +270,17 @@ The following have been designed or supplied as code in conversation, but **must
 
 *This handover records the intended system and decisions made during development. The source code in the repository is the final authority for what is actually implemented.*
 
+
+## Browser navigation
+
+Denfert uses Vue Router with HTML5 history. When serving the production build,
+serve static files first and rewrite other page requests to `/index.html`
+without redirecting. This lets a fresh request for a novel such as
+`/fr/texts/FRA00501_Balzac` load the app. The `/ontology` and `/entities`
+page routes share names with data directories, so serve their JSON files
+directly and send the page routes to the app.
+
+Both language-first and collection-first navigation use the same resource URL.
+The browser history entry remembers the sidebar used to get there. A direct
+link defaults to the language menu. While a resource is open, the `menu`
+query parameter records independent sidebar navigation.
