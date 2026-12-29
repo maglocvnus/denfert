@@ -8,9 +8,9 @@ The distinction between a person and a character matters. Balzac's *L'archevêqu
 
 | File | What belongs here |
 | --- | --- |
-| [persons.jsonld](persons.jsonld) | Historical biographies for the Prosopography index and individual pages. This is the shared register across works and languages. |
+| [prosopography.jsonld](prosopography.jsonld) | Historical biographies for the Prosopography index and individual pages. This is the shared register across works and languages. |
 | [persons.json](persons.json) | The reader's People panel register. It contains characters, short historical entries, relationships, notes and links to first appearances. |
-| [French catalogue](../fr/corpus/catalogue.json) | Works, publication years and authorship. The biography page derives each author's list of works from these entries. |
+| [French catalogue](../fr/bibliography/bibliography.jsonld) | Works, publication years and authorship. The biography page derives each author's list of works from these entries. |
 | [Person thesaurus](../thesaurus/persons.json) | Definitions and hierarchies of concepts such as archbishop and archbishop of Besançon. |
 | [Relationship vocabulary](../thesaurus/relationships.json) | Relationship types and the names of their inverses. |
 
@@ -30,7 +30,7 @@ Rohan-Chabot illustrates three distinct uses of identifiers.
 | `identifier` | `rohan-chabot` | Stable local key for the biography URL, catalogue and reader. |
 | `sameAs` | `https://viaf.org/viaf/204869180` | An additional authority record for the same individual. Supply VIAF and BnF links as an array when available. |
 
-Reuse the exact local key wherever the person occurs. For example, `token:person:rohan-chabot` in the reader resolves to `/prosopography/rohan-chabot`. For writers, the catalogue's `author.id` matches the biography's `identifier`. This keeps links stable across spelling changes and avoids matching people by name.
+Reuse the exact local key wherever the person occurs. For example, `token:person:rohan-chabot` in the reader resolves to `/prosopography/rohan-chabot`. For writers, the work’s `author` matches the biography’s Wikidata `@id`. The reader uses the biography’s `identifier` for local links. This keeps links stable across spelling changes and avoids matching people by name.
 
 ### Names, dates, places and evidence
 

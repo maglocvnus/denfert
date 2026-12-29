@@ -1,3 +1,4 @@
+import { bibliographyBooks } from '../src/services/catalogue.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -12,7 +13,7 @@ test('sorts historical people by surname, ignoring French particles', () => {
 });
 
 test('each biographical record has a unique URL identifier', async () => {
-    const file = new URL('../public/prosopography/persons.jsonld', import.meta.url);
+    const file = new URL('../public/prosopography/prosopography.jsonld', import.meta.url);
     const people = historicalPeople(JSON.parse(await readFile(file, 'utf8')));
     assert.ok(people.length);
     for (const person of people) assert.match(person.identifier, /^[a-z0-9-]+$/);
@@ -22,8 +23,11 @@ test('each biographical record has a unique URL identifier', async () => {
 test('each French catalogue work belongs to exactly one biography through its author ID', async () => {
     const { worksBy } = await import('../src/authors.js');
     const read = async path => JSON.parse(await readFile(new URL('../public/' + path, import.meta.url), 'utf8'));
-    const people = historicalPeople(await read('prosopography/persons.jsonld'));
-    const books = await read('fr/corpus/catalogue.json');
+    const people = historicalPeople(await read('prosopography/prosopography.jsonld'));
+    const books = bibliographyBooks(
+        await read('fr/bibliography/bibliography.jsonld'),
+        people
+    );
     const linked = people.flatMap(person => worksBy(books, { id: person.identifier }));
     assert.deepEqual(linked.map(book => book.id).sort(), books.map(book => book.id).sort());
 });

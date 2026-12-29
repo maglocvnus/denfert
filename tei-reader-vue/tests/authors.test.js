@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { authorMenus, catalogueAuthors, worksBy } from '../src/authors.js';
-import { loadCatalogue } from '../src/services/catalogue.js';
+import { bibliographyBooks, loadCatalogue } from '../src/services/catalogue.js';
 import { lookupLemma } from '../src/services/lexicon.js';
 
 test('authors use stable IDs and explicit labels, including compound surnames', () => {
@@ -20,11 +20,16 @@ test('catalogues resolve their own TEI files and lexicons by language', async t 
     const fr = await loadCatalogue('fr');
     const de = await loadCatalogue('de');
     assert.notEqual(fr, de);
+    const paths = fetch.mock.calls.map(call => call.arguments[0]);
+    for (const language of ['fr', 'de']) {
+        assert.ok(paths.includes('/' + language + '/bibliography/bibliography.jsonld'));
+    }
+    assert.deepEqual(de, []);
     for (const [language, books] of Object.entries({ fr, de })) {
         for (const book of books) {
             for (const { file } of book.parts ?? [book]) {
                 assert.ok(file.startsWith(book.author.id + '/'));
-                await access(new URL('../public/' + language + '/corpus/' + file, import.meta.url));
+                await access(new URL('../public/' + language + '/bibliography/' + file, import.meta.url));
             }
         }
     }
@@ -44,4 +49,17 @@ test('author menus sort titles without reordering the catalogue', () => {
     assert.deepEqual(first.children, [{ id: 'e', label: 'Été' }, { id: 'z', label: 'Zéro' }]);
     assert.deepEqual(second.children, [{ id: 'b', label: 'Bleu' }]);
     assert.equal(books[0].id, 'z');
+});
+
+test('French books resolve author names and multipart order independently of graph order', async () => {
+    const read = async path => JSON.parse(await readFile(new URL('../public/' + path, import.meta.url)));
+    const data = await read('fr/bibliography/bibliography.jsonld');
+    const people = await read('prosopography/prosopography.jsonld');
+    data['@graph'].reverse();
+    const books = bibliographyBooks(data, people['@graph']);
+    assert.deepEqual(books.find(b => b.id === 'FRA00501_Balzac').author,
+        { id: 'balzac', name: 'Honoré de Balzac', label: 'Balzac' });
+    const swann = books.find(b => b.id === 'FRA03601_Proust');
+    assert.deepEqual(swann.parts.map(p => [p.n, p.divisions]), [['I', 5], ['II', 1], ['III', 1]]);
+    assert.throws(() => bibliographyBooks(data, []), /Unknown author/);
 });

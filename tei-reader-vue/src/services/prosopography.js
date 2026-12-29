@@ -1,6 +1,6 @@
 const alphabet = new Intl.Collator('fr', { sensitivity: 'base' });
 
-function surname(person) {
+export function surname(person) {
     return (person.familyName || person.name).replace(/^(de |d['’])/i, '');
 }
 
@@ -9,8 +9,17 @@ export function historicalPeople(register) {
         .sort((a, b) => alphabet.compare(surname(a), surname(b)) || alphabet.compare(a.name, b.name));
 }
 
-export async function loadProsopography() {
-    const response = await fetch('/prosopography/persons.jsonld');
+async function fetchProsopography() {
+    const response = await fetch('/prosopography/prosopography.jsonld');
     if (!response.ok) throw new Error('Could not load the prosopography.');
     return historicalPeople(await response.json());
+}
+
+let register;
+export function loadProsopography() {
+    register ??= fetchProsopography().catch(error => {
+        register = undefined;
+        throw error;
+    });
+    return register;
 }

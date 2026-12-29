@@ -3,7 +3,7 @@ export const languages = [
     { code: 'de', label: 'German' }
 ];
 const collections = [
-    { path: 'texts', label: 'Corpus' },
+    { path: 'texts', label: 'Bibliography' },
     { path: 'words', label: 'Lexicon' }
 ];
 
@@ -45,7 +45,7 @@ function indexMenu(item, ancestors = []) {
 indexMenu(mainMenu);
 
 const publicSegments = {
-    texts: 'corpus',
+    texts: 'bibliography',
     words: 'lexicon',
     ontology: 'thesaurus',
     entities: 'prosopography'

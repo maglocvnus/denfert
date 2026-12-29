@@ -21,14 +21,14 @@ import {
 const route = useRoute();
 const router = useRouter();
 const destination = computed(() => route.meta.item);
-const corpus = computed(() => destination.value.path?.endsWith('/texts'));
+const bibliography = computed(() => destination.value.path?.endsWith('/texts'));
 const language = computed(() => destination.value.language);
 provide('language', language);
-const overview = computed(() => destination.value.children && !corpus.value);
+const overview = computed(() => destination.value.children && !bibliography.value);
 const collapsed = ref(false);
 const compact = window.matchMedia('(max-width: 760px)');
 const menu = computed(previous => {
-    if (corpus.value) {
+    if (bibliography.value) {
         const requested = route.query.menu;
         // Keep the title list mounted until the new book's contents are ready.
         if (loading.value && route.params.id && requested == null && previous?.at(-1).id) {
@@ -54,7 +54,7 @@ function browse(path) {
     if (path.endsWith('/texts')) return router.push({ name: path });
     const writer = authors.value.find(item => item.path === path);
     if (writer) return selectDestination(writer);
-    if (overview.value || (corpus.value && !selectedNovel.value)) return router.push('/' + path);
+    if (overview.value || (bibliography.value && !selectedNovel.value)) return router.push('/' + path);
     return router.push({ path: route.path, query: { ...route.query, menu: path } });
 }
 
@@ -129,9 +129,9 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         nextTick(() => document.querySelector('main').focus({ preventScroll: true }));
     }
     catalogueError.value = '';
-    if (!corpus.value || catalogueLanguage !== language.value) novels.value = [];
+    if (!bibliography.value || catalogueLanguage !== language.value) novels.value = [];
     catalogueLanguage = language.value;
-    if (!corpus.value) return;
+    if (!bibliography.value) return;
     loading.value = true;
     try {
         const books = await loadCatalogue(language.value);
@@ -153,7 +153,7 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         if (novel.parts) {
             contents = volumeContents(novel);
         } else {
-            const xml = await loadTEI('/' + language.value + '/corpus/' + novel.file);
+            const xml = await loadTEI('/' + language.value + '/bibliography/' + novel.file);
             if (cancelled) return;
             contents = getContents(getBody(xml), title.value);
         }
@@ -185,7 +185,7 @@ watch([selectedNovel, () => route.query.menu, chapterIndex], async ([novel, menu
     onCleanup(() => { cancelled = true; });
     try {
         const bodies = await Promise.all(files.map(async file =>
-            getBody(await loadTEI('/' + language.value + '/corpus/' + file))));
+            getBody(await loadTEI('/' + language.value + '/bibliography/' + file))));
         if (cancelled) return;
         files.forEach((file, i) => partBodies.set(file, bodies[i]));
         const contents = volumeContents(novel);
@@ -218,7 +218,7 @@ watch(chapterIndex, index => {
     selectedNode.value = null;
     selectedGroup.value = null;
     if (index === -1) {
-        if (!corpus.value) return;
+        if (!bibliography.value) return;
         mode.value = 'Reader';
         collapsed.value = false;
         window.scrollTo(0, 0);
@@ -249,7 +249,7 @@ async function navigateChapter(index) {
     if (target.file && target.menu !== 'contents') {
         const from = route.fullPath;
         try {
-            const body = getBody(await loadTEI('/' + language.value + '/corpus/' + target.file));
+            const body = getBody(await loadTEI('/' + language.value + '/bibliography/' + target.file));
             if (route.fullPath !== from) return;
             partBodies.set(target.file, body);
             const contents = volumeContents(selectedNovel.value);
@@ -296,12 +296,12 @@ const wordInfo = computed(() => {
     <main tabindex="-1">
         <section v-if="overview" class="welcome">
             <h1>{{ destination.path ? destination.label : 'Explore Denfert' }}</h1>
-            <p v-if="!destination.path">Choose French or German to browse the Corpus and Lexicon, or explore the Thesaurus and Prosopography.</p>
+            <p v-if="!destination.path">Choose French or German to browse the Bibliography and Lexicon, or explore the Thesaurus and Prosopography.</p>
             <p v-else>Choose from {{ destination.children.map(item => item.label).join(', ') }} in the menu.</p>
             <button v-if="collapsed" @click="collapsed = false">Open navigation</button>
         </section>
         <ProsopographyPage v-else-if="destination.path === 'entities'" :identifier="route.params.person" />
-        <section v-else-if="!corpus" class="welcome">
+        <section v-else-if="!bibliography" class="welcome">
             <h1>{{ destination.title }}</h1>
             <RouterLink v-if="!destination.path" to="/">Return home</RouterLink>
             <p v-else>This section is not yet available.</p>

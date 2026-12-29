@@ -11,6 +11,9 @@ for (const [key, meta] of destinations) {
     }
     if (key.endsWith('/texts')) {
         const name = key + '/entry';
+        const legacy = '/' + meta.item.language + '/corpus';
+        routes.push({ path: legacy, redirect: { name: key } });
+        routes.push({ path: legacy + '/:id', redirect: { name } });
         routes.push({ path: path + '/:id', name, component: App, meta });
         routes.push({ path: '/' + key + '/:id', redirect: { name } });
     }

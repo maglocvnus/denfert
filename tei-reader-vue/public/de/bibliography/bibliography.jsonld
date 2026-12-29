@@ -1,0 +1,36 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "wd": "http://www.wikidata.org/entity/",
+    "denfert": "urn:denfert:vocab:",
+    "name": {
+      "@id": "https://schema.org/name",
+      "@language": "de"
+    },
+    "datePublished": {
+      "@id": "https://schema.org/datePublished",
+      "@type": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "author": {
+      "@id": "https://schema.org/author",
+      "@type": "@id"
+    },
+    "isPartOf": {
+      "@id": "https://schema.org/isPartOf",
+      "@type": "@id"
+    },
+    "exampleOfWork": {
+      "@id": "https://schema.org/exampleOfWork",
+      "@type": "@id"
+    },
+    "isBasedOn": {
+      "@id": "https://schema.org/isBasedOn",
+      "@type": "@id"
+    },
+    "sameAs": {
+      "@id": "https://schema.org/sameAs",
+      "@type": "@id"
+    }
+  },
+  "@graph": []
+}

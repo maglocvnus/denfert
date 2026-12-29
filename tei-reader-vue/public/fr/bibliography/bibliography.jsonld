@@ -1,0 +1,281 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "wd": "http://www.wikidata.org/entity/",
+    "denfert": "urn:denfert:vocab:",
+    "name": {
+      "@id": "https://schema.org/name",
+      "@language": "fr"
+    },
+    "datePublished": {
+      "@id": "https://schema.org/datePublished",
+      "@type": "http://www.w3.org/2001/XMLSchema#gYear"
+    },
+    "author": {
+      "@id": "https://schema.org/author",
+      "@type": "@id"
+    },
+    "isPartOf": {
+      "@id": "https://schema.org/isPartOf",
+      "@type": "@id"
+    },
+    "exampleOfWork": {
+      "@id": "https://schema.org/exampleOfWork",
+      "@type": "@id"
+    },
+    "isBasedOn": {
+      "@id": "https://schema.org/isBasedOn",
+      "@type": "@id"
+    },
+    "sameAs": {
+      "@id": "https://schema.org/sameAs",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "wd:Q50188",
+      "@type": "Collection",
+      "name": "La Comédie humaine",
+      "author": "wd:Q9711"
+    },
+    {
+      "@id": "wd:Q19363291",
+      "@type": "Collection",
+      "name": "Études de mœurs",
+      "author": "wd:Q9711",
+      "isPartOf": "wd:Q50188"
+    },
+    {
+      "@id": "wd:Q19363249",
+      "@type": "Collection",
+      "name": "Scènes de la vie privée",
+      "author": "wd:Q9711",
+      "isPartOf": "wd:Q19363291"
+    },
+    {
+      "@id": "wd:Q19363281",
+      "@type": "Collection",
+      "name": "Scènes de la vie parisienne",
+      "author": "wd:Q9711",
+      "isPartOf": "wd:Q19363291"
+    },
+    {
+      "@id": "wd:Q109073276",
+      "@type": "Collection",
+      "name": "Les Parents pauvres",
+      "author": "wd:Q9711",
+      "isPartOf": "wd:Q19363281"
+    },
+    {
+      "@id": "wd:Q19363290",
+      "@type": "Collection",
+      "name": "Scènes de la vie de campagne",
+      "author": "wd:Q9711",
+      "isPartOf": "wd:Q19363291"
+    },
+    {
+      "@id": "wd:Q464928",
+      "@type": "Collection",
+      "name": "À la recherche du temps perdu",
+      "author": "wd:Q7199"
+    },
+    {
+      "@id": "wd:Q2740921",
+      "@type": "CreativeWork",
+      "name": "Albert Savarus",
+      "author": "wd:Q9711",
+      "datePublished": "1842",
+      "isPartOf": "wd:Q19363249",
+      "sameAs": [
+        "https://viaf.org/viaf/174178728",
+        "https://catalogue.bnf.fr/ark:/12148/cb126541509"
+      ]
+    },
+    {
+      "@id": "wd:Q2699195",
+      "@type": "CreativeWork",
+      "name": "Le cousin Pons",
+      "author": "wd:Q9711",
+      "datePublished": "1847",
+      "isPartOf": "wd:Q109073276",
+      "sameAs": [
+        "https://viaf.org/viaf/305992935",
+        "https://catalogue.bnf.fr/ark:/12148/cb11943131z"
+      ]
+    },
+    {
+      "@id": "wd:Q2718088",
+      "@type": "CreativeWork",
+      "name": "Le curé de village",
+      "author": "wd:Q9711",
+      "datePublished": "1839",
+      "isPartOf": "wd:Q19363290",
+      "sameAs": [
+        "https://viaf.org/viaf/177407570",
+        "https://catalogue.bnf.fr/ark:/12148/cb12006826s"
+      ]
+    },
+    {
+      "@id": "wd:Q1212285",
+      "@type": "CreativeWork",
+      "name": "L'Éducation sentimentale",
+      "author": "wd:Q43444",
+      "datePublished": "1869",
+      "sameAs": [
+        "https://viaf.org/viaf/180462896",
+        "https://catalogue.bnf.fr/ark:/12148/cb119434893"
+      ]
+    },
+    {
+      "@id": "wd:Q193417",
+      "@type": "CreativeWork",
+      "name": "Madame Bovary",
+      "author": "wd:Q43444",
+      "datePublished": "1857",
+      "sameAs": [
+        "https://viaf.org/viaf/186570439",
+        "https://catalogue.bnf.fr/ark:/12148/cb11938746n"
+      ]
+    },
+    {
+      "@id": "wd:Q117182",
+      "@type": "CreativeWork",
+      "name": "Salammbô",
+      "author": "wd:Q43444",
+      "datePublished": "1862",
+      "sameAs": [
+        "https://viaf.org/viaf/176014945",
+        "https://catalogue.bnf.fr/ark:/12148/cb12258451r"
+      ]
+    },
+    {
+      "@id": "wd:Q2700307",
+      "@type": "CreativeWork",
+      "name": "Du côté de chez Swann",
+      "author": "wd:Q7199",
+      "datePublished": "1913",
+      "isPartOf": "wd:Q464928",
+      "sameAs": [
+        "https://viaf.org/viaf/316309707",
+        "https://catalogue.bnf.fr/ark:/12148/cb12010842s"
+      ]
+    },
+    {
+      "@id": "#FRA03601_Proust",
+      "@type": "DigitalDocument",
+      "identifier": "FRA03601_Proust",
+      "exampleOfWork": "wd:Q2700307",
+      "inLanguage": "fr",
+      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
+    },
+    {
+      "@id": "wd:Q28790537",
+      "@type": "CreativeWork",
+      "name": "Combray",
+      "isPartOf": "wd:Q2700307",
+      "position": 1
+    },
+    {
+      "@id": "wd:Q3548307",
+      "@type": "CreativeWork",
+      "name": "Un amour de Swann",
+      "isPartOf": "wd:Q2700307",
+      "position": 2
+    },
+    {
+      "@id": "#noms-de-pays-le-nom",
+      "@type": "CreativeWork",
+      "name": "Noms de pays : le nom",
+      "isPartOf": "wd:Q2700307",
+      "position": 3
+    },
+    {
+      "@id": "balzac/FRA00501_Balzac.xml",
+      "@type": "DigitalDocument",
+      "encodingFormat": "application/tei+xml",
+      "identifier": "FRA00501_Balzac",
+      "exampleOfWork": "wd:Q2740921",
+      "inLanguage": "fr",
+      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
+    },
+    {
+      "@id": "balzac/FRA00502_Balzac.xml",
+      "@type": "DigitalDocument",
+      "encodingFormat": "application/tei+xml",
+      "identifier": "FRA00502_Balzac",
+      "exampleOfWork": "wd:Q2699195",
+      "inLanguage": "fr",
+      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
+    },
+    {
+      "@id": "balzac/FRA00503_Balzac.xml",
+      "@type": "DigitalDocument",
+      "encodingFormat": "application/tei+xml",
+      "identifier": "FRA00503_Balzac",
+      "exampleOfWork": "wd:Q2718088",
+      "inLanguage": "fr",
+      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
+    },
+    {
+      "@id": "flaubert/FRA01301_Flaubert.xml",
+      "@type": "DigitalDocument",
+      "encodingFormat": "application/tei+xml",
+      "identifier": "FRA01301_Flaubert",
+      "exampleOfWork": "wd:Q1212285",
+      "inLanguage": "fr",
+      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
+    },
+    {
+      "@id": "flaubert/FRA01302_Flaubert.xml",
+      "@type": "DigitalDocument",
+      "encodingFormat": "application/tei+xml",
+      "identifier": "FRA01302_Flaubert",
+      "exampleOfWork": "wd:Q193417",
+      "inLanguage": "fr",
+      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
+    },
+    {
+      "@id": "flaubert/FRA01303_Flaubert.xml",
+      "@type": "DigitalDocument",
+      "encodingFormat": "application/tei+xml",
+      "identifier": "FRA01303_Flaubert",
+      "exampleOfWork": "wd:Q117182",
+      "inLanguage": "fr",
+      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
+    },
+    {
+      "@id": "proust/du-cote-de-chez-swann/combray.xml",
+      "@type": "DigitalDocument",
+      "encodingFormat": "application/tei+xml",
+      "exampleOfWork": "wd:Q28790537",
+      "isPartOf": "#FRA03601_Proust",
+      "position": 1,
+      "denfert:partNumber": "I",
+      "denfert:divisionCount": 5,
+      "inLanguage": "fr"
+    },
+    {
+      "@id": "proust/du-cote-de-chez-swann/un-amour-de-swann.xml",
+      "@type": "DigitalDocument",
+      "encodingFormat": "application/tei+xml",
+      "exampleOfWork": "wd:Q3548307",
+      "isPartOf": "#FRA03601_Proust",
+      "position": 2,
+      "denfert:partNumber": "II",
+      "denfert:divisionCount": 1,
+      "inLanguage": "fr"
+    },
+    {
+      "@id": "proust/du-cote-de-chez-swann/noms-de-pays-le-nom.xml",
+      "@type": "DigitalDocument",
+      "encodingFormat": "application/tei+xml",
+      "exampleOfWork": "#noms-de-pays-le-nom",
+      "isPartOf": "#FRA03601_Proust",
+      "position": 3,
+      "denfert:partNumber": "III",
+      "denfert:divisionCount": 1,
+      "inLanguage": "fr"
+    }
+  ]
+}

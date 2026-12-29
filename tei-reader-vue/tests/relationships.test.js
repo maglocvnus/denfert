@@ -1,3 +1,5 @@
+import { bibliographyBooks } from '../src/services/catalogue.js';
+import { historicalPeople } from '../src/services/prosopography.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -26,7 +28,7 @@ test('published family links regenerate and display from each relative’s persp
 });
 
 test('the two narrative mentions refer to the fictional great-uncle', async () => {
-    const xml = await read('fr/corpus/balzac/FRA00501_Balzac.xml');
+    const xml = await read('fr/bibliography/balzac/FRA00501_Balzac.xml');
     const mentions = [...xml.matchAll(/<rs type="person" corresp="token:person:fameux-watteville">([\s\S]*?)<\/rs>/g)];
     const phrases = mentions.map(([, content]) => content.replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' '));
     assert.deepEqual(phrases, ['du fameux Watteville', 'son grand-oncle']);
@@ -103,7 +105,7 @@ test('People mode resolves both correspondence directions independently of famil
 });
 
 test('historical counterparts in the People panel have matching biography identifiers', async () => {
-    const register = JSON.parse(await read('prosopography/persons.jsonld'));
+    const register = JSON.parse(await read('prosopography/prosopography.jsonld'));
     const ids = new Set(register['@graph'].filter(p => p['@type'] === 'Person').map(p => p.identifier));
     const links = Object.values(persons).filter(p => p.type === 'fictional')
         .flatMap(p => relatedPeople(p, persons, types, 'correspondence'));
@@ -115,13 +117,16 @@ test('historical counterparts in the People panel have matching biography identi
 });
 
 test('each historical counterpart links to a registered character in a catalogued work', async () => {
-    const books = await read('fr/corpus/catalogue.json').then(JSON.parse);
+    const books = bibliographyBooks(
+        await read('fr/bibliography/bibliography.jsonld').then(JSON.parse),
+        historicalPeople(JSON.parse(await read('prosopography/prosopography.jsonld')))
+    );
     for (const person of Object.values(persons).filter(p => p.type === 'historical')) {
         for (const { key } of relatedPeople(person, persons, types, 'correspondence')) {
             const { book, division } = persons[key].firstAppearance;
             const work = books.find(entry => entry.id === book);
             assert.ok(Number.isInteger(division) && division > 0);
-            const xml = await read('fr/corpus/' + work.file);
+            const xml = await read('fr/bibliography/' + work.file);
             assert.ok(xml.includes('corresp="token:person:' + key + '"'));
         }
     }

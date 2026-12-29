@@ -71,8 +71,8 @@ tei-reader-vue/
 ├── public/
 │   ├── fr/
 │   │   ├── lexicon/
-│   │   └── corpus/
-│   │       ├── catalogue.json
+│   │   └── bibliography/
+│   │       ├── bibliography.jsonld
 │   │       └── balzac/FRA00501_Balzac.xml
 │   ├── de/                         # same layout, initially empty
 │   ├── thesaurus/
@@ -89,12 +89,12 @@ tei-reader-vue/
         └── lexicon.js
 ```
 
-`public/` files are served at root URLs: `public/fr/corpus/balzac/example.xml` becomes `/fr/corpus/balzac/example.xml`; `public/fr/lexicon/verbs.json` becomes `/fr/lexicon/verbs.json`.
+`public/` files are served at root URLs: `public/fr/bibliography/balzac/example.xml` becomes `/fr/bibliography/balzac/example.xml`; `public/fr/lexicon/verbs.json` becomes `/fr/lexicon/verbs.json`.
 
 ## Architecture and data flow
 
 ```text
-catalogue.json → SlidingSidebar.vue → App.vue (selected novel)
+bibliography.jsonld + prosopography.jsonld → catalogue.js → SlidingSidebar.vue → App.vue (selected novel)
                                           │
                                           ▼
                              fetch TEI → DOMParser
@@ -238,7 +238,7 @@ The following have been designed or supplied as code in conversation, but **must
 
 ### Later features (not committed to implementation)
 
-- Automatic generation of `catalogue.json` from TEI headers via Python.
+- Automatic generation of `bibliography.jsonld` from TEI headers via Python.
 - More complete UD feature descriptions and POS-specific lexical fields.
 - Search within and across novels, including lemma/POS/feature search.
 - Reader settings, reading-position persistence, and highlighting controls.
@@ -248,7 +248,7 @@ The following have been designed or supplied as code in conversation, but **must
 
 ## Suggested first actions for Codex
 
-1. Inspect `package.json`, `src/App.vue`, `src/components/`, `src/services/`, `public/fr/corpus/catalogue.json`, and `public/fr/lexicon/`; compare actual implementation with this README.
+1. Inspect `package.json`, `src/App.vue`, `src/components/`, `src/services/`, `public/fr/bibliography/bibliography.jsonld`, and `public/fr/lexicon/`; compare actual implementation with this README.
 2. Run `npm install` if necessary, `npm run dev`, and `npm run build`; inspect console and network errors. Do not assume the example novels are present.
 3. Trace a single real TEI `w` click from `TeiNode.vue` through selected-word state, lexical lookup, `@ana` sense selection, and panel rendering.
 4. Test an English `s/note[@xml:lang='en']` toggle and verify the original note does not also appear.
@@ -270,27 +270,36 @@ The following have been designed or supplied as code in conversation, but **must
 
 ## Adding a work
 
-Use the language's catalogue, such as `public/fr/corpus/catalogue.json`. Each work
-has an `id`, `title`, `year`, `file` and an `author` object. For example,
-`{"id":"balzac","name":"Honoré de Balzac","label":"Balzac"}` supplies the
-stable author URL segment, full byline and sidebar label. Reuse the same
-metadata for each work by that author. Author IDs and work IDs share a URL
-namespace within each language. The file path is relative to the corpus
-directory, for example `balzac/FRA00501_Balzac.xml`.
+French and German use `public/<language>/bibliography/bibliography.jsonld`,
+where `<language>` is `fr` or `de`. Add a
+`CreativeWork` with a name, publication date and an `author` matching the
+Wikidata `@id` in `public/prosopography/prosopography.jsonld`. The person's
+`identifier` supplies the local author URL. Collections describe membership
+without adding separate entries to the reader menu.
+
+Link a `DigitalDocument` to the work with `exampleOfWork`. Its `identifier`
+supplies the existing reader URL and must be distinct from author IDs.
+Use a relative TEI path as its `@id`, for example `balzac/FRA00501_Balzac.xml`.
+For multipart books, follow the Proust example. Each part document points
+to the parent document with `isPartOf` and supplies its `position`,
+`denfert:partNumber` and `denfert:divisionCount`.
+
+An empty bibliography keeps its language-specific context and an empty `@graph` array.
 
 ## Browser navigation
 
 Denfert uses Vue Router with HTML5 history. When serving the production build,
 serve static files first and rewrite other page requests to `/index.html`
 without redirecting. This lets a fresh request for a novel such as
-`/fr/corpus/FRA00501_Balzac` load the app. The `/thesaurus` and `/prosopography`
+`/fr/bibliography/FRA00501_Balzac` load the app. The `/thesaurus` and `/prosopography`
 page routes share names with data directories, so serve their JSON files
 directly and send the page routes to the app.
 
-Choose French or German from the main menu to browse its Corpus and Lexicon.
-For example, French uses `/fr/corpus` and `/fr/lexicon`. Shared resources use
-`/thesaurus` and `/prosopography`. Previous resource and novel URLs redirect
-to the new paths.
+Choose French or German from the main menu to browse its Bibliography and Lexicon.
+For example, French uses `/fr/bibliography` and `/fr/lexicon`. Shared resources use
+`/thesaurus` and `/prosopography`. Older page URLs under `/fr/corpus` and `/de/corpus`
+redirect to the corresponding bibliography pages. Catalogue and TEI files
+live in the corresponding `public/fr/bibliography/` and `public/de/bibliography/` directories.
 Older links to `/languages`, `/texts` and `/words` redirect to the homepage.
 While a resource is open, the `menu` query parameter records independent
 sidebar navigation.

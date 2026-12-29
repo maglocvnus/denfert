@@ -13,8 +13,8 @@ test('texts and words are available under each language only', () => {
     const labels = path => menus.get(path).at(-1).children.map(item => item.label);
     assert.deepEqual(labels(''), ['French', 'German', 'Thesaurus', 'Prosopography']);
     for (const language of ['fr', 'de']) {
-        assert.deepEqual(labels(language), ['Corpus', 'Lexicon']);
-        assert.equal(destinations.get(language + '/texts').item.label, 'Corpus');
+        assert.deepEqual(labels(language), ['Bibliography', 'Lexicon']);
+        assert.equal(destinations.get(language + '/texts').item.label, 'Bibliography');
         assert.equal(destinations.get(language + '/words').item.label, 'Lexicon');
         assert.equal(destinations.get(language).parent, '');
     }
@@ -25,7 +25,7 @@ test('public paths use scholarly labels while resource keys stay stable', () => 
     assert.equal(publicPath('ontology'), '/thesaurus');
     assert.equal(publicPath('entities'), '/prosopography');
     for (const language of ['fr', 'de']) {
-        assert.equal(publicPath(language + '/texts'), '/' + language + '/corpus');
+        assert.equal(publicPath(language + '/texts'), '/' + language + '/bibliography');
         assert.equal(publicPath(language + '/words'), '/' + language + '/lexicon');
     }
 });
