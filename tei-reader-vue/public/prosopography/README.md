@@ -55,7 +55,8 @@ Use an array for [hasOccupation](https://schema.org/hasOccupation). A general oc
       "hasOccupation": {
         "@type": "Occupation",
         "name": "Archevêque de Besançon",
-        "denfert:concept": {
+        "occupationalCategory": {
+          "@type": "CategoryCode",
           "@id": "type:person:archbishop-of-besancon"
         }
       },
@@ -65,7 +66,9 @@ Use an array for [hasOccupation](https://schema.org/hasOccupation). A general oc
 }
 ```
 
-The outer `hasOccupation` connects the person to his tenure. The inner one identifies the office. This lets successive holders share the same office while keeping their dates and sources distinct. The local extension `denfert:concept` links the occupation to the existing thesaurus. The reader's separate `instanceOf` field still drives the generated thesaurus index.
+The outer `hasOccupation` connects the person to his tenure. The inner one identifies the office. This lets successive holders share the same office while keeping their dates and sources distinct.
+
+Use [`occupationalCategory`](https://schema.org/occupationalCategory) to link an occupation to the person thesaurus. Give the category the Schema.org type [`CategoryCode`](https://schema.org/CategoryCode) and reuse its Denfert identifier as `@id`. This keeps the classification separate from the French display name and lets other languages refer to the same concept. The reader's separate `instanceOf` field still drives the generated thesaurus index.
 
 ## Linking a character to a biography
 

@@ -2,7 +2,6 @@
   "@context": {
     "@vocab": "https://schema.org/",
     "wd": "http://www.wikidata.org/entity/",
-    "denfert": "urn:denfert:vocab:",
     "type": {
       "@id": "urn:denfert:type:",
       "@prefix": true
@@ -160,7 +159,8 @@
           "hasOccupation": {
             "@type": "Occupation",
             "name": "Archevêque de Besançon",
-            "denfert:concept": {
+            "occupationalCategory": {
+              "@type": "CategoryCode",
               "@id": "type:person:archbishop-of-besancon"
             }
           },
