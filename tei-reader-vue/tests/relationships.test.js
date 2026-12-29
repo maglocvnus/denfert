@@ -5,7 +5,7 @@ import { syncRelationships } from '../scripts/ontology-links.js';
 import { relatedPeople } from '../src/services/persons.js';
 
 const read = path => readFile(new URL('../public/' + path, import.meta.url), 'utf8');
-const persons = JSON.parse(await read('encyclopaedia/persons.json'));
+const persons = JSON.parse(await read('prosopography/persons.json'));
 const types = JSON.parse(await read('thesaurus/relationships.json'));
 
 test('published family links regenerate and display from each relative’s perspective', () => {
@@ -99,5 +99,30 @@ test('People mode resolves both correspondence directions independently of famil
         assert.deepEqual(links(fictional).map(link => link.key), [historical]);
         assert.deepEqual(links(historical).map(link => link.key), [fictional]);
         assert.equal(links(fictional)[0].note, links(historical)[0].note);
+    }
+});
+
+test('historical counterparts in the People panel have matching biography identifiers', async () => {
+    const register = JSON.parse(await read('prosopography/persons.jsonld'));
+    const ids = new Set(register['@graph'].filter(p => p['@type'] === 'Person').map(p => p.identifier));
+    const links = Object.values(persons).filter(p => p.type === 'fictional')
+        .flatMap(p => relatedPeople(p, persons, types, 'correspondence'));
+    assert.ok(links.length);
+    for (const link of links) {
+        assert.equal(persons[link.key].type, 'historical');
+        assert.ok(ids.has(link.key), link.key);
+    }
+});
+
+test('each historical counterpart links to a registered character in a catalogued work', async () => {
+    const books = await read('fr/corpus/catalogue.json').then(JSON.parse);
+    for (const person of Object.values(persons).filter(p => p.type === 'historical')) {
+        for (const { key } of relatedPeople(person, persons, types, 'correspondence')) {
+            const { book, division } = persons[key].firstAppearance;
+            const work = books.find(entry => entry.id === book);
+            assert.ok(Number.isInteger(division) && division > 0);
+            const xml = await read('fr/corpus/' + work.file);
+            assert.ok(xml.includes('corresp="token:person:' + key + '"'));
+        }
     }
 });

@@ -90,9 +90,13 @@ async function returnToPerson() {
             <section v-if="counterparts.length">
                 <h3>{{ person.type === 'fictional' ? 'Historical counterparts' : 'Fictional counterparts' }}</h3>
                 <p v-for="link in counterparts" :key="link.key">
-                    <button type="button" class="counterpart" lang="fr"
+                    <RouterLink v-if="persons[link.key].type === 'historical'" class="counterpart" lang="fr"
+                        :to="{ name: 'biography', params: { person: link.key } }">{{ link.name }}</RouterLink>
+                    <button v-else type="button" class="counterpart" lang="fr"
                         @click="showPerson(link.key)">{{ link.name }}</button>
                     ({{ link.certainty }})
+                    <button v-if="persons[link.key].type === 'historical'" type="button" class="counterpart preview"
+                        @click="showPerson(link.key)">View in panel</button>
                     <span v-if="link.note" class="note">{{ link.note }}</span>
                 </p>
             </section>
@@ -130,6 +134,7 @@ aside { line-height: 1.55; box-sizing: border-box; }
     padding: 0;
 }
 .back { margin-bottom: 1rem; }
+.preview { margin-left: .5em; font-size: .9em; }
 .note { display: block; margin-top: .7rem; }
 .relative:hover, .counterpart:hover, .back:hover { text-decoration-color: currentColor; }
 h3 { font-size: 1rem; margin: 1.3rem 0 .3rem; }

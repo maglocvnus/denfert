@@ -3,13 +3,13 @@ const TEI_NS = 'http://www.tei-c.org/ns/1.0';
 const PERSON_PREFIX = 'token:person:';
 
 export async function loadPersons() {
-    const response = await fetch('/encyclopaedia/persons.json');
+    const response = await fetch('/prosopography/persons.json');
     if (!response.ok) throw new Error('Could not load the person register.');
     return response.json();
 }
 
 export function indexPersonMentions(chapters) {
-    const mentions = new WeakMap();
+    const mentions = new Map();
     for (const { element } of chapters) {
         const groups = new Map();
         for (const expression of element.getElementsByTagNameNS(TEI_NS, 'rs')) {

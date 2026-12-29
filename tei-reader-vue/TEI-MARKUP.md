@@ -20,7 +20,7 @@
 
 Use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual. Keep the keys in each JSON file local. An ontological token is the individual being referred to. A word token is one occurrence of a word in the TEI text.
 
-- Use `<rs type="person" corresp="token:person:KEY">` to enclose each reference to a person in the [person register](public/encyclopaedia/persons.json). For example, the full expression *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
+- Use `<rs type="person" corresp="token:person:KEY">` to enclose each reference to a person in the [person register](public/prosopography/persons.json). For example, the full expression *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
 - Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `#archevêque-archbishop`. Its [lexical sense](public/fr/lexicon/nouns.json) links to `type:person:archbishop` through `concept`. Several senses can share a type.
 - In the person register, list directly assigned types in the optional `instanceOf` array. Both `archeveque-besancon` and `rohan-chabot` have `"instanceOf": ["type:person:archbishop-of-besancon"]`. The sync lists both under `instances` of `archbishop-of-besancon`. Follow `parents` to infer broader types such as `archbishop`.
 - Use qualified type references in the [ontology](public/thesaurus/persons.json) for immediate parents and children. For example, the local key `archbishop` has parent `type:person:bishop`. Edit `parents` and lexical sense links, then run `npm run lexicon:sync` to regenerate `children`, `instances` and language-specific `lexicalisations`.
@@ -586,7 +586,7 @@ Review the French narrative one expression at a time. Exclude chapter headings. 
 
 ### Linking a person to a referring expression
 
-Enclose each complete personal reference, including a single name or pronoun, in `<rs type="person" corresp="token:person:KEY">`. Resolve the key in [persons.json](public/encyclopaedia/persons.json). Keep the person reference on the wrapper alone. Preserve the tokens, their grammatical attributes and lexical sense links in `@ana`.
+Enclose each complete personal reference, including a single name or pronoun, in `<rs type="person" corresp="token:person:KEY">`. Resolve the key in [persons.json](public/prosopography/persons.json). Keep the person reference on the wrapper alone. Preserve the tokens, their grammatical attributes and lexical sense links in `@ana`.
 
 - Include honorifics, determiners, titles, modifiers and identifying complements, as in *madame la baronne de Watteville* and *l’héritière de la célèbre famille de Rupt*. Keep contracted tokens intact, as in *du baron de Watteville*.
 - Stop before surrounding punctuation and appositions. In *Monsieur de Watteville, petit-neveu du fameux Watteville*, mark *Monsieur de Watteville* and *du fameux Watteville* separately.
@@ -621,7 +621,7 @@ Enclose each complete personal reference, including a single name or pronoun, in
 
 #### Family relationships
 
-- Record kinship and marriage between person entities in [the register](public/encyclopaedia/persons.json). Use the fictional characters for relationships stated in the novel. Do not transfer kinship to historical counterparts. Keep `@corresp` for mentions of people and `@ana` for lexical senses.
+- Record kinship and marriage between person entities in [the register](public/prosopography/persons.json). Use the fictional characters for relationships stated in the novel. Do not transfer kinship to historical counterparts. Keep `@corresp` for mentions of people and `@ana` for lexical senses.
 - Record each assertion once under `relationships`, using a key from the [relationship ontology](public/thesaurus/relationships.json) and an array of objects with qualified `ref` values. Read each assertion from the entry to the target. For example, on the baron, `"parentOf": [{"ref": "token:person:philomene-de-watteville"}]` says he is Philomène’s parent.
 - Prefer `parentOf` for parentage. Enter symmetric relationships such as `spouseOf` only once. Use explicit more distant kinship when intervening relatives are unnamed. The baron is `greatNephewOf` the fictional `fameux-watteville`, as confirmed by *petit-neveu* and *grand-oncle*. The uncertainty concerns the historical identification alone.
 - Each family relationship type defines a label, category, inverse and display labels for the relative. An inverse may depend on the target’s gender. For example, `greatNephewOf` generates `greatUncleOf` on the male target. In People mode, `parentOf` points to a child and `childOf` points to a parent.

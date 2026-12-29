@@ -2,6 +2,7 @@
   "archeveque-besancon": {
     "name": "L'archevêque de Besançon",
     "type": "fictional",
+    "firstAppearance": { "book": "FRA00501_Balzac", "division": 1 },
     "gender": "male",
     "instanceOf": ["type:person:archbishop-of-besancon"],
     "relationships": {
@@ -102,6 +103,7 @@
   "fameux-watteville": {
     "name": "Le fameux Watteville",
     "type": "fictional",
+    "firstAppearance": { "book": "FRA00501_Balzac", "division": 1 },
     "gender": "male",
     "relationships": {
       "fictionalCounterpartOf": [

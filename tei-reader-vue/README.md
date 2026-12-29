@@ -19,7 +19,7 @@ Key design principles:
 
 The keys in [the person ontology](public/thesaurus/persons.json) identify concepts shared across words and languages. Each concept has an English label and definition. Keep JSON keys local and use qualified references for links. List only immediate parent references in `parents`. Every branch leads to `type:person:person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
 
-Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.json). That sense points to `type:person:archbishop`, a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `corresp="token:person:archeveque-besancon"` reference for the individual in [the person register](public/encyclopaedia/persons.json).
+Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.json). That sense points to `type:person:archbishop`, a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `corresp="token:person:archeveque-besancon"` reference for the individual in [the person register](public/prosopography/persons.json).
 
 Run `npm run lexicon:sync` after editing `parents`, a sense’s `concept` or a person’s `instanceOf`. The same sync runs before development and production builds. It regenerates each concept’s `children` (qualified immediate child references), `instances` (directly classified individuals) and `lexicalisations` (the language tag, lemma, POS and sense ID of each referring sense). Each lexicalisation gets its BCP 47 `lang` tag from its source lexicon. The four current files share `fr`. Pass future lexicons under their own language tags in the same call to `syncOntologyLinks` so that all languages are indexed together. Commit the updated ontology with the source edits. Do not edit the reverse links by hand.
 
@@ -76,7 +76,7 @@ tei-reader-vue/
 │   │       └── balzac/FRA00501_Balzac.xml
 │   ├── de/                         # same layout, initially empty
 │   ├── thesaurus/
-│   └── encyclopaedia/
+│   └── prosopography/
 └── src/
     ├── main.js
     ├── App.vue
@@ -283,13 +283,13 @@ directory, for example `balzac/FRA00501_Balzac.xml`.
 Denfert uses Vue Router with HTML5 history. When serving the production build,
 serve static files first and rewrite other page requests to `/index.html`
 without redirecting. This lets a fresh request for a novel such as
-`/fr/corpus/FRA00501_Balzac` load the app. The `/thesaurus` and `/encyclopaedia`
+`/fr/corpus/FRA00501_Balzac` load the app. The `/thesaurus` and `/prosopography`
 page routes share names with data directories, so serve their JSON files
 directly and send the page routes to the app.
 
 Choose French or German from the main menu to browse its Corpus and Lexicon.
 For example, French uses `/fr/corpus` and `/fr/lexicon`. Shared resources use
-`/thesaurus` and `/encyclopaedia`. Previous resource and novel URLs redirect
+`/thesaurus` and `/prosopography`. Previous resource and novel URLs redirect
 to the new paths.
 Older links to `/languages`, `/texts` and `/words` redirect to the homepage.
 While a resource is open, the `menu` query parameter records independent

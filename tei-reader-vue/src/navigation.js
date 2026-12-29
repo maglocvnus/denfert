@@ -25,7 +25,7 @@ export const mainMenu = {
             children: collections.map(collection => resource(language, collection))
         })),
         { label: 'Thesaurus', title: 'Thesaurus', path: 'ontology' },
-        { label: 'Encyclopædia', title: 'Encyclopædia', path: 'entities' }
+        { label: 'Prosopography', title: 'Prosopography', path: 'entities' }
     ]
 };
 
@@ -48,7 +48,7 @@ const publicSegments = {
     texts: 'corpus',
     words: 'lexicon',
     ontology: 'thesaurus',
-    entities: 'encyclopaedia'
+    entities: 'prosopography'
 };
 
 export function publicPath(key) {

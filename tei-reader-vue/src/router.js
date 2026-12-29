@@ -6,6 +6,9 @@ const routes = [];
 for (const [key, meta] of destinations) {
     const path = publicPath(key);
     routes.push({ path, name: key || 'home', component: App, meta });
+    if (key === 'entities') {
+        routes.push({ path: path + '/:person', name: 'biography', component: App, meta });
+    }
     if (key.endsWith('/texts')) {
         const name = key + '/entry';
         routes.push({ path: path + '/:id', name, component: App, meta });

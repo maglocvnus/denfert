@@ -4,6 +4,8 @@ import { useRoute, useRouter } from 'vue-router';
 import { loadCatalogue } from './services/catalogue.js';
 import { authorMenus } from './authors.js';
 import { menus } from './navigation.js';
+import AuthorLink from './components/AuthorLink.vue';
+import ProsopographyPage from './components/ProsopographyPage.vue';
 import PersonInfoPanel from './components/PersonInfoPanel.vue';
 import TabSelector from './components/TabSelector.vue';
 import { indexPersonMentions, loadPersons, loadRelationshipTypes } from './services/persons.js';
@@ -216,6 +218,7 @@ watch(chapterIndex, index => {
     selectedNode.value = null;
     selectedGroup.value = null;
     if (index === -1) {
+        if (!corpus.value) return;
         mode.value = 'Reader';
         collapsed.value = false;
         window.scrollTo(0, 0);
@@ -223,6 +226,21 @@ watch(chapterIndex, index => {
     }
     nextTick(() => reader.value?.scrollIntoView({ block: 'start' }));
 });
+
+// A biography link targets the same group as the first visible person marker.
+watch([chapter, () => route.query.character, persons], async ([current, key, register]) => {
+    if (!current || !key) return;
+    const group = Array.from(mentions.value.values()).find(item => item.key === key);
+    if (!group) return;
+    if (compact.matches) collapsed.value = true;
+    mode.value = 'People';
+    if (!register?.[key]) return;
+    await nextTick();
+    if (current !== chapter.value || key !== route.query.character || !peopleMode.value) return;
+    selectedGroup.value = group;
+    await nextTick();
+    reader.value?.querySelector('.person-marker[aria-pressed="true"]')?.scrollIntoView({ block: 'center' });
+}, { flush: 'post' });
 
 async function navigateChapter(index) {
     let target = chapters.value[index];
@@ -245,7 +263,7 @@ async function navigateChapter(index) {
     }
     if (compact.matches) collapsed.value = true;
     await router.push({ path: route.path, query: {
-        ...route.query, division: String(index + 1), menu: target.menu
+        ...route.query, character: undefined, division: String(index + 1), menu: target.menu
     } });
     await nextTick();
     reader.value?.focus({ preventScroll: true });
@@ -278,10 +296,11 @@ const wordInfo = computed(() => {
     <main tabindex="-1">
         <section v-if="overview" class="welcome">
             <h1>{{ destination.path ? destination.label : 'Explore Denfert' }}</h1>
-            <p v-if="!destination.path">Choose French or German to browse the Corpus and Lexicon, or explore the Thesaurus and Encyclopædia.</p>
+            <p v-if="!destination.path">Choose French or German to browse the Corpus and Lexicon, or explore the Thesaurus and Prosopography.</p>
             <p v-else>Choose from {{ destination.children.map(item => item.label).join(', ') }} in the menu.</p>
             <button v-if="collapsed" @click="collapsed = false">Open navigation</button>
         </section>
+        <ProsopographyPage v-else-if="destination.path === 'entities'" :identifier="route.params.person" />
         <section v-else-if="!corpus" class="welcome">
             <h1>{{ destination.title }}</h1>
             <RouterLink v-if="!destination.path" to="/">Return home</RouterLink>
@@ -293,10 +312,15 @@ const wordInfo = computed(() => {
             </p>
             <p v-else-if="loading">Loading catalogue…</p>
             <section v-else class="welcome">
-                <h1>{{ author?.name ?? destination.title }}</h1>
+                <h1 v-if="author"><AuthorLink :author="author" /></h1>
+                <h1 v-else>{{ destination.title }}</h1>
                 <p v-if="author">Choose a title to see its contents.</p>
                 <p v-else-if="!authors.length">No works are available yet.</p>
                 <p v-else>Choose an author from the menu to explore their works.</p>
+                <div v-if="language === 'fr' && !author && authors.length">
+                    <h2>Author biographies</h2>
+                    <div v-for="writer in authors" :key="writer.id"><AuthorLink :author="writer" /></div>
+                </div>
                 <button v-if="collapsed" @click="collapsed = false">Open navigation</button>
             </section>
         </template>
@@ -308,7 +332,7 @@ const wordInfo = computed(() => {
                 {{ error }}
             </p>
             <section v-else-if="!chapter" class="welcome title-page">
-                <p v-if="selectedNovel.author">{{ selectedNovel.author.name }}</p>
+                <p v-if="selectedNovel.author"><AuthorLink :author="selectedNovel.author" /></p>
                 <h1>{{ title }}</h1>
                 <p v-if="selectedNovel.year">{{ selectedNovel.year }}</p>
                 <p class="reading-hint">Choose a chapter or section from the table of contents to begin reading.</p>
@@ -317,7 +341,7 @@ const wordInfo = computed(() => {
             <template v-else>
                 <h1 class="novel-title">{{ title }}</h1>
                 <p v-if="selectedNovel.author || selectedNovel.year" class="novel-byline">
-                    {{ selectedNovel.author?.name }}
+                    <AuthorLink v-if="selectedNovel.author" :author="selectedNovel.author" />
                     <span v-if="selectedNovel.year">({{ selectedNovel.year }})</span>
                 </p>
                 <TabSelector v-model="mode" class="reading-modes" :tabs="['Reader', 'People', 'Events']"

@@ -1,0 +1,214 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "wd": "http://www.wikidata.org/entity/",
+    "denfert": "urn:denfert:vocab:",
+    "type": {
+      "@id": "urn:denfert:type:",
+      "@prefix": true
+    },
+    "sameAs": {
+      "@id": "https://schema.org/sameAs",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "http://purl.org/dc/terms/source",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "wd:Q9711",
+      "@type": "Person",
+      "name": "Honoré de Balzac",
+      "identifier": "balzac",
+      "givenName": "Honoré",
+      "familyName": "de Balzac",
+      "gender": "Male",
+      "birthDate": "1799-05-20",
+      "birthPlace": {
+        "@id": "wd:Q288",
+        "@type": "Place",
+        "name": "Tours"
+      },
+      "deathDate": "1850-08-18",
+      "deathPlace": {
+        "@id": "wd:Q90",
+        "@type": "Place",
+        "name": "Paris"
+      },
+      "nationality": {
+        "@id": "wd:Q142",
+        "@type": "Country",
+        "name": "France"
+      },
+      "hasOccupation": [
+        {
+          "@id": "wd:Q6625963",
+          "@type": "Occupation",
+          "name": "Romancier"
+        }
+      ],
+      "sameAs": [
+        "https://viaf.org/viaf/29529595",
+        "https://catalogue.bnf.fr/ark:/12148/cb118900414"
+      ]
+    },
+    {
+      "@id": "wd:Q43444",
+      "@type": "Person",
+      "name": "Gustave Flaubert",
+      "identifier": "flaubert",
+      "givenName": "Gustave",
+      "familyName": "Flaubert",
+      "gender": "Male",
+      "birthDate": "1821-12-12",
+      "birthPlace": {
+        "@id": "wd:Q30974",
+        "@type": "Place",
+        "name": "Rouen"
+      },
+      "deathDate": "1880-05-08",
+      "deathPlace": {
+        "@id": "wd:Q3003231",
+        "@type": "Place",
+        "name": "Croisset"
+      },
+      "nationality": {
+        "@id": "wd:Q142",
+        "@type": "Country",
+        "name": "France"
+      },
+      "hasOccupation": [
+        {
+          "@id": "wd:Q6625963",
+          "@type": "Occupation",
+          "name": "Romancier"
+        }
+      ],
+      "sameAs": [
+        "https://viaf.org/viaf/9846192",
+        "https://catalogue.bnf.fr/ark:/12148/cb11902894q"
+      ]
+    },
+    {
+      "@id": "wd:Q7199",
+      "@type": "Person",
+      "name": "Marcel Proust",
+      "identifier": "proust",
+      "givenName": "Marcel",
+      "familyName": "Proust",
+      "gender": "Male",
+      "birthDate": "1871-07-10",
+      "birthPlace": {
+        "@id": "wd:Q90",
+        "@type": "Place",
+        "name": "Paris"
+      },
+      "deathDate": "1922-11-18",
+      "deathPlace": {
+        "@id": "wd:Q90",
+        "@type": "Place",
+        "name": "Paris"
+      },
+      "nationality": {
+        "@id": "wd:Q142",
+        "@type": "Country",
+        "name": "France"
+      },
+      "hasOccupation": [
+        {
+          "@id": "wd:Q6625963",
+          "@type": "Occupation",
+          "name": "Romancier"
+        }
+      ],
+      "sameAs": [
+        "https://viaf.org/viaf/32001793",
+        "https://catalogue.bnf.fr/ark:/12148/cb119207126"
+      ]
+    },
+    {
+      "@id": "wd:Q1084611",
+      "@type": "Person",
+      "name": "Louis-François-Auguste de Rohan-Chabot",
+      "identifier": "rohan-chabot",
+      "givenName": "Louis-François-Auguste",
+      "familyName": "de Rohan-Chabot",
+      "gender": "Male",
+      "birthDate": "1788-02-29",
+      "birthPlace": {
+        "@id": "wd:Q90",
+        "@type": "Place",
+        "name": "Paris"
+      },
+      "deathDate": "1833-02-08",
+      "deathPlace": {
+        "@type": "Place",
+        "name": "Chenecey"
+      },
+      "nationality": {
+        "@id": "wd:Q142",
+        "@type": "Country",
+        "name": "France"
+      },
+      "hasOccupation": [
+        {
+          "@type": "Role",
+          "startDate": "1828",
+          "endDate": "1833",
+          "hasOccupation": {
+            "@type": "Occupation",
+            "name": "Archevêque de Besançon",
+            "denfert:concept": {
+              "@id": "type:person:archbishop-of-besancon"
+            }
+          },
+          "source": "https://pop.culture.gouv.fr/notice/palissy/PM25000364"
+        }
+      ],
+      "sameAs": [
+        "https://viaf.org/viaf/204869180",
+        "https://catalogue.bnf.fr/ark:/12148/cb107477882"
+      ],
+      "source": "https://www.senat.fr/pair-de-france/leon_louis_francois_augustepf1239.html"
+    },
+    {
+      "@id": "wd:Q3175764",
+      "@type": "Person",
+      "name": "Jean Gérard Joseph de Watteville",
+      "identifier": "jean-de-watteville",
+      "givenName": "Jean Gérard Joseph",
+      "familyName": "de Watteville",
+      "gender": "Male",
+      "birthDate": "1618-11-01",
+      "birthPlace": {
+        "@id": "wd:Q490",
+        "@type": "Place",
+        "name": "Milan"
+      },
+      "deathDate": "1702-01-04",
+      "deathPlace": {
+        "@id": "wd:Q675625",
+        "@type": "Place",
+        "name": "Baume-les-Messieurs"
+      },
+      "hasOccupation": [
+        {
+          "@type": "Occupation",
+          "name": "Abbé de Baume-les-Messieurs"
+        },
+        {
+          "@id": "wd:Q193391",
+          "@type": "Occupation",
+          "name": "Diplomate"
+        }
+      ],
+      "sameAs": [
+        "https://viaf.org/viaf/17149043"
+      ],
+      "alternateName": "Jean de Watteville",
+      "source": "https://hls-dhs-dss.ch/fr/articles/045774/2013-05-16/"
+    }
+  ]
+}

@@ -35,7 +35,7 @@ test('People mode groups expressions within a chapter and marks the first visibl
 
 test('Albert Savarus links complete expressions to registered people, preserving lexical senses', async () => {
     const read = path => readFile(new URL('../public/' + path, import.meta.url), 'utf8');
-    const persons = JSON.parse(await read('encyclopaedia/persons.json'));
+    const persons = JSON.parse(await read('prosopography/persons.json'));
     const xml = await read('fr/corpus/balzac/FRA00501_Balzac.xml');
     assert.doesNotMatch(xml, /<w\b[^>]*corresp="token:person:/);
     const spans = [...xml.matchAll(/<rs type="person" corresp="token:person:([^"]+)">([\s\S]*?)<\/rs>/g)];
