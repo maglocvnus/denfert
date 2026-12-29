@@ -28,3 +28,53 @@ export function spreadLabels(points, aspect) {
     }
     return positions;
 }
+
+// Rank by the longest path from the author. A collection shared by several
+// branches must sit beyond its deepest child, even if some paths are shorter.
+export function authorPositions({ nodes, edges }, authorId, narrow = false) {
+    const byId = new Map(nodes.map(node => [node.id, node]));
+    const parents = new Map(nodes.map(node => [node.id, []]));
+    for (const { source, target, kind } of edges) {
+        if (kind === 'family') continue;
+        if (kind === 'appearance' || (kind === 'part' && byId.get(target).kind === 'work')) {
+            parents.get(source).push(target);
+        } else {
+            parents.get(target).push(source);
+        }
+    }
+    const ranks = new Map([[authorId, 0]]);
+    function rank(id) {
+        if (!ranks.has(id)) {
+            ranks.set(id, 1);
+            ranks.set(id, 1 + Math.max(0, ...parents.get(id).map(rank)));
+        }
+        return ranks.get(id);
+    }
+    const rows = [];
+    for (const node of nodes) (rows[rank(node.id)] ??= []).push(node);
+    const positions = new Map();
+    rows.forEach((row, level) => {
+        const desired = row.map(node => {
+            const xs = parents.get(node.id).map(id => positions.get(id)?.x ?? 0);
+            const x = xs.length ? xs.reduce((a, b) => a + b) / xs.length : 0;
+            return { node, x };
+        }).sort((a, b) => a.x - b.x);
+        const gap = narrow ? 175 : 224;
+        let last = -Infinity;
+        const xs = desired.map(({ x }) => {
+            last = Math.max(last + gap, x);
+            return last;
+        });
+        const shift = xs.reduce((sum, x, i) => sum + x - desired[i].x, 0) / xs.length;
+        desired.forEach(({ node }, i) => {
+            positions.set(node.id, { x: xs[i] - shift, y: level * 116 });
+        });
+    });
+    // On phones, short, wide hierarchies read better from left to right.
+    if (narrow && rows.some(row => row.length > rows.length)) {
+        for (const [id, { x, y }] of positions) {
+            positions.set(id, { x: y * 1.6, y: x * .65 });
+        }
+    }
+    return positions;
+}

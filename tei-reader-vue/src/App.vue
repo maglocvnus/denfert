@@ -1,5 +1,5 @@
 <script setup>
-import { shallowRef, triggerRef, ref, computed, watch, nextTick, provide } from 'vue';
+import { defineAsyncComponent, shallowRef, triggerRef, ref, computed, watch, nextTick, provide } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { loadBibliography, loadCatalogue } from './services/catalogue.js';
 import { authorMenus, bibliographyStacks } from './authors.js';
@@ -19,6 +19,7 @@ import {
     getBody,
     getContents
 } from './services/teiParser.js';
+const AuthorGraph = defineAsyncComponent(() => import('./components/AuthorGraph.vue'));
 const route = useRoute();
 const router = useRouter();
 const destination = computed(() => route.meta.item);
@@ -303,7 +304,7 @@ const wordInfo = computed(() => {
 </script>
 
 <template>
-    <div class="workspace" :class="{ collapsed }">
+    <div class="workspace" :class="{ collapsed, 'author-view': !!author }">
     <SlidingSidebar :stack="menu" @browse="browse" :authors="authors" :active="route.params.id ?? destination.path" :division="chapter?.path" :collapsed="collapsed"
         @toggle="collapsed = !collapsed" @select="selectDestination" />
     <main tabindex="-1">
@@ -324,14 +325,12 @@ const wordInfo = computed(() => {
                 Could not load catalogue: {{ catalogueError }}
             </p>
             <p v-else-if="loading">Loading catalogue…</p>
+            <AuthorGraph v-else-if="author" :key="author.path" :author="author"
+                :collection="menu.at(-1).path !== author.path ? menu.at(-1).label : undefined"
+                :collapsed="collapsed" @open="collapsed = false" />
             <section v-else class="welcome">
-                <h1 v-if="author"><AuthorLink :author="author" /></h1>
-                <h1 v-else>{{ destination.title }}</h1>
-                <template v-if="author">
-                    <h2 v-if="menu.at(-1).path !== author.path">{{ menu.at(-1).label }}</h2>
-                    <p>Choose a title to see its contents.</p>
-                </template>
-                <p v-else-if="!authors.length">No works are available yet.</p>
+                <h1>{{ destination.title }}</h1>
+                <p v-if="!authors.length">No works are available yet.</p>
                 <p v-else>Choose an author from the menu to explore their works.</p>
                 <div v-if="language === 'fr' && !author && authors.length">
                     <h2>Author biographies</h2>

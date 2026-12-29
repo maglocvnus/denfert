@@ -124,3 +124,42 @@ export function filterGraph(graph, kinds, relationships, includeCollections = fa
     );
     return { nodes, edges };
 }
+
+// Follow containment upwards for collections and downwards for named works.
+// Never descend from a shared collection into another author's works.
+export function authorGraph(graph, authorId, options = {}) {
+    const { collections = true, works = true, characters = false, counterparts = false } = options;
+    const kinds = new Map(graph.nodes.map(n => [n.id, n.kind]));
+    const ids = new Set([authorId]);
+    const queue = [];
+    function include(id) {
+        if (ids.has(id)) return;
+        ids.add(id);
+        queue.push(id);
+    }
+    for (const edge of graph.edges) {
+        if (edge.kind === 'author' && edge.source === authorId && kinds.get(edge.target) === 'work') {
+            include(edge.target);
+        }
+    }
+    for (const id of queue) {
+        for (const { source, target, kind } of graph.edges) {
+            if (kind !== 'part') continue;
+            if (source === id && kinds.get(target) === 'collection') include(target);
+            if (target === id && kinds.get(id) === 'work' && kinds.get(source) === 'work') include(source);
+        }
+    }
+    if (characters && works) {
+        for (const edge of graph.edges) {
+            if (edge.kind === 'appearance' && ids.has(edge.target)) ids.add(edge.source);
+        }
+        if (counterparts) {
+            for (const edge of graph.edges) {
+                if (edge.kind === 'correspondence' && ids.has(edge.source)) ids.add(edge.target);
+            }
+        }
+    }
+    const nodes = graph.nodes.filter(n => ids.has(n.id) &&
+        (works || n.kind !== 'work') && (collections || n.kind !== 'collection'));
+    return filterGraph({ nodes, edges: graph.edges }, Object.keys(entities), Object.keys(relations));
+}

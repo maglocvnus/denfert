@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { loadKnowledgeGraph, filterGraph, relations, buildGraph } from '../src/services/knowledgeGraph.js';
-import { spreadLabels } from '../src/services/graphLayout.js';
+import { authorGraph, loadKnowledgeGraph, filterGraph, relations, buildGraph } from '../src/services/knowledgeGraph.js';
+import { authorPositions, spreadLabels } from '../src/services/graphLayout.js';
 
 test('graph joins the JSON-LD registers and keeps reader routes and historical evidence', async t => {
     const requests = [];
@@ -63,4 +63,49 @@ test('label spacing separates coincident nodes on a narrow display', () => {
             assert.ok(Math.abs(a.x-b.x) >= 150 || Math.abs(a.y-b.y) >= 58);
         }
     }
+});
+
+test('author hierarchies show only relevant works, ancestors and optional people', async t => {
+    t.mock.method(globalThis, 'fetch', async path =>
+        new Response(await readFile(new URL('../public' + path, import.meta.url))));
+    const graph = await loadKnowledgeGraph();
+    const id = 'wd:Q9711';
+    const balzac = authorGraph(graph, id);
+    const kinds = kind => balzac.nodes.filter(n => n.kind === kind);
+    assert.equal(kinds('work').length, 3);
+    assert.equal(kinds('collection').length, 6);
+    assert.equal(balzac.nodes.length, 10);
+    assert.ok(balzac.edges.filter(e => e.kind === 'author').every(e => kinds('work').some(n => n.id === e.target)));
+    const positions = authorPositions(balzac, id);
+    for (const edge of balzac.edges) {
+        assert.ok(positions.get(edge.target).y > positions.get(edge.source).y);
+    }
+    const people = authorGraph(graph, id, { collections: false, characters: true, counterparts: true });
+    assert.ok(!people.nodes.some(n => n.kind === 'collection'));
+    assert.equal(people.nodes.filter(n => n.kind === 'character').length, 5);
+    assert.equal(people.edges.filter(e => e.kind === 'correspondence').length, 2);
+    assert.ok(people.edges.some(e => e.kind === 'family'));
+    assert.deepEqual(authorGraph(graph, id, { works: false, collections: false }).nodes.map(n => n.id), [id]);
+    const proust = authorGraph(graph, 'wd:Q7199');
+    assert.ok(proust.nodes.some(n => n.label === 'Combray' && n.to.query.division === '1'));
+    assert.ok(!proust.nodes.some(n => n.kind === 'chapter'));
+    for (const sample of [proust, people, balzac]) {
+        for (const narrow of [true, false]) {
+            const points = [...authorPositions(sample, sample.nodes.find(n => n.kind === 'person').id, narrow).values()];
+            for (const [i, a] of points.entries()) {
+                for (const b of points.slice(0, i)) {
+                    assert.ok(Math.abs(a.x - b.x) >= 150 || Math.abs(a.y - b.y) >= 58);
+                }
+            }
+        }
+    }
+});
+
+test('a shared collection does not bring a second author into the hierarchy', () => {
+    const nodes = ['person', 'person', 'work', 'work', 'collection'].map((kind, id) => ({ id, kind }));
+    const edges = [
+        { source: 0, target: 2, kind: 'author' }, { source: 1, target: 3, kind: 'author' },
+        { source: 2, target: 4, kind: 'part' }, { source: 3, target: 4, kind: 'part' }
+    ];
+    assert.deepEqual(authorGraph({ nodes, edges }, 0).nodes.map(n => n.id), [0, 2, 4]);
 });

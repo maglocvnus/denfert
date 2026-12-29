@@ -340,6 +340,19 @@ so generated inverses do not duplicate edges. Chapter links follow the same
 reading order and division counts as the reader. The graph does not fetch TEI
 files or query Wikidata.
 
+### Author graphs
+
+Select an author in a language's Bibliography to see their works and the
+collections containing them. The sidebar keeps its usual bibliographical
+hierarchy. The graph also shows named component works such as *Combray*.
+Chapters and sections remain in the reader. Enable **Characters** and then
+**Historical counterparts** to explore the people connected to the works.
+
+Select a node or use **Select entity** to inspect its links. **Open Knowledge
+Graph** opens the global view with the author selected. Both pages use
+`GraphCanvas.vue`. The author layout ranks nodes by their distance along
+the hierarchy, excluding kinship edges from the ranking.
+
 ## Browser navigation
 
 Denfert uses Vue Router with HTML5 history. When serving the production build,

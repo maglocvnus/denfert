@@ -326,7 +326,8 @@ h1 {
 @media (max-width: 760px) {
     body { padding: 0; }
     .workspace, .workspace.collapsed { display: block; }
-    .workspace > nav { position: relative; height: min(390px, 85dvh); }
+    .workspace > nav:not(.collapsed) { position: relative; height: min(390px, 85dvh); }
+    .workspace.author-view > nav:not(.collapsed) { height: min(275px, 65dvh); }
     .workspace.collapsed > nav { height: auto; }
     .welcome { margin-top: 2rem; }
 }
