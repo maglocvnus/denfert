@@ -324,7 +324,9 @@ corresponding Denfert record. Copy the URL to share a selection, for example
 `/knowledge-graph?entity=wd:Q2740921` for *Albert Savarus*. The URL records
 the selected entity. Filters and manually adjusted positions are local to the view.
 
-The sidebar controls entity and relationship visibility. Chapters and sections
+The sidebar controls entity and relationship visibility. Authorship links to
+collections are hidden by default. Select **Include collections** under
+**Authorship** to show them without changing the bibliography. Chapters and sections
 are hidden initially. Searching for a hidden entity enables its category.
 Dashed links indicate historical correspondences. Select an endpoint to read
 the recorded certainty. **Show labels** displays the relationship labels on

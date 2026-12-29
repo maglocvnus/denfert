@@ -115,9 +115,12 @@ export function buildGraph(people, persons, types, corpora) {
     };
 }
 
-export function filterGraph(graph, kinds, relationships) {
+export function filterGraph(graph, kinds, relationships, includeCollections = false) {
     const nodes = graph.nodes.filter(node => kinds.includes(node.kind));
-    const ids = new Set(nodes.map(n => n.id));
-    const edges = graph.edges.filter(e => relationships.includes(e.kind) && ids.has(e.source) && ids.has(e.target));
+    const visibleKinds = new Map(nodes.map(n => [n.id, n.kind]));
+    const edges = graph.edges.filter(e =>
+        relationships.includes(e.kind) && visibleKinds.has(e.source) && visibleKinds.has(e.target) &&
+        (includeCollections || e.kind !== 'author' || visibleKinds.get(e.target) !== 'collection')
+    );
     return { nodes, edges };
 }

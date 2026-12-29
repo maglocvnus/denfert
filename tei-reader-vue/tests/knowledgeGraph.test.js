@@ -30,7 +30,15 @@ test('graph joins the JSON-LD registers and keeps reader routes and historical e
     const links = graph.edges.filter(e => e.source === archbishop && e.target === 'wd:Q1084611');
     assert.equal(links.length, 1);
     assert.match(links[0].label, /probable/);
-    const visible = filterGraph(graph, ['person', 'character', 'work', 'collection'], Object.keys(relations));
+    const kinds = ['person', 'character', 'work', 'collection'];
+    const visible = filterGraph(graph, kinds, Object.keys(relations));
+    const all = filterGraph(graph, kinds, Object.keys(relations), true);
+    const collectionAuthors = all.edges.filter(e => e.kind === 'author' && nodes.get(e.target).kind === 'collection');
+    assert.ok(collectionAuthors.length > 0);
+    assert.deepEqual(visible.edges, all.edges.filter(e => !collectionAuthors.includes(e)));
+    assert.deepEqual(visible.nodes, all.nodes);
+    assert.ok(visible.edges.includes(author[0]));
+    assert.deepEqual(filterGraph(graph, kinds, ['part'], true), filterGraph(graph, kinds, ['part']));
     assert.ok(!visible.nodes.some(n => n.kind === 'chapter'));
     assert.ok(!visible.edges.some(e => e.target === chapter || e.source === chapter));
     assert.ok(filterGraph(graph, ['person', 'work'], ['author']).edges.every(e => e.kind === 'author'));

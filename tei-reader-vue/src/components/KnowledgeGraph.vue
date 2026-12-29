@@ -18,7 +18,9 @@ const graph = shallowRef({ nodes: [], edges: [] });
 const defaults = Object.keys(entities).filter(k => k !== 'chapter');
 const kinds = ref([...defaults]);
 const relationships = ref(Object.keys(relations));
-const visible = computed(() => filterGraph(graph.value, kinds.value, relationships.value));
+const includeCollections = ref(false);
+const visible = computed(() =>
+    filterGraph(graph.value, kinds.value, relationships.value, includeCollections.value));
 const labels = ref(false);
 const error = ref('');
 const loading = ref(true);
@@ -42,6 +44,7 @@ function select(id) {
 function reset() {
     kinds.value = [...defaults];
     relationships.value = Object.keys(relations);
+    includeCollections.value = false;
 }
 function reveal() {
     const node = graph.value.nodes.find(n => n.id === route.query.entity);
@@ -188,7 +191,7 @@ onBeforeUnmount(() => {
         <SlidingSidebar :stack="menu" :collapsed="collapsed" @toggle="collapsed = !collapsed"
             @browse="router.push('/')" @select="router.push('/')">
             <KnowledgeGraphControls :nodes="graph.nodes" v-model:kinds="kinds" v-model:relationships="relationships"
-                @reset="reset" @select="select"/>
+                v-model:include-collections="includeCollections" @reset="reset" @select="select"/>
         </SlidingSidebar>
         <main>
             <header>

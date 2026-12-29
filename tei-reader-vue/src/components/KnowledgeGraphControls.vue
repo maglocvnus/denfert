@@ -6,6 +6,7 @@ const props = defineProps({ nodes: Array });
 const emit = defineEmits(['select', 'reset']);
 const kinds = defineModel('kinds');
 const relationships = defineModel('relationships');
+const includeCollections = defineModel('includeCollections');
 const search = ref('');
 const open = ref(false);
 const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
@@ -42,9 +43,15 @@ function choose(node) {
         </fieldset>
         <fieldset>
             <legend>Relationships</legend>
-            <label v-for="(name, kind) in relations" :key="kind">
-                <input type="checkbox" v-model="relationships" :value="kind">{{ name }}
-            </label>
+            <template v-for="(name, kind) in relations" :key="kind">
+                <label>
+                    <input type="checkbox" v-model="relationships" :value="kind">{{ name }}
+                </label>
+                <label v-if="kind === 'author'" class="nested">
+                    <input type="checkbox" v-model="includeCollections"
+                        :disabled="!relationships.includes('author')">Include collections
+                </label>
+            </template>
         </fieldset>
         <button class="reset" @click="search = ''; emit('reset')">Reset filters</button>
     </div>
@@ -55,6 +62,8 @@ function choose(node) {
 fieldset { padding: 0; margin: 1.4rem 0 0; border: 0; }
 legend { font-weight: 600; margin-bottom: .4rem; }
 label, button { display: flex; align-items: center; gap: 8px; min-height: 33px; cursor: pointer; }
+.nested { margin-left: 23px; font-size: .85rem; }
+.nested:has(:disabled), input:disabled { cursor: default; color: #70777b; }
 input { margin: 0; accent-color: #315774; cursor: pointer; }
 input[type=search] { width: 100%; padding: 10px; border: 1px solid #c8ccc8; background: #fffefa; border-radius: 6px; font: inherit; cursor: text; }
 input[type=checkbox] { width: 15px; height: 15px; }
