@@ -6,7 +6,18 @@ const TEI_NS = 'http://www.tei-c.org/ns/1.0';
 
 const PERSON_PREFIX = 'token:person:';
 
-async function loadCharacters({ code }) {
+const characterGraphs = new Map();
+export function loadCharacters({ code }) {
+    if (!characterGraphs.has(code)) {
+        characterGraphs.set(code, fetchCharacters(code).catch(error => {
+            characterGraphs.delete(code);
+            throw error;
+        }));
+    }
+    return characterGraphs.get(code);
+}
+
+async function fetchCharacters(code) {
     const response = await fetch('/' + code + '/bibliography/characters.jsonld');
     if (!response.ok) throw new Error('Could not load characters for ' + code);
     return (await response.json())['@graph'];

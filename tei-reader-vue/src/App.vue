@@ -309,7 +309,7 @@ const wordInfo = computed(() => {
     <main tabindex="-1">
         <section v-if="overview" class="welcome">
             <h1>{{ destination.path ? destination.label : 'Explore Denfert' }}</h1>
-            <p v-if="!destination.path">Choose French or German to browse the Bibliography and Lexicon, or explore the Thesaurus and Prosopography.</p>
+            <p v-if="!destination.path">Choose French or German to browse the Bibliography and Lexicon, or explore the Thesaurus, Prosopography and Knowledge Graph.</p>
             <p v-else>Choose from {{ destination.children.map(item => item.label).join(', ') }} in the menu.</p>
             <button v-if="collapsed" @click="collapsed = false">Open navigation</button>
         </section>

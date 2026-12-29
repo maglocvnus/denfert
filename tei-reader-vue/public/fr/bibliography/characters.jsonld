@@ -84,7 +84,11 @@
       ],
       "children": [
         "character:philomene-de-watteville"
-      ]
+      ],
+      "denfert:firstAppearance": {
+        "denfert:book": "FRA00501_Balzac",
+        "denfert:division": 1
+      }
     },
     {
       "@id": "character:monsieur-de-watteville",
@@ -115,7 +119,11 @@
             "@id": "character:fameux-watteville"
           }
         }
-      ]
+      ],
+      "denfert:firstAppearance": {
+        "denfert:book": "FRA00501_Balzac",
+        "denfert:division": 1
+      }
     },
     {
       "@id": "character:philomene-de-watteville",
@@ -127,7 +135,11 @@
         {
           "@id": "wd:Q2740921"
         }
-      ]
+      ],
+      "denfert:firstAppearance": {
+        "denfert:book": "FRA00501_Balzac",
+        "denfert:division": 1
+      }
     },
     {
       "@id": "character:fameux-watteville",

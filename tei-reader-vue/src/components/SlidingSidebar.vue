@@ -60,6 +60,7 @@ watch(current, (item, previous) => {
                         <template v-else>{{ item.label }}</template>
                         <span v-if="item.children || titleMenu" aria-hidden="true">›</span>
                     </button>
+                    <slot />
                 </section>
             </Transition>
         </div>

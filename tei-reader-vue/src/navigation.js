@@ -25,7 +25,8 @@ export const mainMenu = {
             children: collections.map(collection => resource(language, collection))
         })),
         { label: 'Thesaurus', title: 'Thesaurus', path: 'ontology' },
-        { label: 'Prosopography', title: 'Prosopography', path: 'entities' }
+        { label: 'Prosopography', title: 'Prosopography', path: 'entities' },
+        { label: 'Knowledge Graph', title: 'Knowledge Graph', path: 'knowledge-graph' }
     ]
 };
 

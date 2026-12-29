@@ -5,7 +5,8 @@ import App from './App.vue';
 const routes = [];
 for (const [key, meta] of destinations) {
     const path = publicPath(key);
-    routes.push({ path, name: key || 'home', component: App, meta });
+    const component = key === 'knowledge-graph' ? () => import('./components/KnowledgeGraph.vue') : App;
+    routes.push({ path, name: key || 'home', component, meta });
     if (key === 'entities') {
         routes.push({ path: path + '/:person', name: 'biography', component: App, meta });
     }

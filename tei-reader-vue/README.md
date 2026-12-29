@@ -316,6 +316,28 @@ bibliography directly. To assemble the TEI from the project root, run
 xmllint --nonet --xinclude public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/master.xml > albert-savarus.xml
 ```
 
+## Knowledge Graph
+
+Open **Knowledge Graph** from the main menu or visit `/knowledge-graph`.
+Search the register or select a node to see its relationships and open the
+corresponding Denfert record. Copy the URL to share a selection, for example
+`/knowledge-graph?entity=wd:Q2740921` for *Albert Savarus*. The URL records
+the selected entity. Filters and manually adjusted positions are local to the view.
+
+The sidebar controls entity and relationship visibility. Chapters and sections
+are hidden initially. Searching for a hidden entity enables its category.
+Dashed links indicate historical correspondences. Select an endpoint to read
+the recorded certainty. **Show labels** displays the relationship labels on
+the graph, **Fit** frames all visible nodes and **Rearrange** runs the layout again.
+
+The graph route loads Cytoscape.js on demand. `src/services/knowledgeGraph.js`
+combines the prosopography with each language's bibliography and characters in
+memory. Wikidata IDs are shared across languages. Local fragment IDs and
+character IDs are scoped by language. Only authored relationships are drawn,
+so generated inverses do not duplicate edges. Chapter links follow the same
+reading order and division counts as the reader. The graph does not fetch TEI
+files or query Wikidata.
+
 ## Browser navigation
 
 Denfert uses Vue Router with HTML5 history. When serving the production build,
@@ -327,7 +349,7 @@ directly and send the page routes to the app.
 
 Choose French or German from the main menu to browse its Bibliography and Lexicon.
 For example, French uses `/fr/bibliography` and `/fr/lexicon`. Shared resources use
-`/thesaurus` and `/prosopography`. Older page URLs under `/fr/corpus` and `/de/corpus`
+`/thesaurus`, `/prosopography` and `/knowledge-graph`. Older page URLs under `/fr/corpus` and `/de/corpus`
 redirect to the corresponding bibliography pages. Catalogue and TEI files
 live in the corresponding `public/fr/bibliography/` and `public/de/bibliography/` directories.
 Older links to `/languages`, `/texts` and `/words` redirect to the homepage.
