@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
-import { authorMenus, catalogueAuthors, worksBy } from '../src/authors.js';
-import { bibliographyBooks, loadCatalogue } from '../src/services/catalogue.js';
+import { authorMenus, bibliographyStacks, catalogueAuthors, worksBy } from '../src/authors.js';
+import { bibliographyBooks, loadBibliography, loadCatalogue, withHasPart } from '../src/services/catalogue.js';
 import { lookupLemma } from '../src/services/lexicon.js';
 
 test('authors use stable IDs and explicit labels, including compound surnames', () => {
@@ -20,6 +20,10 @@ test('catalogues resolve their own TEI files and lexicons by language', async t 
     const fr = await loadCatalogue('fr');
     const de = await loadCatalogue('de');
     assert.notEqual(fr, de);
+    const french = await loadBibliography('fr');
+    const studies = french['@graph'].find(node => node['@id'] === 'wd:Q19363291');
+    assert.deepEqual(studies.hasPart, ['wd:Q19363249', 'wd:Q19363281', 'wd:Q19363290']);
+    assert.deepEqual((await loadBibliography('de'))['@graph'], []);
     const paths = fetch.mock.calls.map(call => call.arguments[0]);
     for (const language of ['fr', 'de']) {
         assert.ok(paths.includes('/' + language + '/bibliography/bibliography.jsonld'));
@@ -62,4 +66,39 @@ test('French books resolve author names and multipart order independently of gra
     const swann = books.find(b => b.id === 'FRA03601_Proust');
     assert.deepEqual(swann.parts.map(p => [p.n, p.divisions]), [['I', 5], ['II', 1], ['III', 1]]);
     assert.throws(() => bibliographyBooks(data, []), /Unknown author/);
+});
+
+test('hasPart is derived once per direct child, in position order, without editing the source', () => {
+    const source = { '@graph': [
+        { '@id': 'second', isPartOf: 'parent', position: 2 },
+        { '@id': 'parent', isPartOf: 'root' },
+        { '@id': 'first', isPartOf: ['parent', 'parent'], position: 1 },
+        { '@id': 'root' }
+    ] };
+    const result = withHasPart(source);
+    assert.deepEqual(result['@graph'][1].hasPart, ['first', 'second']);
+    assert.deepEqual(result['@graph'][3].hasPart, ['parent']);
+    assert.equal(source['@graph'][1].hasPart, undefined);
+    assert.deepEqual(withHasPart(result), result);
+});
+
+test('bibliography stacks follow literary collections from the author to each readable work', async () => {
+    const read = async path => JSON.parse(await readFile(new URL('../public/' + path, import.meta.url)));
+    const data = await read('fr/bibliography/bibliography.jsonld');
+    const people = await read('prosopography/prosopography.jsonld');
+    const books = bibliographyBooks(data, people['@graph']);
+    const authors = authorMenus(books, 'fr', withHasPart(data)['@graph']);
+    const stacks = bibliographyStacks(authors);
+    const trail = id => stacks.get(id).map(item => item.label);
+    assert.deepEqual(trail('FRA00502_Balzac'), ['Balzac', 'La Comédie humaine', 'Études de mœurs',
+        'Scènes de la vie parisienne', 'Les Parents pauvres']);
+    assert.equal(trail('FRA00501_Balzac').at(-1), 'Scènes de la vie privée');
+    assert.equal(trail('FRA00503_Balzac').at(-1), 'Scènes de la vie de campagne');
+    assert.deepEqual(trail('FRA01302_Flaubert'), ['Flaubert']);
+    assert.deepEqual(trail('FRA03601_Proust'), ['Proust', 'À la recherche du temps perdu']);
+    for (const book of books) {
+        const parent = stacks.get(book.id).at(-1);
+        assert.equal(stacks.get(parent.path).at(-1), parent);
+        assert.ok(parent.children.some(child => child.id === book.id && !child.children));
+    }
 });

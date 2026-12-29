@@ -1,8 +1,8 @@
 <script setup>
 import { shallowRef, triggerRef, ref, computed, watch, nextTick, provide } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { loadCatalogue } from './services/catalogue.js';
-import { authorMenus } from './authors.js';
+import { loadBibliography, loadCatalogue } from './services/catalogue.js';
+import { authorMenus, bibliographyStacks } from './authors.js';
 import { menus } from './navigation.js';
 import AuthorLink from './components/AuthorLink.vue';
 import ProsopographyPage from './components/ProsopographyPage.vue';
@@ -31,19 +31,18 @@ const menu = computed(previous => {
     if (bibliography.value) {
         const requested = route.query.menu;
         // Keep the title list mounted until the new book's contents are ready.
-        if (loading.value && route.params.id && requested == null && previous?.at(-1).id) {
+        if (loading.value && route.params.id && requested == null && previous?.at(-1).path?.startsWith(destination.value.path + '/')) {
             return previous;
         }
-        const owner = author.value ?? selectedNovel.value?.author;
+        const base = menus.get(destination.value.path);
         const contents = contentsStacks.value.get(requested ?? 'contents');
         if (!contents && selectedNovel.value?.parts && previous && loading.value) return previous;
         if (selectedNovel.value && contents) {
-            const writer = authors.value.find(item => item.id === owner?.id);
-            return [...menus.get(destination.value.path), ...(writer ? [writer] : []), ...contents];
+            const parents = stacks.value.get(selectedNovel.value.id) ?? [];
+            return [...base, ...parents, ...contents];
         }
-        const submenu = authors.value.find(item => requested == null
-            ? item.id === owner?.id : item.path === requested);
-        if (submenu) return [...menus.get(destination.value.path), submenu];
+        const submenu = stacks.value.get(requested ?? author.value?.path);
+        if (submenu) return [...base, ...submenu];
     }
     const path = route.query.menu ?? (destination.value.children
         ? destination.value.path : history.state?.sidebar ?? route.meta.parent);
@@ -52,8 +51,15 @@ const menu = computed(previous => {
 
 function browse(path) {
     if (path.endsWith('/texts')) return router.push({ name: path });
-    const writer = authors.value.find(item => item.path === path);
-    if (writer) return selectDestination(writer);
+    const branch = stacks.value.get(path);
+    if (branch) {
+        const writer = branch[0];
+        return router.push({
+            name: destination.value.path + '/entry',
+            params: { id: writer.id },
+            query: path === writer.path ? {} : { menu: path }
+        });
+    }
     if (overview.value || (bibliography.value && !selectedNovel.value)) return router.push('/' + path);
     return router.push({ path: route.path, query: { ...route.query, menu: path } });
 }
@@ -84,7 +90,9 @@ const loading = ref(true);
 const error = ref('');
 const selectedNode = shallowRef(null);
 const novels = ref([]);
-const authors = computed(() => authorMenus(novels.value, language.value));
+const graph = shallowRef([]);
+const authors = computed(() => authorMenus(novels.value, language.value, graph.value));
+const stacks = computed(() => bibliographyStacks(authors.value));
 const author = computed(() => authors.value.find(item => item.id === route.params.id));
 const selectedNovel = ref(null);
 const catalogueError = ref('');
@@ -129,13 +137,17 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         nextTick(() => document.querySelector('main').focus({ preventScroll: true }));
     }
     catalogueError.value = '';
-    if (!bibliography.value || catalogueLanguage !== language.value) novels.value = [];
+    if (!bibliography.value || catalogueLanguage !== language.value) {
+        novels.value = [];
+        graph.value = [];
+    }
     catalogueLanguage = language.value;
     if (!bibliography.value) return;
     loading.value = true;
     try {
-        const books = await loadCatalogue(language.value);
+        const [books, data] = await Promise.all([loadCatalogue(language.value), loadBibliography(language.value)]);
         if (cancelled) return;
+        graph.value = data['@graph'];
         novels.value = books;
         if (!id) return;
         if (author.value) {
@@ -314,7 +326,10 @@ const wordInfo = computed(() => {
             <section v-else class="welcome">
                 <h1 v-if="author"><AuthorLink :author="author" /></h1>
                 <h1 v-else>{{ destination.title }}</h1>
-                <p v-if="author">Choose a title to see its contents.</p>
+                <template v-if="author">
+                    <h2 v-if="menu.at(-1).path !== author.path">{{ menu.at(-1).label }}</h2>
+                    <p>Choose a title to see its contents.</p>
+                </template>
                 <p v-else-if="!authors.length">No works are available yet.</p>
                 <p v-else>Choose an author from the menu to explore their works.</p>
                 <div v-if="language === 'fr' && !author && authors.length">

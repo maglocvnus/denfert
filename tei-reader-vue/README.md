@@ -274,8 +274,12 @@ French and German use `public/<language>/bibliography/bibliography.jsonld`,
 where `<language>` is `fr` or `de`. Add a
 `CreativeWork` with a name, publication date and an `author` matching the
 Wikidata `@id` in `public/prosopography/prosopography.jsonld`. The person's
-`identifier` supplies the local author URL. Collections describe membership
-without adding separate entries to the reader menu.
+`identifier` supplies the local author URL. Use `isPartOf` to link a work or collection
+to its immediate parent `Collection`. The sidebar starts with authors and
+follows the generated `hasPart` links through collections with readable
+works by that author. Standalone works appear directly under the author.
+Within a collection, use `position` for explicit ordering. The reader
+handles subdivisions of a book through its table of contents.
 
 Link a `DigitalDocument` to the work with `exampleOfWork`. Its `identifier`
 supplies the existing reader URL and must be distinct from author IDs.

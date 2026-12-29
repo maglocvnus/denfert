@@ -6,6 +6,7 @@ const props = defineProps({ stack: Array, authors: Array, active: String, divisi
 const emit = defineEmits(['select', 'toggle', 'browse']);
 
 const current = computed(() => props.stack.at(-1));
+const titleMenu = computed(() => current.value.path.includes('/texts/'));
 const choices = computed(() => current.value.path.endsWith('/texts') ? props.authors : current.value.children);
 const parent = computed(() => props.stack.at(-2));
 const direction = ref('forward');
@@ -52,12 +53,12 @@ watch(current, (item, previous) => {
                             : active === (item.id ?? item.path) ? 'page' : undefined"
                         :class="{ ancestor: item.kind && division?.startsWith(item.path + '/') }"
                         @click="item.children ? emit('browse', item.path) : emit('select', item)">
-                        <em v-if="current.id">{{ item.label }}</em>
+                        <em v-if="titleMenu">{{ item.label }}</em>
                         <span v-else-if="item.kind" class="division">
                             <small>{{ item.kind }}<span v-if="item.number" class="number">&nbsp;{{ item.number }}</span></small>{{ item.label }}
                         </span>
                         <template v-else>{{ item.label }}</template>
-                        <span v-if="item.children || current.id" aria-hidden="true">›</span>
+                        <span v-if="item.children || titleMenu" aria-hidden="true">›</span>
                     </button>
                 </section>
             </Transition>
@@ -96,7 +97,7 @@ section { position: absolute; inset: 0; overflow-y: auto; padding: 1rem; }
 h2 { margin: 1.25rem 12px .75rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
 .choice { width: 100%; text-align: left; }
 .choice em { font-family: Georgia, serif; overflow-wrap: anywhere; padding: 6px 0; }
-.back { gap: 10px; font-size: .88rem; }
+.back { text-align: left; overflow-wrap: anywhere; gap: 10px; font-size: .88rem; }
 span[aria-hidden] { font: 1.5rem Georgia, serif; }
 .division { padding: 8px 0; overflow-wrap: anywhere; }
 .number { text-transform: none; }
