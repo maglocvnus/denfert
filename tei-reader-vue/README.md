@@ -73,7 +73,7 @@ tei-reader-vue/
 │   │   ├── lexicon/
 │   │   └── bibliography/
 │   │       ├── bibliography.jsonld
-│   │       └── balzac/FRA00501_Balzac.xml
+│   │       └── tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml
 │   ├── de/                         # same layout, initially empty
 │   ├── thesaurus/
 │   └── prosopography/
@@ -89,7 +89,7 @@ tei-reader-vue/
         └── lexicon.js
 ```
 
-`public/` files are served at root URLs: `public/fr/bibliography/balzac/example.xml` becomes `/fr/bibliography/balzac/example.xml`; `public/fr/lexicon/verbs.json` becomes `/fr/lexicon/verbs.json`.
+`public/` files are served at root URLs: `public/fr/bibliography/tei/balzac/example.xml` becomes `/fr/bibliography/tei/balzac/example.xml`; `public/fr/lexicon/verbs.json` becomes `/fr/lexicon/verbs.json`.
 
 ## Architecture and data flow
 
@@ -281,14 +281,40 @@ works by that author. Standalone works appear directly under the author.
 Within a collection, use `position` for explicit ordering. The reader
 handles subdivisions of a book through its table of contents.
 
-Link a `DigitalDocument` to the work with `exampleOfWork`. Its `identifier`
-supplies the existing reader URL and must be distinct from author IDs.
-Use a relative TEI path as its `@id`, for example `balzac/FRA00501_Balzac.xml`.
-For multipart books, follow the Proust example. Each part document points
-to the parent document with `isPartOf` and supplies its `position`,
+Give the readable work a stable `identifier` for its reader URL, distinct
+from author IDs. Set `url` on the work to its TEI path relative to the
+bibliography, for example `tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml`.
+For a multipart book such as *Du côté de chez Swann*, keep the reader
+identifier on the parent and put each `url` on the corresponding part.
+Each part links to the work with `isPartOf` and supplies `position`,
 `denfert:partNumber` and `denfert:divisionCount`.
 
 An empty bibliography keeps its language-specific context and an empty `@graph` array.
+
+## Chapter files in Albert Savarus
+
+The [French bibliography](public/fr/bibliography/bibliography.jsonld) lists
+43 chapters. Keep the reader identifier on the novel and omit its URL.
+Each `Chapter` links to the novel through `isPartOf`. Use `position` for
+the chapter number, `name` for the heading (omit it for untitled chapters),
+and `url` for the TEI fragment containing a single chapter div.
+
+Chapter 20 contains 18 sections. Both levels use `Chapter` in the bibliography.
+Each section links to Chapter 20 with `isPartOf` and has its own `position`,
+`name` and `url`. Chapter 20 has no URL. The reader counts its sections
+automatically and loads each TEI fragment on demand. The sections occupy
+reading positions 20–37 of 60. Keep their order stable for bookmarks.
+
+The [novel master](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/master.xml)
+contains the TEI header, preliminary text and endnotes. It uses XInclude
+for all 43 chapters. The [Chapter 20 master](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/master.xml)
+contains the chapter heading and includes 18 TEI section divs. Keep both
+sets of includes in bibliography order. Denfert reads the
+bibliography directly. To assemble the TEI from the project root, run
+
+```sh
+xmllint --nonet --xinclude public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/master.xml > albert-savarus.xml
+```
 
 ## Browser navigation
 

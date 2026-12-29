@@ -92,3 +92,44 @@ test('a split volume keeps its division links regardless of which part loads fir
     assert.equal(loaded.stacks.get('contents')[0].children[1].index, 5);
     assert.throws(() => buildContents('Swann', [{ part: first, body }]), /division count/);
 });
+
+test('Albert Savarus reserves all 60 reading positions before opening any chapter', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const { bibliographyBooks } = await import('../src/services/catalogue.js');
+    const base = new URL('../public/fr/bibliography/', import.meta.url);
+    const json = async path => JSON.parse(await readFile(new URL(path, base), 'utf8'));
+    const people = await json('../../prosopography/prosopography.jsonld');
+    const books = bibliographyBooks(await json('bibliography.jsonld'), people['@graph']);
+    const { parts, file } = books.find(book => book.id === 'FRA00501_Balzac');
+    assert.equal(file, undefined);
+    assert.equal(parts.length, 43);
+    const nested = parts[19];
+    assert.equal(nested.file, undefined);
+    assert.equal(nested.parts.length, 18);
+    assert.equal(nested.divisions, 18);
+    for (const part of parts.flatMap(part => part.parts ?? [part])) {
+        const text = await readFile(new URL(part.file, base), 'utf8');
+        assert.ok(text.includes('type="' + part.kind.toLowerCase() + '" n="' + part.n + '"'));
+        assert.equal(text.match(/<head>([^<]*)<\/head>/)?.[1] ?? '', part.title);
+        assert.equal((text.match(/<div type="(?:section|chapter)"/g) ?? []).length || 1, part.divisions);
+    }
+    const { chapters, stacks } = buildContents('Albert Savarus', parts.map(part => ({ part })));
+    assert.equal(chapters.length, 60);
+    const menu = stacks.get('contents/20')[1];
+    assert.equal(menu.children.length, 18);
+    for (const [i, section] of nested.parts.entries()) {
+        assert.equal(section.kind, 'Section');
+        assert.equal(section.n, String(i + 1));
+        assert.equal(menu.children[i].index, 19 + i);
+        assert.equal(chapters[19 + i].file, section.file);
+    }
+    const last = nested.parts.at(-1);
+    const bodies = new Map([[last.file, { children: [div('section', last.title, [], { n: '18' })] }]]);
+    const loaded = buildContents('Albert Savarus', parts.map(part => ({ part })), bodies);
+    assert.equal(loaded.chapters[36].path, 'contents/20/18');
+    assert.equal(loaded.chapters[36].title, nested.title + ' — Conclusion');
+    assert.equal(loaded.chapters[37].file, parts[20].file);
+    assert.equal(chapters[36].menu, 'contents/20');
+    assert.equal(chapters[37].file, parts[20].file);
+    assert.equal(stacks.get('contents')[0].children[42].caption, 'Chapter 43');
+});

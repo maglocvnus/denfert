@@ -29,7 +29,7 @@ test('published family links regenerate and display from each relative’s persp
 });
 
 test('the two narrative mentions refer to the fictional great-uncle', async () => {
-    const xml = await read('fr/bibliography/balzac/FRA00501_Balzac.xml');
+    const xml = await read('fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml');
     const mentions = [...xml.matchAll(/<rs type="person" corresp="token:person:fameux-watteville">([\s\S]*?)<\/rs>/g)];
     const phrases = mentions.map(([, content]) => content.replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' '));
     assert.deepEqual(phrases, ['du fameux Watteville', 'son grand-oncle']);
@@ -127,7 +127,16 @@ test('each historical counterpart links to a registered character in a catalogue
             const { book, division } = persons[key].firstAppearance;
             const work = books.find(entry => entry.id === book);
             assert.ok(Number.isInteger(division) && division > 0);
-            const xml = await read('fr/bibliography/' + work.file);
+            let offset = division;
+            let target = work;
+            while (target.parts) {
+                target = target.parts.find(({ divisions }) => {
+                    if (offset <= divisions) return true;
+                    offset -= divisions;
+                    return false;
+                });
+            }
+            const xml = await read('fr/bibliography/' + target.file);
             assert.ok(xml.includes('corresp="token:person:' + key + '"'));
         }
     }

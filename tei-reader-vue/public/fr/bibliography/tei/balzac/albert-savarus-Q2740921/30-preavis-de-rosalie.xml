@@ -1,0 +1,637 @@
+<div xmlns="http://www.tei-c.org/ns/1.0" xml:lang="fr" type="chapter" n="30">
+        <head>Préavis de Rosalie</head>
+        <p>
+          <s>
+            <w pos="VERB" lemma="–">–</w>
+            <w pos="DET" lemma="mon">Mon</w>
+            <w pos="ADJ" lemma="cher">cher</w>
+            <w pos="NOUN" lemma="père">père</w>
+            <pc unit="clause">,</pc>
+            <w pos="VERB" lemma="dire">dit</w>
+            <w pos="NOUN" lemma="philomène">Philomène</w>
+            <w pos="ADP" lemma="en">en</w>
+            <w pos="VERB" lemma="rentrer">rentrant</w>
+            <w pos="ADP" lemma="dans">dans</w>
+            <w pos="DET" lemma="le">la</w>
+            <w pos="NOUN" lemma="barque">barque</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="je">j'</w>
+            <w pos="VERB" lemma="approuver">approuve</w>
+            <w pos="PROPN" lemma="modinier">Modinier</w>
+            <pc unit="s">.</pc>
+            <w pos="CCONJ" lemma="si">Si</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="vouloir">voulez</w>
+            <w pos="VERB" lemma="obtenir">obtenir</w>
+            <w pos="DET" lemma="le">la</w>
+            <w pos="NOUN" lemma="mitoyenneté">mitoyenneté</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="DET" lemma="le">la</w>
+            <w pos="NOUN" lemma="dent">Dent</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="PROPN" lemma="vilard">Vilard</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="il">il</w>
+            <w pos="VERB" lemma="être">est</w>
+            <w pos="ADJ" lemma="nécessaire">nécessaire</w>
+            <w pos="ADP" lemma="de">d'</w>
+            <w pos="VERB" lemma="agir">agir</w>
+            <w pos="ADP" lemma="avec">avec</w>
+            <w pos="NOUN" lemma="vigueur">vigueur</w>
+            <pc unit="clause">,</pc>
+            <w pos="CCONJ" lemma="et">et</w>
+            <w pos="ADP" lemma="de">d'</w>
+            <w pos="VERB" lemma="obtenir">obtenir</w>
+            <w pos="DET" lemma="un">un</w>
+            <w pos="NOUN" lemma="jugement">jugement</w>
+            <w pos="PRON" lemma="qui">qui</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="mettre">mette</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="DET" lemma="le">l'</w>
+            <w pos="NOUN" lemma="abri">abri</w>
+            <w pos="ADP" lemma="du">des</w>
+            <w pos="NOUN" lemma="entreprise">entreprises</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="PRON" lemma="ce">ce</w>
+            <w pos="PROPN" lemma="chantonnit">Chantonnit</w>
+            <pc unit="s">.</pc>
+            <w pos="ADV" lemma="pourquoi">Pourquoi</w>
+            <w pos="ADV" lemma="donc">donc</w>
+            <w pos="VERB" lemma="avoir">auriez</w>
+            <w pos="PRON" lemma="vous">-vous</w>
+            <w pos="NOUN" lemma="peur">peur</w>
+            <w pos="PUNCT" lemma="?" n="SENT">?</w>
+            <w pos="VERB" lemma="prendre">Prenez</w>
+            <w pos="ADP" lemma="pour">pour</w>
+            <w pos="NOUN" lemma="avocat">avocat</w>
+            <w pos="DET" lemma="le">le</w>
+            <w pos="ADJ" lemma="fameux">fameux</w>
+            <w pos="NOUN" lemma="savaron">Savaron</w>
+            <pc unit="clause">,</pc>
+            <w pos="NOUN" lemma="prenez-le">prenez-le</w>
+            <w pos="ADV" lemma="promptement">promptement</w>
+            <w pos="CCONJ" lemma="pour">pour</w>
+            <w pos="PRON" lemma="que">que</w>
+            <w pos="VERB" lemma="chantonnit">Chantonnit</w>
+            <w pos="ADV" lemma="ne">ne</w>
+            <w pos="DET" lemma="le">le</w>
+            <w pos="NOUN" lemma="charge">charge</w>
+            <w pos="ADV" lemma="pas">pas</w>
+            <w pos="ADP" lemma="du">des</w>
+            <w pos="NOUN" lemma="intérêt">intérêts</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="DET" lemma="son">sa</w>
+            <w pos="NOUN" lemma="commune">commune</w>
+            <pc unit="s">.</pc>
+            <w pos="PRON" lemma="celui">Celui</w>
+            <w pos="PRON" lemma="qui">qui</w>
+            <w pos="VERB" lemma="avoir">a</w>
+            <w pos="VERB" lemma="gagner">gagné</w>
+            <w pos="DET" lemma="le">la</w>
+            <w pos="NOUN" lemma="cause">cause</w>
+            <w pos="ADP" lemma="du">du</w>
+            <w pos="NOUN" lemma="chapitre">Chapitre</w>
+            <w pos="ADP" lemma="contre">contre</w>
+            <w pos="DET" lemma="le">la</w>
+            <w pos="NOUN" lemma="ville">Ville</w>
+            <pc unit="clause">,</pc>
+            <w pos="VERB" lemma="gagner">gagnera</w>
+            <w pos="ADV" lemma="bien">bien</w>
+            <w pos="PRON" lemma="celui">celle</w>
+            <w pos="ADP" lemma="du">des</w>
+            <w pos="PROPN" lemma="watteville">Watteville</w>
+            <w pos="ADP" lemma="contre">contre</w>
+            <w pos="DET" lemma="le">les</w>
+            <w pos="NOUN" lemma="riceys">Riceys</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w pos="ADP" lemma="de">D'</w>
+            <w pos="ADV" lemma="ailleurs">ailleurs</w>
+            <pc unit="clause">,</pc>
+            <w pos="NOUN" lemma="dit-elle">dit-elle</w>
+            <pc unit="clause">,</pc>
+            <w pos="DET" lemma="le">les</w>
+            <w pos="PROPN" lemma="rouxey">Rouxey</w>
+            <w pos="VERB" lemma="être">seront</w>
+            <w pos="DET" lemma="un">un</w>
+            <w pos="NOUN" lemma="jour">jour</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="PRON" lemma="moi">moi</w>
+            <w pos="PUNCT" lemma="(" n="PUN">(</w>
+            <w pos="DET" lemma="le">le</w>
+            <w pos="ADV" lemma="plus">plus</w>
+            <w pos="ADV" lemma="tard">tard</w>
+            <w pos="ADJ" lemma="possible">possible</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="je">je</w>
+            <w pos="PRON" lemma="la|le">l'</w>
+            <w pos="VERB" lemma="espérer">espère</w>
+            <w pos="PUNCT" lemma=")" n="PUN">)</w>
+            <pc unit="clause">,</pc>
+            <w pos="INTJ" lemma="eh">eh</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w pos="ADV" lemma="bien">bien</w>
+            <pc unit="clause">,</pc>
+            <w pos="ADV" lemma="ne">ne</w>
+            <w pos="PRON" lemma="me">me</w>
+            <w pos="VERB" lemma="laisser">laissez</w>
+            <w pos="ADV" lemma="pas">pas</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="NOUN" lemma="procès">procès</w>
+            <pc unit="s">.</pc>
+            <w pos="PRON" lemma="je">J'</w>
+            <w pos="VERB" lemma="aimer">aime</w>
+            <w pos="PRON" lemma="ce">cette</w>
+            <w pos="NOUN" lemma="terre">terre</w>
+            <pc unit="clause">,</pc>
+            <w pos="CCONJ" lemma="et">et</w>
+            <w pos="PRON" lemma="je">je</w>
+            <w pos="PRON" lemma="la|le">l'</w>
+            <w pos="VERB" lemma="habiter">habiterai</w>
+            <w pos="ADV" lemma="souvent">souvent</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="je">je</w>
+            <w pos="PRON" lemma="la|le">l'</w>
+            <w pos="VERB" lemma="augmenter">augmenterai</w>
+            <w pos="ADV" lemma="tant">tant</w>
+            <w pos="CCONJ" lemma="que">que</w>
+            <w pos="PRON" lemma="je">je</w>
+            <w pos="VERB" lemma="pouvoir">pourrai</w>
+            <pc unit="s">.</pc>
+            <w pos="ADP" lemma="sur">Sur</w>
+            <w pos="PRON" lemma="ce">ces</w>
+            <w pos="NOUN" lemma="rive">rives</w>
+            <pc unit="clause">,</pc>
+            <w pos="NOUN" lemma="dit-elle">dit-elle</w>
+            <w pos="ADP" lemma="en">en</w>
+            <w pos="VERB" lemma="montrer">montrant</w>
+            <w pos="DET" lemma="le">les</w>
+            <w pos="NOUN" lemma="base">bases</w>
+            <w pos="ADP" lemma="du">des</w>
+            <w pos="NUM" lemma="deux">deux</w>
+            <w pos="NOUN" lemma="rouxey">Rouxey</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="je">je</w>
+            <w pos="VERB" lemma="découper">découperai</w>
+            <w pos="ADP" lemma="du">des</w>
+            <w pos="NOUN" lemma="corbeille">corbeilles</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="je">j'</w>
+            <w pos="PRON" lemma="en">en</w>
+            <w pos="VERB" lemma="faire">ferai</w>
+            <w pos="ADP" lemma="du">des</w>
+            <w pos="NOUN" lemma="jardin">jardins</w>
+            <w pos="ADJ" lemma="anglais">anglais</w>
+            <w pos="ADJ" lemma="ravissant">ravissants</w>
+            <w pos="PUNCT" lemma="..." n="PUN">...</w>
+            <w pos="VERB" lemma="aller">Allons</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="PROPN" lemma="Besançon">Besançon</w>
+            <pc unit="clause">,</pc>
+            <w pos="CCONJ" lemma="et">et</w>
+            <w pos="ADV" lemma="ne">ne</w>
+            <w pos="VERB" lemma="revenir">revenons</w>
+            <w pos="ADV" lemma="ici">ici</w>
+            <w pos="CCONJ" lemma="que">qu'</w>
+            <w pos="ADP" lemma="avec">avec</w>
+            <w pos="DET" lemma="le">l'</w>
+            <w pos="NOUN" lemma="abbé">abbé</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="PROPN" lemma="grancey">Grancey</w>
+            <pc unit="clause">,</pc>
+            <w pos="NOUN" lemma="monsieur">monsieur</w>
+            <w pos="PROPN" lemma="savaron">Savaron</w>
+            <w pos="CCONJ" lemma="et">et</w>
+            <w pos="DET" lemma="mon">ma</w>
+            <w pos="NOUN" lemma="mère">mère</w>
+            <w pos="CCONJ" lemma="si">si</w>
+            <w pos="PRON" lemma="elle">elle</w>
+            <w pos="PRON" lemma="le">le</w>
+            <w pos="VERB" lemma="vouloir">veut</w>
+            <pc unit="s">.</pc>
+            <w pos="PRON" lemma="ce">C'</w>
+            <w pos="VERB" lemma="être">est</w>
+            <w pos="ADV" lemma="alors">alors</w>
+            <w pos="CCONJ" lemma="que">que</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="pouvoir">pourrez</w>
+            <w pos="VERB" lemma="prendre">prendre</w>
+            <w pos="DET" lemma="un">un</w>
+            <w pos="NOUN" lemma="parti">parti</w>
+            <pc unit="clause">;</pc>
+            <w pos="CCONJ" lemma="mais">mais</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="DET" lemma="votre">votre</w>
+            <w pos="NOUN" lemma="place">place</w>
+            <w pos="PRON" lemma="je">je</w>
+            <w pos="PRON" lemma="la|le">l'</w>
+            <w pos="VERB" lemma="avoir">aurais</w>
+            <w pos="ADV" lemma="déjà">déjà</w>
+            <w pos="VERB" lemma="prendre">pris</w>
+            <pc unit="s">.</pc>
+            <w pos="PRON" lemma="vous">Vous</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="nommer">nommez</w>
+            <w pos="PROPN" lemma="watteville">Watteville</w>
+            <pc unit="clause">,</pc>
+            <w pos="CCONJ" lemma="et">et</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="avoir">avez</w>
+            <w pos="NOUN" lemma="peur">peur</w>
+            <w pos="ADP" lemma="de">d'</w>
+            <w pos="DET" lemma="un">une</w>
+            <w pos="NOUN" lemma="lutte">lutte</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w pos="CCONJ" lemma="si">Si</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="perdre">perdez</w>
+            <w pos="DET" lemma="le">le</w>
+            <w pos="NOUN" lemma="procès">procès</w>
+            <w pos="PUNCT" lemma="..." n="PUN">...</w>
+            <w pos="VERB" lemma="tenir">tenez</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="je">je</w>
+            <w pos="ADV" lemma="ne">ne</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="dire">dirai</w>
+            <w pos="ADV" lemma="pas">pas</w>
+            <w pos="DET" lemma="un">un</w>
+            <w pos="NOUN" lemma="mot">mot</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="NOUN" lemma="reproche">reproche</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w pos="NOUN" lemma="–">–</w>
+            <w pos="INTJ" lemma="oh">Oh</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w pos="CCONJ" lemma="si">si</w>
+            <w pos="PRON" lemma="tu">tu</w>
+            <w pos="PRON" lemma="le">le</w>
+            <w pos="VERB" lemma="prendre">prends</w>
+            <w pos="ADV" lemma="ainsi">ainsi</w>
+            <pc unit="clause">,</pc>
+            <w pos="VERB" lemma="dire">dit</w>
+            <w pos="DET" lemma="le">le</w>
+            <w pos="NOUN" lemma="baron">baron</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="je">je</w>
+            <w pos="PRON" lemma="le">le</w>
+            <w pos="VERB" lemma="vouloir">veux</w>
+            <w pos="ADV" lemma="bien">bien</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="je">je</w>
+            <w pos="VERB" lemma="voir">verrai</w>
+            <w pos="DET" lemma="le">l'</w>
+            <w pos="NOUN" lemma="avocat">avocat</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w pos="NOUN" lemma="–">–</w>
+            <w pos="ADP" lemma="de">D'</w>
+            <w pos="ADV" lemma="ailleurs">ailleurs</w>
+            <pc unit="clause">,</pc>
+            <w pos="DET" lemma="un">un</w>
+            <w pos="NOUN" lemma="procès">procès</w>
+            <pc unit="clause">,</pc>
+            <w pos="CCONJ" lemma="mais">mais</w>
+            <w pos="PRON" lemma="ce">c'</w>
+            <w pos="VERB" lemma="être">est</w>
+            <w pos="NOUN" lemma="très-amusant">très-amusant</w>
+            <pc unit="s">.</pc>
+            <w pos="PRON" lemma="il">Il</w>
+            <w pos="VERB" lemma="jeter">jette</w>
+            <w pos="DET" lemma="un">un</w>
+            <w pos="NOUN" lemma="intérêt">intérêt</w>
+            <w pos="ADP" lemma="dans">dans</w>
+            <w pos="DET" lemma="le">la</w>
+            <w pos="NOUN" lemma="vie">vie</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="la|le">l'</w>
+            <w pos="PRON" lemma="on">on</w>
+            <w pos="VERB" lemma="aller">va</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="la|le">l'</w>
+            <w pos="PRON" lemma="on">on</w>
+            <w pos="VERB" lemma="venir">vient</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="la|le">l'</w>
+            <w pos="PRON" lemma="on">on</w>
+            <w pos="PRON" lemma="se">se</w>
+            <w pos="VERB" lemma="démener">démène</w>
+            <pc unit="s">.</pc>
+            <w pos="ADV" lemma="ne">N'</w>
+            <w pos="VERB" lemma="avoir">aurez</w>
+            <w pos="PRON" lemma="vous">-vous</w>
+            <w pos="ADV" lemma="pas">pas</w>
+            <w pos="NUM" lemma="mille">mille</w>
+            <w pos="NOUN" lemma="démarche">démarches</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="VERB" lemma="faire">faire</w>
+            <w pos="ADP" lemma="pour">pour</w>
+            <w pos="VERB" lemma="arriver">arriver</w>
+            <w pos="ADP" lemma="au">aux</w>
+            <w pos="NOUN" lemma="juge">juges</w>
+            <w pos="PUNCT" lemma="..." n="PUN">...</w>
+            <w pos="PRON" lemma="nous">Nous</w>
+            <w pos="ADV" lemma="ne">n'</w>
+            <w pos="VERB" lemma="avoir">avons</w>
+            <w pos="ADV" lemma="pas">pas</w>
+            <w pos="VERB" lemma="voir">vu</w>
+            <w pos="DET" lemma="le">l'</w>
+            <w pos="NOUN" lemma="abbé">abbé</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="PROPN" lemma="grancey">Grancey</w>
+            <w pos="ADP" lemma="pendant">pendant</w>
+            <w pos="ADV" lemma="plus">plus</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="NUM" lemma="vingt">vingt</w>
+            <w pos="NOUN" lemma="jour">jours</w>
+            <pc unit="clause">,</pc>
+            <w pos="ADV" lemma="tant">tant</w>
+            <w pos="PRON" lemma="il">il</w>
+            <w pos="VERB" lemma="être">était</w>
+            <w pos="VERB" lemma="occuper">occupé</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w pos="NOUN" lemma="–">–</w>
+            <w pos="CCONJ" lemma="mais">Mais</w>
+            <w pos="PRON" lemma="il">il</w>
+            <w pos="PRON" lemma="se">s'</w>
+            <w pos="VERB" lemma="agir">agissait</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="PRON" lemma="tout">toute</w>
+            <w pos="DET" lemma="le">l'</w>
+            <w pos="NOUN" lemma="existence">existence</w>
+            <w pos="ADP" lemma="du">du</w>
+            <w pos="NOUN" lemma="chapitre">Chapitre</w>
+            <pc unit="clause">,</pc>
+            <w pos="VERB" lemma="dire">dit</w>
+            <w pos="NOUN" lemma="monsieur">monsieur</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="PROPN" lemma="watteville">Watteville</w>
+            <pc unit="s">.</pc>
+            <w pos="ADV" lemma="puis">Puis</w>
+            <pc unit="clause">,</pc>
+            <w pos="DET" lemma="le">l'</w>
+            <w pos="NOUN" lemma="amour-propre">amour-propre</w>
+            <pc unit="clause">,</pc>
+            <w pos="DET" lemma="le">la</w>
+            <w pos="NOUN" lemma="conscience">conscience</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="DET" lemma="le">l'</w>
+            <w pos="NOUN" lemma="archevêque">archevêque</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="tout">tout</w>
+            <w pos="PRON" lemma="ce">ce</w>
+            <w pos="PRON" lemma="qui">qui</w>
+            <w pos="VERB" lemma="faire">fait</w>
+            <w pos="VERB" lemma="vivre">vivre</w>
+            <w pos="DET" lemma="le">les</w>
+            <w pos="NOUN" lemma="prêtre">prêtres</w>
+            <w pos="PRON" lemma="y">y</w>
+            <w pos="VERB" lemma="être">était</w>
+            <w pos="VERB" lemma="engager">engagé</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w pos="PRON" lemma="ce">Ce</w>
+            <w pos="NOUN" lemma="savaron">Savaron</w>
+            <w pos="ADV" lemma="ne">ne</w>
+            <w pos="VERB" lemma="savoir">sait</w>
+            <w pos="ADV" lemma="pas">pas</w>
+            <w pos="PRON" lemma="ce">ce</w>
+            <w pos="PRON" lemma="que">qu'</w>
+            <w pos="PRON" lemma="il">il</w>
+            <w pos="VERB" lemma="avoir">a</w>
+            <w pos="VERB" lemma="faire">fait</w>
+            <w pos="ADP" lemma="pour">pour</w>
+            <w pos="DET" lemma="le">le</w>
+            <w pos="NOUN" lemma="chapitre">Chapitre</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w pos="PRON" lemma="il">il</w>
+            <w pos="PRON" lemma="la|le">l'</w>
+            <w pos="VERB" lemma="avoir">a</w>
+            <w pos="VERB" lemma="sauver">sauvé</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w pos="NOUN" lemma="–">–</w>
+            <w pos="VERB" lemma="écouter">Écoutez</w>
+            <w pos="PRON" lemma="moi">-moi</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="lui">lui</w>
+            <w pos="NOUN" lemma="dit-elle">dit-elle</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="DET" lemma="le">l'</w>
+            <w pos="NOUN" lemma="oreille">oreille</w>
+            <pc unit="clause">,</pc>
+            <w pos="CCONJ" lemma="si">si</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="avoir">avez</w>
+            <w pos="NOUN" lemma="monsieur">monsieur</w>
+            <w pos="NOUN" lemma="savaron">Savaron</w>
+            <w pos="ADP" lemma="pour">pour</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <pc unit="clause">,</pc>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="avoir">aurez</w>
+            <w pos="VERB" lemma="gagner">gagné</w>
+            <pc unit="clause">,</pc>
+            <w pos="ADV" lemma="ne">n'</w>
+            <w pos="VERB" lemma="être">est</w>
+            <w pos="PRON" lemma="ce">-ce</w>
+            <w pos="NOUN" lemma="pas">pas</w>
+            <w pos="PUNCT" lemma="?" n="SENT">?</w>
+            <w pos="INTJ" lemma="eh">Eh</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w pos="ADV" lemma="bien">bien</w>
+            <pc unit="clause">,</pc>
+            <w pos="VERB" lemma="laisser">laissez</w>
+            <w pos="PRON" lemma="moi">-moi</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="donner">donner</w>
+            <w pos="DET" lemma="un">un</w>
+            <w pos="NOUN" lemma="conseil">conseil</w>
+            <w pos="PUNCT" lemma=":" n="PUN">:</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="ADV" lemma="ne">ne</w>
+            <w pos="VERB" lemma="pouvoir">pouvez</w>
+            <w pos="VERB" lemma="avoir">avoir</w>
+            <w pos="NOUN" lemma="monsieur">monsieur</w>
+            <w pos="PROPN" lemma="savaron">Savaron</w>
+            <w pos="CCONJ" lemma="pour">pour</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="ADV" lemma="que">que</w>
+            <w pos="ADP" lemma="par">par</w>
+            <w pos="NOUN" lemma="monsieur">monsieur</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="PROPN" lemma="grancey">Grancey</w>
+            <pc unit="s">.</pc>
+            <w pos="CCONJ" lemma="si">Si</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="PRON" lemma="me">m'</w>
+            <w pos="PRON" lemma="en">en</w>
+            <w pos="VERB" lemma="croire">croyez</w>
+            <pc unit="clause">,</pc>
+            <w pos="VERB" lemma="parler">parlons</w>
+            <w pos="ADV" lemma="ensemble">ensemble</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="PRON" lemma="ce">ce</w>
+            <w pos="ADJ" lemma="cher">cher</w>
+            <w pos="NOUN" lemma="abbé">abbé</w>
+            <pc unit="clause">,</pc>
+            <w pos="ADP" lemma="sans">sans</w>
+            <w pos="CCONJ" lemma="que">que</w>
+            <w pos="DET" lemma="mon">ma</w>
+            <w pos="NOUN" lemma="mère">mère</w>
+            <w pos="CCONJ" lemma="soit">soit</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="DET" lemma="le">la</w>
+            <w pos="NOUN" lemma="conférence">conférence</w>
+            <pc unit="clause">,</pc>
+            <w pos="CCONJ" lemma="car">car</w>
+            <w pos="PRON" lemma="je">je</w>
+            <w pos="VERB" lemma="savoir">sais</w>
+            <w pos="DET" lemma="un">un</w>
+            <w pos="NOUN" lemma="moyen">moyen</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="PRON" lemma="le">le</w>
+            <w pos="VERB" lemma="décider">décider</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="PRON" lemma="nous">nous</w>
+            <w pos="VERB" lemma="amener">amener</w>
+            <w pos="DET" lemma="le">l'</w>
+            <w pos="NOUN" lemma="avocat">avocat</w>
+            <w pos="PROPN" lemma="savaron">Savaron</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w pos="NOUN" lemma="–">–</w>
+            <w pos="PRON" lemma="il">Il</w>
+            <w pos="VERB" lemma="être">sera</w>
+            <w pos="ADV" lemma="bien">bien</w>
+            <w pos="ADJ" lemma="difficile">difficile</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="ADV" lemma="ne">n'</w>
+            <w pos="ADP" lemma="en">en</w>
+            <w pos="ADV" lemma="pas">pas</w>
+            <w pos="VERB" lemma="parler">parler</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="DET" lemma="ton">ta</w>
+            <w pos="NOUN" lemma="mère">mère</w>
+            <w pos="PUNCT" lemma="?" n="SENT">?</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w pos="NOUN" lemma="–">–</w>
+            <w pos="DET" lemma="le">L'</w>
+            <w pos="NOUN" lemma="abbé">abbé</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="PROPN" lemma="grancey">Grancey</w>
+            <w pos="PRON" lemma="se">s'</w>
+            <w pos="PRON" lemma="en">en</w>
+            <w pos="VERB" lemma="charger">chargera</w>
+            <w pos="ADV" lemma="plus">plus</w>
+            <w pos="ADV" lemma="tard">tard</w>
+            <pc unit="clause">;</pc>
+            <w pos="CCONJ" lemma="mais">mais</w>
+            <w pos="VERB" lemma="décider">décidez</w>
+            <w pos="PRON" lemma="vous">-vous</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="VERB" lemma="promettre">promettre</w>
+            <w pos="DET" lemma="votre">votre</w>
+            <w pos="NOUN" lemma="voix">voix</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="DET" lemma="le">l'</w>
+            <w pos="NOUN" lemma="avocat">avocat</w>
+            <w pos="NOUN" lemma="savaron">Savaron</w>
+            <w pos="ADP" lemma="au">aux</w>
+            <w pos="ADJ" lemma="prochain">prochaines</w>
+            <w pos="NOUN" lemma="élection">élections</w>
+            <pc unit="clause">,</pc>
+            <w pos="CCONJ" lemma="et">et</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="voir">verrez</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w pos="VERB" lemma="–">–</w>
+            <w pos="VERB" lemma="aller">Aller</w>
+            <w pos="ADP" lemma="au">aux</w>
+            <w pos="NOUN" lemma="élection">élections</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w pos="VERB" lemma="prêter">prêter</w>
+            <w pos="NOUN" lemma="serment">serment</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w pos="PRON" lemma="se">s'</w>
+            <w pos="VERB" lemma="écrier">écria</w>
+            <w pos="DET" lemma="le">le</w>
+            <w pos="NOUN" lemma="baron">baron</w>
+            <w pos="ADP" lemma="de">de</w>
+            <w pos="PROPN" lemma="watteville">Watteville</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w pos="NOUN" lemma="–">–</w>
+            <w pos="INTJ" lemma="bah">Bah</w>
+            <w pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w pos="NOUN" lemma="dit-elle">dit-elle</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w pos="NOUN" lemma="–">–</w>
+            <w pos="CCONJ" lemma="et">Et</w>
+            <w pos="CCONJ" lemma="que">que</w>
+            <w pos="VERB" lemma="dire">dira</w>
+            <w pos="DET" lemma="ton">ta</w>
+            <w pos="NOUN" lemma="mère">mère</w>
+            <w pos="PUNCT" lemma="?" n="SENT">?</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w pos="NOUN" lemma="–">–</w>
+            <w pos="PRON" lemma="elle">Elle</w>
+            <w pos="PRON" lemma="vous">vous</w>
+            <w pos="VERB" lemma="ordonner">ordonnera</w>
+            <w pos="ADV" lemma="peut-être">peut-être</w>
+            <w pos="ADP" lemma="de">d'</w>
+            <w pos="PRON" lemma="y">y</w>
+            <w pos="VERB" lemma="aller">aller</w>
+            <pc unit="clause">,</pc>
+            <w pos="VERB" lemma="répondre">répondit</w>
+            <w pos="PROPN" lemma="philomène">Philomène</w>
+            <w pos="PRON" lemma="qui">qui</w>
+            <w pos="VERB" lemma="savoir">savait</w>
+            <w pos="ADP" lemma="par">par</w>
+            <w pos="DET" lemma="le">la</w>
+            <w pos="NOUN" lemma="lettre">lettre</w>
+            <w pos="ADP" lemma="de">d'</w>
+            <w pos="PROPN" lemma="Albert">Albert</w>
+            <w pos="ADP" lemma="à">à</w>
+            <w pos="PROPN" lemma="Léopold">Léopold</w>
+            <w pos="DET" lemma="le">les</w>
+            <w pos="NOUN" lemma="engagement">engagements</w>
+            <w pos="ADP" lemma="du">du</w>
+            <w pos="NOUN" lemma="vicaire-général">vicaire-général</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+      </div>

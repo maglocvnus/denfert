@@ -29,10 +29,13 @@ test('catalogues resolve their own TEI files and lexicons by language', async t 
         assert.ok(paths.includes('/' + language + '/bibliography/bibliography.jsonld'));
     }
     assert.deepEqual(de, []);
+    function files(node) {
+        return node.parts ? node.parts.flatMap(files) : [node];
+    }
     for (const [language, books] of Object.entries({ fr, de })) {
         for (const book of books) {
-            for (const { file } of book.parts ?? [book]) {
-                assert.ok(file.startsWith(book.author.id + '/'));
+            for (const { file } of files(book)) {
+                assert.ok(file.startsWith('tei/' + book.author.id + '/'));
                 await access(new URL('../public/' + language + '/bibliography/' + file, import.meta.url));
             }
         }
@@ -101,4 +104,16 @@ test('bibliography stacks follow literary collections from the author to each re
         assert.equal(stacks.get(parent.path).at(-1), parent);
         assert.ok(parent.children.some(child => child.id === book.id && !child.children));
     }
+});
+
+test('direct TEI URLs retain work routes and keep unlinked works out of the reader', () => {
+    const author = { '@id': 'wd:Q9711', identifier: 'balzac', name: 'Honoré de Balzac', familyName: 'de Balzac' };
+    const work = { '@type': 'CreativeWork', '@id': 'wd:Q2740921', author: author['@id'],
+        identifier: 'FRA00501_Balzac', name: 'Albert Savarus', datePublished: '1842' };
+    assert.deepEqual(bibliographyBooks({ '@graph': [work] }, [author]), []);
+    const url = 'tei/example.xml';
+    const [book] = bibliographyBooks({ '@graph': [{ ...work, url }] }, [author]);
+    assert.equal(book.file, url);
+    assert.equal(book.id, work.identifier);
+    assert.equal(book.workId, work['@id']);
 });

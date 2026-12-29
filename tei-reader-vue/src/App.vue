@@ -14,6 +14,7 @@ import SlidingSidebar from './components/SlidingSidebar.vue';
 import WordInformationPanel from './components/WordInformationPanel.vue';
 import {
     loadTEI,
+    partContainer,
     buildContents,
     getBody,
     getContents
@@ -158,7 +159,6 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         const novel = novels.value.find(entry => entry.id === id);
         if (!novel) throw new Error('Author or novel not found.');
         collapsed.value = false;
-        selectedNovel.value = novel;
         document.title = novel.title + ' · Denfert';
         title.value = novel.title;
         let contents;
@@ -167,8 +167,9 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         } else {
             const xml = await loadTEI('/' + language.value + '/bibliography/' + novel.file);
             if (cancelled) return;
-            contents = getContents(getBody(xml), title.value);
+            contents = getContents(getBody(xml), novel.title);
         }
+        selectedNovel.value = novel;
         chapters.value = contents.chapters;
         contentsStacks.value = contents.stacks;
     } catch (err) {
@@ -181,7 +182,7 @@ watch(() => route.path, async (_, previous, onCleanup) => {
 }, { immediate: true });
 
 function volumeContents(novel) {
-    return buildContents(novel.title, novel.parts.map(part => ({ part, body: partBodies.get(part.file) })));
+    return buildContents(novel.title, novel.parts.map(part => ({ part })), partBodies);
 }
 
 watch([selectedNovel, () => route.query.menu, chapterIndex], async ([novel, menuPath, index], _, onCleanup) => {
@@ -197,7 +198,7 @@ watch([selectedNovel, () => route.query.menu, chapterIndex], async ([novel, menu
     onCleanup(() => { cancelled = true; });
     try {
         const bodies = await Promise.all(files.map(async file =>
-            getBody(await loadTEI('/' + language.value + '/bibliography/' + file))));
+            partContainer(await loadTEI('/' + language.value + '/bibliography/' + file))));
         if (cancelled) return;
         files.forEach((file, i) => partBodies.set(file, bodies[i]));
         const contents = volumeContents(novel);
@@ -261,7 +262,7 @@ async function navigateChapter(index) {
     if (target.file && target.menu !== 'contents') {
         const from = route.fullPath;
         try {
-            const body = getBody(await loadTEI('/' + language.value + '/bibliography/' + target.file));
+            const body = partContainer(await loadTEI('/' + language.value + '/bibliography/' + target.file));
             if (route.fullPath !== from) return;
             partBodies.set(target.file, body);
             const contents = volumeContents(selectedNovel.value);

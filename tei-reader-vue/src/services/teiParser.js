@@ -32,6 +32,13 @@ export function getTitle(xml) {
         : "Untitled novel";
 }
 
+export function partContainer(xml) {
+    const root = xml.documentElement;
+    // A fragment's document already contains the single top-level div.
+    if (root.namespaceURI === TEI_NS && root.localName === 'div') return xml;
+    return getBody(xml);
+}
+
 // Returns the XML body element
 export function getBody(xml) {
     const bodies = xml.getElementsByTagNameNS(
@@ -70,7 +77,7 @@ export function getContents(body, title) {
 }
 
 // Reserve the same global division numbers before and after a part loads.
-export function buildContents(title, sources) {
+export function buildContents(title, sources, bodies = new Map()) {
     const chapters = [];
     const stacks = new Map();
     function populate(element, stack) {
@@ -113,24 +120,37 @@ export function buildContents(title, sources) {
         }
     }
     const root = { label: title, path: 'contents', children: [] };
-    for (const { body, part } of sources) {
+    function append({ part, body = bodies.get(part?.file) }, stack) {
+        const parent = stack.at(-1);
         const start = chapters.length;
         if (body) {
-            populate(body, [root]);
+            populate(body, stack);
             if (part && chapters.length - start !== part.divisions) {
                 throw new Error('Incorrect division count for ' + part.title);
             }
-            continue;
+            return;
         }
-        const path = 'contents/' + (root.children.length + 1);
-        const item = { path, kind: 'Part', number: part.n, caption: 'Part ' + part.n, label: part.title };
+        const path = parent.path + '/' + (parent.children.length + 1);
+        const kind = part.kind ?? 'Part';
+        const item = { path, kind, number: part.n, caption: kind + ' ' + part.n, label: part.title };
+        parent.children.push(item);
+        if (part.parts) {
+            item.children = [];
+            const nested = [...stack, item];
+            stacks.set(path, nested);
+            for (const child of part.parts) {
+                append({ part: child }, nested);
+            }
+            return;
+        }
         if (part.divisions === 1) item.index = start;
         else item.children = [];
-        root.children.push(item);
+
         for (let i = 0; i < part.divisions; i++) {
-            chapters.push({ menu: part.divisions === 1 ? root.path : path, file: part.file });
+            chapters.push({ menu: part.divisions === 1 ? parent.path : path, file: part.file });
         }
     }
+    for (const source of sources) append(source, [root]);
     stacks.set(root.path, [root]);
     if (!chapters.length) {
         chapters.push({ id: 'chapter-1', title, element: sources[0].body, menu: root.path, path: 'contents/1' });

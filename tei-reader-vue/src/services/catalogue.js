@@ -31,43 +31,57 @@ export function bibliographyBooks(bibliography, people) {
     return readerBooks(withHasPart(bibliography), people);
 }
 
-// Only documents with stable route IDs appear in the reader menu.
+// A reader route belongs to a work. Its TEI can be a single file or ordered parts.
 function readerBooks(bibliography, people) {
     const graph = bibliography['@graph'];
     const nodes = new Map(graph.map(node => [node['@id'], node]));
     const authors = new Map(people.map(person => [person['@id'], person]));
-    const documents = graph.filter(node => node['@type'] === 'DigitalDocument');
-
-    function workOf(doc) {
-        const work = nodes.get(doc.exampleOfWork);
-        if (!work?.name) throw new Error('Missing work for ' + doc['@id']);
-        return work;
+    function readerParts(parent) {
+        const parts = [];
+        for (const id of parent.hasPart ?? []) {
+            const node = nodes.get(id);
+            const chapter = node['@type'] === 'Chapter';
+            const children = node.url ? [] : readerParts(node);
+            if (!node.url && !children.length) continue;
+            const part = {
+                kind: chapter ? (parent['@type'] === 'Chapter' ? 'Section' : 'Chapter') : 'Part',
+                n: chapter ? String(node.position) : node['denfert:partNumber'],
+                title: node.name ?? ''
+            };
+            if (children.length) {
+                part.parts = children;
+                part.divisions = children.reduce((sum, child) => sum + child.divisions, 0);
+            } else {
+                part.file = node.url;
+                part.divisions = node['denfert:divisionCount'] ?? 1;
+            }
+            parts.push(part);
+        }
+        return parts;
     }
 
-    return documents.filter(doc => doc.identifier).map(doc => {
-        const work = workOf(doc);
+    const books = [];
+    for (const work of graph) {
+        if (work['@type'] !== 'CreativeWork' || !work.identifier) continue;
+        const parts = work.url ? [] : readerParts(work);
+        if (!work.url && !parts.length) continue;
         const person = authors.get(work.author);
         if (!person) throw new Error('Unknown author for ' + work.name + ': ' + work.author);
         const book = {
-            id: doc.identifier,
-            workId: doc.exampleOfWork,
+            id: work.identifier,
+            workId: work['@id'],
             title: work.name,
             author: { id: person.identifier, name: person.name, label: surname(person) },
             year: work.datePublished
         };
-        const files = doc.hasPart?.map(id => nodes.get(id)).filter(part => part['@type'] === 'DigitalDocument');
-        if (files?.length) {
-            book.parts = files.map(part => ({
-                n: part['denfert:partNumber'],
-                title: workOf(part).name,
-                file: part['@id'],
-                divisions: part['denfert:divisionCount']
-            }));
+        if (work.url) {
+            book.file = work.url;
         } else {
-            book.file = doc['@id'];
+            book.parts = parts;
         }
-        return book;
-    }).sort((a, b) => a.id.localeCompare(b.id));
+        books.push(book);
+    }
+    return books.sort((a, b) => a.id.localeCompare(b.id));
 }
 
 async function fetchCatalogue(language) {

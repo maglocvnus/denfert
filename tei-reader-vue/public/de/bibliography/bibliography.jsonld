@@ -19,16 +19,12 @@
       "@id": "https://schema.org/isPartOf",
       "@type": "@id"
     },
-    "exampleOfWork": {
-      "@id": "https://schema.org/exampleOfWork",
-      "@type": "@id"
-    },
-    "isBasedOn": {
-      "@id": "https://schema.org/isBasedOn",
-      "@type": "@id"
-    },
     "sameAs": {
       "@id": "https://schema.org/sameAs",
+      "@type": "@id"
+    },
+    "url": {
+      "@id": "https://schema.org/url",
       "@type": "@id"
     }
   },

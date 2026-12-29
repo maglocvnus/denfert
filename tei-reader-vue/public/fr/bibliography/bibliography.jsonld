@@ -19,16 +19,12 @@
       "@id": "https://schema.org/isPartOf",
       "@type": "@id"
     },
-    "exampleOfWork": {
-      "@id": "https://schema.org/exampleOfWork",
-      "@type": "@id"
-    },
-    "isBasedOn": {
-      "@id": "https://schema.org/isBasedOn",
-      "@type": "@id"
-    },
     "sameAs": {
       "@id": "https://schema.org/sameAs",
+      "@type": "@id"
+    },
+    "url": {
+      "@id": "https://schema.org/url",
       "@type": "@id"
     }
   },
@@ -90,7 +86,496 @@
       "sameAs": [
         "https://viaf.org/viaf/174178728",
         "https://catalogue.bnf.fr/ark:/12148/cb126541509"
-      ]
+      ],
+      "identifier": "FRA00501_Balzac",
+      "inLanguage": "fr"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-01",
+      "@type": "Chapter",
+      "name": "Mme de Watteville",
+      "isPartOf": "wd:Q2740921",
+      "position": 1,
+      "url": "tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-02",
+      "@type": "Chapter",
+      "name": "Le baron",
+      "isPartOf": "wd:Q2740921",
+      "position": 2,
+      "url": "tei/balzac/albert-savarus-Q2740921/02-le-baron.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-03",
+      "@type": "Chapter",
+      "name": "L’histoire commence",
+      "isPartOf": "wd:Q2740921",
+      "position": 3,
+      "url": "tei/balzac/albert-savarus-Q2740921/03-l-histoire-commence.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-04",
+      "@type": "Chapter",
+      "name": "Le lion de province",
+      "isPartOf": "wd:Q2740921",
+      "position": 4,
+      "url": "tei/balzac/albert-savarus-Q2740921/04-le-lion-de-province.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-05",
+      "@type": "Chapter",
+      "name": "Babylas le tigre",
+      "isPartOf": "wd:Q2740921",
+      "position": 5,
+      "url": "tei/balzac/albert-savarus-Q2740921/05-babylas-le-tigre.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-06",
+      "@type": "Chapter",
+      "name": "Prix moyen du lion et du tigre",
+      "isPartOf": "wd:Q2740921",
+      "position": 6,
+      "url": "tei/balzac/albert-savarus-Q2740921/06-prix-moyen-du-lion-et-du-tigre.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-07",
+      "@type": "Chapter",
+      "name": "Léger croquis",
+      "isPartOf": "wd:Q2740921",
+      "position": 7,
+      "url": "tei/balzac/albert-savarus-Q2740921/07-leger-croquis.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-08",
+      "@type": "Chapter",
+      "name": "Un mot sur Besançon",
+      "isPartOf": "wd:Q2740921",
+      "position": 8,
+      "url": "tei/balzac/albert-savarus-Q2740921/08-un-mot-sur-besancon.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-09",
+      "@type": "Chapter",
+      "name": "Pourquoi lion",
+      "isPartOf": "wd:Q2740921",
+      "position": 9,
+      "url": "tei/balzac/albert-savarus-Q2740921/09-pourquoi-lion.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-10",
+      "@type": "Chapter",
+      "name": "Rosalie",
+      "isPartOf": "wd:Q2740921",
+      "position": 10,
+      "url": "tei/balzac/albert-savarus-Q2740921/10-rosalie.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-11",
+      "@type": "Chapter",
+      "name": "Entre mère et fille",
+      "isPartOf": "wd:Q2740921",
+      "position": 11,
+      "url": "tei/balzac/albert-savarus-Q2740921/11-entre-mere-et-fille.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-12",
+      "@type": "Chapter",
+      "name": "Circonstances mystérieuses",
+      "isPartOf": "wd:Q2740921",
+      "position": 12,
+      "url": "tei/balzac/albert-savarus-Q2740921/12-circonstances-mysterieuses.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-13",
+      "@type": "Chapter",
+      "name": "Un portrait fait de main d’abbé",
+      "isPartOf": "wd:Q2740921",
+      "position": 13,
+      "url": "tei/balzac/albert-savarus-Q2740921/13-un-portrait-fait-de-main-d-abbe.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-14",
+      "@type": "Chapter",
+      "name": "L’étincelle sur la poudre",
+      "isPartOf": "wd:Q2740921",
+      "position": 14,
+      "url": "tei/balzac/albert-savarus-Q2740921/14-l-etincelle-sur-la-poudre.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-15",
+      "@type": "Chapter",
+      "name": "Ce qu’en quinze jours le diable fait de ravages chez une jeune fille de diz-sept ans",
+      "isPartOf": "wd:Q2740921",
+      "position": 15,
+      "url": "tei/balzac/albert-savarus-Q2740921/15-ce-qu-en-quinze-jours-le-diable-fait-de-ravages-chez-une-jeune-fille-de-diz-sept-ans.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-16",
+      "@type": "Chapter",
+      "name": "La première entrevue",
+      "isPartOf": "wd:Q2740921",
+      "position": 16,
+      "url": "tei/balzac/albert-savarus-Q2740921/16-la-premiere-entrevue.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-17",
+      "@type": "Chapter",
+      "name": "Rosalie devient une femme supérieure",
+      "isPartOf": "wd:Q2740921",
+      "position": 17,
+      "url": "tei/balzac/albert-savarus-Q2740921/17-rosalie-devient-une-femme-superieure.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-18",
+      "@type": "Chapter",
+      "name": "Duel de Savaron avec la ville de Besançon",
+      "isPartOf": "wd:Q2740921",
+      "position": 18,
+      "url": "tei/balzac/albert-savarus-Q2740921/18-duel-de-savaron-avec-la-ville-de-besancon.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-19",
+      "@type": "Chapter",
+      "name": "La première Nouvelle de la Revue",
+      "isPartOf": "wd:Q2740921",
+      "position": 19,
+      "url": "tei/balzac/albert-savarus-Q2740921/19-la-premiere-nouvelle-de-la-revue.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20",
+      "@type": "Chapter",
+      "name": "«L’ambitieux par amour»",
+      "isPartOf": "wd:Q2740921",
+      "position": 20
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-01",
+      "@type": "Chapter",
+      "name": "Les deux amis",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 1,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/01-les-deux-amis.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-02",
+      "@type": "Chapter",
+      "name": "Miss Lovelace",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 2,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/02-miss-lovelace.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-03",
+      "@type": "Chapter",
+      "name": "La fausse muette",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 3,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/03-la-fausse-muette.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-04",
+      "@type": "Chapter",
+      "name": "Les réfugiés",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 4,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/04-les-refugies.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-05",
+      "@type": "Chapter",
+      "name": "Francesca mariée",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 5,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/05-francesca-mariee.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-06",
+      "@type": "Chapter",
+      "name": "Saintes promesses",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 6,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/06-saintes-promesses.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-07",
+      "@type": "Chapter",
+      "name": "Autres énigmes",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 7,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/07-autres-enigmes.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-08",
+      "@type": "Chapter",
+      "name": "La promenade sur le lac",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 8,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/08-la-promenade-sur-le-lac.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-09",
+      "@type": "Chapter",
+      "name": "Un premier soupçon",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 9,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/09-un-premier-soupcon.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-10",
+      "@type": "Chapter",
+      "name": "Autre changement",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 10,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/10-autre-changement.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-11",
+      "@type": "Chapter",
+      "name": "Toujours des énigmes",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 11,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/11-toujours-des-enigmes.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-12",
+      "@type": "Chapter",
+      "name": "Le princesse Gandolphini",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 12,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/12-le-princesse-gandolphini.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-13",
+      "@type": "Chapter",
+      "name": "Anxiété d’amoureaux",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 13,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/13-anxiete-d-amoureaux.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-14",
+      "@type": "Chapter",
+      "name": "Une reconnaissance",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 14,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/14-une-reconnaissance.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-15",
+      "@type": "Chapter",
+      "name": "Une réflexion plus ou moins agréable au lecteur",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 15,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/15-une-reflexion-plus-ou-moins-agreable-au-lecteur.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-16",
+      "@type": "Chapter",
+      "name": "Ce qui rendait la princesse une femme adorable",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 16,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/16-ce-qui-rendait-la-princesse-une-femme-adorable.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-17",
+      "@type": "Chapter",
+      "name": "Un orage par un temps pur",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 17,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/17-un-orage-par-un-temps-pur.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-20-section-18",
+      "@type": "Chapter",
+      "name": "Conclusion",
+      "isPartOf": "#albert-savarus-chapitre-20",
+      "position": 18,
+      "url": "tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/18-conclusion.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-21",
+      "@type": "Chapter",
+      "name": "Le contrecoup",
+      "isPartOf": "wd:Q2740921",
+      "position": 21,
+      "url": "tei/balzac/albert-savarus-Q2740921/21-le-contrecoup.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-22",
+      "@type": "Chapter",
+      "name": "Utilité des kiosks",
+      "isPartOf": "wd:Q2740921",
+      "position": 22,
+      "url": "tei/balzac/albert-savarus-Q2740921/22-utilite-des-kiosks.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-23",
+      "@type": "Chapter",
+      "name": "Lettre",
+      "isPartOf": "wd:Q2740921",
+      "position": 23,
+      "url": "tei/balzac/albert-savarus-Q2740921/23-lettre.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-24",
+      "@type": "Chapter",
+      "name": "Autre lettre",
+      "isPartOf": "wd:Q2740921",
+      "position": 24,
+      "url": "tei/balzac/albert-savarus-Q2740921/24-autre-lettre.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-25",
+      "@type": "Chapter",
+      "name": "Comme il aime",
+      "isPartOf": "wd:Q2740921",
+      "position": 25,
+      "url": "tei/balzac/albert-savarus-Q2740921/25-comme-il-aime.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-26",
+      "@type": "Chapter",
+      "name": "Un beau mouvement",
+      "isPartOf": "wd:Q2740921",
+      "position": 26,
+      "url": "tei/balzac/albert-savarus-Q2740921/26-un-beau-mouvement.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-27",
+      "@type": "Chapter",
+      "name": "Les eaux d’Arcier",
+      "isPartOf": "wd:Q2740921",
+      "position": 27,
+      "url": "tei/balzac/albert-savarus-Q2740921/27-les-eaux-d-arcier.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-28",
+      "@type": "Chapter",
+      "name": "Les Rouxey",
+      "isPartOf": "wd:Q2740921",
+      "position": 28,
+      "url": "tei/balzac/albert-savarus-Q2740921/28-les-rouxey.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-29",
+      "@type": "Chapter",
+      "name": "Un bel et bon procès",
+      "isPartOf": "wd:Q2740921",
+      "position": 29,
+      "url": "tei/balzac/albert-savarus-Q2740921/29-un-bel-et-bon-proces.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-30",
+      "@type": "Chapter",
+      "name": "Préavis de Rosalie",
+      "isPartOf": "wd:Q2740921",
+      "position": 30,
+      "url": "tei/balzac/albert-savarus-Q2740921/30-preavis-de-rosalie.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-31",
+      "@type": "Chapter",
+      "name": "Fin contre fin",
+      "isPartOf": "wd:Q2740921",
+      "position": 31,
+      "url": "tei/balzac/albert-savarus-Q2740921/31-fin-contre-fin.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-32",
+      "@type": "Chapter",
+      "name": "Fureur de fille",
+      "isPartOf": "wd:Q2740921",
+      "position": 32,
+      "url": "tei/balzac/albert-savarus-Q2740921/32-fureur-de-fille.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-33",
+      "@type": "Chapter",
+      "name": "Lex Chavoncourt",
+      "isPartOf": "wd:Q2740921",
+      "position": 33,
+      "url": "tei/balzac/albert-savarus-Q2740921/33-lex-chavoncourt.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-34",
+      "@type": "Chapter",
+      "name": "Préparatifs",
+      "isPartOf": "wd:Q2740921",
+      "position": 34,
+      "url": "tei/balzac/albert-savarus-Q2740921/34-preparatifs.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-35",
+      "@type": "Chapter",
+      "name": "Albert à l’œuvre",
+      "isPartOf": "wd:Q2740921",
+      "position": 35,
+      "url": "tei/balzac/albert-savarus-Q2740921/35-albert-a-l-oeuvre.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-36",
+      "@type": "Chapter",
+      "name": "La réunion préparatoire",
+      "isPartOf": "wd:Q2740921",
+      "position": 36,
+      "url": "tei/balzac/albert-savarus-Q2740921/36-la-reunion-preparatoire.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-37",
+      "@type": "Chapter",
+      "name": "Un prêtre st un ami sûr",
+      "isPartOf": "wd:Q2740921",
+      "position": 37,
+      "url": "tei/balzac/albert-savarus-Q2740921/37-un-pretre-st-un-ami-sur.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-38",
+      "@type": "Chapter",
+      "name": "Inexplicable",
+      "isPartOf": "wd:Q2740921",
+      "position": 38,
+      "url": "tei/balzac/albert-savarus-Q2740921/38-inexplicable.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-39",
+      "@type": "Chapter",
+      "name": "Albert Savarus enlevé",
+      "isPartOf": "wd:Q2740921",
+      "position": 39,
+      "url": "tei/balzac/albert-savarus-Q2740921/39-albert-savarus-enleve.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-40",
+      "@type": "Chapter",
+      "name": "Beaucoup d’événements",
+      "isPartOf": "wd:Q2740921",
+      "position": 40,
+      "url": "tei/balzac/albert-savarus-Q2740921/40-beaucoup-d-evenements.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-41",
+      "@type": "Chapter",
+      "name": "Les crimes de Rosalie",
+      "isPartOf": "wd:Q2740921",
+      "position": 41,
+      "url": "tei/balzac/albert-savarus-Q2740921/41-les-crimes-de-rosalie.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-42",
+      "@type": "Chapter",
+      "name": "Quelques lumières",
+      "isPartOf": "wd:Q2740921",
+      "position": 42,
+      "url": "tei/balzac/albert-savarus-Q2740921/42-quelques-lumieres.xml"
+    },
+    {
+      "@id": "#albert-savarus-chapitre-43",
+      "@type": "Chapter",
+      "name": "Rosalie reste une fille extraordinaire",
+      "isPartOf": "wd:Q2740921",
+      "position": 43,
+      "url": "tei/balzac/albert-savarus-Q2740921/43-rosalie-reste-une-fille-extraordinaire.xml"
     },
     {
       "@id": "wd:Q2699195",
@@ -102,7 +587,10 @@
       "sameAs": [
         "https://viaf.org/viaf/305992935",
         "https://catalogue.bnf.fr/ark:/12148/cb11943131z"
-      ]
+      ],
+      "url": "tei/balzac/le-cousin-pons-Q2699195.xml",
+      "identifier": "FRA00502_Balzac",
+      "inLanguage": "fr"
     },
     {
       "@id": "wd:Q2718088",
@@ -114,7 +602,10 @@
       "sameAs": [
         "https://viaf.org/viaf/177407570",
         "https://catalogue.bnf.fr/ark:/12148/cb12006826s"
-      ]
+      ],
+      "url": "tei/balzac/le-cure-de-village-Q2718088.xml",
+      "identifier": "FRA00503_Balzac",
+      "inLanguage": "fr"
     },
     {
       "@id": "wd:Q1212285",
@@ -125,7 +616,10 @@
       "sameAs": [
         "https://viaf.org/viaf/180462896",
         "https://catalogue.bnf.fr/ark:/12148/cb119434893"
-      ]
+      ],
+      "url": "tei/flaubert/l-education-sentimentale-Q1212285.xml",
+      "identifier": "FRA01301_Flaubert",
+      "inLanguage": "fr"
     },
     {
       "@id": "wd:Q193417",
@@ -136,7 +630,10 @@
       "sameAs": [
         "https://viaf.org/viaf/186570439",
         "https://catalogue.bnf.fr/ark:/12148/cb11938746n"
-      ]
+      ],
+      "url": "tei/flaubert/madame-bovary-Q193417.xml",
+      "identifier": "FRA01302_Flaubert",
+      "inLanguage": "fr"
     },
     {
       "@id": "wd:Q117182",
@@ -147,7 +644,10 @@
       "sameAs": [
         "https://viaf.org/viaf/176014945",
         "https://catalogue.bnf.fr/ark:/12148/cb12258451r"
-      ]
+      ],
+      "url": "tei/flaubert/salammbo-Q117182.xml",
+      "identifier": "FRA01303_Flaubert",
+      "inLanguage": "fr"
     },
     {
       "@id": "wd:Q2700307",
@@ -159,123 +659,42 @@
       "sameAs": [
         "https://viaf.org/viaf/316309707",
         "https://catalogue.bnf.fr/ark:/12148/cb12010842s"
-      ]
-    },
-    {
-      "@id": "#FRA03601_Proust",
-      "@type": "DigitalDocument",
+      ],
       "identifier": "FRA03601_Proust",
-      "exampleOfWork": "wd:Q2700307",
-      "inLanguage": "fr",
-      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
+      "inLanguage": "fr"
     },
     {
       "@id": "wd:Q28790537",
       "@type": "CreativeWork",
       "name": "Combray",
       "isPartOf": "wd:Q2700307",
-      "position": 1
+      "position": 1,
+      "url": "tei/proust/du-cote-de-chez-swann-Q2700307/combray.xml",
+      "inLanguage": "fr",
+      "denfert:partNumber": "I",
+      "denfert:divisionCount": 5
     },
     {
       "@id": "wd:Q3548307",
       "@type": "CreativeWork",
       "name": "Un amour de Swann",
       "isPartOf": "wd:Q2700307",
-      "position": 2
+      "position": 2,
+      "url": "tei/proust/du-cote-de-chez-swann-Q2700307/un-amour-de-swann.xml",
+      "inLanguage": "fr",
+      "denfert:partNumber": "II",
+      "denfert:divisionCount": 1
     },
     {
       "@id": "#noms-de-pays-le-nom",
       "@type": "CreativeWork",
       "name": "Noms de pays : le nom",
       "isPartOf": "wd:Q2700307",
-      "position": 3
-    },
-    {
-      "@id": "balzac/FRA00501_Balzac.xml",
-      "@type": "DigitalDocument",
-      "encodingFormat": "application/tei+xml",
-      "identifier": "FRA00501_Balzac",
-      "exampleOfWork": "wd:Q2740921",
-      "inLanguage": "fr",
-      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
-    },
-    {
-      "@id": "balzac/FRA00502_Balzac.xml",
-      "@type": "DigitalDocument",
-      "encodingFormat": "application/tei+xml",
-      "identifier": "FRA00502_Balzac",
-      "exampleOfWork": "wd:Q2699195",
-      "inLanguage": "fr",
-      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
-    },
-    {
-      "@id": "balzac/FRA00503_Balzac.xml",
-      "@type": "DigitalDocument",
-      "encodingFormat": "application/tei+xml",
-      "identifier": "FRA00503_Balzac",
-      "exampleOfWork": "wd:Q2718088",
-      "inLanguage": "fr",
-      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
-    },
-    {
-      "@id": "flaubert/FRA01301_Flaubert.xml",
-      "@type": "DigitalDocument",
-      "encodingFormat": "application/tei+xml",
-      "identifier": "FRA01301_Flaubert",
-      "exampleOfWork": "wd:Q1212285",
-      "inLanguage": "fr",
-      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
-    },
-    {
-      "@id": "flaubert/FRA01302_Flaubert.xml",
-      "@type": "DigitalDocument",
-      "encodingFormat": "application/tei+xml",
-      "identifier": "FRA01302_Flaubert",
-      "exampleOfWork": "wd:Q193417",
-      "inLanguage": "fr",
-      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
-    },
-    {
-      "@id": "flaubert/FRA01303_Flaubert.xml",
-      "@type": "DigitalDocument",
-      "encodingFormat": "application/tei+xml",
-      "identifier": "FRA01303_Flaubert",
-      "exampleOfWork": "wd:Q117182",
-      "inLanguage": "fr",
-      "isBasedOn": "https://doi.org/10.5281/zenodo.3462535"
-    },
-    {
-      "@id": "proust/du-cote-de-chez-swann/combray.xml",
-      "@type": "DigitalDocument",
-      "encodingFormat": "application/tei+xml",
-      "exampleOfWork": "wd:Q28790537",
-      "isPartOf": "#FRA03601_Proust",
-      "position": 1,
-      "denfert:partNumber": "I",
-      "denfert:divisionCount": 5,
-      "inLanguage": "fr"
-    },
-    {
-      "@id": "proust/du-cote-de-chez-swann/un-amour-de-swann.xml",
-      "@type": "DigitalDocument",
-      "encodingFormat": "application/tei+xml",
-      "exampleOfWork": "wd:Q3548307",
-      "isPartOf": "#FRA03601_Proust",
-      "position": 2,
-      "denfert:partNumber": "II",
-      "denfert:divisionCount": 1,
-      "inLanguage": "fr"
-    },
-    {
-      "@id": "proust/du-cote-de-chez-swann/noms-de-pays-le-nom.xml",
-      "@type": "DigitalDocument",
-      "encodingFormat": "application/tei+xml",
-      "exampleOfWork": "#noms-de-pays-le-nom",
-      "isPartOf": "#FRA03601_Proust",
       "position": 3,
+      "url": "tei/proust/du-cote-de-chez-swann-Q2700307/noms-de-pays-le-nom.xml",
+      "inLanguage": "fr",
       "denfert:partNumber": "III",
-      "denfert:divisionCount": 1,
-      "inLanguage": "fr"
+      "denfert:divisionCount": 1
     }
   ]
 }
