@@ -1,11 +1,27 @@
+import { languages } from '../navigation.js';
+import { loadProsopography } from './prosopography.js';
+import { buildPersonRegister } from './personRegister.js';
+
 const TEI_NS = 'http://www.tei-c.org/ns/1.0';
 
 const PERSON_PREFIX = 'token:person:';
 
-export async function loadPersons() {
-    const response = await fetch('/prosopography/persons.json');
-    if (!response.ok) throw new Error('Could not load the person register.');
-    return response.json();
+async function loadCharacters({ code }) {
+    const response = await fetch('/' + code + '/bibliography/characters.jsonld');
+    if (!response.ok) throw new Error('Could not load characters for ' + code);
+    return (await response.json())['@graph'];
+}
+
+let register;
+export function loadPersons() {
+    register ??= Promise.all([
+        Promise.all(languages.map(loadCharacters)), loadProsopography(), loadRelationshipTypes()
+    ]).then(([graphs, people, types]) => buildPersonRegister(graphs, people, types))
+        .catch(error => {
+            register = undefined;
+            throw error;
+        });
+    return register;
 }
 
 export function indexPersonMentions(chapters) {
@@ -26,7 +42,16 @@ export function indexPersonMentions(chapters) {
     return mentions;
 }
 
-export async function loadRelationshipTypes() {
+let relationships;
+export function loadRelationshipTypes() {
+    relationships ??= fetchRelationshipTypes().catch(error => {
+        relationships = undefined;
+        throw error;
+    });
+    return relationships;
+}
+
+async function fetchRelationshipTypes() {
     const response = await fetch('/thesaurus/relationships.json');
     if (!response.ok) throw new Error('Could not load relationship types.');
     return response.json();

@@ -20,9 +20,9 @@
 
 Use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual. Keep the keys in each JSON file local. An ontological token is the individual being referred to. A word token is one occurrence of a word in the TEI text.
 
-- Use `<rs type="person" corresp="token:person:KEY">` to enclose each reference to a person in the [person register](public/prosopography/persons.json). For example, the full expression *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
+- Use `<rs type="person" corresp="token:person:KEY">` to enclose each reference to a person in the [person register](public/fr/bibliography/characters.jsonld). For example, the full expression *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
 - Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `#archevêque-archbishop`. Its [lexical sense](public/fr/lexicon/nouns.json) links to `type:person:archbishop` through `concept`. Several senses can share a type.
-- In the person register, list directly assigned types in the optional `instanceOf` array. Both `archeveque-besancon` and `rohan-chabot` have `"instanceOf": ["type:person:archbishop-of-besancon"]`. The sync lists both under `instances` of `archbishop-of-besancon`. Follow `parents` to infer broader types such as `archbishop`.
+- Link occupational types through `occupationalCategory.@id` on the occupation, including occupations nested in roles. The [historical register](public/prosopography/prosopography.jsonld) and the character registers share the person thesaurus.
 - Use qualified type references in the [ontology](public/thesaurus/persons.json) for immediate parents and children. For example, the local key `archbishop` has parent `type:person:bishop`. Edit `parents` and lexical sense links, then run `npm run lexicon:sync` to regenerate `children`, `instances` and language-specific `lexicalisations`.
 
 ## Dialogue in narrative prose
@@ -586,7 +586,7 @@ Review the French narrative one expression at a time. Exclude chapter headings. 
 
 ### Linking a person to a referring expression
 
-Enclose each complete personal reference, including a single name or pronoun, in `<rs type="person" corresp="token:person:KEY">`. Resolve the key in [persons.json](public/prosopography/persons.json). Keep the person reference on the wrapper alone. Preserve the tokens, their grammatical attributes and lexical sense links in `@ana`.
+Enclose each complete personal reference, including a single name or pronoun, in `<rs type="person" corresp="token:person:KEY">`. Resolve the key in [characters.jsonld](public/fr/bibliography/characters.jsonld). Keep the person reference on the wrapper alone. Preserve the tokens, their grammatical attributes and lexical sense links in `@ana`.
 
 - Include honorifics, determiners, titles, modifiers and identifying complements, as in *madame la baronne de Watteville* and *l’héritière de la célèbre famille de Rupt*. Keep contracted tokens intact, as in *du baron de Watteville*.
 - Stop before surrounding punctuation and appositions. In *Monsieur de Watteville, petit-neveu du fameux Watteville*, mark *Monsieur de Watteville* and *du fameux Watteville* separately.
@@ -608,24 +608,24 @@ Enclose each complete personal reference, including a single name or pronoun, in
 ### Register and review decisions
 
 - For titled fictional characters, use the fullest conventional form of address attested in the text as the default `name`. Examples include *Monsieur le baron de Watteville* and *Madame la baronne de Watteville*.
-- Reuse the same key across changes of name, title or marital status. Record alternative names in the `alternativeNames` array in `persons.json`.
+- Reuse the same key across changes of name, title or marital status. Record alternative names in the `alternateName` array in `characters.jsonld`.
 - Assign a stable key even if the personal name is unknown. Keep conjectural historical identifications separate from the key.
-- Give a fictional character and a corresponding historical individual separate, stable person keys. Use the narrative designation for the character. Point each textual mention of the character to the fictional entry, even if the historical counterpart is known. Record biographical dates on the historical entry alone. Assign each entry its own direct `instanceOf` types.
+- Give a fictional character and a corresponding historical individual separate, stable person keys. Use the narrative designation for the character. Point each textual mention of the character to the fictional entry, even if the historical counterpart is known. Record biographical dates on the historical entry alone. Assign each entry its own occupational categories.
 
 #### Historical and fictional counterparts
 
 - Use the `correspondence` category in the [relationship ontology](public/thesaurus/relationships.json). Read the predicate from the entry to its target. The fictional archbishop **is the fictional counterpart of** Rohan-Chabot.
-- Author each link once on the fictional entry under `relationships.fictionalCounterpartOf`. For example, the archbishop’s array contains `{"ref": "token:person:rohan-chabot", "certainty": "probable"}`. Each target must be historical. Record a required `certainty` for the correspondence and an optional `note` explaining the evidence. The link makes no claim about authorial intent.
-- Run `npm run lexicon:sync` to generate `inverseRelationships.historicalCounterpartOf` on the historical entry. The inverse points back to the fictional character and preserves the same certainty and note. Edit only the forward assertion.
+- Use `denfert:historicalCounterpart` on the character. Each entry names a historical Wikidata ID in `denfert:person.@id` and records `denfert:certainty` and optionally `denfert:note`. See [the example](public/prosopography/README.md#linking-a-character-to-a-biography).
+- The reader generates the historical inverse in memory, preserving certainty and notes.
 - For *Le fameux Watteville*, link `fameux-watteville` to `jean-de-watteville` with probable certainty. Keep the chronological difficulty in the correspondence note and the narrative kinship in the family category.
 
 #### Family relationships
 
-- Record kinship and marriage between person entities in [the register](public/prosopography/persons.json). Use the fictional characters for relationships stated in the novel. Do not transfer kinship to historical counterparts. Keep `@corresp` for mentions of people and `@ana` for lexical senses.
-- Record each assertion once under `relationships`, using a key from the [relationship ontology](public/thesaurus/relationships.json) and an array of objects with qualified `ref` values. Read each assertion from the entry to the target. For example, on the baron, `"parentOf": [{"ref": "token:person:philomene-de-watteville"}]` says he is Philomène’s parent.
-- Prefer `parentOf` for parentage. Enter symmetric relationships such as `spouseOf` only once. Use explicit more distant kinship when intervening relatives are unnamed. The baron is `greatNephewOf` the fictional `fameux-watteville`, as confirmed by *petit-neveu* and *grand-oncle*. The uncertainty concerns the historical identification alone.
+- Record kinship and marriage between person entities in [the register](public/fr/bibliography/characters.jsonld). Use the fictional characters for relationships stated in the novel. Do not transfer kinship to historical counterparts. Keep `@corresp` for mentions of people and `@ana` for lexical senses.
+- Use `children` and `spouse` arrays of character IDs. For example, the baron has `"children": ["character:philomene-de-watteville"]`. Record each relationship in one direction only.
+- For more distant kinship, use a `relatedTo` role naming the target’s relationship to the source. For example, the baron links to `character:fameux-watteville` with `roleName` set to `great-uncle`.
 - Each family relationship type defines a label, category, inverse and display labels for the relative. An inverse may depend on the target’s gender. For example, `greatNephewOf` generates `greatUncleOf` on the male target. In People mode, `parentOf` points to a child and `childOf` points to a parent.
-- Run `npm run lexicon:sync` to rebuild `inverseRelationships` from authored links. Never edit the generated links. The sync copies relationship metadata and generates direct inverses only. It does not infer kinship through other relatives.
+- Run `npm run lexicon:sync` to validate the forward relationships. The reader generates direct inverses without inferring additional kinship.
 
 #### Reviewed person mentions
 
@@ -655,9 +655,9 @@ Enclose each complete personal reference, including a single name or pronoun, in
 
 **13. Approved and updated** — [*l’héritière de la célèbre famille de Rupt*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L262) reuses `baronne-de-watteville`. The family receives no separate annotation because the review covers individuals only.
 
-**14. Approved and updated** — [*Mademoiselle de Rupt*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L277) reuses `baronne-de-watteville`. Her maiden name is recorded in `persons.json`.
+**14. Approved and updated** — [*Mademoiselle de Rupt*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L277) reuses `baronne-de-watteville`. Her maiden name is recorded in `characters.jsonld`.
 
-**15. Approved and updated** — [*du baron de Watteville*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L298) reuses `monsieur-de-watteville`. *Baron de Watteville* is recorded in `alternativeNames`.
+**15. Approved and updated** — [*du baron de Watteville*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L298) reuses `monsieur-de-watteville`. *Baron de Watteville* is recorded in `alternateName`.
 
 **16. Approved and updated** — [*du gentilhomme suisse*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L311) reuses `monsieur-de-watteville`.
 
@@ -665,11 +665,11 @@ Enclose each complete personal reference, including a single name or pronoun, in
 
 **18. Skipped** — [*Philomène*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L372) in *qui fut nommée Philomène*. Leave this occurrence without `@corresp`.
 
-**19. Approved and updated** — [*madame de Watteville*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L379) reuses `baronne-de-watteville`. The grandparents are a group, so only the embedded name is marked. Added *Madame de Watteville* to `alternativeNames`.
+**19. Approved and updated** — [*madame de Watteville*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L379) reuses `baronne-de-watteville`. The grandparents are a group, so only the embedded name is marked. Added *Madame de Watteville* to `alternateName`.
 
 **20. Approved and updated** — [*monsieur de Watteville*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L401) in *la maison de monsieur de Watteville*. Linked the full name to `monsieur-de-watteville`.
 
-**21. Approved and updated** — [*Madame Watteville*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L437). Linked the full name to `baronne-de-watteville` and added *Madame Watteville* to `alternativeNames`.
+**21. Approved and updated** — [*Madame Watteville*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L437). Linked the full name to `baronne-de-watteville` and added *Madame Watteville* to `alternateName`.
 
 **22. Approved and updated** — [*Elle*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L457) in *Elle est une des reines* refers to `baronne-de-watteville`.
 
@@ -677,7 +677,7 @@ Enclose each complete personal reference, including a single name or pronoun, in
 
 ## Chapter 2 review of references to people
 
-**1. Approved and updated** — [*Monsieur le baron de Watteville*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L565). Linked the full name to `monsieur-de-watteville` and used the full title as the default name. *Monsieur de Watteville* is recorded in `alternativeNames`.
+**1. Approved and updated** — [*Monsieur le baron de Watteville*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L565). Linked the full name to `monsieur-de-watteville` and used the full title as the default name. *Monsieur de Watteville* is recorded in `alternateName`.
 
 **2. Approved and updated** — [*il*](public/fr/bibliography/balzac/FRA00501_Balzac.xml#L591) in *car il jouissait* refers to `monsieur-de-watteville`.
 

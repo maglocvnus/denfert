@@ -1,0 +1,158 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "wd": "http://www.wikidata.org/entity/",
+    "type": {
+      "@id": "urn:denfert:type:",
+      "@prefix": true
+    },
+    "sameAs": {
+      "@id": "https://schema.org/sameAs",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "http://purl.org/dc/terms/source",
+      "@type": "@id"
+    },
+    "character": {
+      "@id": "urn:denfert:character:fr:",
+      "@prefix": true
+    },
+    "denfert": "urn:denfert:vocab:",
+    "appearsIn": {
+      "@reverse": "https://schema.org/character"
+    },
+    "children": {
+      "@id": "https://schema.org/children",
+      "@type": "@id"
+    },
+    "spouse": {
+      "@id": "https://schema.org/spouse",
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "character:archeveque-besancon",
+      "@type": "Person",
+      "identifier": "archeveque-besancon",
+      "name": "L'archevêque de Besançon",
+      "gender": "Male",
+      "appearsIn": [
+        {
+          "@id": "wd:Q2740921"
+        }
+      ],
+      "hasOccupation": [
+        {
+          "@type": "Occupation",
+          "name": "Archevêque de Besançon",
+          "occupationalCategory": {
+            "@type": "CategoryCode",
+            "@id": "type:person:archbishop-of-besancon"
+          }
+        }
+      ],
+      "denfert:historicalCounterpart": [
+        {
+          "denfert:person": {
+            "@id": "wd:Q1084611"
+          },
+          "denfert:certainty": "probable"
+        }
+      ],
+      "denfert:firstAppearance": {
+        "denfert:book": "FRA00501_Balzac",
+        "denfert:division": 1
+      }
+    },
+    {
+      "@id": "character:baronne-de-watteville",
+      "@type": "Person",
+      "identifier": "baronne-de-watteville",
+      "name": "Madame la baronne de Watteville",
+      "gender": "Female",
+      "appearsIn": [
+        {
+          "@id": "wd:Q2740921"
+        }
+      ],
+      "alternateName": [
+        "Madame de Watteville",
+        "Madame Watteville",
+        "Mademoiselle de Rupt"
+      ],
+      "children": [
+        "character:philomene-de-watteville"
+      ]
+    },
+    {
+      "@id": "character:monsieur-de-watteville",
+      "@type": "Person",
+      "identifier": "monsieur-de-watteville",
+      "name": "Monsieur le baron de Watteville",
+      "gender": "Male",
+      "appearsIn": [
+        {
+          "@id": "wd:Q2740921"
+        }
+      ],
+      "alternateName": [
+        "Monsieur de Watteville",
+        "Baron de Watteville"
+      ],
+      "spouse": [
+        "character:baronne-de-watteville"
+      ],
+      "children": [
+        "character:philomene-de-watteville"
+      ],
+      "relatedTo": [
+        {
+          "@type": "Role",
+          "roleName": "great-uncle",
+          "relatedTo": {
+            "@id": "character:fameux-watteville"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "character:philomene-de-watteville",
+      "@type": "Person",
+      "identifier": "philomene-de-watteville",
+      "name": "Philomène de Watteville",
+      "gender": "Female",
+      "appearsIn": [
+        {
+          "@id": "wd:Q2740921"
+        }
+      ]
+    },
+    {
+      "@id": "character:fameux-watteville",
+      "@type": "Person",
+      "identifier": "fameux-watteville",
+      "name": "Le fameux Watteville",
+      "gender": "Male",
+      "appearsIn": [
+        {
+          "@id": "wd:Q2740921"
+        }
+      ],
+      "denfert:historicalCounterpart": [
+        {
+          "denfert:person": {
+            "@id": "wd:Q3175764"
+          },
+          "denfert:certainty": "probable",
+          "denfert:note": "Balzac calls the baron Watteville’s great-nephew (petit-neveu) and Watteville his great-uncle (grand-oncle). Jean died in 1702, a century before the baron’s marriage was arranged in 1802. The wedding took place in 1815. This makes the stated degree of kinship chronologically unlikely."
+        }
+      ],
+      "denfert:firstAppearance": {
+        "denfert:book": "FRA00501_Balzac",
+        "denfert:division": 1
+      }
+    }
+  ]
+}

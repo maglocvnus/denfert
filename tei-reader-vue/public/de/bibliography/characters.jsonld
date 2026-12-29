@@ -1,0 +1,35 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "wd": "http://www.wikidata.org/entity/",
+    "type": {
+      "@id": "urn:denfert:type:",
+      "@prefix": true
+    },
+    "sameAs": {
+      "@id": "https://schema.org/sameAs",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "http://purl.org/dc/terms/source",
+      "@type": "@id"
+    },
+    "character": {
+      "@id": "urn:denfert:character:de:",
+      "@prefix": true
+    },
+    "denfert": "urn:denfert:vocab:",
+    "appearsIn": {
+      "@reverse": "https://schema.org/character"
+    },
+    "children": {
+      "@id": "https://schema.org/children",
+      "@type": "@id"
+    },
+    "spouse": {
+      "@id": "https://schema.org/spouse",
+      "@type": "@id"
+    }
+  },
+  "@graph": []
+}

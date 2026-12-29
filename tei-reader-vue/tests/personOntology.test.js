@@ -1,3 +1,4 @@
+import { readPersonRegister } from '../scripts/read-person-register.js';
 import { describePersonType } from '../src/services/personOntology.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ test('published reverse links match the lexicons, person register and immediate 
         entries.push(...Object.values(await readJSON(`fr/lexicon/${file}.json`)));
     }
     const rebuilt = structuredClone(concepts);
-    const persons = await readJSON('prosopography/persons.json');
+    const persons = readPersonRegister();
     syncOntologyLinks(rebuilt, { fr: entries }, persons);
     assert.deepEqual(rebuilt, concepts);
     const office = 'type:person:archbishop-of-besancon';
@@ -129,7 +130,7 @@ test('ontology references require a person type, even when the local key matches
 });
 
 test('the reader resolves the archbishop path, French sense and registered individual', async () => {
-    const persons = await readJSON('prosopography/persons.json');
+    const persons = readPersonRegister();
     const ontology = { types: concepts, persons };
     const result = describePersonType(ontology, 'type:person:archbishop');
     assert.deepEqual(result.paths[0].map(type => type.label),
@@ -151,7 +152,7 @@ test('the reader resolves the archbishop path, French sense and registered indiv
 });
 
 test('People mode follows the registered type and excludes only the selected individual', async () => {
-    const persons = await readJSON('prosopography/persons.json');
+    const persons = readPersonRegister();
     const key = 'archeveque-besancon';
     const [reference] = persons[key].instanceOf;
     const result = describePersonType({ types: concepts, persons }, reference, key);

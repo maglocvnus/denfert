@@ -1,3 +1,4 @@
+import { readPersonRegister } from '../scripts/read-person-register.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -35,7 +36,7 @@ test('People mode groups expressions within a chapter and marks the first visibl
 
 test('Albert Savarus links complete expressions to registered people, preserving lexical senses', async () => {
     const read = path => readFile(new URL('../public/' + path, import.meta.url), 'utf8');
-    const persons = JSON.parse(await read('prosopography/persons.json'));
+    const persons = readPersonRegister();
     const xml = await read('fr/bibliography/balzac/FRA00501_Balzac.xml');
     assert.doesNotMatch(xml, /<w\b[^>]*corresp="token:person:/);
     const spans = [...xml.matchAll(/<rs type="person" corresp="token:person:([^"]+)">([\s\S]*?)<\/rs>/g)];

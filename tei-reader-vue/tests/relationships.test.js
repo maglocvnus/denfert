@@ -1,13 +1,14 @@
+import { readPersonRegister } from '../scripts/read-person-register.js';
 import { bibliographyBooks } from '../src/services/catalogue.js';
 import { historicalPeople } from '../src/services/prosopography.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { syncRelationships } from '../scripts/ontology-links.js';
+import { syncRelationships } from '../src/services/personRegister.js';
 import { relatedPeople } from '../src/services/persons.js';
 
 const read = path => readFile(new URL('../public/' + path, import.meta.url), 'utf8');
-const persons = JSON.parse(await read('prosopography/persons.json'));
+const persons = readPersonRegister();
 const types = JSON.parse(await read('thesaurus/relationships.json'));
 
 test('published family links regenerate and display from each relative’s perspective', () => {
@@ -130,4 +131,16 @@ test('each historical counterpart links to a registered character in a catalogue
             assert.ok(xml.includes('corresp="token:person:' + key + '"'));
         }
     }
+});
+
+test('browser and build resolve the same JSON-LD people and aliases', async t => {
+    const { loadPersons } = await import('../src/services/persons.js');
+    t.mock.method(globalThis, 'fetch', async path => new Response(await read(path.slice(1))));
+    const loaded = await loadPersons();
+    assert.deepEqual(loaded, persons);
+    assert.ok(loaded['baronne-de-watteville'].alternativeNames.includes('Mademoiselle de Rupt'));
+    assert.equal(loaded['rohan-chabot'].birth, 1788);
+    assert.equal(loaded['jean-de-watteville'].death, 1702);
+    assert.equal(loaded['fameux-watteville'].firstAppearance.division, 1);
+    assert.match(loaded['fameux-watteville'].relationships.fictionalCounterpartOf[0].note, /1702/);
 });

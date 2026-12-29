@@ -9,12 +9,12 @@ The distinction between a person and a character matters. Balzac's *L'archevêqu
 | File | What belongs here |
 | --- | --- |
 | [prosopography.jsonld](prosopography.jsonld) | Historical biographies for the Prosopography index and individual pages. This is the shared register across works and languages. |
-| [persons.json](persons.json) | The reader's People panel register. It contains characters, short historical entries, relationships, notes and links to first appearances. |
+| [French characters](../fr/bibliography/characters.jsonld) and [German characters](../de/bibliography/characters.jsonld) | Fictional people, family relationships, first appearances and editorial links to historical people. |
 | [French catalogue](../fr/bibliography/bibliography.jsonld) | Works, publication years and authorship. The biography page derives each author's list of works from these entries. |
 | [Person thesaurus](../thesaurus/persons.json) | Definitions and hierarchies of concepts such as archbishop and archbishop of Besançon. |
 | [Relationship vocabulary](../thesaurus/relationships.json) | Relationship types and the names of their inverses. |
 
-The two similarly named files serve different purposes. Keep both. The reader still uses the short historical entries in `persons.json` when someone chooses **View in panel**. The sync script does not copy biographical fields between files. When correcting a shared name or life date, check both entries.
+The People panel and the thesaurus build combine each language’s characters with the shared historical records in memory. Keep local `identifier` values unique across these files because the existing TEI references use a shared `token:person:` namespace. The reader resolves character links within their own language and historical links by Wikidata ID.
 
 ## Describing a historical person
 
@@ -68,27 +68,28 @@ Use an array for [hasOccupation](https://schema.org/hasOccupation). A general oc
 
 The outer `hasOccupation` connects the person to his tenure. The inner one identifies the office. This lets successive holders share the same office while keeping their dates and sources distinct.
 
-Use [`occupationalCategory`](https://schema.org/occupationalCategory) to link an occupation to the person thesaurus. Give the category the Schema.org type [`CategoryCode`](https://schema.org/CategoryCode) and reuse its Denfert identifier as `@id`. This keeps the classification separate from the French display name and lets other languages refer to the same concept. The reader's separate `instanceOf` field still drives the generated thesaurus index.
+Use [`occupationalCategory`](https://schema.org/occupationalCategory) to link an occupation to the person thesaurus. Give the category the Schema.org type [`CategoryCode`](https://schema.org/CategoryCode) and reuse its Denfert identifier as `@id`. This keeps the classification separate from the French display name and lets other languages refer to the same concept. The reader and sync script derive direct classifications from this field, including occupations nested in a dated role.
 
 ## Linking a character to a biography
 
-Edit the fictional entry in `persons.json`. For example, these fields belong to `archeveque-besancon`.
+Edit the fictional entry in its language’s `characters.jsonld`. For example, these fields belong to `archeveque-besancon`.
 
 ```json
 {
-  "firstAppearance": { "book": "FRA00501_Balzac", "division": 1 },
-  "relationships": {
-    "fictionalCounterpartOf": [
-      {
-        "ref": "token:person:rohan-chabot",
-        "certainty": "probable"
-      }
-    ]
-  }
+  "denfert:firstAppearance": {
+    "denfert:book": "FRA00501_Balzac",
+    "denfert:division": 1
+  },
+  "denfert:historicalCounterpart": [
+    {
+      "denfert:person": { "@id": "wd:Q1084611" },
+      "denfert:certainty": "probable"
+    }
+  ]
 }
 ```
 
-Use the catalogue book ID and the reader's one-based division number. Check that the TEI division contains a visible person mention with the character's exact `corresp` reference. Record qualifications on the relationship and use `note` for the reasoning when needed.
+Use the catalogue book ID and the reader's one-based division number. Check that the TEI division contains a visible person mention with the character's exact `corresp` reference. Record qualifications on the relationship and use `denfert:note` for the reasoning when needed.
 
 The People panel links to the biography. The biography uses the generated inverse relationship and the character's first appearance to open *Albert Savarus* in People mode with the character selected. This navigation currently looks up books in the French catalogue.
 
@@ -103,6 +104,6 @@ The People panel links to the biography. The biography uses the generated invers
 
 Run these commands from the project root.
 
-1. After changing relationships or classifications, run `npm run lexicon:sync`. It regenerates inverse relationships and thesaurus links. Edit the forward relationships only.
+1. After changing relationships or classifications, run `npm run lexicon:sync`. It validates relationships and regenerates thesaurus links. The reader derives inverse relationships in memory. Edit the forward relationships only.
 2. Run `node --test tests/*.test.js` and `npm run build`.
 3. Check the biography in the alphabetical index. For an author, follow a title and return via the byline. For a historical counterpart, follow the character link, verify the selected mention and follow the historical name back.

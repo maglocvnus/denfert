@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { syncOntologyLinks, syncRelationships } from './ontology-links.js';
+import { readPersonRegister } from './read-person-register.js';
+import { syncOntologyLinks } from './ontology-links.js';
 
 import { languages } from '../src/navigation.js';
 
@@ -71,12 +72,7 @@ for (const { code } of languages) {
 const ontologyPath = new URL('../public/thesaurus/persons.json', import.meta.url);
 const ontologySource = readFileSync(ontologyPath, 'utf8');
 const concepts = JSON.parse(ontologySource);
-const personsPath = new URL('../public/prosopography/persons.json', import.meta.url);
-const personsSource = readFileSync(personsPath, 'utf8');
-const persons = JSON.parse(personsSource);
-const relationshipPath = new URL('../public/thesaurus/relationships.json', import.meta.url);
-syncRelationships(persons, JSON.parse(readFileSync(relationshipPath, 'utf8')));
-files.push({ path: personsPath, source: personsSource, entries: persons });
+const persons = readPersonRegister();
 syncOntologyLinks(concepts, lexicons, persons);
 files.push({ path: ontologyPath, source: ontologySource, entries: concepts });
 
