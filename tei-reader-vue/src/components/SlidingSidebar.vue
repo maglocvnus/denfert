@@ -1,13 +1,17 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
-import { mainMenu } from '../navigation.js';
+
 
 const props = defineProps({ stack: Array, authors: Array, active: String, division: String, collapsed: Boolean });
 const emit = defineEmits(['select', 'toggle', 'browse']);
 
 const current = computed(() => props.stack.at(-1));
 const titleMenu = computed(() => current.value.path.includes('/texts/'));
-const choices = computed(() => current.value.path.endsWith('/texts') ? props.authors : current.value.children);
+const choices = computed(() => {
+    const { path, children } = current.value;
+    if (path === '') return children.filter(item => item.path !== 'knowledge-graph');
+    return path.endsWith('/texts') ? props.authors : children;
+});
 const parent = computed(() => props.stack.at(-2));
 const direction = ref('forward');
 const panel = ref(null);
@@ -28,7 +32,7 @@ watch(current, (item, previous) => {
 <template>
     <nav aria-label="Explore" :class="{ collapsed }">
         <header>
-            <button v-if="!collapsed" class="brand" aria-label="Denfert home" @click="emit('select', mainMenu)">Denfert</button>
+            <span v-if="!collapsed" class="brand">Navigation</span>
             <button class="toggle" :aria-expanded="!collapsed"
                 :aria-label="collapsed ? 'Open navigation' : 'Collapse navigation'"
                 @click="emit('toggle')">
@@ -70,8 +74,8 @@ watch(current, (item, previous) => {
 <style scoped>
 nav {
     position: sticky;
-    top: 0;
-    height: 100dvh;
+    top: 61px;
+    height: calc(100dvh - 61px);
     background: #f0efe9;
     border-right: 1px solid #dcdcd5;
     color: #243c54;
@@ -91,7 +95,7 @@ button {
 }
 button:hover { background: #e5e7e5; }
 button:focus-visible { outline: 2px solid #174a7e; outline-offset: -2px; }
-.brand { font: 1.65rem Georgia, serif; }
+.brand { font: 1rem system-ui, sans-serif; }
 .collapsed header { padding: 1rem 4px; }
 .viewport { position: relative; overflow: hidden; height: calc(100% - 78px); }
 section { position: absolute; inset: 0; overflow-y: auto; padding: 1rem; }

@@ -1,11 +1,25 @@
 <script setup>
-import { computed, onMounted, shallowRef, watch } from 'vue';
+import ExternalLink from './ExternalLink.vue';
+import { computed, inject, shallowRef, watch } from 'vue';
 import { loadPersons } from '../services/persons.js';
 import { worksBy } from '../authors.js';
 import { loadCatalogue } from '../services/catalogue.js';
-import { loadProsopography } from '../services/prosopography.js';
+import { loadRegister } from '../services/prosopography.js';
 
-const props = defineProps({ identifier: String });
+import BrowseGraph from './BrowseGraph.vue';
+const graphView = inject('graphView');
+const props = defineProps({ identifier: String, group: String });
+const emit = defineEmits(['authors']);
+function biography(entry) {
+    return { name: 'biography', params: { person: entry.identifier } };
+}
+const group = shallowRef(null);
+const label = computed(() => group.value === 'authors' ? 'Authors' : 'Others');
+const parent = computed(() => {
+    return props.identifier && group.value
+        ? { name: 'entities/' + group.value, label: label.value }
+        : { name: 'entities', label: 'Prosopography' };
+});
 const people = shallowRef(null);
 const failed = shallowRef(false);
 const person = computed(() => people.value?.find(p => p.identifier === props.identifier));
@@ -31,6 +45,13 @@ const catalogueFailed = shallowRef(false);
 const works = computed(() => person.value
     ? worksBy(catalogue.value, { id: person.value.identifier }).sort((a, b) => a.year - b.year)
     : []);
+const nodes = computed(() => person.value ? [
+    ...works.value.map(book => ({ label: book.title, detail: book.year, tone: 'work',
+        to: { name: 'fr/texts/entry', params: { id: book.id } } })),
+    ...counterparts.value.map(link => ({ ...link, detail: link.title }))
+] : people.value.map(entry => ({
+    name: entry.name, tone: 'person', to: biography(entry)
+})));
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
 function lifeEvent(date, place) {
@@ -57,17 +78,33 @@ const authorities = computed(() => {
     return links;
 });
 
-onMounted(async () => {
+watch(() => [props.group, props.identifier], async ([selected, id], _, onCleanup) => {
+    let cancelled = false;
+    onCleanup(() => { cancelled = true; });
+    failed.value = false;
+    people.value = null;
+    group.value = selected;
     try {
-        people.value = await loadProsopography();
+        // Existing biography URLs contain only the person's identifier.
+        const keys = selected ? [selected] : ['authors', 'others'];
+        const lists = await Promise.all(keys.map(loadRegister));
+        if (cancelled) return;
+        const index = id ? lists.findIndex(list => list.some(p => p.identifier === id)) : 0;
+        group.value = keys[index];
+        people.value = lists[index] ?? [];
+        if (group.value === 'authors') {
+            emit('authors', people.value.map(entry => ({
+                label: entry.name, path: entry.identifier, to: biography(entry)
+            })));
+        }
     } catch {
-        failed.value = true;
+        if (!cancelled) failed.value = true;
     }
-});
+}, { immediate: true });
 
 watch(person, async value => {
     if (!value) return;
-    document.title = value.name + ' · Denfert';
+    document.title = value.name + ' · Res Maglocuni';
     if (!register.value) {
         registerFailed.value = false;
         loadPersons().then(data => { register.value = data; }).catch(() => { registerFailed.value = true; });
@@ -83,15 +120,24 @@ watch(person, async value => {
 
 <template>
     <section class="register">
-        <RouterLink v-if="identifier" :to="{ name: 'entities' }">← Prosopography</RouterLink>
-        <h1 v-else>Prosopography</h1>
+        <BrowseGraph v-if="people" v-show="graphView" :title="person?.name || (identifier ? 'Prosopography' : label)"
+            :parent="parent.label" :nodes="nodes"
+            @up="$router.push({ name: parent.name })" @open="$router.push($event.to)" />
+        <h1 v-if="!identifier && !graphView">{{ label }}</h1>
         <p v-if="failed" role="alert">Could not load the historical register. Please reload the page.</p>
         <p v-else-if="!people" role="status">Loading historical records…</p>
-        <template v-else-if="!identifier">
-            <p class="caption">Historical people by surname</p>
+        <template v-else-if="!identifier && !graphView">
+            <template v-if="group === 'authors'">
+                <p>This section brings together the writers whose works are included in the Res Maglocuni corpus.</p>
+                <p>Select an author’s name from the menu or the alphabetical list below to read their biography and explore their works in the corpus.</p>
+            </template>
+            <template v-else>
+                <p>This section brings together historical people mentioned in Res Maglocuni’s texts or associated with fictional characters.</p>
+                <p>Select a name from the alphabetical list below to read the person’s biography and explore their connections to the texts. Use the menu to switch to Authors.</p>
+            </template>
             <ul>
                 <li v-for="entry in people" :key="entry.identifier">
-                    <RouterLink :to="{ name: 'biography', params: { person: entry.identifier } }">
+                    <RouterLink :to="biography(entry)">
                         <span>{{ entry.name }}</span>
                         <small>{{ entry.birthDate?.slice(0, 4) }}–{{ entry.deathDate?.slice(0, 4) }}</small>
                     </RouterLink>
@@ -114,15 +160,11 @@ watch(person, async value => {
                 <dt>Occupations</dt>
                 <dd>
                     <div v-for="item in person.hasOccupation" :key="occupation(item)">
-                        <span lang="fr">{{ occupation(item) }}</span>
-                        <a v-if="item.source" :href="item.source">Office source</a>
+                        <span lang="en">{{ occupation(item) }}</span>
                     </div>
                 </dd>
                 <dt>Identifiers</dt>
-                <dd><a v-for="link in authorities" :key="link.url" :href="link.url">{{ link.label }}</a></dd>
-                <template v-if="person.source">
-                    <dt>Biography</dt><dd><a :href="person.source">Biographical source</a></dd>
-                </template>
+                <dd><ExternalLink v-for="link in authorities" :key="link.url" :href="link.url">{{ link.label }}</ExternalLink></dd>
             </dl>
             <p v-if="catalogueFailed" role="alert">Could not load the French catalogue.</p>
             <p v-if="registerFailed" role="alert">Could not load character relationships.</p>
@@ -149,7 +191,7 @@ watch(person, async value => {
                 </ul>
             </section>
         </article>
-        <h1 v-else>Person not found</h1>
+        <h1 v-else-if="identifier">Person not found</h1>
     </section>
 </template>
 
@@ -158,8 +200,7 @@ watch(person, async value => {
 h1 { color: #243c54; text-align: left; margin: .6em 0 .25em; line-height: 1.2; font-size: clamp(1.65rem, 4vw, 2.3rem); }
 h2 { color: #243c54; font-size: 1.35rem; margin-top: 2rem; }
 a { color: #174a7e; text-underline-offset: .2em; }
-.caption, small, dt { color: #526477; font: .95rem/1.5 system-ui, sans-serif; }
-.caption { margin: 0 0 1.6rem; }
+small, dt { color: #526477; font: .95rem/1.5 system-ui, sans-serif; }
 ul { list-style: none; padding: 0; }
 li, dl { border-top: 1px solid #cccfcf; }
 li:last-child { border-bottom: 1px solid #cccfcf; }

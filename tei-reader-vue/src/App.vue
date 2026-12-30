@@ -1,9 +1,10 @@
 <script setup>
-import { defineAsyncComponent, shallowRef, triggerRef, ref, computed, watch, nextTick, provide } from 'vue';
+import { defineAsyncComponent, shallowRef, triggerRef, ref, computed, watch, nextTick, provide, inject } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { loadBibliography, loadCatalogue } from './services/catalogue.js';
-import { authorMenus, bibliographyStacks } from './authors.js';
+import { authorMenus, bibliographyStacks, branchWorks } from './authors.js';
 import { menus } from './navigation.js';
+import BrowseGraph from './components/BrowseGraph.vue';
 import AuthorLink from './components/AuthorLink.vue';
 import ProsopographyPage from './components/ProsopographyPage.vue';
 import PersonInfoPanel from './components/PersonInfoPanel.vue';
@@ -20,16 +21,25 @@ import {
     getContents
 } from './services/teiParser.js';
 const AuthorGraph = defineAsyncComponent(() => import('./components/AuthorGraph.vue'));
+const networkOpen = ref(false);
+const graphView = inject('graphView');
 const route = useRoute();
 const router = useRouter();
 const destination = computed(() => route.meta.item);
 const bibliography = computed(() => destination.value.path?.endsWith('/texts'));
 const language = computed(() => destination.value.language);
 provide('language', language);
-const overview = computed(() => destination.value.children && !bibliography.value);
+const authorEntries = shallowRef([]);
+const overview = computed(() => destination.value.children && !destination.value.group && !bibliography.value && !route.params.person);
 const collapsed = ref(false);
 const compact = window.matchMedia('(max-width: 760px)');
 const menu = computed(previous => {
+    if (destination.value.group === 'authors' ||
+        (route.params.person && authorEntries.value.some(entry => entry.path === route.params.person))) {
+        const stack = menus.get('entities/authors');
+        return [...stack.slice(0, -1), { ...stack.at(-1), children: authorEntries.value }];
+    }
+    if (destination.value.group || route.params.person) return menus.get('entities');
     if (bibliography.value) {
         const requested = route.query.menu;
         // Keep the title list mounted until the new book's contents are ready.
@@ -37,7 +47,7 @@ const menu = computed(previous => {
             return previous;
         }
         const base = menus.get(destination.value.path);
-        const contents = contentsStacks.value.get(requested ?? 'contents');
+        const contents = contentsStacks.value.get(requested ?? chapter.value?.menu ?? 'contents');
         if (!contents && selectedNovel.value?.parts && previous && loading.value) return previous;
         if (selectedNovel.value && contents) {
             const parents = stacks.value.get(selectedNovel.value.id) ?? [];
@@ -52,6 +62,7 @@ const menu = computed(previous => {
 });
 
 function browse(path) {
+    if (destination.value.group || route.params.person) return router.push({ name: path || 'home' });
     if (path.endsWith('/texts')) return router.push({ name: path });
     const branch = stacks.value.get(path);
     if (branch) {
@@ -67,6 +78,7 @@ function browse(path) {
 }
 
 function selectDestination(item) {
+    if (item.to) return router.push(item.to);
     if (item.index != null) return navigateChapter(item.index);
     if (item.id) return router.push({ name: destination.value.path + '/entry', params: { id: item.id } });
     router.push({ name: item.path || 'home', state: { sidebar: menu.value.at(-1).path } });
@@ -96,6 +108,26 @@ const graph = shallowRef([]);
 const authors = computed(() => authorMenus(novels.value, language.value, graph.value));
 const stacks = computed(() => bibliographyStacks(authors.value));
 const author = computed(() => authors.value.find(item => item.id === route.params.id));
+const branch = computed(() => menu.value.at(-1));
+const graphNodes = computed(() => {
+    const current = branch.value;
+    const choices = current.path.endsWith('/texts') ? authors.value : current.children;
+    return choices.map(item => ({
+        ...item,
+        tone: item.name ? 'person' : item.children ? 'collection' : item.id ? 'work' : '',
+        detail: item.kind ? item.label : novels.value.find(book => book.id === item.id)?.year
+    }));
+});
+const authorWorks = computed(() => branchWorks(branch.value, novels.value));
+function openNode(item) {
+    if (item.children) browse(item.path);
+    else selectDestination(item);
+}
+function upNode() {
+    const parent = menu.value.at(-2);
+    if (menus.has(parent.path)) router.push({ name: parent.path || 'home' });
+    else browse(parent.path);
+}
 const selectedNovel = ref(null);
 const catalogueError = ref('');
 const mode = ref('Reader');
@@ -132,9 +164,10 @@ watch(() => route.path, async (_, previous, onCleanup) => {
     let cancelled = false;
     onCleanup(() => { cancelled = true; });
     resetReader();
+    networkOpen.value = false;
     const id = route.params.id;
     if (!id) collapsed.value = compact.matches && !destination.value.children;
-    document.title = (destination.value.title || destination.value.label) + ' · Denfert';
+    document.title = (destination.value.title || destination.value.label) + ' · Res Maglocuni';
     if (previous && !overview.value) {
         nextTick(() => document.querySelector('main').focus({ preventScroll: true }));
     }
@@ -154,13 +187,13 @@ watch(() => route.path, async (_, previous, onCleanup) => {
         if (!id) return;
         if (author.value) {
             collapsed.value = false;
-            document.title = author.value.name + ' · Denfert';
+            document.title = author.value.name + ' · Res Maglocuni';
             return;
         }
         const novel = novels.value.find(entry => entry.id === id);
         if (!novel) throw new Error('Author or novel not found.');
         collapsed.value = false;
-        document.title = novel.title + ' · Denfert';
+        document.title = novel.title + ' · Res Maglocuni';
         title.value = novel.title;
         let contents;
         if (novel.parts) {
@@ -304,18 +337,33 @@ const wordInfo = computed(() => {
 </script>
 
 <template>
-    <div class="workspace" :class="{ collapsed, 'author-view': !!author }">
-    <SlidingSidebar :stack="menu" @browse="browse" :authors="authors" :active="route.params.id ?? destination.path" :division="chapter?.path" :collapsed="collapsed"
+    <div class="workspace" :class="{ collapsed, 'graph-view': graphView, 'author-view': !!author }">
+    <SlidingSidebar v-show="!graphView" :stack="menu" @browse="browse" :authors="authors" :active="route.params.id ?? route.params.person ?? destination.path" :division="chapter?.path" :collapsed="collapsed"
         @toggle="collapsed = !collapsed" @select="selectDestination" />
     <main tabindex="-1">
-        <section v-if="overview" class="welcome">
-            <h1>{{ destination.path ? destination.label : 'Explore Denfert' }}</h1>
-            <p v-if="!destination.path">Choose French or German to browse the Bibliography and Lexicon, or explore the Thesaurus, Prosopography and Knowledge Graph.</p>
+        <BrowseGraph v-if="overview || bibliography" v-show="graphView"
+            :title="branch.name || [branch.caption, branch.label].filter(Boolean).join(' · ')" :parent="menu.at(-2)?.label || menu.at(-2)?.caption"
+            :nodes="graphNodes" :active="chapter?.path" @up="upNode" @open="openNode" />
+        <section v-if="overview" v-show="!graphView" class="welcome">
+            <h1>{{ destination.path ? destination.label : 'Explore Res Maglocuni' }}</h1>
+            <p v-if="!destination.path">Choose French or German to browse the Bibliography and Lexicon, or explore the Thesaurus and Prosopography.</p>
+            <div v-else-if="destination.path === 'entities'" class="register-intro">
+                <p>The Prosopography is a biographical register of the historical people associated with the texts in Res Maglocuni.</p>
+                <p>Use the menu to explore two categories:</p>
+                <ul>
+                    <li><strong>Authors</strong> — writers whose works are included in the corpus.</li>
+                    <li><strong>Others</strong> — historical individuals mentioned in the texts or associated with fictional characters.</li>
+                </ul>
+                <p>Select a person's name to view their biography, including their dates, occupations, literary works and connections to the texts in which they appear.</p>
+            </div>
             <p v-else>Choose from {{ destination.children.map(item => item.label).join(', ') }} in the menu.</p>
-            <button v-if="collapsed" @click="collapsed = false">Open navigation</button>
+            <button v-if="collapsed && !graphView" @click="collapsed = false">Open navigation</button>
         </section>
-        <ProsopographyPage v-else-if="destination.path === 'entities'" :identifier="route.params.person" />
+        <ProsopographyPage v-else-if="destination.group || route.params.person" :group="destination.group"
+            :identifier="route.params.person" @authors="authorEntries = $event" />
         <section v-else-if="!bibliography" class="welcome">
+            <BrowseGraph v-if="graphView && destination.path" :title="destination.title"
+                :parent="branch.label" :nodes="[]" @up="$router.push({ name: branch.path || 'home' })" />
             <h1>{{ destination.title }}</h1>
             <RouterLink v-if="!destination.path" to="/">Return home</RouterLink>
             <p v-else>This section is not yet available.</p>
@@ -325,10 +373,26 @@ const wordInfo = computed(() => {
                 Could not load catalogue: {{ catalogueError }}
             </p>
             <p v-else-if="loading">Loading catalogue…</p>
-            <AuthorGraph v-else-if="author" :key="author.path" :author="author"
-                :collection="menu.at(-1).path !== author.path ? menu.at(-1).label : undefined"
-                :collapsed="collapsed" @open="collapsed = false" />
-            <section v-else class="welcome">
+            <section v-else-if="author" class="author-record">
+                <template v-if="!graphView">
+                    <h1><AuthorLink :author="author" /></h1>
+                    <h2>{{ branch.path === author.path ? 'Works' : branch.label }}</h2>
+                    <table class="records">
+                        <thead><tr><th>Title</th><th>Year</th></tr></thead>
+                        <tbody><tr v-for="book in authorWorks" :key="book.id">
+                            <td><RouterLink :to="{ name: destination.path + '/entry', params: { id: book.id } }">
+                                <em>{{ book.title }}</em>
+                            </RouterLink></td>
+                            <td>{{ book.year }}</td>
+                        </tr></tbody>
+                    </table>
+                </template>
+                <details v-show="graphView" :key="author.path" @toggle="networkOpen ||= $event.target.open">
+                    <summary>Explore the full author network</summary>
+                    <AuthorGraph v-if="networkOpen" :author="author" :collection="branch.path !== author.path ? branch.label : undefined" />
+                </details>
+            </section>
+            <section v-else-if="!graphView || !authors.length" class="welcome">
                 <h1>{{ destination.title }}</h1>
                 <p v-if="!authors.length">No works are available yet.</p>
                 <p v-else>Choose an author from the menu to explore their works.</p>
@@ -336,7 +400,7 @@ const wordInfo = computed(() => {
                     <h2>Author biographies</h2>
                     <div v-for="writer in authors" :key="writer.id"><AuthorLink :author="writer" /></div>
                 </div>
-                <button v-if="collapsed" @click="collapsed = false">Open navigation</button>
+                <button v-if="collapsed && !graphView" @click="collapsed = false">Open navigation</button>
             </section>
         </template>
         <template v-else>
@@ -350,8 +414,8 @@ const wordInfo = computed(() => {
                 <p v-if="selectedNovel.author"><AuthorLink :author="selectedNovel.author" /></p>
                 <h1>{{ title }}</h1>
                 <p v-if="selectedNovel.year">{{ selectedNovel.year }}</p>
-                <p class="reading-hint">Choose a chapter or section from the table of contents to begin reading.</p>
-                <button v-if="collapsed" @click="collapsed = false">Show contents</button>
+                <p class="reading-hint">Choose a chapter or section {{ graphView ? 'in the graph' : 'from the table of contents' }} to begin reading.</p>
+                <button v-if="collapsed && !graphView" @click="collapsed = false">Show contents</button>
             </section>
             <template v-else>
                 <h1 class="novel-title">{{ title }}</h1>

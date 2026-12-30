@@ -1,4 +1,5 @@
 <script setup>
+import ExternalLink from './ExternalLink.vue';
 import { ref } from 'vue'
 import heroImg from '../assets/hero.png'
 import viteLogo from '../assets/vite.svg'
@@ -34,16 +35,16 @@ const count = ref(0)
       <p>Your questions, answered</p>
       <ul>
         <li>
-          <a href="https://vite.dev/" target="_blank">
+          <ExternalLink href="https://vite.dev/">
             <img class="logo" :src="viteLogo" alt="" />
             Explore Vite
-          </a>
+          </ExternalLink>
         </li>
         <li>
-          <a href="https://vuejs.org/" target="_blank">
+          <ExternalLink href="https://vuejs.org/">
             <img class="button-icon" :src="vueLogo" alt="" />
             Learn more
-          </a>
+          </ExternalLink>
         </li>
       </ul>
     </div>
@@ -55,36 +56,36 @@ const count = ref(0)
       <p>Join the Vite community</p>
       <ul>
         <li>
-          <a href="https://github.com/vitejs/vite" target="_blank">
+          <ExternalLink href="https://github.com/vitejs/vite">
             <svg class="button-icon" role="presentation" aria-hidden="true">
               <use href="/icons.svg#github-icon"></use>
             </svg>
             GitHub
-          </a>
+          </ExternalLink>
         </li>
         <li>
-          <a href="https://chat.vite.dev/" target="_blank">
+          <ExternalLink href="https://chat.vite.dev/">
             <svg class="button-icon" role="presentation" aria-hidden="true">
               <use href="/icons.svg#discord-icon"></use>
             </svg>
             Discord
-          </a>
+          </ExternalLink>
         </li>
         <li>
-          <a href="https://x.com/vite_js" target="_blank">
+          <ExternalLink href="https://x.com/vite_js">
             <svg class="button-icon" role="presentation" aria-hidden="true">
               <use href="/icons.svg#x-icon"></use>
             </svg>
             X.com
-          </a>
+          </ExternalLink>
         </li>
         <li>
-          <a href="https://bsky.app/profile/vite.dev" target="_blank">
+          <ExternalLink href="https://bsky.app/profile/vite.dev">
             <svg class="button-icon" role="presentation" aria-hidden="true">
               <use href="/icons.svg#bluesky-icon"></use>
             </svg>
             Bluesky
-          </a>
+          </ExternalLink>
         </li>
       </ul>
     </div>

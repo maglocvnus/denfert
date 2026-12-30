@@ -4,7 +4,7 @@ import { destinations, menus, publicPath } from '../src/navigation.js';
 
 test('every overview and resource has a unique canonical path', () => {
     assert.deepEqual([...destinations.keys()].sort(), [
-        '', 'de', 'de/texts', 'de/words', 'entities', 'fr', 'fr/texts',
+        '', 'de', 'de/texts', 'de/words', 'entities', 'entities/authors', 'entities/others', 'fr', 'fr/texts',
         'fr/words', 'knowledge-graph', 'ontology'
     ]);
 });
@@ -27,5 +27,16 @@ test('public paths use scholarly labels while resource keys stay stable', () => 
     for (const language of ['fr', 'de']) {
         assert.equal(publicPath(language + '/texts'), '/' + language + '/bibliography');
         assert.equal(publicPath(language + '/words'), '/' + language + '/lexicon');
+    }
+});
+
+test('Prosopography branches use separate registers and canonical paths', () => {
+    const groups = menus.get('entities').at(-1).children;
+    assert.deepEqual(groups.map(item => item.label), ['Authors', 'Others']);
+    assert.deepEqual(menus.get('entities/authors').map(item => item.label),
+        ['Main menu', 'Prosopography', 'Authors']);
+    for (const item of groups) {
+        assert.equal(publicPath(item.path), '/prosopography/' + item.group);
+        assert.equal(destinations.get(item.path).parent, 'entities');
     }
 });

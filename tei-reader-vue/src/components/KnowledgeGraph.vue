@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, shallowRef, onMounted, watch } from 'vue';
+import { inject, ref, computed, shallowRef, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import GraphCanvas from './GraphCanvas.vue';
 import SlidingSidebar from './SlidingSidebar.vue';
@@ -7,6 +7,7 @@ import KnowledgeGraphControls from './KnowledgeGraphControls.vue';
 import { mainMenu, destinations } from '../navigation.js';
 import { loadKnowledgeGraph, filterGraph, entities, relations } from '../services/knowledgeGraph.js';
 
+const graphView = inject('graphView');
 const route = useRoute();
 const router = useRouter();
 const menu = [mainMenu, { ...destinations.get('knowledge-graph').item, children: [] }];
@@ -39,12 +40,23 @@ function reveal() {
     if (node && !kinds.value.includes(node.kind)) kinds.value = [...kinds.value, node.kind];
 }
 watch([graph, () => route.query.entity], reveal, { immediate: true });
+const list = ref(null);
+watch([graphView, selected], () => {
+    if (graphView.value || !selected.value) return;
+    const row = list.value?.querySelector('[aria-selected=true]');
+    if (!row) return;
+    const bounds = list.value.getBoundingClientRect();
+    const target = row.getBoundingClientRect();
+    if (target.top < bounds.top || target.bottom > bounds.bottom) {
+        list.value.scrollTop += target.top - bounds.top;
+    }
+}, { flush: 'post' });
 watch(kinds, () => {
     if (route.query.entity && !selected.value) router.replace({ query: {} });
 });
 
 onMounted(async () => {
-    document.title = 'Knowledge Graph · Denfert';
+    document.title = 'Knowledge Graph · Res Maglocuni';
     try {
         graph.value = await loadKnowledgeGraph();
     } catch (err) {
@@ -70,20 +82,33 @@ onMounted(async () => {
                 </div>
                 <button @click="collapsed = !collapsed" :aria-expanded="!collapsed">Filters</button>
             </header>
-            <GraphCanvas :graph="visible" :selected-id="selected?.id" :loading="loading" :error="error"
+            <div v-show="!graphView" ref="list" class="entity-list">
+                <p v-if="error || loading || !visible.nodes.length">{{ error || (loading ? 'Loading…' : 'No entities visible.') }}</p>
+                <table v-else class="records">
+                    <thead><tr><th>Entity</th><th>Category</th></tr></thead>
+                    <tbody><tr v-for="node in visible.nodes" :key="node.id" :aria-selected="selected?.id === node.id">
+                        <td><button @click="select(node.id)">{{ node.label }}</button></td>
+                        <td>{{ entities[node.kind] }}</td>
+                    </tr></tbody>
+                </table>
+            </div>
+            <GraphCanvas :table="!graphView" :graph="visible" :selected-id="selected?.id" :loading="loading" :error="error"
                 @reset="reset" @select="select" />
         </main>
     </div>
 </template>
 
 <style scoped>
+.entity-list { overflow:auto; flex:1; }
+.entity-list [aria-selected=true] { background:#dae5ef; }
+.entity-list button { text-align:left; }
 .network { color: #243c54; }
 .network :deep(.person) { --tone: #426e97; }
 .network :deep(.character) { --tone: #885999; }
 .network :deep(.collection) { --tone: #a17a2a; }
 .network :deep(.work) { --tone: #36785d; }
 .network :deep(.chapter) { --tone: #727d82; }
-.network main { display: flex; flex-direction: column; gap: 14px; height: 100dvh; min-height: 550px; max-width: none; font: .92rem system-ui, sans-serif; }
+.network main { display: flex; flex-direction: column; gap: 14px; height: calc(100dvh - 61px); min-height: 550px; max-width: none; font: .92rem system-ui, sans-serif; }
 header { display: flex; align-items: center; justify-content: space-between; }
 h1 { margin: 0; font: 2rem Georgia, serif; text-align: left; }
 small { color: #556979; font-size: .85rem; }

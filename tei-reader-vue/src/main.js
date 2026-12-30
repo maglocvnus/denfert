@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
-import { RouterView } from 'vue-router'
+import Shell from './Shell.vue'
 import './style.css'
 import router from './router.js'
 
-createApp(RouterView).use(router).mount('#app')
+const app = createApp(Shell).use(router)
+router.isReady().then(() => app.mount('#app'))

@@ -106,8 +106,9 @@ test('People mode resolves both correspondence directions independently of famil
 });
 
 test('historical counterparts in the People panel have matching biography identifiers', async () => {
-    const register = JSON.parse(await read('prosopography/prosopography.jsonld'));
-    const ids = new Set(register['@graph'].filter(p => p['@type'] === 'Person').map(p => p.identifier));
+    const people = historicalPeople(JSON.parse(await read('prosopography/authors.jsonld')),
+        JSON.parse(await read('prosopography/others.jsonld')));
+    const ids = new Set(people.map(p => p.identifier));
     const links = Object.values(persons).filter(p => p.type === 'fictional')
         .flatMap(p => relatedPeople(p, persons, types, 'correspondence'));
     assert.ok(links.length);
@@ -120,7 +121,7 @@ test('historical counterparts in the People panel have matching biography identi
 test('each historical counterpart links to a registered character in a catalogued work', async () => {
     const books = bibliographyBooks(
         await read('fr/bibliography/bibliography.jsonld').then(JSON.parse),
-        historicalPeople(JSON.parse(await read('prosopography/prosopography.jsonld')))
+        historicalPeople(JSON.parse(await read('prosopography/authors.jsonld')))
     );
     for (const person of Object.values(persons).filter(p => p.type === 'historical')) {
         for (const { key } of relatedPeople(person, persons, types, 'correspondence')) {

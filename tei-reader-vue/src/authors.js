@@ -64,3 +64,15 @@ export function bibliographyStacks(authors) {
     authors.forEach(author => visit(author, []));
     return stacks;
 }
+
+// Use the same branches as graph navigation, including nested collections.
+export function branchWorks(branch, catalogue) {
+    const books = new Map(catalogue.map(book => [book.id, book]));
+    const result = new Set();
+    function visit(item) {
+        if (item.children) item.children.forEach(visit);
+        else if (books.has(item.id)) result.add(books.get(item.id));
+    }
+    visit(branch);
+    return [...result];
+}

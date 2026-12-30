@@ -13,8 +13,10 @@ test('sorts historical people by surname, ignoring French particles', () => {
 });
 
 test('each biographical record has a unique URL identifier', async () => {
-    const file = new URL('../public/prosopography/prosopography.jsonld', import.meta.url);
-    const people = historicalPeople(JSON.parse(await readFile(file, 'utf8')));
+    const registers = await Promise.all(['authors', 'others'].map(async name =>
+        JSON.parse(await readFile(new URL('../public/prosopography/' + name + '.jsonld', import.meta.url), 'utf8'))));
+    const people = historicalPeople(...registers);
+    assert.equal(new Set(people.map(p => p['@id'])).size, people.length);
     assert.ok(people.length);
     for (const person of people) assert.match(person.identifier, /^[a-z0-9-]+$/);
     assert.equal(new Set(people.map(p => p.identifier)).size, people.length);
@@ -23,7 +25,7 @@ test('each biographical record has a unique URL identifier', async () => {
 test('each French catalogue work belongs to exactly one biography through its author ID', async () => {
     const { worksBy } = await import('../src/authors.js');
     const read = async path => JSON.parse(await readFile(new URL('../public/' + path, import.meta.url), 'utf8'));
-    const people = historicalPeople(await read('prosopography/prosopography.jsonld'));
+    const people = historicalPeople(await read('prosopography/authors.jsonld'));
     const books = bibliographyBooks(
         await read('fr/bibliography/bibliography.jsonld'),
         people

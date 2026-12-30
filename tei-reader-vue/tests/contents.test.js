@@ -98,7 +98,7 @@ test('Albert Savarus reserves all 60 reading positions before opening any chapte
     const { bibliographyBooks } = await import('../src/services/catalogue.js');
     const base = new URL('../public/fr/bibliography/', import.meta.url);
     const json = async path => JSON.parse(await readFile(new URL(path, base), 'utf8'));
-    const people = await json('../../prosopography/prosopography.jsonld');
+    const people = await json('../../prosopography/authors.jsonld');
     const books = bibliographyBooks(await json('bibliography.jsonld'), people['@graph']);
     const { parts, file } = books.find(book => book.id === 'FRA00501_Balzac');
     assert.equal(file, undefined);

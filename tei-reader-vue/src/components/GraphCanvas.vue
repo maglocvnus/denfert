@@ -7,6 +7,7 @@ const props = defineProps({
     graph: { type: Object, required: true },
     selectedId: String,
     authorId: String,
+    table: Boolean,
     loading: Boolean,
     error: String
 });
@@ -118,8 +119,15 @@ function layout() {
     nodes.positions((node, index) => positions[index]);
     highlight();
 }
+let pendingLayout = true;
+let pendingSelection = false;
 function render() {
-    if (!cy) return;
+    if (!cy || !canvas.value?.clientWidth) {
+        pendingLayout = true;
+        return;
+    }
+    pendingLayout = false;
+    pendingSelection = false;
     cy.elements().remove();
     const { nodes, edges } = visible.value;
     cy.add([
@@ -133,7 +141,10 @@ function zoom(factor) {
     cy.zoom({ level: cy.zoom() * factor, renderedPosition: { x: cy.width()/2, y: cy.height()/2 } });
 }
 watch(visible, render);
-watch(selected, highlight);
+watch(selected, () => {
+    if (canvas.value?.clientWidth) highlight();
+    else pendingSelection = true;
+});
 watch(labels, () => cy?.edges().toggleClass('labelled', labels.value));
 onMounted(() => {
     cy = cytoscape({ container: canvas.value, style: styles, minZoom: .04, maxZoom: 3,
@@ -143,10 +154,15 @@ onMounted(() => {
     cy.on('tap', 'node', event => select(event.target.id()));
     cy.on('tap', event => { if (event.target === cy) select(); });
     observer = new ResizeObserver(() => {
+        // A hidden canvas has no usable geometry. Keep its pan and zoom until visible.
+        if (!canvas.value?.clientWidth) return;
         cy.resize();
+        if (pendingLayout) return render();
+        if (pendingSelection) {
+            pendingSelection = false;
+            highlight();
+        }
         if (props.authorId && narrow !== (cy.width() < 550)) layout();
-        else if (selected.value) highlight();
-        else fit();
     });
     observer.observe(canvas.value);
     render();
@@ -158,7 +174,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div class="sheet">
+    <div v-show="!table" class="sheet">
         <div ref="canvas" class="canvas" role="img" :aria-label="authorId ? 'Author network. Use Select entity to explore by keyboard.' : 'Interactive network. Use Find an entity in Filters to explore by keyboard.'"></div>
         <div v-if="error || loading || !visible.nodes.length" class="message">
             {{ error || (loading ? 'Loading graph…' : 'No entities visible.') }}
@@ -179,7 +195,7 @@ onBeforeUnmount(() => {
                 <h2>{{ selected.label }}</h2>
             </div>
             <RouterLink v-if="selected.to" :to="selected.to">
-                {{ selected.kind === 'person' ? 'Biography' : selected.kind === 'collection' ? 'Bibliography' : 'Open in reader' }} ↗
+                {{ selected.kind === 'person' ? 'Biography' : selected.kind === 'collection' ? 'Bibliography' : 'Open in reader' }}
             </RouterLink>
             <button aria-label="Clear selection" @click="select()">×</button>
         </div>

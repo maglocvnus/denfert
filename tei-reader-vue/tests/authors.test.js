@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
-import { authorMenus, bibliographyStacks, catalogueAuthors, worksBy } from '../src/authors.js';
+import { authorMenus, branchWorks, bibliographyStacks, catalogueAuthors, worksBy } from '../src/authors.js';
 import { bibliographyBooks, loadBibliography, loadCatalogue, withHasPart } from '../src/services/catalogue.js';
 import { lookupLemma } from '../src/services/lexicon.js';
 
@@ -61,7 +61,7 @@ test('author menus sort titles without reordering the catalogue', () => {
 test('French books resolve author names and multipart order independently of graph order', async () => {
     const read = async path => JSON.parse(await readFile(new URL('../public/' + path, import.meta.url)));
     const data = await read('fr/bibliography/bibliography.jsonld');
-    const people = await read('prosopography/prosopography.jsonld');
+    const people = await read('prosopography/authors.jsonld');
     data['@graph'].reverse();
     const books = bibliographyBooks(data, people['@graph']);
     assert.deepEqual(books.find(b => b.id === 'FRA00501_Balzac').author,
@@ -88,7 +88,7 @@ test('hasPart is derived once per direct child, in position order, without editi
 test('bibliography stacks follow literary collections from the author to each readable work', async () => {
     const read = async path => JSON.parse(await readFile(new URL('../public/' + path, import.meta.url)));
     const data = await read('fr/bibliography/bibliography.jsonld');
-    const people = await read('prosopography/prosopography.jsonld');
+    const people = await read('prosopography/authors.jsonld');
     const books = bibliographyBooks(data, people['@graph']);
     const authors = authorMenus(books, 'fr', withHasPart(data)['@graph']);
     const stacks = bibliographyStacks(authors);
@@ -116,4 +116,13 @@ test('direct TEI URLs retain work routes and keep unlinked works out of the read
     assert.equal(book.file, url);
     assert.equal(book.id, work.identifier);
     assert.equal(book.workId, work['@id']);
+});
+
+test('author tables follow graph order, scope and nested collection membership', () => {
+    const books = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+    const subset = { children: [{ children: [{ id: 'b' }] }, { id: 'a' }] };
+    const author = { children: [subset, { id: 'b' }, { id: 'c' }] };
+    assert.deepEqual(branchWorks(subset, books), [books[1], books[0]]);
+    assert.deepEqual(branchWorks(author, books), [books[1], books[0], books[2]]);
+    assert.deepEqual(branchWorks({ children: [] }, books), []);
 });

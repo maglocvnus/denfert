@@ -1,4 +1,4 @@
-# French TEI Novel Reader
+# Res Maglocuni
 
 > **Handover for Codex.** This README describes the intended architecture and the implementation developed through an iterative Copilot conversation. It is **not an audit of the current repository**: the actual files have not been inspected. Verify each feature and file against the checkout before modifying code.
 
@@ -94,7 +94,7 @@ tei-reader-vue/
 ## Architecture and data flow
 
 ```text
-bibliography.jsonld + prosopography.jsonld → catalogue.js → SlidingSidebar.vue → App.vue (selected novel)
+bibliography.jsonld + authors.jsonld + others.jsonld → catalogue.js → SlidingSidebar.vue → App.vue (selected novel)
                                           │
                                           ▼
                              fetch TEI → DOMParser
@@ -273,7 +273,7 @@ The following have been designed or supplied as code in conversation, but **must
 French and German use `public/<language>/bibliography/bibliography.jsonld`,
 where `<language>` is `fr` or `de`. Add a
 `CreativeWork` with a name, publication date and an `author` matching the
-Wikidata `@id` in `public/prosopography/prosopography.jsonld`. The person's
+Wikidata `@id` in `public/prosopography/authors.jsonld`. The person's
 `identifier` supplies the local author URL. Use `isPartOf` to link a work or collection
 to its immediate parent `Collection`. The sidebar starts with authors and
 follows the generated `hasPart` links through collections with readable
@@ -309,7 +309,7 @@ The [novel master](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/mas
 contains the TEI header, preliminary text and endnotes. It uses XInclude
 for all 43 chapters. The [Chapter 20 master](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/20-l-ambitieux-par-amour/master.xml)
 contains the chapter heading and includes 18 TEI section divs. Keep both
-sets of includes in bibliography order. Denfert reads the
+sets of includes in bibliography order. Res Maglocuni reads the
 bibliography directly. To assemble the TEI from the project root, run
 
 ```sh
@@ -320,7 +320,7 @@ xmllint --nonet --xinclude public/fr/bibliography/tei/balzac/albert-savarus-Q274
 
 Open **Knowledge Graph** from the main menu or visit `/knowledge-graph`.
 Search the register or select a node to see its relationships and open the
-corresponding Denfert record. Copy the URL to share a selection, for example
+corresponding Res Maglocuni record. Copy the URL to share a selection, for example
 `/knowledge-graph?entity=wd:Q2740921` for *Albert Savarus*. The URL records
 the selected entity. Filters and manually adjusted positions are local to the view.
 
@@ -355,7 +355,7 @@ the hierarchy, excluding kinship edges from the ranking.
 
 ## Browser navigation
 
-Denfert uses Vue Router with HTML5 history. When serving the production build,
+Res Maglocuni uses Vue Router with HTML5 history. When serving the production build,
 serve static files first and rewrite other page requests to `/index.html`
 without redirecting. This lets a fresh request for a novel such as
 `/fr/bibliography/FRA00501_Balzac` load the app. The `/thesaurus` and `/prosopography`

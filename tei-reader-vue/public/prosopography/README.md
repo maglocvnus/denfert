@@ -1,6 +1,6 @@
-# Denfert prosopography
+# Res Maglocuni prosopography
 
-Denfert keeps one biographical record for each historical person it identifies, including authors. A person can write a work, appear in a historical source and serve as the probable model for a literary character. Those connections all lead to the same biography.
+Res Maglocuni keeps one biographical record for each historical person it identifies, including authors. A person can write a work, appear in a historical source and serve as the probable model for a literary character. Those connections all lead to the same biography.
 
 The distinction between a person and a character matters. Balzac's *L'archevêque de Besançon* is a fictional character. Louis-François-Auguste de Rohan-Chabot held that office. The suggestion that Balzac modelled the character on him is a separate editorial judgement, currently marked **probable**.
 
@@ -8,7 +8,8 @@ The distinction between a person and a character matters. Balzac's *L'archevêqu
 
 | File | What belongs here |
 | --- | --- |
-| [prosopography.jsonld](prosopography.jsonld) | Historical biographies for the Prosopography index and individual pages. This is the shared register across works and languages. |
+| [authors.jsonld](authors.jsonld) | Authors of works in the corpus, across all languages. |
+| [others.jsonld](others.jsonld) | All other historical people. Move a record to the authors file when adding their first work. Keep the same identifiers. |
 | [French characters](../fr/bibliography/characters.jsonld) and [German characters](../de/bibliography/characters.jsonld) | Fictional people, family relationships, first appearances and editorial links to historical people. |
 | [French catalogue](../fr/bibliography/bibliography.jsonld) | Works, publication years and authorship. The biography page derives each author's list of works from these entries. |
 | [Person thesaurus](../thesaurus/persons.json) | Definitions and hierarchies of concepts such as archbishop and archbishop of Besançon. |
@@ -37,9 +38,8 @@ Reuse the exact local key wherever the person occurs. For example, `token:person
 - Give the preferred full name in `name`. Record `givenName`, `familyName` and `alternateName` where appropriate. Preserve particles in the name. The index sorts *de Balzac* under B and *de Watteville* under W.
 - Use `birthDate` and `deathDate` with ISO 8601 dates. Preserve the precision of the evidence. Never invent a month or day to complete a year.
 - Use named `Place` objects for `birthPlace` and `deathPlace`, and a `Country` for `nationality` where supported. Add verified Wikidata IDs when available. A place name alone is preferable to an uncertain identification.
-- Use `source` for documentary evidence. The context maps it to [Dublin Core source](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#source). A person-level source supports the biography. A source on a role supports that particular tenure.
 
-Wikidata identifies the person, but its claims can conflict. For Jean Gérard Joseph de Watteville, the [Historical Dictionary of Switzerland](https://hls-dhs-dss.ch/fr/articles/045774/2013-05-16/) supports Milan as his birthplace and 4 January 1702 as his death date. The biography links to that source so the choice can be checked.
+Wikidata identifies the person, but its claims can conflict. For Jean Gérard Joseph de Watteville, the [Historical Dictionary of Switzerland](https://hls-dhs-dss.ch/fr/articles/045774/2013-05-16/) supports Milan as his birthplace and 4 January 1702 as his death date.
 
 ### Occupations and dated offices
 
@@ -59,16 +59,15 @@ Use an array for [hasOccupation](https://schema.org/hasOccupation). A general oc
           "@type": "CategoryCode",
           "@id": "type:person:archbishop-of-besancon"
         }
-      },
-      "source": "https://pop.culture.gouv.fr/notice/palissy/PM25000364"
+      }
     }
   ]
 }
 ```
 
-The outer `hasOccupation` connects the person to his tenure. The inner one identifies the office. This lets successive holders share the same office while keeping their dates and sources distinct.
+The outer `hasOccupation` connects the person to his tenure. The inner one identifies the office. This lets successive holders share the same office while keeping their dates distinct.
 
-Use [`occupationalCategory`](https://schema.org/occupationalCategory) to link an occupation to the person thesaurus. Give the category the Schema.org type [`CategoryCode`](https://schema.org/CategoryCode) and reuse its Denfert identifier as `@id`. This keeps the classification separate from the French display name and lets other languages refer to the same concept. The reader and sync script derive direct classifications from this field, including occupations nested in a dated role.
+Use [`occupationalCategory`](https://schema.org/occupationalCategory) to link an occupation to the person thesaurus. Give the category the Schema.org type [`CategoryCode`](https://schema.org/CategoryCode) and reuse its Res Maglocuni identifier as `@id`. This keeps the classification separate from the French display name and lets other languages refer to the same concept. The reader and sync script derive direct classifications from this field, including occupations nested in a dated role.
 
 ## Linking a character to a biography
 
@@ -95,9 +94,9 @@ The People panel links to the biography. The biography uses the generated invers
 
 ## Alternatives considered and set aside
 
-- **Separate author biographies or lists of works maintained by hand.** Authorship belongs in the catalogue. Deriving the list keeps it current and limits it to works available in Denfert.
+- **Separate author biographies or lists of works maintained by hand.** Authorship belongs in the catalogue. Deriving the list keeps it current and limits it to works available in Res Maglocuni.
 - **A single identity for a character and a historical counterpart.** Even a strong resemblance is an interpretation. Using `sameAs` would erase that uncertainty and conflate the character's fictional relationships with the person's biography.
-- **A full factoid model for every biographical detail.** The [Factoid Prosopography Ontology](https://www.kcl.ac.uk/factoid-prosopography/ontology) is useful for competing assertions and detailed evidence. Separate assertion, reference, date and citation records made even a short biography cumbersome to edit. We chose direct properties, dated roles and source links. Revisit factoids if we need to publish competing accounts side by side.
+- **A full factoid model for every biographical detail.** The [Factoid Prosopography Ontology](https://www.kcl.ac.uk/factoid-prosopography/ontology) is useful for competing assertions and detailed evidence. Separate assertion, reference, date and citation records made even a short biography cumbersome to edit. We chose direct properties and dated roles. Revisit factoids if we need to publish competing accounts side by side.
 - **Live authority lookups or a graph database.** Local JSON-LD supplies the data needed for reading and browsing without a remote service. Authority links let readers consult external records when desired.
 
 ## Checking an edit

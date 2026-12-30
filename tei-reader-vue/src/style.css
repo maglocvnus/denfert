@@ -146,14 +146,14 @@ h1 {
 #word-info,
 #person-info {
     position: sticky;
-    top: 30px;
+    top: 76px;
     padding: 28px;
     background: white;
     border: 1px solid #ddd;
     border-radius: 8px;
     font-family: system-ui, sans-serif;
     font-size: 0.95rem;
-    max-height: calc(100vh - 60px);
+    max-height: calc(100vh - 100px);
     overflow-y: auto;
 }
 
@@ -232,7 +232,7 @@ h1 {
     border-radius: 2px;
 }
 
-#reader { scroll-margin-top: 1rem; }
+#reader { scroll-margin-top: 76px; }
 #reader:focus { outline: none; }
 
 .chapter-nav {
@@ -346,3 +346,19 @@ h1 {
     margin: 0 auto 1.5rem;
     border-top: 1px solid #b8b8b0;
 }
+
+.workspace.graph-view { display:block; }
+.author-record { color:#243c54; font:1rem system-ui,sans-serif; }
+.author-record h1,.author-record h2 { font:2rem Georgia,serif; text-align:left; margin:0 0 18px; }
+.author-record h2 { font-size:1.25rem; margin-top:32px; }
+.author-record summary { cursor:pointer; margin:20px 0; color:#174a7e; }
+.records { width:100%; border-collapse:collapse; text-align:left; color:#243c54; font:.95rem system-ui,sans-serif; }
+.records th,.records td { padding:14px 10px; border-bottom:1px solid #dcdcd5; overflow-wrap:anywhere; }
+.records th { background:#f0efe9; font-weight:500; }
+.records a { color:#174a7e; font:1.1rem Georgia,serif; text-underline-offset:3px; }
+@media(max-width:760px) {
+    .workspace > nav { top:0; }
+}
+.register-intro { text-align:left; }
+.register-intro ul { padding-left:1.3em; }
+.register-intro li + li { margin-top:.5em; }

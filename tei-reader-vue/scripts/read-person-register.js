@@ -10,7 +10,7 @@ function read(path) {
 export function readPersonRegister() {
     return buildPersonRegister(
         languages.map(({ code }) => read(code + '/bibliography/characters.jsonld')['@graph']),
-        historicalPeople(read('prosopography/prosopography.jsonld')),
+        historicalPeople(read('prosopography/authors.jsonld'), read('prosopography/others.jsonld')),
         read('thesaurus/relationships.json')
     );
 }
