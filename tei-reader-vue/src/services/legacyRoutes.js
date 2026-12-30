@@ -34,6 +34,7 @@ export function legacyRoutes(fallback) {
             return { path: destination, query: { ...query, ...filters }, hash: to.hash };
         } });
     }
+    redirect('/knowledge-graph', '/', { view: 'graph' });
     for (const [path, destination] of Object.entries(lists)) redirect('/' + path, destination);
     for (const path of ['/entities', '/prosopography']) {
         for (const group of ['authors','others']) redirect(path + '/' + group, lists.entities, { group });

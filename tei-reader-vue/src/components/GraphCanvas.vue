@@ -8,7 +8,6 @@ const props = defineProps({
     graph: { type: Object, required: true },
     selectedId: String,
     authorId: String,
-    table: Boolean,
     resource: Boolean,
     loading: Boolean,
     error: String
@@ -197,7 +196,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div v-show="!table" class="sheet">
+    <div class="sheet">
         <div ref="canvas" class="canvas" role="img" :aria-label="resource ? 'Resource network. Follow links in the relationships table below.' : authorId ? 'Author network. Use Select entity to explore by keyboard.' : 'Interactive network. Use Find an entity in Filters to explore by keyboard.'"></div>
         <div v-if="error || loading || !visible.nodes.length" class="message">
             {{ error || (loading ? 'Loading graph…' : 'No entities visible.') }}

@@ -1,5 +1,5 @@
 <script setup>
-import { inject, ref, computed, shallowRef, onMounted, watch } from 'vue';
+import { ref, computed, shallowRef, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { resourcePath } from '../services/resources.js';
 import GraphCanvas from './GraphCanvas.vue';
@@ -7,10 +7,9 @@ import SlidingSidebar from './SlidingSidebar.vue';
 import KnowledgeGraphControls from './KnowledgeGraphControls.vue';
 import { loadKnowledgeGraph, filterGraph, entities, relations } from '../services/knowledgeGraph.js';
 
-const graphView = inject('graphView');
 const route = useRoute();
 const router = useRouter();
-const menu = [{ label: 'Knowledge Graph', path: 'knowledge-graph', children: [] }];
+const menu = [{ label: 'Knowledge Graph', path: '/', children: [] }];
 const compact = window.matchMedia('(max-width: 760px)');
 const collapsed = ref(compact.matches);
 const graph = shallowRef({ nodes: [], edges: [] });
@@ -28,7 +27,7 @@ function select(id) {
         collapsed.value = true;
         window.scrollTo(0, 0);
     }
-    router.push({ query: id ? { entity: id } : {} });
+    router.push({ query: { view: 'graph', entity: id || undefined } });
 }
 function reset() {
     kinds.value = [...defaults];
@@ -40,19 +39,8 @@ function reveal() {
     if (node && !kinds.value.includes(node.kind)) kinds.value = [...kinds.value, node.kind];
 }
 watch([graph, () => route.query.entity], reveal, { immediate: true });
-const list = ref(null);
-watch([graphView, selected], () => {
-    if (graphView.value || !selected.value) return;
-    const row = list.value?.querySelector('[aria-selected=true]');
-    if (!row) return;
-    const bounds = list.value.getBoundingClientRect();
-    const target = row.getBoundingClientRect();
-    if (target.top < bounds.top || target.bottom > bounds.bottom) {
-        list.value.scrollTop += target.top - bounds.top;
-    }
-}, { flush: 'post' });
 watch(kinds, () => {
-    if (route.query.entity && !selected.value) router.replace({ query: {} });
+    if (route.query.entity && !selected.value) router.replace({ query: { view: 'graph' } });
 });
 
 onMounted(async () => {
@@ -79,31 +67,16 @@ onMounted(async () => {
                     <h1>Knowledge Graph</h1>
                     <small aria-live="polite">{{ visible.nodes.length }} entities · {{ visible.edges.length }} relationships</small>
                 </div>
-                <RouterLink v-if="selected" :to="{ path: resourcePath(selected), query: { view: graphView ? 'graph' : 'table' } }">Explore resource</RouterLink>
+                <RouterLink v-if="selected" :to="{ path: resourcePath(selected), query: { view: 'graph' } }">Explore resource</RouterLink>
                 <button @click="collapsed = !collapsed" :aria-expanded="!collapsed">Filters</button>
             </header>
-            <div v-show="!graphView" ref="list" class="entity-list">
-                <p v-if="error || loading || !visible.nodes.length">{{ error || (loading ? 'Loading…' : 'No entities visible.') }}</p>
-                <table v-else class="records">
-                    <thead><tr><th>Entity</th><th>Category</th></tr></thead>
-                    <tbody><tr v-for="node in visible.nodes" :key="node.id" :aria-selected="selected?.id === node.id">
-                        <td><button @click="select(node.id)">{{ node.label }}</button></td>
-                        <td>{{ entities[node.kind] }}
-                            <small v-if="node.record?.pos">{{ node.record.inLanguage }} · {{ node.record.pos }}</small>
-                        </td>
-                    </tr></tbody>
-                </table>
-            </div>
-            <GraphCanvas :table="!graphView" :graph="visible" :selected-id="selected?.id" :loading="loading" :error="error"
+            <GraphCanvas :graph="visible" :selected-id="selected?.id" :loading="loading" :error="error"
                 @reset="reset" @select="select" />
         </main>
     </div>
 </template>
 
 <style scoped>
-.entity-list { overflow:auto; flex:1; }
-.entity-list [aria-selected=true] { background:#dae5ef; }
-.entity-list button { text-align:left; }
 .network { color: #243c54; }
 .network :deep(.person) { --tone: #426e97; }
 .network :deep(.character) { --tone: #885999; }

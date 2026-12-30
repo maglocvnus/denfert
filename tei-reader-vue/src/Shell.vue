@@ -2,53 +2,31 @@
 import ExplorationTools from './components/ExplorationTools.vue';
 import { canRead } from './services/resources.js';
 import ResourceSearch from './components/ResourceSearch.vue';
-import { computed, nextTick, provide, ref, shallowRef, watch } from 'vue';
+import { computed, provide, shallowRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 const route = useRoute();
 const router = useRouter();
-const graphView = ref(false);
 const managedView = computed(() => route.name === 'resource' || route.meta.catalogue);
-provide('graphView', graphView);
 const resolved = shallowRef();
 provide('currentResource', resolved);
 const current = computed(() => managedView.value && resolved.value?.path === route.path ? resolved.value : undefined);
 const views = computed(() => canRead(current.value)
     ? ['table', 'graph', 'read'] : ['table', 'graph']);
-const activeView = computed(() => {
-    if (!managedView.value) return graphView.value ? 'graph' : 'table';
-    return views.value.includes(route.query.view) ? route.query.view : 'table';
-});
-const scrollPositions = new Map();
-watch(() => route.fullPath, () => {
-    scrollPositions.clear();
-});
+const activeView = computed(() => views.value.includes(route.query.view) ? route.query.view : 'table');
 
-// Keep the same paragraph in sight when the navigation changes the text width.
-async function switchView(view) {
-    if (managedView.value) {
-        return router.push({ query: { ...route.query, view } });
-    }
-    const graph = view === 'graph';
-    if (graph === graphView.value) return;
-    scrollPositions.set(graphView.value, window.scrollY);
-    const anchor = [...document.querySelectorAll('#reader p')].find(el => {
-        const box = el.getBoundingClientRect();
-        return box.bottom > 65 && box.top < innerHeight;
-    });
-    const offset = anchor?.getBoundingClientRect().top;
-    graphView.value = graph;
-    await nextTick();
-    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - offset);
-    else window.scrollTo(0, scrollPositions.get(graph) ?? 0);
+function switchView(view) {
+    const query = { ...route.query, view };
+    if (route.name === 'home' && view === 'table') delete query.entity;
+    return router.push({ query });
 }
 </script>
 
 <template>
     <header class="global-bar">
-        <RouterLink to="/" class="home" aria-label="Res Maglocuni"><span>Res Maglocuni</span><b>RM</b></RouterLink>
+        <RouterLink to="/" class="home" title="Home" aria-label="Res Maglocuni home"><span>Res Maglocuni</span><b>RM</b></RouterLink>
         <ResourceSearch />
-        <div v-if="route.name !== 'search'" class="modes" role="group" aria-label="Browsing view">
+        <div v-if="managedView" class="modes" role="group" aria-label="Browsing view">
             <button v-for="view in views" :key="view" :aria-pressed="activeView === view"
                 @click="switchView(view)">{{ { table: 'Table', graph: 'Graph', read: 'Read' }[view] }}<span v-if="view !== 'read'"> view</span></button>
         </div>

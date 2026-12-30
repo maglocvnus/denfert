@@ -46,7 +46,7 @@ onMounted(async () => {
                 <span v-if="dates">{{ dates }}</span>
             </div>
             <button v-if="collapsed" @click="$emit('open')">Open navigation</button>
-            <RouterLink v-if="authorId" :to="{ name: 'knowledge-graph', query: { entity: authorId } }">
+            <RouterLink v-if="authorId" :to="{ name: 'home', query: { view: 'graph', entity: authorId } }">
                 Open Knowledge Graph
             </RouterLink>
         </header>

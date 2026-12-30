@@ -3,7 +3,6 @@ import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { canonicalUri, historyKey, parseHistory, remember } from '../services/exploration.js';
 import { typeNames } from '../services/resourceSearch.js';
-import { classes, sections } from '../services/catalogueView.js';
 
 const props = defineProps({ resource: Object, view: String });
 const route = useRoute();
@@ -77,20 +76,6 @@ async function copy() {
 <template>
     <div ref="tools" class="tools" @keydown.esc.stop="close(true)"
         @focusout="!$event.currentTarget.contains($event.relatedTarget) && close()">
-        <button title="Browse resources" aria-label="Browse resources" :aria-expanded="panel === 'browse'" @click="toggle('browse')">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>
-            <span>Browse</span>
-        </button>
-        <nav v-if="panel === 'browse'" class="popover" aria-label="Browse resources">
-            <RouterLink to="/" @click="close()">Dataset</RouterLink>
-            <section v-for="[title, kinds] in sections" :key="title">
-                <h3>{{ title }}</h3>
-                <RouterLink v-for="c in classes.filter(item => kinds.includes(item.key))" :key="c.id"
-                    :to="{path:c.path, query:{view:view === 'graph' ? 'graph' : undefined}}" @click="close()">{{ c.label }}</RouterLink>
-            </section>
-            <h3>Explore</h3>
-            <RouterLink to="/knowledge-graph" @click="close()">Knowledge Graph</RouterLink>
-        </nav>
         <button v-if="resource" :title="copied ? 'URI copied' : 'Copy canonical resource URI'" aria-label="Copy URI"
             :aria-expanded="panel === 'copy'" @click="copy">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -130,8 +115,7 @@ svg { width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.8;
 button:hover,button[aria-expanded=true],a:hover { background:#dae5ef; }
 .popover { position:absolute; top:calc(100% + 10px); right:0; width:min(335px, 92vw); box-sizing:border-box; max-height:calc(100dvh - 80px); overflow:auto; padding:12px; background:#fffefa; border:1px solid #ccd6db; border-radius:9px; box-shadow:0 8px 24px #162f4726; }
 h2 { margin:5px 8px; text-align:left; font:1.4rem Georgia; }
-p,h3 { margin:6px 8px; font-size:.85rem; color:#536978; }
-h3 { padding-top:9px; border-top:1px solid #dedfdc; }
+p { margin:6px 8px; font-size:.85rem; color:#536978; }
 a { display:block; color:#21577b; padding:8px; text-decoration:none; border-radius:5px; overflow-wrap:anywhere; }
 a[aria-current=page] { background:#eef3f6; }
 small { display:block; color:#536978; margin-top:2px; }

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, inject, shallowRef, ref, watch, onMounted } from 'vue';
+import { computed, inject, shallowRef, ref, watch, defineAsyncComponent } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { catalogue, classes, columns, dataset, languageNodes, multilingual, sections, textual } from '../services/catalogueView.js';
 import { loadResourceIndex } from '../services/resources.js';
@@ -7,6 +7,7 @@ import { loadTextIndex } from '../services/textResources.js';
 import ResourceHeading from './ResourceHeading.vue';
 import GraphCanvas from './GraphCanvas.vue';
 
+const KnowledgeGraph = defineAsyncComponent(() => import('./KnowledgeGraph.vue'));
 const route = useRoute();
 const router = useRouter();
 const data = shallowRef();
@@ -19,6 +20,7 @@ const root = computed(() => route.name === 'home' ? dataset :
 const currentResource = inject('currentResource');
 watch(root, node => { currentResource.value = node; }, { immediate: true });
 const graph = computed(() => route.query.view === 'graph');
+const homeGraph = computed(() => root.value === dataset && graph.value);
 const isText = computed(() => textual.includes(kind.value));
 const listing = computed(() => root.value?.kind === 'class');
 const groups = computed(() => sections.map(([title, keys]) => ({
@@ -48,13 +50,17 @@ function sort(i) {
     update({ sort: i, order: same && route.query.order !== 'desc' ? 'desc' : 'asc' });
 }
 const cells = value => Array.isArray(value) ? value : value == null ? [] : [value];
-onMounted(async () => {
+const needsCatalogue = computed(() => !homeGraph.value && !data.value);
+watch(needsCatalogue, async (needed) => {
+    if (!needed) return;
+    error.value = '';
     try {
         const index = await loadResourceIndex();
         data.value = catalogue(index, await loadTextIndex(index));
     } catch (err) { error.value = err.message; }
-});
+}, { immediate: true });
 watch([data, root, () => route.query], async ([source, current, query], _, onCleanup) => {
+    if (homeGraph.value) return;
     document.title = current ? current.label + (current === dataset ? '' : ' · Res Maglocuni') : 'Resource not found';
     result.value = null;
     if (!source || !listing.value) return;
@@ -69,14 +75,11 @@ watch([data, root, () => route.query], async ([source, current, query], _, onCle
 </script>
 
 <template>
-    <main class="catalogue">
+    <KnowledgeGraph v-if="homeGraph" />
+    <main v-else class="catalogue">
         <h1 v-if="!root">Resource not found</h1>
         <template v-else>
-            <ResourceHeading :resource="root">
-                <nav v-if="root === dataset">
-                    <RouterLink to="/knowledge-graph">Knowledge Graph</RouterLink>
-                </nav>
-            </ResourceHeading>
+            <ResourceHeading :resource="root" />
             <p v-if="error" role="alert">{{ error }}</p>
             <p v-else-if="!data">Loading dataset…</p>
             <template v-else>

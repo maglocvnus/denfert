@@ -9,7 +9,6 @@ const routes = [
     { path: '/id/class/:kind', name: 'class', component: catalogue, meta: { catalogue: true } },
     { path: '/id/language/:code', name: 'language', component: catalogue, meta: { catalogue: true } },
     { path: '/search', name: 'search', component: () => import('./components/SearchResults.vue') },
-    { path: '/knowledge-graph', name: 'knowledge-graph', component: () => import('./components/KnowledgeGraph.vue') },
     { path: resourceRoute, name: 'resource', component: () => import('./components/ResourceView.vue') },
     ...legacyRoutes(NotFound),
     { path: '/:pathMatch(.*)*', component: NotFound }

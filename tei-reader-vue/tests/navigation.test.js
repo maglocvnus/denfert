@@ -17,6 +17,15 @@ function browser(index) {
     };
 }
 
+test('legacy graph bookmarks select the home graph and retain the entity', async () => {
+    const open = browser();
+    assert.equal((await open('/knowledge-graph')).fullPath, '/?view=graph');
+    const selected = await open('/knowledge-graph?entity=wd:Q2740921#selection');
+    assert.equal(selected.path, '/');
+    assert.deepEqual(selected.query, { view: 'graph', entity: 'wd:Q2740921' });
+    assert.equal(selected.hash, '#selection');
+});
+
 test('old menus open the matching language, class or filtered class', async () => {
     const open = browser();
     for (const [path, expected] of Object.entries({

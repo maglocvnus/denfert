@@ -320,10 +320,11 @@ xmllint --nonet --xinclude public/fr/bibliography/tei/balzac/albert-savarus-Q274
 
 ## Knowledge Graph
 
-Open **Knowledge Graph** from the main menu or visit `/knowledge-graph`.
+Choose **Graph view** on the home page or visit `/?view=graph`.
+**Table view** returns to the dataset catalogue.
 Search the register or select a node to see its relationships and open the
 corresponding Res Maglocuni record. Copy the URL to share a selection, for example
-`/knowledge-graph?entity=wd:Q2740921` for *Albert Savarus*. The URL records
+`/?view=graph&entity=wd:Q2740921` for *Albert Savarus*. The URL records
 the selected entity. Filters and manually adjusted positions are local to the view.
 
 The sidebar controls entity and relationship visibility. Authorship links to
@@ -364,10 +365,9 @@ without redirecting. This lets a fresh request for a novel such as
 page routes share names with data directories, so serve their JSON files
 directly and send the page routes to the app.
 
-Start at `/` or use Browse to open a class such as `/id/class/work`.
+Select **Res Maglocuni** to return to the home catalogue and open a class such as `/id/class/work`.
 Language pages live at `/id/language/fr` and `/id/language/de`. Search,
-History and Copy URI share the resource browser. The advanced graph remains
-at `/knowledge-graph`. The reader sidebar is reserved for the table of contents.
+History and Copy URI share the resource browser. Legacy `/knowledge-graph` links open the home graph and retain the selected entity. The reader sidebar is reserved for the table of contents.
 
 Legacy URLs are resolved by `src/services/legacyRoutes.js`. Language-specific
 bibliographies and lexicons open filtered classes. Author and biography
