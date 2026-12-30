@@ -1,20 +1,20 @@
 <script setup>
 import { inject, ref, computed, shallowRef, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { resourcePath } from '../services/resources.js';
 import GraphCanvas from './GraphCanvas.vue';
 import SlidingSidebar from './SlidingSidebar.vue';
 import KnowledgeGraphControls from './KnowledgeGraphControls.vue';
-import { mainMenu, destinations } from '../navigation.js';
 import { loadKnowledgeGraph, filterGraph, entities, relations } from '../services/knowledgeGraph.js';
 
 const graphView = inject('graphView');
 const route = useRoute();
 const router = useRouter();
-const menu = [mainMenu, { ...destinations.get('knowledge-graph').item, children: [] }];
+const menu = [{ label: 'Knowledge Graph', path: 'knowledge-graph', children: [] }];
 const compact = window.matchMedia('(max-width: 760px)');
 const collapsed = ref(compact.matches);
 const graph = shallowRef({ nodes: [], edges: [] });
-const defaults = Object.keys(entities).filter(k => k !== 'chapter');
+const defaults = Object.keys(entities).filter(k => !['chapter', 'lexeme', 'sense'].includes(k));
 const kinds = ref([...defaults]);
 const relationships = ref(Object.keys(relations));
 const includeCollections = ref(false);
@@ -69,8 +69,7 @@ onMounted(async () => {
 
 <template>
     <div class="workspace network" :class="{ collapsed }" @keydown.esc="select()">
-        <SlidingSidebar :stack="menu" :collapsed="collapsed" @toggle="collapsed = !collapsed"
-            @browse="router.push('/')" @select="router.push('/')">
+        <SlidingSidebar title="Filters" :stack="menu" :collapsed="collapsed" @toggle="collapsed = !collapsed">
             <KnowledgeGraphControls :nodes="graph.nodes" v-model:kinds="kinds" v-model:relationships="relationships"
                 v-model:include-collections="includeCollections" @reset="reset" @select="select"/>
         </SlidingSidebar>
@@ -80,6 +79,7 @@ onMounted(async () => {
                     <h1>Knowledge Graph</h1>
                     <small aria-live="polite">{{ visible.nodes.length }} entities · {{ visible.edges.length }} relationships</small>
                 </div>
+                <RouterLink v-if="selected" :to="{ path: resourcePath(selected), query: { view: graphView ? 'graph' : 'table' } }">Explore resource</RouterLink>
                 <button @click="collapsed = !collapsed" :aria-expanded="!collapsed">Filters</button>
             </header>
             <div v-show="!graphView" ref="list" class="entity-list">
@@ -88,7 +88,9 @@ onMounted(async () => {
                     <thead><tr><th>Entity</th><th>Category</th></tr></thead>
                     <tbody><tr v-for="node in visible.nodes" :key="node.id" :aria-selected="selected?.id === node.id">
                         <td><button @click="select(node.id)">{{ node.label }}</button></td>
-                        <td>{{ entities[node.kind] }}</td>
+                        <td>{{ entities[node.kind] }}
+                            <small v-if="node.record?.pos">{{ node.record.inLanguage }} · {{ node.record.pos }}</small>
+                        </td>
                     </tr></tbody>
                 </table>
             </div>
@@ -107,6 +109,9 @@ onMounted(async () => {
 .network :deep(.character) { --tone: #885999; }
 .network :deep(.collection) { --tone: #a17a2a; }
 .network :deep(.work) { --tone: #36785d; }
+.network :deep(.concept) { --tone: #5864a4; }
+.network :deep(.lexeme) { --tone: #a85738; }
+.network :deep(.sense) { --tone: #277377; }
 .network :deep(.chapter) { --tone: #727d82; }
 .network main { display: flex; flex-direction: column; gap: 14px; height: calc(100dvh - 61px); min-height: 550px; max-width: none; font: .92rem system-ui, sans-serif; }
 header { display: flex; align-items: center; justify-content: space-between; }

@@ -30,6 +30,7 @@ function choose(node) {
             <div v-if="open" class="results">
                 <button v-for="node in results" :key="node.id" @click="choose(node)">
                     <i :class="node.kind"></i>{{ node.label }}
+                    <small v-if="node.record?.pos">{{ node.record.inLanguage }} · {{ node.record.pos }}</small>
                 </button>
                 <small v-if="!results.length">No matching entities</small>
             </div>

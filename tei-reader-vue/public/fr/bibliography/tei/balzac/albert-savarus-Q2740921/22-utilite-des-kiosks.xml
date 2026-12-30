@@ -2,1314 +2,1314 @@
         <head>Utilité des kiosks</head>
         <p>
           <s>
-            <w pos="ADP" lemma="à">A</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="lueur">lueur</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="lune">lune</w>
+            <w xml:id="w22201" pos="ADP" lemma="à">A</w>
+            <w xml:id="w22202" pos="DET" lemma="le">la</w>
+            <w xml:id="w22203" pos="NOUN" lemma="lueur">lueur</w>
+            <w xml:id="w22204" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22205" pos="DET" lemma="le">la</w>
+            <w xml:id="w22206" pos="NOUN" lemma="lune">lune</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="elle">elle</w>
-            <w pos="VERB" lemma="apercevoir">aperçut</w>
-            <w pos="NUM" lemma="deux">deux</w>
-            <w pos="NOUN" lemma="bras">bras</w>
-            <w pos="VERB" lemma="tendre">tendus</w>
-            <w pos="ADP" lemma="hors">hors</w>
-            <w pos="ADP" lemma="du">du</w>
-            <w pos="NOUN" lemma="kiosque">kiosque</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="PRON" lemma="qui">qui</w>
-            <w pos="VERB" lemma="aider">aidèrent</w>
-            <w pos="PROPN" lemma="Jérôme">Jérôme</w>
+            <w xml:id="w22207" pos="PRON" lemma="elle">elle</w>
+            <w xml:id="w22208" pos="VERB" lemma="apercevoir">aperçut</w>
+            <w xml:id="w22209" pos="NUM" lemma="deux">deux</w>
+            <w xml:id="w22210" pos="NOUN" lemma="bras">bras</w>
+            <w xml:id="w22211" pos="VERB" lemma="tendre">tendus</w>
+            <w xml:id="w22212" pos="ADP" lemma="hors">hors</w>
+            <w xml:id="w22213" pos="ADP" lemma="du">du</w>
+            <w xml:id="w22214" pos="NOUN" lemma="kiosque">kiosque</w>
+            <w xml:id="w22215" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22216" pos="PRON" lemma="qui">qui</w>
+            <w xml:id="w22217" pos="VERB" lemma="aider">aidèrent</w>
+            <w xml:id="w22218" pos="PROPN" lemma="Jérôme">Jérôme</w>
             <pc unit="clause">,</pc>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="domestique">domestique</w>
-            <w pos="ADP" lemma="de">d'</w>
-            <w pos="PROPN" lemma="Albert">Albert</w>
+            <w xml:id="w22219" pos="DET" lemma="le">le</w>
+            <w xml:id="w22220" pos="NOUN" lemma="domestique">domestique</w>
+            <w xml:id="w22221" pos="ADP" lemma="de">d'</w>
+            <w xml:id="w22222" pos="PROPN" lemma="Albert">Albert</w>
             <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="VERB" lemma="franchir">franchir</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="crête">crête</w>
-            <w pos="ADP" lemma="du">du</w>
-            <w pos="NOUN" lemma="mur">mur</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="VERB" lemma="entrer">entrer</w>
-            <w pos="ADP" lemma="sous">sous</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="kiosque">kiosque</w>
+            <w xml:id="w22223" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22224" pos="VERB" lemma="franchir">franchir</w>
+            <w xml:id="w22225" pos="DET" lemma="le">la</w>
+            <w xml:id="w22226" pos="NOUN" lemma="crête">crête</w>
+            <w xml:id="w22227" pos="ADP" lemma="du">du</w>
+            <w xml:id="w22228" pos="NOUN" lemma="mur">mur</w>
+            <w xml:id="w22229" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22230" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22231" pos="VERB" lemma="entrer">entrer</w>
+            <w xml:id="w22232" pos="ADP" lemma="sous">sous</w>
+            <w xml:id="w22233" pos="DET" lemma="le">le</w>
+            <w xml:id="w22234" pos="NOUN" lemma="kiosque">kiosque</w>
             <pc unit="s">.</pc>
-            <w pos="ADP" lemma="dans">Dans</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="complice">complice</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PROPN" lemma="Jérôme">Jérôme</w>
+            <w xml:id="w22235" pos="ADP" lemma="dans">Dans</w>
+            <w xml:id="w22236" pos="DET" lemma="le">la</w>
+            <w xml:id="w22237" pos="NOUN" lemma="complice">complice</w>
+            <w xml:id="w22238" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22239" pos="PROPN" lemma="Jérôme">Jérôme</w>
             <pc unit="clause">,</pc>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
-            <w pos="VERB" lemma="reconnaître">reconnut</w>
-            <w pos="ADV" lemma="aussitôt">aussitôt</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22240" pos="PROPN" lemma="philomène">Philomène</w>
+            <w xml:id="w22241" pos="VERB" lemma="reconnaître">reconnut</w>
+            <w xml:id="w22242" pos="ADV" lemma="aussitôt">aussitôt</w>
+            <w xml:id="w22243" pos="PROPN" lemma="Mariette">Mariette</w>
             <pc unit="clause">,</pc>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="femme-de-chambre">femme-de-chambre</w>
-            <pc unit="s">.</pc>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="PROPN" lemma="Jérôme">Jérôme</w>
-            <w pos="PUNCT" lemma="!" n="SENT">!</w>
-            <w pos="PRON" lemma="se">se</w>
-            <w pos="NOUN" lemma="dit-elle">dit-elle</w>
-            <pc unit="s">.</pc>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <pc unit="clause">,</pc>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="fille">fille</w>
-            <w pos="ADV" lemma="si">si</w>
-            <w pos="ADJ" lemma="laid">laide</w>
-            <w pos="PUNCT" lemma="!" n="SENT">!</w>
-            <w pos="ADV" lemma="certes">Certes</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="il">ils</w>
-            <w pos="VERB" lemma="devoir">doivent</w>
-            <w pos="VERB" lemma="avoir">avoir</w>
-            <w pos="NOUN" lemma="honte">honte</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="DET" lemma="un">un</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="ADJ" lemma="autre">autre</w>
+            <w xml:id="w22244" pos="DET" lemma="le">la</w>
+            <w xml:id="w22245" pos="NOUN" lemma="femme-de-chambre">femme-de-chambre</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="CCONJ" lemma="si">Si</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <w pos="VERB" lemma="être">était</w>
-            <w pos="ADV" lemma="horriblement">horriblement</w>
-            <w pos="ADJ" lemma="laid">laide</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="ADJ" lemma="âgé">âgée</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="NUM" lemma="trente-six">trente-six</w>
-            <w pos="NOUN" lemma="an">ans</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="elle">elle</w>
-            <w pos="VERB" lemma="avoir">avait</w>
-            <w pos="VERB" lemma="avoir">eu</w>
-            <w pos="ADP" lemma="par">par</w>
-            <w pos="NOUN" lemma="héritage">héritage</w>
-            <w pos="PRON" lemma="plusieurs">plusieurs</w>
-            <w pos="NOUN" lemma="quartier">quartiers</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="terre">terre</w>
+            <w xml:id="w22246" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22247" pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22248" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22249" pos="PROPN" lemma="Jérôme">Jérôme</w>
+            <w xml:id="w22250" pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w xml:id="w22251" pos="PRON" lemma="se">se</w>
+            <w xml:id="w22252" pos="NOUN" lemma="dit-elle">dit-elle</w>
             <pc unit="s">.</pc>
-            <w pos="ADP" lemma="depuis">Depuis</w>
-            <w pos="NUM" lemma="dix-sept">dix-sept</w>
-            <w pos="NOUN" lemma="an">ans</w>
-            <w pos="ADP" lemma="au">au</w>
-            <w pos="NOUN" lemma="service">service</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="madame">madame</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PROPN" lemma="watteville">Watteville</w>
+            <w xml:id="w22253" pos="PROPN" lemma="Mariette">Mariette</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="qui">qui</w>
-            <w pos="PRON" lemma="la|le">l'</w>
-            <w pos="VERB" lemma="estimer">estimait</w>
-            <w pos="ADV" lemma="fort">fort</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="NOUN" lemma="cause">cause</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="son">sa</w>
-            <w pos="NOUN" lemma="dévotion">dévotion</w>
+            <w xml:id="w22254" pos="DET" lemma="un">une</w>
+            <w xml:id="w22255" pos="NOUN" lemma="fille">fille</w>
+            <w xml:id="w22256" pos="ADV" lemma="si">si</w>
+            <w xml:id="w22257" pos="ADJ" lemma="laid">laide</w>
+            <w xml:id="w22258" pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w xml:id="w22259" pos="ADV" lemma="certes">Certes</w>
             <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="son">sa</w>
-            <w pos="NOUN" lemma="probité">probité</w>
-            <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="son">son</w>
-            <w pos="NOUN" lemma="ancienneté">ancienneté</w>
-            <w pos="ADP" lemma="dans">dans</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="maison">maison</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="elle">elle</w>
-            <w pos="VERB" lemma="avoir">avait</w>
-            <w pos="ADP" lemma="sans">sans</w>
-            <w pos="NOUN" lemma="doute">doute</w>
-            <w pos="VERB" lemma="économiser">économisé</w>
-            <pc unit="clause">,</pc>
-            <w pos="VERB" lemma="placer">placé</w>
-            <w pos="DET" lemma="son">ses</w>
-            <w pos="NOUN" lemma="gage">gages</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="DET" lemma="son">ses</w>
-            <w pos="NOUN" lemma="profit">profits</w>
+            <w xml:id="w22260" pos="PRON" lemma="il">ils</w>
+            <w xml:id="w22261" pos="VERB" lemma="devoir">doivent</w>
+            <w xml:id="w22262" pos="VERB" lemma="avoir">avoir</w>
+            <w xml:id="w22263" pos="NOUN" lemma="honte">honte</w>
+            <w xml:id="w22264" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22265" pos="DET" lemma="un">un</w>
+            <w xml:id="w22266" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22267" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22268" pos="ADJ" lemma="autre">autre</w>
             <pc unit="s">.</pc>
-            <w pos="NOUN" lemma="or">Or</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w22269" pos="CCONJ" lemma="si">Si</w>
+            <w xml:id="w22270" pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22271" pos="VERB" lemma="être">était</w>
+            <w xml:id="w22272" pos="ADV" lemma="horriblement">horriblement</w>
+            <w xml:id="w22273" pos="ADJ" lemma="laid">laide</w>
+            <w xml:id="w22274" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22275" pos="ADJ" lemma="âgé">âgée</w>
+            <w xml:id="w22276" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22277" pos="NUM" lemma="trente-six">trente-six</w>
+            <w xml:id="w22278" pos="NOUN" lemma="an">ans</w>
             <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="NOUN" lemma="raison">raison</w>
-            <w pos="ADP" lemma="de">d'</w>
-            <w pos="ADV" lemma="environ">environ</w>
-            <w pos="NUM" lemma="dix">dix</w>
-            <w pos="NOUN" lemma="louis">louis</w>
-            <w pos="ADP" lemma="par">par</w>
-            <w pos="NOUN" lemma="année">année</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="elle">elle</w>
-            <w pos="VERB" lemma="devoir">devait</w>
-            <w pos="VERB" lemma="posséder">posséder</w>
-            <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="en">en</w>
-            <w pos="VERB" lemma="compter">comptant</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="intérêt">intérêts</w>
-            <w pos="ADP" lemma="du">des</w>
-            <w pos="NOUN" lemma="intérêt">intérêts</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="DET" lemma="son">ses</w>
-            <w pos="NOUN" lemma="héritage">héritages</w>
-            <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="environ">environ</w>
-            <w pos="NUM" lemma="quinze">quinze</w>
-            <w pos="NUM" lemma="mille">mille</w>
-            <w pos="NOUN" lemma="franc">francs</w>
+            <w xml:id="w22279" pos="PRON" lemma="elle">elle</w>
+            <w xml:id="w22280" pos="VERB" lemma="avoir">avait</w>
+            <w xml:id="w22281" pos="VERB" lemma="avoir">eu</w>
+            <w xml:id="w22282" pos="ADP" lemma="par">par</w>
+            <w xml:id="w22283" pos="NOUN" lemma="héritage">héritage</w>
+            <w xml:id="w22284" pos="PRON" lemma="plusieurs">plusieurs</w>
+            <w xml:id="w22285" pos="NOUN" lemma="quartier">quartiers</w>
+            <w xml:id="w22286" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22287" pos="NOUN" lemma="terre">terre</w>
             <pc unit="s">.</pc>
-            <w pos="ADP" lemma="au">Aux</w>
-            <w pos="NOUN" lemma="œil">yeux</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PROPN" lemma="Jérôme">Jérôme</w>
+            <w xml:id="w22288" pos="ADP" lemma="depuis">Depuis</w>
+            <w xml:id="w22289" pos="NUM" lemma="dix-sept">dix-sept</w>
+            <w xml:id="w22290" pos="NOUN" lemma="an">ans</w>
+            <w xml:id="w22291" pos="ADP" lemma="au">au</w>
+            <w xml:id="w22292" pos="NOUN" lemma="service">service</w>
+            <w xml:id="w22293" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22294" pos="NOUN" lemma="madame">madame</w>
+            <w xml:id="w22295" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22296" pos="PROPN" lemma="watteville">Watteville</w>
             <pc unit="clause">,</pc>
-            <w pos="NUM" lemma="quinze">quinze</w>
-            <w pos="NUM" lemma="mille">mille</w>
-            <w pos="NOUN" lemma="franc">francs</w>
-            <w pos="VERB" lemma="changer">changeaient</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="loi">lois</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="optique">optique</w>
-            <w pos="PUNCT" lemma=":" n="PUN">:</w>
-            <w pos="PRON" lemma="il">il</w>
-            <w pos="VERB" lemma="trouver">trouvait</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="ADJ" lemma="joli">jolie</w>
-            <w pos="NOUN" lemma="taille">taille</w>
+            <w xml:id="w22297" pos="PRON" lemma="qui">qui</w>
+            <w xml:id="w22298" pos="PRON" lemma="la|le">l'</w>
+            <w xml:id="w22299" pos="VERB" lemma="estimer">estimait</w>
+            <w xml:id="w22300" pos="ADV" lemma="fort">fort</w>
+            <w xml:id="w22301" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22302" pos="NOUN" lemma="cause">cause</w>
+            <w xml:id="w22303" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22304" pos="DET" lemma="son">sa</w>
+            <w xml:id="w22305" pos="NOUN" lemma="dévotion">dévotion</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="il">il</w>
-            <w pos="ADV" lemma="ne">ne</w>
-            <w pos="VERB" lemma="voir">voyait</w>
-            <w pos="ADV" lemma="plus">plus</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="trou">trous</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="couture">coutures</w>
-            <w pos="CCONJ" lemma="que">qu'</w>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="ADJ" lemma="affreux">affreuse</w>
-            <w pos="ADJ" lemma="petit">petite</w>
-            <w pos="NOUN" lemma="vérole">vérole</w>
-            <w pos="VERB" lemma="avoir">avait</w>
-            <w pos="VERB" lemma="laisser">laissés</w>
-            <w pos="ADP" lemma="sur">sur</w>
-            <w pos="PRON" lemma="ce">ce</w>
-            <w pos="NOUN" lemma="visage">visage</w>
-            <w pos="ADJ" lemma="plat">plat</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="ADJ" lemma="sec">sec</w>
+            <w xml:id="w22306" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22307" pos="DET" lemma="son">sa</w>
+            <w xml:id="w22308" pos="NOUN" lemma="probité">probité</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22309" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22310" pos="DET" lemma="son">son</w>
+            <w xml:id="w22311" pos="NOUN" lemma="ancienneté">ancienneté</w>
+            <w xml:id="w22312" pos="ADP" lemma="dans">dans</w>
+            <w xml:id="w22313" pos="DET" lemma="le">la</w>
+            <w xml:id="w22314" pos="NOUN" lemma="maison">maison</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22315" pos="PRON" lemma="elle">elle</w>
+            <w xml:id="w22316" pos="VERB" lemma="avoir">avait</w>
+            <w xml:id="w22317" pos="ADP" lemma="sans">sans</w>
+            <w xml:id="w22318" pos="NOUN" lemma="doute">doute</w>
+            <w xml:id="w22319" pos="VERB" lemma="économiser">économisé</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22320" pos="VERB" lemma="placer">placé</w>
+            <w xml:id="w22321" pos="DET" lemma="son">ses</w>
+            <w xml:id="w22322" pos="NOUN" lemma="gage">gages</w>
+            <w xml:id="w22323" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22324" pos="DET" lemma="son">ses</w>
+            <w xml:id="w22325" pos="NOUN" lemma="profit">profits</w>
+            <pc unit="s">.</pc>
+            <w xml:id="w22326" pos="NOUN" lemma="or">Or</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22327" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22328" pos="NOUN" lemma="raison">raison</w>
+            <w xml:id="w22329" pos="ADP" lemma="de">d'</w>
+            <w xml:id="w22330" pos="ADV" lemma="environ">environ</w>
+            <w xml:id="w22331" pos="NUM" lemma="dix">dix</w>
+            <w xml:id="w22332" pos="NOUN" lemma="louis">louis</w>
+            <w xml:id="w22333" pos="ADP" lemma="par">par</w>
+            <w xml:id="w22334" pos="NOUN" lemma="année">année</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22335" pos="PRON" lemma="elle">elle</w>
+            <w xml:id="w22336" pos="VERB" lemma="devoir">devait</w>
+            <w xml:id="w22337" pos="VERB" lemma="posséder">posséder</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22338" pos="ADP" lemma="en">en</w>
+            <w xml:id="w22339" pos="VERB" lemma="compter">comptant</w>
+            <w xml:id="w22340" pos="DET" lemma="le">les</w>
+            <w xml:id="w22341" pos="NOUN" lemma="intérêt">intérêts</w>
+            <w xml:id="w22342" pos="ADP" lemma="du">des</w>
+            <w xml:id="w22343" pos="NOUN" lemma="intérêt">intérêts</w>
+            <w xml:id="w22344" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22345" pos="DET" lemma="son">ses</w>
+            <w xml:id="w22346" pos="NOUN" lemma="héritage">héritages</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22347" pos="ADP" lemma="environ">environ</w>
+            <w xml:id="w22348" pos="NUM" lemma="quinze">quinze</w>
+            <w xml:id="w22349" pos="NUM" lemma="mille">mille</w>
+            <w xml:id="w22350" pos="NOUN" lemma="franc">francs</w>
+            <pc unit="s">.</pc>
+            <w xml:id="w22351" pos="ADP" lemma="au">Aux</w>
+            <w xml:id="w22352" pos="NOUN" lemma="œil">yeux</w>
+            <w xml:id="w22353" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22354" pos="PROPN" lemma="Jérôme">Jérôme</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22355" pos="NUM" lemma="quinze">quinze</w>
+            <w xml:id="w22356" pos="NUM" lemma="mille">mille</w>
+            <w xml:id="w22357" pos="NOUN" lemma="franc">francs</w>
+            <w xml:id="w22358" pos="VERB" lemma="changer">changeaient</w>
+            <w xml:id="w22359" pos="DET" lemma="le">les</w>
+            <w xml:id="w22360" pos="NOUN" lemma="loi">lois</w>
+            <w xml:id="w22361" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22362" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22363" pos="NOUN" lemma="optique">optique</w>
+            <w xml:id="w22364" pos="PUNCT" lemma=":" n="PUN">:</w>
+            <w xml:id="w22365" pos="PRON" lemma="il">il</w>
+            <w xml:id="w22366" pos="VERB" lemma="trouver">trouvait</w>
+            <w xml:id="w22367" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22368" pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22369" pos="DET" lemma="un">une</w>
+            <w xml:id="w22370" pos="ADJ" lemma="joli">jolie</w>
+            <w xml:id="w22371" pos="NOUN" lemma="taille">taille</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22372" pos="PRON" lemma="il">il</w>
+            <w xml:id="w22373" pos="ADV" lemma="ne">ne</w>
+            <w xml:id="w22374" pos="VERB" lemma="voir">voyait</w>
+            <w xml:id="w22375" pos="ADV" lemma="plus">plus</w>
+            <w xml:id="w22376" pos="DET" lemma="le">les</w>
+            <w xml:id="w22377" pos="NOUN" lemma="trou">trous</w>
+            <w xml:id="w22378" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22379" pos="DET" lemma="le">les</w>
+            <w xml:id="w22380" pos="NOUN" lemma="couture">coutures</w>
+            <w xml:id="w22381" pos="CCONJ" lemma="que">qu'</w>
+            <w xml:id="w22382" pos="DET" lemma="un">une</w>
+            <w xml:id="w22383" pos="ADJ" lemma="affreux">affreuse</w>
+            <w xml:id="w22384" pos="ADJ" lemma="petit">petite</w>
+            <w xml:id="w22385" pos="NOUN" lemma="vérole">vérole</w>
+            <w xml:id="w22386" pos="VERB" lemma="avoir">avait</w>
+            <w xml:id="w22387" pos="VERB" lemma="laisser">laissés</w>
+            <w xml:id="w22388" pos="ADP" lemma="sur">sur</w>
+            <w xml:id="w22389" pos="PRON" lemma="ce">ce</w>
+            <w xml:id="w22390" pos="NOUN" lemma="visage">visage</w>
+            <w xml:id="w22391" pos="ADJ" lemma="plat">plat</w>
+            <w xml:id="w22392" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22393" pos="ADJ" lemma="sec">sec</w>
             <pc unit="clause">;</pc>
-            <w pos="ADP" lemma="pour">pour</w>
-            <w pos="PRON" lemma="lui">lui</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="bouche">bouche</w>
-            <w pos="VERB" lemma="contourner">contournée</w>
-            <w pos="VERB" lemma="être">était</w>
-            <w pos="ADJ" lemma="droit">droite</w>
+            <w xml:id="w22394" pos="ADP" lemma="pour">pour</w>
+            <w xml:id="w22395" pos="PRON" lemma="lui">lui</w>
+            <w xml:id="w22396" pos="DET" lemma="le">la</w>
+            <w xml:id="w22397" pos="NOUN" lemma="bouche">bouche</w>
+            <w xml:id="w22398" pos="VERB" lemma="contourner">contournée</w>
+            <w xml:id="w22399" pos="VERB" lemma="être">était</w>
+            <w xml:id="w22400" pos="ADJ" lemma="droit">droite</w>
             <pc unit="clause">;</pc>
-            <w pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22401" pos="CCONJ" lemma="et">et</w>
             <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="depuis">depuis</w>
-            <w pos="CCONJ" lemma="que">qu'</w>
-            <w pos="ADP" lemma="en">en</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="VERB" lemma="prendre">prenant</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="son">son</w>
-            <w pos="NOUN" lemma="service">service</w>
+            <w xml:id="w22402" pos="ADP" lemma="depuis">depuis</w>
+            <w xml:id="w22403" pos="CCONJ" lemma="que">qu'</w>
+            <w xml:id="w22404" pos="ADP" lemma="en">en</w>
+            <w xml:id="w22405" pos="DET" lemma="le">le</w>
+            <w xml:id="w22406" pos="VERB" lemma="prendre">prenant</w>
+            <w xml:id="w22407" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22408" pos="DET" lemma="son">son</w>
+            <w xml:id="w22409" pos="NOUN" lemma="service">service</w>
             <pc unit="clause">,</pc>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="avocat">avocat</w>
-            <w pos="PROPN" lemma="savaron">Savaron</w>
-            <w pos="PRON" lemma="la|le">l'</w>
-            <w pos="VERB" lemma="avoir">avait</w>
-            <w pos="VERB" lemma="rapprocher">rapproché</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="hôtel">hôtel</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="rupt">Rupt</w>
+            <w xml:id="w22410" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22411" pos="NOUN" lemma="avocat">avocat</w>
+            <w xml:id="w22412" pos="PROPN" lemma="savaron">Savaron</w>
+            <w xml:id="w22413" pos="PRON" lemma="la|le">l'</w>
+            <w xml:id="w22414" pos="VERB" lemma="avoir">avait</w>
+            <w xml:id="w22415" pos="VERB" lemma="rapprocher">rapproché</w>
+            <w xml:id="w22416" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22417" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22418" pos="NOUN" lemma="hôtel">hôtel</w>
+            <w xml:id="w22419" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22420" pos="NOUN" lemma="rupt">Rupt</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="il">il</w>
-            <w pos="VERB" lemma="faire">fit</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="siége">siége</w>
-            <w pos="ADP" lemma="en">en</w>
-            <w pos="NOUN" lemma="règle">règle</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="ADJ" lemma="dévot">dévote</w>
-            <w pos="NOUN" lemma="femme-de-chambre">femme-de-chambre</w>
-            <w pos="ADV" lemma="aussi">aussi</w>
-            <w pos="ADJ" lemma="raide">raide</w>
+            <w xml:id="w22421" pos="PRON" lemma="il">il</w>
+            <w xml:id="w22422" pos="VERB" lemma="faire">fit</w>
+            <w xml:id="w22423" pos="DET" lemma="le">le</w>
+            <w xml:id="w22424" pos="NOUN" lemma="siége">siége</w>
+            <w xml:id="w22425" pos="ADP" lemma="en">en</w>
+            <w xml:id="w22426" pos="NOUN" lemma="règle">règle</w>
+            <w xml:id="w22427" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22428" pos="DET" lemma="le">la</w>
+            <w xml:id="w22429" pos="ADJ" lemma="dévot">dévote</w>
+            <w xml:id="w22430" pos="NOUN" lemma="femme-de-chambre">femme-de-chambre</w>
+            <w xml:id="w22431" pos="ADV" lemma="aussi">aussi</w>
+            <w xml:id="w22432" pos="ADJ" lemma="raide">raide</w>
             <pc unit="clause">,</pc>
-            <w pos="ADV" lemma="aussi">aussi</w>
-            <w pos="ADJ" lemma="prude">prude</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="DET" lemma="son">sa</w>
-            <w pos="NOUN" lemma="maître|maîtresse">maîtresse</w>
+            <w xml:id="w22433" pos="ADV" lemma="aussi">aussi</w>
+            <w xml:id="w22434" pos="ADJ" lemma="prude">prude</w>
+            <w xml:id="w22435" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w22436" pos="DET" lemma="son">sa</w>
+            <w xml:id="w22437" pos="NOUN" lemma="maître|maîtresse">maîtresse</w>
             <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="PRON" lemma="qui">qui</w>
+            <w xml:id="w22438" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22439" pos="PRON" lemma="qui">qui</w>
             <pc unit="clause">,</pc>
-            <w pos="ADJ" lemma="semblable">semblable</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="PRON" lemma="tout">toutes</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="ADJ" lemma="vieux">vieilles</w>
-            <w pos="NOUN" lemma="fille">filles</w>
-            <w pos="ADJ" lemma="laid">laides</w>
+            <w xml:id="w22440" pos="ADJ" lemma="semblable">semblable</w>
+            <w xml:id="w22441" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22442" pos="PRON" lemma="tout">toutes</w>
+            <w xml:id="w22443" pos="DET" lemma="le">les</w>
+            <w xml:id="w22444" pos="ADJ" lemma="vieux">vieilles</w>
+            <w xml:id="w22445" pos="NOUN" lemma="fille">filles</w>
+            <w xml:id="w22446" pos="ADJ" lemma="laid">laides</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="se">se</w>
-            <w pos="VERB" lemma="montrer">montrait</w>
-            <w pos="ADV" lemma="plus">plus</w>
-            <w pos="ADJ" lemma="exigeant">exigeante</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="ADV" lemma="plus">plus</w>
-            <w pos="ADJ" lemma="beau">belles</w>
-            <w pos="NOUN" lemma="personne">personnes</w>
+            <w xml:id="w22447" pos="PRON" lemma="se">se</w>
+            <w xml:id="w22448" pos="VERB" lemma="montrer">montrait</w>
+            <w xml:id="w22449" pos="ADV" lemma="plus">plus</w>
+            <w xml:id="w22450" pos="ADJ" lemma="exigeant">exigeante</w>
+            <w xml:id="w22451" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w22452" pos="DET" lemma="le">les</w>
+            <w xml:id="w22453" pos="ADV" lemma="plus">plus</w>
+            <w xml:id="w22454" pos="ADJ" lemma="beau">belles</w>
+            <w xml:id="w22455" pos="NOUN" lemma="personne">personnes</w>
             <pc unit="s">.</pc>
-            <w pos="CCONJ" lemma="si">Si</w>
-            <w pos="ADV" lemma="maintenant">maintenant</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="scène">scène</w>
-            <w pos="ADJ" lemma="nocturne">nocturne</w>
-            <w pos="ADP" lemma="du">du</w>
-            <w pos="NOUN" lemma="kiosque">kiosque</w>
-            <w pos="VERB" lemma="être">est</w>
-            <w pos="VERB" lemma="expliquer">expliquée</w>
-            <w pos="ADP" lemma="pour">pour</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="personne">personnes</w>
-            <w pos="ADJ" lemma="clairvoyant">clairvoyantes</w>
+            <w xml:id="w22456" pos="CCONJ" lemma="si">Si</w>
+            <w xml:id="w22457" pos="ADV" lemma="maintenant">maintenant</w>
+            <w xml:id="w22458" pos="DET" lemma="le">la</w>
+            <w xml:id="w22459" pos="NOUN" lemma="scène">scène</w>
+            <w xml:id="w22460" pos="ADJ" lemma="nocturne">nocturne</w>
+            <w xml:id="w22461" pos="ADP" lemma="du">du</w>
+            <w xml:id="w22462" pos="NOUN" lemma="kiosque">kiosque</w>
+            <w xml:id="w22463" pos="VERB" lemma="être">est</w>
+            <w xml:id="w22464" pos="VERB" lemma="expliquer">expliquée</w>
+            <w xml:id="w22465" pos="ADP" lemma="pour">pour</w>
+            <w xml:id="w22466" pos="DET" lemma="le">les</w>
+            <w xml:id="w22467" pos="NOUN" lemma="personne">personnes</w>
+            <w xml:id="w22468" pos="ADJ" lemma="clairvoyant">clairvoyantes</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="elle">elle</w>
-            <w pos="PRON" lemma="la|le">l'</w>
-            <w pos="VERB" lemma="être">était</w>
-            <w pos="NOUN" lemma="très-peu">très-peu</w>
-            <w pos="ADP" lemma="pour">pour</w>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
-            <w pos="PRON" lemma="qui">qui</w>
-            <w pos="ADV" lemma="néanmoins">néanmoins</w>
-            <w pos="PRON" lemma="y">y</w>
-            <w pos="VERB" lemma="gagner">gagna</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="ADV" lemma="plus">plus</w>
-            <w pos="ADJ" lemma="dangereux">dangereuse</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PRON" lemma="tout">toutes</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="instruction">instructions</w>
+            <w xml:id="w22469" pos="PRON" lemma="elle">elle</w>
+            <w xml:id="w22470" pos="PRON" lemma="la|le">l'</w>
+            <w xml:id="w22471" pos="VERB" lemma="être">était</w>
+            <w xml:id="w22472" pos="NOUN" lemma="très-peu">très-peu</w>
+            <w xml:id="w22473" pos="ADP" lemma="pour">pour</w>
+            <w xml:id="w22474" pos="PROPN" lemma="philomène">Philomène</w>
+            <w xml:id="w22475" pos="PRON" lemma="qui">qui</w>
+            <w xml:id="w22476" pos="ADV" lemma="néanmoins">néanmoins</w>
+            <w xml:id="w22477" pos="PRON" lemma="y">y</w>
+            <w xml:id="w22478" pos="VERB" lemma="gagner">gagna</w>
+            <w xml:id="w22479" pos="DET" lemma="le">la</w>
+            <w xml:id="w22480" pos="ADV" lemma="plus">plus</w>
+            <w xml:id="w22481" pos="ADJ" lemma="dangereux">dangereuse</w>
+            <w xml:id="w22482" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22483" pos="PRON" lemma="tout">toutes</w>
+            <w xml:id="w22484" pos="DET" lemma="le">les</w>
+            <w xml:id="w22485" pos="NOUN" lemma="instruction">instructions</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="celui">celle</w>
-            <w pos="PRON" lemma="que">que</w>
-            <w pos="VERB" lemma="donner">donne</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="ADJ" lemma="mauvais">mauvais</w>
-            <w pos="NOUN" lemma="exemple">exemple</w>
+            <w xml:id="w22486" pos="PRON" lemma="celui">celle</w>
+            <w xml:id="w22487" pos="PRON" lemma="que">que</w>
+            <w xml:id="w22488" pos="VERB" lemma="donner">donne</w>
+            <w xml:id="w22489" pos="DET" lemma="le">le</w>
+            <w xml:id="w22490" pos="ADJ" lemma="mauvais">mauvais</w>
+            <w xml:id="w22491" pos="NOUN" lemma="exemple">exemple</w>
             <pc unit="s">.</pc>
-            <w pos="DET" lemma="un">Une</w>
-            <w pos="NOUN" lemma="mère">mère</w>
-            <w pos="VERB" lemma="élever">élève</w>
-            <w pos="ADV" lemma="sévèrement">sévèrement</w>
-            <w pos="DET" lemma="son">sa</w>
-            <w pos="NOUN" lemma="fille">fille</w>
+            <w xml:id="w22492" pos="DET" lemma="un">Une</w>
+            <w xml:id="w22493" pos="NOUN" lemma="mère">mère</w>
+            <w xml:id="w22494" pos="VERB" lemma="élever">élève</w>
+            <w xml:id="w22495" pos="ADV" lemma="sévèrement">sévèrement</w>
+            <w xml:id="w22496" pos="DET" lemma="son">sa</w>
+            <w xml:id="w22497" pos="NOUN" lemma="fille">fille</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="la">la</w>
-            <w pos="VERB" lemma="couver">couve</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="son">ses</w>
-            <w pos="NOUN" lemma="aile">ailes</w>
-            <w pos="ADP" lemma="pendant">pendant</w>
-            <w pos="NUM" lemma="dix-sept">dix-sept</w>
-            <w pos="NOUN" lemma="an">ans</w>
+            <w xml:id="w22498" pos="PRON" lemma="la">la</w>
+            <w xml:id="w22499" pos="VERB" lemma="couver">couve</w>
+            <w xml:id="w22500" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22501" pos="DET" lemma="son">ses</w>
+            <w xml:id="w22502" pos="NOUN" lemma="aile">ailes</w>
+            <w xml:id="w22503" pos="ADP" lemma="pendant">pendant</w>
+            <w xml:id="w22504" pos="NUM" lemma="dix-sept">dix-sept</w>
+            <w xml:id="w22505" pos="NOUN" lemma="an">ans</w>
             <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="ADP" lemma="dans">dans</w>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="heure">heure</w>
+            <w xml:id="w22506" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22507" pos="ADP" lemma="dans">dans</w>
+            <w xml:id="w22508" pos="DET" lemma="un">une</w>
+            <w xml:id="w22509" pos="NOUN" lemma="heure">heure</w>
             <pc unit="clause">,</pc>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="servante">servante</w>
-            <w pos="VERB" lemma="détruire">détruit</w>
-            <w pos="PRON" lemma="ce">ce</w>
-            <w pos="ADJ" lemma="long">long</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="ADJ" lemma="pénible">pénible</w>
-            <w pos="NOUN" lemma="ouvrage">ouvrage</w>
+            <w xml:id="w22510" pos="DET" lemma="un">une</w>
+            <w xml:id="w22511" pos="NOUN" lemma="servante">servante</w>
+            <w xml:id="w22512" pos="VERB" lemma="détruire">détruit</w>
+            <w xml:id="w22513" pos="PRON" lemma="ce">ce</w>
+            <w xml:id="w22514" pos="ADJ" lemma="long">long</w>
+            <w xml:id="w22515" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22516" pos="ADJ" lemma="pénible">pénible</w>
+            <w xml:id="w22517" pos="NOUN" lemma="ouvrage">ouvrage</w>
             <pc unit="clause">,</pc>
-            <w pos="ADV" lemma="quelquefois">quelquefois</w>
-            <w pos="ADP" lemma="par">par</w>
-            <w pos="DET" lemma="un">un</w>
-            <w pos="NOUN" lemma="mot">mot</w>
+            <w xml:id="w22518" pos="ADV" lemma="quelquefois">quelquefois</w>
+            <w xml:id="w22519" pos="ADP" lemma="par">par</w>
+            <w xml:id="w22520" pos="DET" lemma="un">un</w>
+            <w xml:id="w22521" pos="NOUN" lemma="mot">mot</w>
             <pc unit="clause">,</pc>
-            <w pos="ADV" lemma="souvent">souvent</w>
-            <w pos="ADP" lemma="par">par</w>
-            <w pos="DET" lemma="un">un</w>
-            <w pos="ADJ" lemma="seul">seul</w>
-            <w pos="NOUN" lemma="geste">geste</w>
-            <w pos="PUNCT" lemma="!" n="SENT">!</w>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
-            <w pos="PRON" lemma="se">se</w>
-            <w pos="VERB" lemma="recoucher">recoucha</w>
+            <w xml:id="w22522" pos="ADV" lemma="souvent">souvent</w>
+            <w xml:id="w22523" pos="ADP" lemma="par">par</w>
+            <w xml:id="w22524" pos="DET" lemma="un">un</w>
+            <w xml:id="w22525" pos="ADJ" lemma="seul">seul</w>
+            <w xml:id="w22526" pos="NOUN" lemma="geste">geste</w>
+            <w xml:id="w22527" pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w xml:id="w22528" pos="PROPN" lemma="philomène">Philomène</w>
+            <w xml:id="w22529" pos="PRON" lemma="se">se</w>
+            <w xml:id="w22530" pos="VERB" lemma="recoucher">recoucha</w>
             <pc unit="clause">,</pc>
-            <w pos="ADV" lemma="non">non</w>
-            <w pos="ADP" lemma="sans">sans</w>
-            <w pos="VERB" lemma="penser">penser</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="PRON" lemma="tout">tout</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="parti">parti</w>
-            <w pos="PRON" lemma="que">qu'</w>
-            <w pos="PRON" lemma="elle">elle</w>
-            <w pos="VERB" lemma="pouvoir">pouvait</w>
-            <w pos="VERB" lemma="tirer">tirer</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PRON" lemma="ce">cette</w>
-            <w pos="NOUN" lemma="découverte">découverte</w>
+            <w xml:id="w22531" pos="ADV" lemma="non">non</w>
+            <w xml:id="w22532" pos="ADP" lemma="sans">sans</w>
+            <w xml:id="w22533" pos="VERB" lemma="penser">penser</w>
+            <w xml:id="w22534" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22535" pos="PRON" lemma="tout">tout</w>
+            <w xml:id="w22536" pos="DET" lemma="le">le</w>
+            <w xml:id="w22537" pos="NOUN" lemma="parti">parti</w>
+            <w xml:id="w22538" pos="PRON" lemma="que">qu'</w>
+            <w xml:id="w22539" pos="PRON" lemma="elle">elle</w>
+            <w xml:id="w22540" pos="VERB" lemma="pouvoir">pouvait</w>
+            <w xml:id="w22541" pos="VERB" lemma="tirer">tirer</w>
+            <w xml:id="w22542" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22543" pos="PRON" lemma="ce">cette</w>
+            <w xml:id="w22544" pos="NOUN" lemma="découverte">découverte</w>
             <pc unit="s">.</pc>
-            <w pos="DET" lemma="le">Le</w>
-            <w pos="NOUN" lemma="lendemain">lendemain</w>
-            <w pos="NOUN" lemma="matin">matin</w>
+            <w xml:id="w22545" pos="DET" lemma="le">Le</w>
+            <w xml:id="w22546" pos="NOUN" lemma="lendemain">lendemain</w>
+            <w xml:id="w22547" pos="NOUN" lemma="matin">matin</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="en">en</w>
-            <w pos="VERB" lemma="aller">allant</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="messe">messe</w>
-            <w pos="ADP" lemma="en">en</w>
-            <w pos="NOUN" lemma="compagnie">compagnie</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <w pos="PUNCT" lemma="(" n="PUN">(</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
-            <w pos="VERB" lemma="être">était</w>
-            <w pos="VERB" lemma="indisposer">indisposée</w>
-            <w pos="PUNCT" lemma=")" n="PUN">)</w>
+            <w xml:id="w22548" pos="PRON" lemma="en">en</w>
+            <w xml:id="w22549" pos="VERB" lemma="aller">allant</w>
+            <w xml:id="w22550" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22551" pos="DET" lemma="le">la</w>
+            <w xml:id="w22552" pos="NOUN" lemma="messe">messe</w>
+            <w xml:id="w22553" pos="ADP" lemma="en">en</w>
+            <w xml:id="w22554" pos="NOUN" lemma="compagnie">compagnie</w>
+            <w xml:id="w22555" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22556" pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22557" pos="PUNCT" lemma="(" n="PUN">(</w>
+            <w xml:id="w22558" pos="DET" lemma="le">la</w>
+            <w xml:id="w22559" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w22560" pos="VERB" lemma="être">était</w>
+            <w xml:id="w22561" pos="VERB" lemma="indisposer">indisposée</w>
+            <w xml:id="w22562" pos="PUNCT" lemma=")" n="PUN">)</w>
             <pc unit="clause">,</pc>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
-            <w pos="VERB" lemma="prendre">prit</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="bras">bras</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="son">sa</w>
-            <w pos="NOUN" lemma="femme-de-chambre">femme-de-chambre</w>
+            <w xml:id="w22563" pos="PROPN" lemma="philomène">Philomène</w>
+            <w xml:id="w22564" pos="VERB" lemma="prendre">prit</w>
+            <w xml:id="w22565" pos="DET" lemma="le">le</w>
+            <w xml:id="w22566" pos="NOUN" lemma="bras">bras</w>
+            <w xml:id="w22567" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22568" pos="DET" lemma="son">sa</w>
+            <w xml:id="w22569" pos="NOUN" lemma="femme-de-chambre">femme-de-chambre</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="ce">ce</w>
-            <w pos="PRON" lemma="qui">qui</w>
-            <w pos="VERB" lemma="surprendre">surprit</w>
-            <w pos="ADV" lemma="étrangement">étrangement</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="comtois">Comtoise</w>
-            <pc unit="s">.</pc>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="lui">lui</w>
-            <w pos="NOUN" lemma="dit-elle">dit-elle</w>
-            <pc unit="clause">,</pc>
-            <w pos="PROPN" lemma="Jérôme">Jérôme</w>
-            <w pos="ADJ" lemma="a-t-il">a-t-il</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="confiance">confiance</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="son">son</w>
-            <w pos="NOUN" lemma="maître">maître</w>
-            <w pos="PUNCT" lemma="?" n="SENT">?</w>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="PRON" lemma="je">Je</w>
-            <w pos="ADV" lemma="ne">ne</w>
-            <w pos="VERB" lemma="savoir">sais</w>
-            <w pos="ADV" lemma="pas">pas</w>
-            <pc unit="clause">,</pc>
-            <w pos="NOUN" lemma="mademoiselle">mademoiselle</w>
+            <w xml:id="w22570" pos="PRON" lemma="ce">ce</w>
+            <w xml:id="w22571" pos="PRON" lemma="qui">qui</w>
+            <w xml:id="w22572" pos="VERB" lemma="surprendre">surprit</w>
+            <w xml:id="w22573" pos="ADV" lemma="étrangement">étrangement</w>
+            <w xml:id="w22574" pos="DET" lemma="le">la</w>
+            <w xml:id="w22575" pos="NOUN" lemma="comtois">Comtoise</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="ADV" lemma="ne">Ne</w>
-            <w pos="VERB" lemma="faire">faites</w>
-            <w pos="ADV" lemma="pas">pas</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="innocent">innocente</w>
-            <w pos="ADP" lemma="avec">avec</w>
-            <w pos="PRON" lemma="moi">moi</w>
+            <w xml:id="w22576" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22577" pos="PROPN" lemma="Mariette">Mariette</w>
             <pc unit="clause">,</pc>
-            <w pos="VERB" lemma="répondre">répondit</w>
-            <w pos="ADV" lemma="sèchement">sèchement</w>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
-            <pc unit="s">.</pc>
-            <w pos="PRON" lemma="vous">Vous</w>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="VERB" lemma="être">êtes</w>
-            <w pos="VERB" lemma="laisser">laissé</w>
-            <w pos="VERB" lemma="embrasser">embrasser</w>
-            <w pos="ADP" lemma="par">par</w>
-            <w pos="PRON" lemma="lui">lui</w>
-            <w pos="PRON" lemma="ce">cette</w>
-            <w pos="NOUN" lemma="nuit">nuit</w>
+            <w xml:id="w22578" pos="PRON" lemma="lui">lui</w>
+            <w xml:id="w22579" pos="NOUN" lemma="dit-elle">dit-elle</w>
             <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="sous">sous</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="kiosque">kiosque</w>
-            <pc unit="s">.</pc>
-            <w pos="PRON" lemma="je">Je</w>
-            <w pos="ADV" lemma="ne">ne</w>
-            <w pos="PRON" lemma="me">m'</w>
-            <w pos="VERB" lemma="étonner">étonne</w>
-            <w pos="ADV" lemma="plus">plus</w>
-            <w pos="CCONJ" lemma="si">si</w>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="VERB" lemma="approuver">approuviez</w>
-            <w pos="ADV" lemma="tant">tant</w>
-            <w pos="DET" lemma="mon">ma</w>
-            <w pos="NOUN" lemma="mère">mère</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="NOUN" lemma="propos">propos</w>
-            <w pos="ADP" lemma="du">des</w>
-            <w pos="NOUN" lemma="embellissement">embellissements</w>
-            <w pos="PRON" lemma="que">qu'</w>
-            <w pos="PRON" lemma="elle">elle</w>
-            <w pos="PRON" lemma="y">y</w>
-            <w pos="VERB" lemma="projeter">projetait</w>
+            <w xml:id="w22580" pos="PROPN" lemma="Jérôme">Jérôme</w>
+            <w xml:id="w22581" pos="ADJ" lemma="a-t-il">a-t-il</w>
+            <w xml:id="w22582" pos="DET" lemma="le">la</w>
+            <w xml:id="w22583" pos="NOUN" lemma="confiance">confiance</w>
+            <w xml:id="w22584" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22585" pos="DET" lemma="son">son</w>
+            <w xml:id="w22586" pos="NOUN" lemma="maître">maître</w>
+            <w xml:id="w22587" pos="PUNCT" lemma="?" n="SENT">?</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w22588" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22589" pos="PRON" lemma="je">Je</w>
+            <w xml:id="w22590" pos="ADV" lemma="ne">ne</w>
+            <w xml:id="w22591" pos="VERB" lemma="savoir">sais</w>
+            <w xml:id="w22592" pos="ADV" lemma="pas">pas</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22593" pos="NOUN" lemma="mademoiselle">mademoiselle</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
-            <w pos="VERB" lemma="sentir">sentit</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="tremblement">tremblement</w>
-            <w pos="PRON" lemma="qui">qui</w>
-            <w pos="VERB" lemma="saisir">saisit</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <w pos="ADP" lemma="par">par</w>
-            <w pos="PRON" lemma="celui">celui</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="son">son</w>
-            <w pos="NOUN" lemma="bras">bras</w>
+            <w xml:id="w22594" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22595" pos="ADV" lemma="ne">Ne</w>
+            <w xml:id="w22596" pos="VERB" lemma="faire">faites</w>
+            <w xml:id="w22597" pos="ADV" lemma="pas">pas</w>
+            <w xml:id="w22598" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22599" pos="NOUN" lemma="innocent">innocente</w>
+            <w xml:id="w22600" pos="ADP" lemma="avec">avec</w>
+            <w xml:id="w22601" pos="PRON" lemma="moi">moi</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22602" pos="VERB" lemma="répondre">répondit</w>
+            <w xml:id="w22603" pos="ADV" lemma="sèchement">sèchement</w>
+            <w xml:id="w22604" pos="PROPN" lemma="philomène">Philomène</w>
+            <pc unit="s">.</pc>
+            <w xml:id="w22605" pos="PRON" lemma="vous">Vous</w>
+            <w xml:id="w22606" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22607" pos="VERB" lemma="être">êtes</w>
+            <w xml:id="w22608" pos="VERB" lemma="laisser">laissé</w>
+            <w xml:id="w22609" pos="VERB" lemma="embrasser">embrasser</w>
+            <w xml:id="w22610" pos="ADP" lemma="par">par</w>
+            <w xml:id="w22611" pos="PRON" lemma="lui">lui</w>
+            <w xml:id="w22612" pos="PRON" lemma="ce">cette</w>
+            <w xml:id="w22613" pos="NOUN" lemma="nuit">nuit</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22614" pos="ADP" lemma="sous">sous</w>
+            <w xml:id="w22615" pos="DET" lemma="le">le</w>
+            <w xml:id="w22616" pos="NOUN" lemma="kiosque">kiosque</w>
+            <pc unit="s">.</pc>
+            <w xml:id="w22617" pos="PRON" lemma="je">Je</w>
+            <w xml:id="w22618" pos="ADV" lemma="ne">ne</w>
+            <w xml:id="w22619" pos="PRON" lemma="me">m'</w>
+            <w xml:id="w22620" pos="VERB" lemma="étonner">étonne</w>
+            <w xml:id="w22621" pos="ADV" lemma="plus">plus</w>
+            <w xml:id="w22622" pos="CCONJ" lemma="si">si</w>
+            <w xml:id="w22623" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22624" pos="VERB" lemma="approuver">approuviez</w>
+            <w xml:id="w22625" pos="ADV" lemma="tant">tant</w>
+            <w xml:id="w22626" pos="DET" lemma="mon">ma</w>
+            <w xml:id="w22627" pos="NOUN" lemma="mère">mère</w>
+            <w xml:id="w22628" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22629" pos="NOUN" lemma="propos">propos</w>
+            <w xml:id="w22630" pos="ADP" lemma="du">des</w>
+            <w xml:id="w22631" pos="NOUN" lemma="embellissement">embellissements</w>
+            <w xml:id="w22632" pos="PRON" lemma="que">qu'</w>
+            <w xml:id="w22633" pos="PRON" lemma="elle">elle</w>
+            <w xml:id="w22634" pos="PRON" lemma="y">y</w>
+            <w xml:id="w22635" pos="VERB" lemma="projeter">projetait</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="PRON" lemma="je">Je</w>
-            <w pos="ADV" lemma="ne">ne</w>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="VERB" lemma="vouloir">veux</w>
-            <w pos="ADV" lemma="pas">pas</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="mal">mal</w>
-            <pc unit="clause">,</pc>
-            <w pos="VERB" lemma="dire">dit</w>
-            <w pos="NOUN" lemma="philomène">Philomène</w>
-            <w pos="ADP" lemma="en">en</w>
-            <w pos="VERB" lemma="continuer">continuant</w>
-            <pc unit="clause">,</pc>
-            <w pos="VERB" lemma="rassurer">rassurez</w>
-            <w pos="PRON" lemma="vous">-vous</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="je">je</w>
-            <w pos="ADV" lemma="ne">ne</w>
-            <w pos="VERB" lemma="dire">dirai</w>
-            <w pos="ADV" lemma="pas">pas</w>
-            <w pos="DET" lemma="un">un</w>
-            <w pos="NOUN" lemma="mot">mot</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="mon">ma</w>
-            <w pos="NOUN" lemma="mère">mère</w>
-            <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="VERB" lemma="pouvoir">pourrez</w>
-            <w pos="VERB" lemma="voir">voir</w>
-            <w pos="PROPN" lemma="Jérôme">Jérôme</w>
-            <w pos="ADV" lemma="tant">tant</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="VERB" lemma="vouloir">voudrez</w>
+            <w xml:id="w22636" pos="PROPN" lemma="philomène">Philomène</w>
+            <w xml:id="w22637" pos="VERB" lemma="sentir">sentit</w>
+            <w xml:id="w22638" pos="DET" lemma="le">le</w>
+            <w xml:id="w22639" pos="NOUN" lemma="tremblement">tremblement</w>
+            <w xml:id="w22640" pos="PRON" lemma="qui">qui</w>
+            <w xml:id="w22641" pos="VERB" lemma="saisir">saisit</w>
+            <w xml:id="w22642" pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22643" pos="ADP" lemma="par">par</w>
+            <w xml:id="w22644" pos="PRON" lemma="celui">celui</w>
+            <w xml:id="w22645" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22646" pos="DET" lemma="son">son</w>
+            <w xml:id="w22647" pos="NOUN" lemma="bras">bras</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="CCONJ" lemma="mais">Mais</w>
+            <w xml:id="w22648" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22649" pos="PRON" lemma="je">Je</w>
+            <w xml:id="w22650" pos="ADV" lemma="ne">ne</w>
+            <w xml:id="w22651" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22652" pos="VERB" lemma="vouloir">veux</w>
+            <w xml:id="w22653" pos="ADV" lemma="pas">pas</w>
+            <w xml:id="w22654" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22655" pos="NOUN" lemma="mal">mal</w>
             <pc unit="clause">,</pc>
-            <w pos="NOUN" lemma="mademoiselle">mademoiselle</w>
+            <w xml:id="w22656" pos="VERB" lemma="dire">dit</w>
+            <w xml:id="w22657" pos="NOUN" lemma="philomène">Philomène</w>
+            <w xml:id="w22658" pos="ADP" lemma="en">en</w>
+            <w xml:id="w22659" pos="VERB" lemma="continuer">continuant</w>
             <pc unit="clause">,</pc>
-            <w pos="VERB" lemma="répondre">répondit</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22660" pos="VERB" lemma="rassurer">rassurez</w>
+            <w xml:id="w22661" pos="PRON" lemma="vous">-vous</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="ce">c'</w>
-            <w pos="VERB" lemma="être">est</w>
-            <w pos="ADP" lemma="en">en</w>
-            <w pos="ADV" lemma="tout">tout</w>
-            <w pos="ADV" lemma="bien">bien</w>
-            <w pos="PRON" lemma="tout">tout</w>
-            <w pos="NOUN" lemma="honneur">honneur</w>
-            <pc unit="s">.</pc>
-            <w pos="PROPN" lemma="Jérôme">Jérôme</w>
-            <w pos="ADV" lemma="ne">n'</w>
-            <w pos="VERB" lemma="avoir">a</w>
-            <w pos="ADV" lemma="pas">pas</w>
-            <w pos="ADP" lemma="de">d'</w>
-            <w pos="ADJ" lemma="autre">autre</w>
-            <w pos="NOUN" lemma="intention">intention</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="PRON" lemma="celui">celle</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PRON" lemma="me">m'</w>
-            <w pos="VERB" lemma="épouser">épouser</w>
-            <w pos="PUNCT" lemma="..." n="PUN">...</w>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="CCONJ" lemma="mais">Mais</w>
-            <w pos="ADV" lemma="alors">alors</w>
-            <w pos="ADV" lemma="pourquoi">pourquoi</w>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="VERB" lemma="donner">donner</w>
-            <w pos="ADP" lemma="du">des</w>
-            <w pos="VERB" lemma="rendre">rendez</w>
-            <w pos="PRON" lemma="vous">-vous</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="nuit">nuit</w>
-            <w pos="PUNCT" lemma="?" n="SENT">?</w>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <w pos="VERB" lemma="atterrer">atterrée</w>
-            <w pos="ADV" lemma="ne">ne</w>
-            <w pos="VERB" lemma="savoir">sut</w>
-            <w pos="ADV" lemma="rien">rien</w>
-            <w pos="VERB" lemma="répondre">répondre</w>
+            <w xml:id="w22662" pos="PRON" lemma="je">je</w>
+            <w xml:id="w22663" pos="ADV" lemma="ne">ne</w>
+            <w xml:id="w22664" pos="VERB" lemma="dire">dirai</w>
+            <w xml:id="w22665" pos="ADV" lemma="pas">pas</w>
+            <w xml:id="w22666" pos="DET" lemma="un">un</w>
+            <w xml:id="w22667" pos="NOUN" lemma="mot">mot</w>
+            <w xml:id="w22668" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22669" pos="DET" lemma="mon">ma</w>
+            <w xml:id="w22670" pos="NOUN" lemma="mère">mère</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22671" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22672" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22673" pos="VERB" lemma="pouvoir">pourrez</w>
+            <w xml:id="w22674" pos="VERB" lemma="voir">voir</w>
+            <w xml:id="w22675" pos="PROPN" lemma="Jérôme">Jérôme</w>
+            <w xml:id="w22676" pos="ADV" lemma="tant">tant</w>
+            <w xml:id="w22677" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w22678" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22679" pos="VERB" lemma="vouloir">voudrez</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="VERB" lemma="écouter">Écoutez</w>
+            <w xml:id="w22680" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22681" pos="CCONJ" lemma="mais">Mais</w>
             <pc unit="clause">,</pc>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22682" pos="NOUN" lemma="mademoiselle">mademoiselle</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="je">j'</w>
-            <w pos="VERB" lemma="aimer">aime</w>
-            <w pos="ADV" lemma="aussi">aussi</w>
+            <w xml:id="w22683" pos="VERB" lemma="répondre">répondit</w>
+            <w xml:id="w22684" pos="PROPN" lemma="Mariette">Mariette</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="moi">moi</w>
-            <w pos="PUNCT" lemma="!" n="SENT">!</w>
-            <w pos="PRON" lemma="je">J'</w>
-            <w pos="VERB" lemma="aimer">aime</w>
-            <w pos="ADP" lemma="en">en</w>
-            <w pos="NOUN" lemma="secret">secret</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="PRON" lemma="tout">toute</w>
-            <w pos="ADJ" lemma="seul">seule</w>
+            <w xml:id="w22685" pos="PRON" lemma="ce">c'</w>
+            <w xml:id="w22686" pos="VERB" lemma="être">est</w>
+            <w xml:id="w22687" pos="ADP" lemma="en">en</w>
+            <w xml:id="w22688" pos="ADV" lemma="tout">tout</w>
+            <w xml:id="w22689" pos="ADV" lemma="bien">bien</w>
+            <w xml:id="w22690" pos="PRON" lemma="tout">tout</w>
+            <w xml:id="w22691" pos="NOUN" lemma="honneur">honneur</w>
             <pc unit="s">.</pc>
-            <w pos="PRON" lemma="je">Je</w>
-            <w pos="VERB" lemma="être|suivre">suis</w>
+            <w xml:id="w22692" pos="PROPN" lemma="Jérôme">Jérôme</w>
+            <w xml:id="w22693" pos="ADV" lemma="ne">n'</w>
+            <w xml:id="w22694" pos="VERB" lemma="avoir">a</w>
+            <w xml:id="w22695" pos="ADV" lemma="pas">pas</w>
+            <w xml:id="w22696" pos="ADP" lemma="de">d'</w>
+            <w xml:id="w22697" pos="ADJ" lemma="autre">autre</w>
+            <w xml:id="w22698" pos="NOUN" lemma="intention">intention</w>
+            <w xml:id="w22699" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w22700" pos="PRON" lemma="celui">celle</w>
+            <w xml:id="w22701" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22702" pos="PRON" lemma="me">m'</w>
+            <w xml:id="w22703" pos="VERB" lemma="épouser">épouser</w>
+            <w xml:id="w22704" pos="PUNCT" lemma="..." n="PUN">...</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w22705" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22706" pos="CCONJ" lemma="mais">Mais</w>
+            <w xml:id="w22707" pos="ADV" lemma="alors">alors</w>
+            <w xml:id="w22708" pos="ADV" lemma="pourquoi">pourquoi</w>
+            <w xml:id="w22709" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22710" pos="VERB" lemma="donner">donner</w>
+            <w xml:id="w22711" pos="ADP" lemma="du">des</w>
+            <w xml:id="w22712" pos="VERB" lemma="rendre">rendez</w>
+            <w xml:id="w22713" pos="PRON" lemma="vous">-vous</w>
+            <w xml:id="w22714" pos="DET" lemma="le">la</w>
+            <w xml:id="w22715" pos="NOUN" lemma="nuit">nuit</w>
+            <w xml:id="w22716" pos="PUNCT" lemma="?" n="SENT">?</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w22717" pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22718" pos="VERB" lemma="atterrer">atterrée</w>
+            <w xml:id="w22719" pos="ADV" lemma="ne">ne</w>
+            <w xml:id="w22720" pos="VERB" lemma="savoir">sut</w>
+            <w xml:id="w22721" pos="ADV" lemma="rien">rien</w>
+            <w xml:id="w22722" pos="VERB" lemma="répondre">répondre</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w22723" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22724" pos="VERB" lemma="écouter">Écoutez</w>
             <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="après">après</w>
-            <w pos="ADV" lemma="tout">tout</w>
+            <w xml:id="w22725" pos="PROPN" lemma="Mariette">Mariette</w>
             <pc unit="clause">,</pc>
-            <w pos="ADJ" lemma="unique">unique</w>
-            <w pos="NOUN" lemma="enfant">enfant</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="mon">mon</w>
-            <w pos="NOUN" lemma="père">père</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="mon">ma</w>
-            <w pos="NOUN" lemma="mère">mère</w>
+            <w xml:id="w22726" pos="PRON" lemma="je">j'</w>
+            <w xml:id="w22727" pos="VERB" lemma="aimer">aime</w>
+            <w xml:id="w22728" pos="ADV" lemma="aussi">aussi</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22729" pos="PRON" lemma="moi">moi</w>
+            <w xml:id="w22730" pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w xml:id="w22731" pos="PRON" lemma="je">J'</w>
+            <w xml:id="w22732" pos="VERB" lemma="aimer">aime</w>
+            <w xml:id="w22733" pos="ADP" lemma="en">en</w>
+            <w xml:id="w22734" pos="NOUN" lemma="secret">secret</w>
+            <w xml:id="w22735" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22736" pos="PRON" lemma="tout">toute</w>
+            <w xml:id="w22737" pos="ADJ" lemma="seul">seule</w>
+            <pc unit="s">.</pc>
+            <w xml:id="w22738" pos="PRON" lemma="je">Je</w>
+            <w xml:id="w22739" pos="VERB" lemma="être|suivre">suis</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22740" pos="ADP" lemma="après">après</w>
+            <w xml:id="w22741" pos="ADV" lemma="tout">tout</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22742" pos="ADJ" lemma="unique">unique</w>
+            <w xml:id="w22743" pos="NOUN" lemma="enfant">enfant</w>
+            <w xml:id="w22744" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22745" pos="DET" lemma="mon">mon</w>
+            <w xml:id="w22746" pos="NOUN" lemma="père">père</w>
+            <w xml:id="w22747" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22748" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22749" pos="DET" lemma="mon">ma</w>
+            <w xml:id="w22750" pos="NOUN" lemma="mère">mère</w>
             <pc unit="clause">;</pc>
-            <w pos="CCONJ" lemma="ainsi">ainsi</w>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="VERB" lemma="avoir">avez</w>
-            <w pos="ADV" lemma="plus">plus</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="VERB" lemma="espérer">espérer</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PRON" lemma="moi">moi</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PRON" lemma="qui">qui</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="PRON" lemma="ce">ce</w>
-            <w pos="VERB" lemma="être">soit</w>
-            <w pos="ADP" lemma="au">au</w>
-            <w pos="NOUN" lemma="monde">monde</w>
-            <w pos="PUNCT" lemma="..." n="PUN">...</w>
+            <w xml:id="w22751" pos="CCONJ" lemma="ainsi">ainsi</w>
+            <w xml:id="w22752" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22753" pos="VERB" lemma="avoir">avez</w>
+            <w xml:id="w22754" pos="ADV" lemma="plus">plus</w>
+            <w xml:id="w22755" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22756" pos="VERB" lemma="espérer">espérer</w>
+            <w xml:id="w22757" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22758" pos="PRON" lemma="moi">moi</w>
+            <w xml:id="w22759" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w22760" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22761" pos="PRON" lemma="qui">qui</w>
+            <w xml:id="w22762" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w22763" pos="PRON" lemma="ce">ce</w>
+            <w xml:id="w22764" pos="VERB" lemma="être">soit</w>
+            <w xml:id="w22765" pos="ADP" lemma="au">au</w>
+            <w xml:id="w22766" pos="NOUN" lemma="monde">monde</w>
+            <w xml:id="w22767" pos="PUNCT" lemma="..." n="PUN">...</w>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="ADV" lemma="certainement">Certainement</w>
+            <w xml:id="w22768" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22769" pos="ADV" lemma="certainement">Certainement</w>
             <pc unit="clause">,</pc>
-            <w pos="NOUN" lemma="mademoiselle">mademoiselle</w>
+            <w xml:id="w22770" pos="NOUN" lemma="mademoiselle">mademoiselle</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="VERB" lemma="pouvoir">pouvez</w>
-            <w pos="VERB" lemma="compter">compter</w>
-            <w pos="ADP" lemma="sur">sur</w>
-            <w pos="PRON" lemma="nous">nous</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="vie">vie</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="mort">mort</w>
+            <w xml:id="w22771" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22772" pos="VERB" lemma="pouvoir">pouvez</w>
+            <w xml:id="w22773" pos="VERB" lemma="compter">compter</w>
+            <w xml:id="w22774" pos="ADP" lemma="sur">sur</w>
+            <w xml:id="w22775" pos="PRON" lemma="nous">nous</w>
+            <w xml:id="w22776" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22777" pos="DET" lemma="le">la</w>
+            <w xml:id="w22778" pos="NOUN" lemma="vie">vie</w>
+            <w xml:id="w22779" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22780" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22781" pos="DET" lemma="le">la</w>
+            <w xml:id="w22782" pos="NOUN" lemma="mort">mort</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="se">s'</w>
-            <w pos="VERB" lemma="écrier">écria</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <w pos="ADJ" lemma="heureux">heureuse</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PRON" lemma="ce">ce</w>
-            <w pos="NOUN" lemma="dénouement">dénouement</w>
-            <w pos="ADJ" lemma="imprévu">imprévu</w>
+            <w xml:id="w22783" pos="PRON" lemma="se">s'</w>
+            <w xml:id="w22784" pos="VERB" lemma="écrier">écria</w>
+            <w xml:id="w22785" pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22786" pos="ADJ" lemma="heureux">heureuse</w>
+            <w xml:id="w22787" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22788" pos="PRON" lemma="ce">ce</w>
+            <w xml:id="w22789" pos="NOUN" lemma="dénouement">dénouement</w>
+            <w xml:id="w22790" pos="ADJ" lemma="imprévu">imprévu</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="ADP" lemma="de">D'</w>
-            <w pos="NOUN" lemma="abord">abord</w>
+            <w xml:id="w22791" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22792" pos="ADP" lemma="de">D'</w>
+            <w xml:id="w22793" pos="NOUN" lemma="abord">abord</w>
             <pc unit="clause">,</pc>
-            <w pos="NOUN" lemma="silence">silence</w>
-            <w pos="ADP" lemma="pour">pour</w>
-            <w pos="NOUN" lemma="silence">silence</w>
+            <w xml:id="w22794" pos="NOUN" lemma="silence">silence</w>
+            <w xml:id="w22795" pos="ADP" lemma="pour">pour</w>
+            <w xml:id="w22796" pos="NOUN" lemma="silence">silence</w>
             <pc unit="clause">,</pc>
-            <w pos="VERB" lemma="dire">dit</w>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
+            <w xml:id="w22797" pos="VERB" lemma="dire">dit</w>
+            <w xml:id="w22798" pos="PROPN" lemma="philomène">Philomène</w>
             <pc unit="s">.</pc>
-            <w pos="PRON" lemma="je">Je</w>
-            <w pos="ADV" lemma="ne">ne</w>
-            <w pos="VERB" lemma="vouloir">veux</w>
-            <w pos="ADV" lemma="pas">pas</w>
-            <w pos="VERB" lemma="épouser">épouser</w>
-            <w pos="NOUN" lemma="monsieur">monsieur</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="soulas">Soulas</w>
+            <w xml:id="w22799" pos="PRON" lemma="je">Je</w>
+            <w xml:id="w22800" pos="ADV" lemma="ne">ne</w>
+            <w xml:id="w22801" pos="VERB" lemma="vouloir">veux</w>
+            <w xml:id="w22802" pos="ADV" lemma="pas">pas</w>
+            <w xml:id="w22803" pos="VERB" lemma="épouser">épouser</w>
+            <w xml:id="w22804" pos="NOUN" lemma="monsieur">monsieur</w>
+            <w xml:id="w22805" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22806" pos="NOUN" lemma="soulas">Soulas</w>
             <pc unit="clause">;</pc>
-            <w pos="CCONJ" lemma="mais">mais</w>
-            <w pos="PRON" lemma="je">je</w>
-            <w pos="VERB" lemma="vouloir">veux</w>
+            <w xml:id="w22807" pos="CCONJ" lemma="mais">mais</w>
+            <w xml:id="w22808" pos="PRON" lemma="je">je</w>
+            <w xml:id="w22809" pos="VERB" lemma="vouloir">veux</w>
             <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="ADV" lemma="absolument">absolument</w>
+            <w xml:id="w22810" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22811" pos="ADV" lemma="absolument">absolument</w>
             <pc unit="clause">,</pc>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="ADJ" lemma="certain">certaine</w>
-            <w pos="NOUN" lemma="chose">chose</w>
-            <w pos="PUNCT" lemma=":" n="PUN">:</w>
-            <w pos="DET" lemma="mon">ma</w>
-            <w pos="NOUN" lemma="protection">protection</w>
-            <w pos="ADV" lemma="ne">ne</w>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="VERB" lemma="appartenir">appartient</w>
-            <w pos="CCONJ" lemma="que">qu'</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="PRON" lemma="ce">ce</w>
-            <w pos="NOUN" lemma="prix">prix</w>
+            <w xml:id="w22812" pos="DET" lemma="un">une</w>
+            <w xml:id="w22813" pos="ADJ" lemma="certain">certaine</w>
+            <w xml:id="w22814" pos="NOUN" lemma="chose">chose</w>
+            <w xml:id="w22815" pos="PUNCT" lemma=":" n="PUN">:</w>
+            <w xml:id="w22816" pos="DET" lemma="mon">ma</w>
+            <w xml:id="w22817" pos="NOUN" lemma="protection">protection</w>
+            <w xml:id="w22818" pos="ADV" lemma="ne">ne</w>
+            <w xml:id="w22819" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22820" pos="VERB" lemma="appartenir">appartient</w>
+            <w xml:id="w22821" pos="CCONJ" lemma="que">qu'</w>
+            <w xml:id="w22822" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22823" pos="PRON" lemma="ce">ce</w>
+            <w xml:id="w22824" pos="NOUN" lemma="prix">prix</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="PRON" lemma="quoi">Quoi</w>
-            <w pos="PUNCT" lemma="?" n="SENT">?</w>
-            <w pos="VERB" lemma="demander">demanda</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22825" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22826" pos="PRON" lemma="quoi">Quoi</w>
+            <w xml:id="w22827" pos="PUNCT" lemma="?" n="SENT">?</w>
+            <w xml:id="w22828" pos="VERB" lemma="demander">demanda</w>
+            <w xml:id="w22829" pos="PROPN" lemma="Mariette">Mariette</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="PRON" lemma="je">Je</w>
-            <w pos="VERB" lemma="vouloir">veux</w>
-            <w pos="VERB" lemma="voir">voir</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="lettre">lettres</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="NOUN" lemma="monsieur">monsieur</w>
-            <w pos="PROPN" lemma="savaron">Savaron</w>
-            <w pos="VERB" lemma="faire">fera</w>
-            <w pos="VERB" lemma="mettre">mettre</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="poste">poste</w>
-            <w pos="ADP" lemma="par">par</w>
-            <w pos="PROPN" lemma="Jérôme">Jérôme</w>
+            <w xml:id="w22830" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22831" pos="PRON" lemma="je">Je</w>
+            <w xml:id="w22832" pos="VERB" lemma="vouloir">veux</w>
+            <w xml:id="w22833" pos="VERB" lemma="voir">voir</w>
+            <w xml:id="w22834" pos="DET" lemma="le">les</w>
+            <w xml:id="w22835" pos="NOUN" lemma="lettre">lettres</w>
+            <w xml:id="w22836" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w22837" pos="NOUN" lemma="monsieur">monsieur</w>
+            <w xml:id="w22838" pos="PROPN" lemma="savaron">Savaron</w>
+            <w xml:id="w22839" pos="VERB" lemma="faire">fera</w>
+            <w xml:id="w22840" pos="VERB" lemma="mettre">mettre</w>
+            <w xml:id="w22841" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22842" pos="DET" lemma="le">la</w>
+            <w xml:id="w22843" pos="NOUN" lemma="poste">poste</w>
+            <w xml:id="w22844" pos="ADP" lemma="par">par</w>
+            <w xml:id="w22845" pos="PROPN" lemma="Jérôme">Jérôme</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="CCONJ" lemma="mais">Mais</w>
-            <w pos="ADP" lemma="pour">pour</w>
-            <w pos="PRON" lemma="quoi">quoi</w>
-            <w pos="VERB" lemma="faire">faire</w>
-            <w pos="PUNCT" lemma="?" n="SENT">?</w>
-            <w pos="VERB" lemma="dire">dit</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <w pos="VERB" lemma="effrayer">effrayée</w>
+            <w xml:id="w22846" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22847" pos="CCONJ" lemma="mais">Mais</w>
+            <w xml:id="w22848" pos="ADP" lemma="pour">pour</w>
+            <w xml:id="w22849" pos="PRON" lemma="quoi">quoi</w>
+            <w xml:id="w22850" pos="VERB" lemma="faire">faire</w>
+            <w xml:id="w22851" pos="PUNCT" lemma="?" n="SENT">?</w>
+            <w xml:id="w22852" pos="VERB" lemma="dire">dit</w>
+            <w xml:id="w22853" pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22854" pos="VERB" lemma="effrayer">effrayée</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="INTJ" lemma="oh">Oh</w>
-            <w pos="PUNCT" lemma="!" n="SENT">!</w>
-            <w pos="ADV" lemma="rien">rien</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="ADP" lemma="pour">pour</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="lire">lire</w>
+            <w xml:id="w22855" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22856" pos="INTJ" lemma="oh">Oh</w>
+            <w xml:id="w22857" pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w xml:id="w22858" pos="ADV" lemma="rien">rien</w>
+            <w xml:id="w22859" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w22860" pos="ADP" lemma="pour">pour</w>
+            <w xml:id="w22861" pos="DET" lemma="le">les</w>
+            <w xml:id="w22862" pos="NOUN" lemma="lire">lire</w>
             <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="PRON" lemma="la|le">les</w>
-            <w pos="VERB" lemma="jeter">jetterez</w>
-            <w pos="PRON" lemma="vous">vous</w>
-            <w pos="ADJ" lemma="même">-même</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="poste">poste</w>
-            <w pos="ADV" lemma="après">après</w>
+            <w xml:id="w22863" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22864" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22865" pos="PRON" lemma="la|le">les</w>
+            <w xml:id="w22866" pos="VERB" lemma="jeter">jetterez</w>
+            <w xml:id="w22867" pos="PRON" lemma="vous">vous</w>
+            <w xml:id="w22868" pos="ADJ" lemma="même">-même</w>
+            <w xml:id="w22869" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22870" pos="DET" lemma="le">la</w>
+            <w xml:id="w22871" pos="NOUN" lemma="poste">poste</w>
+            <w xml:id="w22872" pos="ADV" lemma="après">après</w>
             <pc unit="s">.</pc>
-            <w pos="PRON" lemma="cela">Cela</w>
-            <w pos="ADV" lemma="ne">ne</w>
-            <w pos="VERB" lemma="faire">fera</w>
-            <w pos="CCONJ" lemma="que">qu'</w>
-            <w pos="DET" lemma="un">un</w>
-            <w pos="ADV" lemma="peu">peu</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="retard">retard</w>
+            <w xml:id="w22873" pos="PRON" lemma="cela">Cela</w>
+            <w xml:id="w22874" pos="ADV" lemma="ne">ne</w>
+            <w xml:id="w22875" pos="VERB" lemma="faire">fera</w>
+            <w xml:id="w22876" pos="CCONJ" lemma="que">qu'</w>
+            <w xml:id="w22877" pos="DET" lemma="un">un</w>
+            <w xml:id="w22878" pos="ADV" lemma="peu">peu</w>
+            <w xml:id="w22879" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22880" pos="NOUN" lemma="retard">retard</w>
             <pc unit="clause">,</pc>
-            <w pos="ADV" lemma="voilà">voilà</w>
-            <w pos="ADV" lemma="tout">tout</w>
-            <pc unit="s">.</pc>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="ADP" lemma="en">En</w>
-            <w pos="PRON" lemma="ce">ce</w>
-            <w pos="NOUN" lemma="moment">moment</w>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <w pos="VERB" lemma="entrer">entrèrent</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="église">église</w>
-            <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="PRON" lemma="chacun">chacune</w>
-            <w pos="ADP" lemma="de">d'</w>
-            <w pos="PRON" lemma="elle">elles</w>
-            <w pos="VERB" lemma="faire">fit</w>
-            <w pos="DET" lemma="son">ses</w>
-            <w pos="NOUN" lemma="réflexion">réflexions</w>
-            <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="au">au</w>
-            <w pos="NOUN" lemma="lieu">lieu</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="VERB" lemma="lire">lire</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="ordinaire">Ordinaire</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="messe">messe</w>
+            <w xml:id="w22881" pos="ADV" lemma="voilà">voilà</w>
+            <w xml:id="w22882" pos="ADV" lemma="tout">tout</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="VERB" lemma="–">–</w>
-            <w pos="DET" lemma="mon">Mon</w>
-            <w pos="NOUN" lemma="Dieu">Dieu</w>
-            <w pos="PUNCT" lemma="!" n="SENT">!</w>
-            <w pos="ADV" lemma="combien">combien</w>
-            <w pos="PRON" lemma="y">y</w>
-            <w pos="ADJ" lemma="a-t-il">a-t-il</w>
-            <w pos="ADV" lemma="donc">donc</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="péché">péchés</w>
-            <w pos="ADP" lemma="dans">dans</w>
-            <w pos="PRON" lemma="tout">tout</w>
-            <w pos="PRON" lemma="cela">cela</w>
-            <w pos="PUNCT" lemma="?" n="SENT">?</w>
-            <w pos="PRON" lemma="se">se</w>
-            <w pos="VERB" lemma="dire">dit</w>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22883" pos="ADP" lemma="en">En</w>
+            <w xml:id="w22884" pos="PRON" lemma="ce">ce</w>
+            <w xml:id="w22885" pos="NOUN" lemma="moment">moment</w>
+            <w xml:id="w22886" pos="PROPN" lemma="philomène">Philomène</w>
+            <w xml:id="w22887" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22888" pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w22889" pos="VERB" lemma="entrer">entrèrent</w>
+            <w xml:id="w22890" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22891" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22892" pos="NOUN" lemma="église">église</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22893" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22894" pos="PRON" lemma="chacun">chacune</w>
+            <w xml:id="w22895" pos="ADP" lemma="de">d'</w>
+            <w xml:id="w22896" pos="PRON" lemma="elle">elles</w>
+            <w xml:id="w22897" pos="VERB" lemma="faire">fit</w>
+            <w xml:id="w22898" pos="DET" lemma="son">ses</w>
+            <w xml:id="w22899" pos="NOUN" lemma="réflexion">réflexions</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w22900" pos="ADP" lemma="au">au</w>
+            <w xml:id="w22901" pos="NOUN" lemma="lieu">lieu</w>
+            <w xml:id="w22902" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22903" pos="VERB" lemma="lire">lire</w>
+            <w xml:id="w22904" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22905" pos="NOUN" lemma="ordinaire">Ordinaire</w>
+            <w xml:id="w22906" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22907" pos="DET" lemma="le">la</w>
+            <w xml:id="w22908" pos="NOUN" lemma="messe">messe</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="dont">dont</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="âme">âme</w>
-            <pc unit="clause">,</pc>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="tête">tête</w>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="cœur">cœur</w>
-            <w pos="VERB" lemma="être">étaient</w>
-            <w pos="VERB" lemma="bouleverser">bouleversés</w>
-            <w pos="ADP" lemma="par">par</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="lecture">lecture</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="ADJ" lemma="nouveau">Nouvelle</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="y">y</w>
-            <w pos="VERB" lemma="vivre">vit</w>
-            <w pos="ADV" lemma="enfin">enfin</w>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="sorte">sorte</w>
-            <w pos="ADP" lemma="de">d'</w>
-            <w pos="NOUN" lemma="histoire">histoire</w>
-            <w pos="VERB" lemma="écrire">écrite</w>
-            <w pos="ADP" lemma="pour">pour</w>
-            <w pos="DET" lemma="son">sa</w>
-            <w pos="NOUN" lemma="rival">rivale</w>
-            <pc unit="s">.</pc>
-            <w pos="VERB" lemma="avoir">A</w>
-            <w pos="NOUN" lemma="force">force</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="VERB" lemma="réfléchir">réfléchir</w>
-            <w pos="ADV" lemma="comme">comme</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="enfant">enfants</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="ADJ" lemma="même">même</w>
-            <w pos="NOUN" lemma="chose">chose</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="elle">elle</w>
-            <w pos="VERB" lemma="finir">finit</w>
-            <w pos="ADP" lemma="par">par</w>
-            <w pos="VERB" lemma="penser">penser</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="revue">Revue</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="Est">Est</w>
-            <w pos="VERB" lemma="devoir">devait</w>
-            <w pos="VERB" lemma="être">être</w>
-            <w pos="VERB" lemma="envoyer">envoyée</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="bien-aimé">bien-aimée</w>
-            <w pos="ADP" lemma="de">d'</w>
-            <w pos="PROPN" lemma="Albert">Albert</w>
+            <w xml:id="w22909" pos="VERB" lemma="–">–</w>
+            <w xml:id="w22910" pos="DET" lemma="mon">Mon</w>
+            <w xml:id="w22911" pos="NOUN" lemma="Dieu">Dieu</w>
+            <w xml:id="w22912" pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w xml:id="w22913" pos="ADV" lemma="combien">combien</w>
+            <w xml:id="w22914" pos="PRON" lemma="y">y</w>
+            <w xml:id="w22915" pos="ADJ" lemma="a-t-il">a-t-il</w>
+            <w xml:id="w22916" pos="ADV" lemma="donc">donc</w>
+            <w xml:id="w22917" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22918" pos="NOUN" lemma="péché">péchés</w>
+            <w xml:id="w22919" pos="ADP" lemma="dans">dans</w>
+            <w xml:id="w22920" pos="PRON" lemma="tout">tout</w>
+            <w xml:id="w22921" pos="PRON" lemma="cela">cela</w>
+            <w xml:id="w22922" pos="PUNCT" lemma="?" n="SENT">?</w>
+            <w xml:id="w22923" pos="PRON" lemma="se">se</w>
+            <w xml:id="w22924" pos="VERB" lemma="dire">dit</w>
+            <w xml:id="w22925" pos="PROPN" lemma="Mariette">Mariette</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="INTJ" lemma="oh">Oh</w>
-            <w pos="PUNCT" lemma="!" n="SENT">!</w>
-            <w pos="PRON" lemma="se">se</w>
-            <w pos="NOUN" lemma="disait-elle">disait-elle</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="NOUN" lemma="genou">genoux</w>
+            <w xml:id="w22926" pos="PROPN" lemma="philomène">Philomène</w>
             <pc unit="clause">,</pc>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="tête">tête</w>
-            <w pos="VERB" lemma="plonger">plongée</w>
-            <w pos="ADP" lemma="dans">dans</w>
-            <w pos="DET" lemma="son">ses</w>
-            <w pos="NOUN" lemma="main">mains</w>
+            <w xml:id="w22927" pos="PRON" lemma="dont">dont</w>
+            <w xml:id="w22928" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22929" pos="NOUN" lemma="âme">âme</w>
             <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="ADP" lemma="dans">dans</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="NOUN" lemma="attitude">attitude</w>
-            <w pos="ADP" lemma="de">d'</w>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="personne">personne</w>
-            <w pos="VERB" lemma="abîmer">abîmée</w>
-            <w pos="ADP" lemma="dans">dans</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="prière">prière</w>
+            <w xml:id="w22930" pos="DET" lemma="le">la</w>
+            <w xml:id="w22931" pos="NOUN" lemma="tête">tête</w>
+            <w xml:id="w22932" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22933" pos="DET" lemma="le">le</w>
+            <w xml:id="w22934" pos="NOUN" lemma="cœur">cœur</w>
+            <w xml:id="w22935" pos="VERB" lemma="être">étaient</w>
+            <w xml:id="w22936" pos="VERB" lemma="bouleverser">bouleversés</w>
+            <w xml:id="w22937" pos="ADP" lemma="par">par</w>
+            <w xml:id="w22938" pos="DET" lemma="le">la</w>
+            <w xml:id="w22939" pos="NOUN" lemma="lecture">lecture</w>
+            <w xml:id="w22940" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22941" pos="DET" lemma="le">la</w>
+            <w xml:id="w22942" pos="ADJ" lemma="nouveau">Nouvelle</w>
             <pc unit="clause">,</pc>
-            <w pos="INTJ" lemma="oh">oh</w>
-            <w pos="PUNCT" lemma="!" n="SENT">!</w>
-            <w pos="ADV" lemma="comment">comment</w>
-            <w pos="VERB" lemma="amener">amener</w>
-            <w pos="DET" lemma="mon">mon</w>
-            <w pos="NOUN" lemma="père">père</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="VERB" lemma="consulter">consulter</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="liste">liste</w>
-            <w pos="ADP" lemma="du">des</w>
-            <w pos="NOUN" lemma="gens">gens</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="PRON" lemma="qui">qui</w>
-            <w pos="PRON" lemma="la|le">l'</w>
-            <w pos="PRON" lemma="on">on</w>
-            <w pos="VERB" lemma="envoyer">envoie</w>
-            <w pos="PRON" lemma="ce">cette</w>
-            <w pos="NOUN" lemma="revue">Revue</w>
-            <w pos="PUNCT" lemma="?" n="SENT">?</w>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="ADP" lemma="après">Après</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="déjeuner">déjeuner</w>
+            <w xml:id="w22943" pos="PRON" lemma="y">y</w>
+            <w xml:id="w22944" pos="VERB" lemma="vivre">vit</w>
+            <w xml:id="w22945" pos="ADV" lemma="enfin">enfin</w>
+            <w xml:id="w22946" pos="DET" lemma="un">une</w>
+            <w xml:id="w22947" pos="NOUN" lemma="sorte">sorte</w>
+            <w xml:id="w22948" pos="ADP" lemma="de">d'</w>
+            <w xml:id="w22949" pos="NOUN" lemma="histoire">histoire</w>
+            <w xml:id="w22950" pos="VERB" lemma="écrire">écrite</w>
+            <w xml:id="w22951" pos="ADP" lemma="pour">pour</w>
+            <w xml:id="w22952" pos="DET" lemma="son">sa</w>
+            <w xml:id="w22953" pos="NOUN" lemma="rival">rivale</w>
+            <pc unit="s">.</pc>
+            <w xml:id="w22954" pos="VERB" lemma="avoir">A</w>
+            <w xml:id="w22955" pos="NOUN" lemma="force">force</w>
+            <w xml:id="w22956" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22957" pos="VERB" lemma="réfléchir">réfléchir</w>
+            <w xml:id="w22958" pos="ADV" lemma="comme">comme</w>
+            <w xml:id="w22959" pos="DET" lemma="le">les</w>
+            <w xml:id="w22960" pos="NOUN" lemma="enfant">enfants</w>
+            <w xml:id="w22961" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22962" pos="DET" lemma="le">la</w>
+            <w xml:id="w22963" pos="ADJ" lemma="même">même</w>
+            <w xml:id="w22964" pos="NOUN" lemma="chose">chose</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="elle">elle</w>
-            <w pos="VERB" lemma="faire">fit</w>
-            <w pos="DET" lemma="un">un</w>
-            <w pos="NOUN" lemma="tour">tour</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="NOUN" lemma="jardin">jardin</w>
-            <w pos="ADP" lemma="avec">avec</w>
-            <w pos="DET" lemma="son">son</w>
-            <w pos="NOUN" lemma="père">père</w>
-            <w pos="ADP" lemma="en">en</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="ADJ" lemma="cajolant">cajolant</w>
-            <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="PRON" lemma="la|le">l'</w>
-            <w pos="VERB" lemma="amener">amena</w>
-            <w pos="ADP" lemma="sous">sous</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="kiosque">kiosque</w>
+            <w xml:id="w22965" pos="PRON" lemma="elle">elle</w>
+            <w xml:id="w22966" pos="VERB" lemma="finir">finit</w>
+            <w xml:id="w22967" pos="ADP" lemma="par">par</w>
+            <w xml:id="w22968" pos="VERB" lemma="penser">penser</w>
+            <w xml:id="w22969" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w22970" pos="DET" lemma="le">la</w>
+            <w xml:id="w22971" pos="NOUN" lemma="revue">Revue</w>
+            <w xml:id="w22972" pos="ADP" lemma="de">de</w>
+            <w xml:id="w22973" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22974" pos="NOUN" lemma="Est">Est</w>
+            <w xml:id="w22975" pos="VERB" lemma="devoir">devait</w>
+            <w xml:id="w22976" pos="VERB" lemma="être">être</w>
+            <w xml:id="w22977" pos="VERB" lemma="envoyer">envoyée</w>
+            <w xml:id="w22978" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22979" pos="DET" lemma="le">la</w>
+            <w xml:id="w22980" pos="NOUN" lemma="bien-aimé">bien-aimée</w>
+            <w xml:id="w22981" pos="ADP" lemma="de">d'</w>
+            <w xml:id="w22982" pos="PROPN" lemma="Albert">Albert</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="VERB" lemma="croire">Crois</w>
-            <w pos="PRON" lemma="tu">-tu</w>
+            <w xml:id="w22983" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w22984" pos="INTJ" lemma="oh">Oh</w>
+            <w xml:id="w22985" pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w xml:id="w22986" pos="PRON" lemma="se">se</w>
+            <w xml:id="w22987" pos="NOUN" lemma="disait-elle">disait-elle</w>
+            <w xml:id="w22988" pos="ADP" lemma="à">à</w>
+            <w xml:id="w22989" pos="NOUN" lemma="genou">genoux</w>
             <pc unit="clause">,</pc>
-            <w pos="DET" lemma="mon">mon</w>
-            <w pos="ADJ" lemma="cher">cher</w>
-            <w pos="ADJ" lemma="petit">petit</w>
-            <w pos="NOUN" lemma="père">père</w>
+            <w xml:id="w22990" pos="DET" lemma="le">la</w>
+            <w xml:id="w22991" pos="NOUN" lemma="tête">tête</w>
+            <w xml:id="w22992" pos="VERB" lemma="plonger">plongée</w>
+            <w xml:id="w22993" pos="ADP" lemma="dans">dans</w>
+            <w xml:id="w22994" pos="DET" lemma="son">ses</w>
+            <w xml:id="w22995" pos="NOUN" lemma="main">mains</w>
             <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="DET" lemma="notre">notre</w>
-            <w pos="NOUN" lemma="revue">Revue</w>
-            <w pos="VERB" lemma="ailler">aille</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="ADJ" lemma="étranger">étranger</w>
-            <w pos="PUNCT" lemma="?" n="SENT">?</w>
+            <w xml:id="w22996" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w22997" pos="ADP" lemma="dans">dans</w>
+            <w xml:id="w22998" pos="DET" lemma="le">l'</w>
+            <w xml:id="w22999" pos="NOUN" lemma="attitude">attitude</w>
+            <w xml:id="w23000" pos="ADP" lemma="de">d'</w>
+            <w xml:id="w23001" pos="DET" lemma="un">une</w>
+            <w xml:id="w23002" pos="NOUN" lemma="personne">personne</w>
+            <w xml:id="w23003" pos="VERB" lemma="abîmer">abîmée</w>
+            <w xml:id="w23004" pos="ADP" lemma="dans">dans</w>
+            <w xml:id="w23005" pos="DET" lemma="le">la</w>
+            <w xml:id="w23006" pos="NOUN" lemma="prière">prière</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23007" pos="INTJ" lemma="oh">oh</w>
+            <w xml:id="w23008" pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w xml:id="w23009" pos="ADV" lemma="comment">comment</w>
+            <w xml:id="w23010" pos="VERB" lemma="amener">amener</w>
+            <w xml:id="w23011" pos="DET" lemma="mon">mon</w>
+            <w xml:id="w23012" pos="NOUN" lemma="père">père</w>
+            <w xml:id="w23013" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23014" pos="VERB" lemma="consulter">consulter</w>
+            <w xml:id="w23015" pos="DET" lemma="le">la</w>
+            <w xml:id="w23016" pos="NOUN" lemma="liste">liste</w>
+            <w xml:id="w23017" pos="ADP" lemma="du">des</w>
+            <w xml:id="w23018" pos="NOUN" lemma="gens">gens</w>
+            <w xml:id="w23019" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23020" pos="PRON" lemma="qui">qui</w>
+            <w xml:id="w23021" pos="PRON" lemma="la|le">l'</w>
+            <w xml:id="w23022" pos="PRON" lemma="on">on</w>
+            <w xml:id="w23023" pos="VERB" lemma="envoyer">envoie</w>
+            <w xml:id="w23024" pos="PRON" lemma="ce">cette</w>
+            <w xml:id="w23025" pos="NOUN" lemma="revue">Revue</w>
+            <w xml:id="w23026" pos="PUNCT" lemma="?" n="SENT">?</w>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="PRON" lemma="elle">Elle</w>
-            <w pos="ADV" lemma="ne">ne</w>
-            <w pos="VERB" lemma="faire">fait</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="VERB" lemma="commencer">commencer</w>
-            <w pos="PUNCT" lemma="..." n="PUN">...</w>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="INTJ" lemma="eh">Eh</w>
-            <w pos="PUNCT" lemma="!" n="SENT">!</w>
-            <w pos="ADV" lemma="bien">bien</w>
+            <w xml:id="w23027" pos="ADP" lemma="après">Après</w>
+            <w xml:id="w23028" pos="DET" lemma="le">le</w>
+            <w xml:id="w23029" pos="NOUN" lemma="déjeuner">déjeuner</w>
             <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="je">je</w>
-            <w pos="VERB" lemma="parier">parie</w>
-            <w pos="CCONJ" lemma="que">qu'</w>
-            <w pos="PRON" lemma="elle">elle</w>
-            <w pos="PRON" lemma="y">y</w>
-            <w pos="VERB" lemma="aller">va</w>
-            <pc unit="s">.</pc>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="VERB" lemma="–">–</w>
-            <w pos="PRON" lemma="ce">Ce</w>
-            <w pos="ADV" lemma="ne">n'</w>
-            <w pos="VERB" lemma="être">est</w>
-            <w pos="ADV" lemma="guère">guère</w>
-            <w pos="ADJ" lemma="possible">possible</w>
-            <pc unit="s">.</pc>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="VERB" lemma="aller">Va</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="savoir">savoir</w>
+            <w xml:id="w23030" pos="PRON" lemma="elle">elle</w>
+            <w xml:id="w23031" pos="VERB" lemma="faire">fit</w>
+            <w xml:id="w23032" pos="DET" lemma="un">un</w>
+            <w xml:id="w23033" pos="NOUN" lemma="tour">tour</w>
+            <w xml:id="w23034" pos="ADP" lemma="de">de</w>
+            <w xml:id="w23035" pos="NOUN" lemma="jardin">jardin</w>
+            <w xml:id="w23036" pos="ADP" lemma="avec">avec</w>
+            <w xml:id="w23037" pos="DET" lemma="son">son</w>
+            <w xml:id="w23038" pos="NOUN" lemma="père">père</w>
+            <w xml:id="w23039" pos="ADP" lemma="en">en</w>
+            <w xml:id="w23040" pos="DET" lemma="le">le</w>
+            <w xml:id="w23041" pos="ADJ" lemma="cajolant">cajolant</w>
             <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="VERB" lemma="prendre">prends</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="nom">noms</w>
-            <w pos="ADP" lemma="du">des</w>
-            <w pos="NOUN" lemma="abonné">abonnés</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="ADJ" lemma="étranger">étranger</w>
-            <pc unit="s">.</pc>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="NUM" lemma="deux">Deux</w>
-            <w pos="NOUN" lemma="heure">heures</w>
-            <w pos="CCONJ" lemma="après">après</w>
-            <pc unit="clause">,</pc>
-            <w pos="NOUN" lemma="monsieur">monsieur</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="PROPN" lemma="watteville">Watteville</w>
-            <w pos="VERB" lemma="dire">dit</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="son">sa</w>
-            <w pos="NOUN" lemma="fille">fille</w>
-            <w pos="PUNCT" lemma=":" n="PUN">:</w>
-            <w pos="VERB" lemma="—">—</w>
-            <w pos="PRON" lemma="je">J'</w>
-            <w pos="VERB" lemma="avoir">ai</w>
-            <w pos="NOUN" lemma="raison">raison</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="il">il</w>
-            <w pos="ADV" lemma="ne">n'</w>
-            <w pos="PRON" lemma="y">y</w>
-            <w pos="VERB" lemma="avoir">a</w>
-            <w pos="ADV" lemma="pas">pas</w>
-            <w pos="ADV" lemma="encore">encore</w>
-            <w pos="DET" lemma="un">un</w>
-            <w pos="NOUN" lemma="abonné">abonné</w>
-            <w pos="ADP" lemma="dans">dans</w>
-            <w pos="DET" lemma="le">les</w>
-            <w pos="NOUN" lemma="pays">pays</w>
-            <w pos="ADJ" lemma="étranger">étrangers</w>
-            <pc unit="s">.</pc>
-            <w pos="PRON" lemma="la|le">L'</w>
-            <w pos="PRON" lemma="on">on</w>
-            <w pos="VERB" lemma="espérer">espère</w>
-            <w pos="ADP" lemma="en">en</w>
-            <w pos="VERB" lemma="avoir">avoir</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="NOUN" lemma="neufchâtel">Neufchâtel</w>
-            <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="PROPN" lemma="Berne">Berne</w>
-            <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="PROPN" lemma="Genève">Genève</w>
-            <pc unit="s">.</pc>
-            <w pos="PRON" lemma="on">On</w>
-            <w pos="PRON" lemma="en">en</w>
-            <w pos="VERB" lemma="envoyer">envoie</w>
-            <w pos="ADV" lemma="bien">bien</w>
-            <w pos="DET" lemma="un">un</w>
-            <w pos="NOUN" lemma="exemplaire">exemplaire</w>
-            <w pos="ADP" lemma="en">en</w>
-            <w pos="PROPN" lemma="Italie">Italie</w>
-            <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="mais">mais</w>
-            <w pos="ADV" lemma="gratuitement">gratuitement</w>
-            <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="dame">dame</w>
-            <w pos="ADJ" lemma="milanais">milanaise</w>
-            <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="DET" lemma="son">sa</w>
-            <w pos="NOUN" lemma="campagne">campagne</w>
-            <w pos="ADP" lemma="sur">sur</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="lac">lac</w>
-            <w pos="ADJ" lemma="majeur">Majeur</w>
-            <pc unit="clause">,</pc>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="PROPN" lemma="belgirate">Belgirate</w>
+            <w xml:id="w23042" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w23043" pos="PRON" lemma="la|le">l'</w>
+            <w xml:id="w23044" pos="VERB" lemma="amener">amena</w>
+            <w xml:id="w23045" pos="ADP" lemma="sous">sous</w>
+            <w xml:id="w23046" pos="DET" lemma="le">le</w>
+            <w xml:id="w23047" pos="NOUN" lemma="kiosque">kiosque</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="VERB" lemma="–">–</w>
-            <w pos="DET" lemma="son">Son</w>
-            <w pos="NOUN" lemma="nom">nom</w>
-            <w pos="PUNCT" lemma="?" n="SENT">?</w>
-            <w pos="VERB" lemma="dire">dit</w>
-            <w pos="ADV" lemma="vivement">vivement</w>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
+            <w xml:id="w23048" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w23049" pos="VERB" lemma="croire">Crois</w>
+            <w xml:id="w23050" pos="PRON" lemma="tu">-tu</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23051" pos="DET" lemma="mon">mon</w>
+            <w xml:id="w23052" pos="ADJ" lemma="cher">cher</w>
+            <w xml:id="w23053" pos="ADJ" lemma="petit">petit</w>
+            <w xml:id="w23054" pos="NOUN" lemma="père">père</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23055" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w23056" pos="DET" lemma="notre">notre</w>
+            <w xml:id="w23057" pos="NOUN" lemma="revue">Revue</w>
+            <w xml:id="w23058" pos="VERB" lemma="ailler">aille</w>
+            <w xml:id="w23059" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23060" pos="DET" lemma="le">l'</w>
+            <w xml:id="w23061" pos="ADJ" lemma="étranger">étranger</w>
+            <w xml:id="w23062" pos="PUNCT" lemma="?" n="SENT">?</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w23063" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w23064" pos="PRON" lemma="elle">Elle</w>
+            <w xml:id="w23065" pos="ADV" lemma="ne">ne</w>
+            <w xml:id="w23066" pos="VERB" lemma="faire">fait</w>
+            <w xml:id="w23067" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w23068" pos="VERB" lemma="commencer">commencer</w>
+            <w xml:id="w23069" pos="PUNCT" lemma="..." n="PUN">...</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w23070" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w23071" pos="INTJ" lemma="eh">Eh</w>
+            <w xml:id="w23072" pos="PUNCT" lemma="!" n="SENT">!</w>
+            <w xml:id="w23073" pos="ADV" lemma="bien">bien</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23074" pos="PRON" lemma="je">je</w>
+            <w xml:id="w23075" pos="VERB" lemma="parier">parie</w>
+            <w xml:id="w23076" pos="CCONJ" lemma="que">qu'</w>
+            <w xml:id="w23077" pos="PRON" lemma="elle">elle</w>
+            <w xml:id="w23078" pos="PRON" lemma="y">y</w>
+            <w xml:id="w23079" pos="VERB" lemma="aller">va</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="DET" lemma="le">La</w>
-            <w pos="NOUN" lemma="duchesse">duchesse</w>
-            <w pos="ADP" lemma="de">d'</w>
-            <w pos="PROPN" lemma="argaiolo">Argaiolo</w>
+            <w xml:id="w23080" pos="VERB" lemma="–">–</w>
+            <w xml:id="w23081" pos="PRON" lemma="ce">Ce</w>
+            <w xml:id="w23082" pos="ADV" lemma="ne">n'</w>
+            <w xml:id="w23083" pos="VERB" lemma="être">est</w>
+            <w xml:id="w23084" pos="ADV" lemma="guère">guère</w>
+            <w xml:id="w23085" pos="ADJ" lemma="possible">possible</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="DET" lemma="le">La</w>
-            <w pos="VERB" lemma="connaître">connaissez</w>
-            <w pos="PRON" lemma="vous">-vous</w>
+            <w xml:id="w23086" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w23087" pos="VERB" lemma="aller">Va</w>
+            <w xml:id="w23088" pos="DET" lemma="le">le</w>
+            <w xml:id="w23089" pos="NOUN" lemma="savoir">savoir</w>
             <pc unit="clause">,</pc>
-            <w pos="DET" lemma="mon">mon</w>
-            <w pos="NOUN" lemma="père">père</w>
-            <w pos="PUNCT" lemma="?" n="SENT">?</w>
-          </s>
-        </p>
-        <p>
-          <s>
-            <w pos="NOUN" lemma="–">–</w>
-            <w pos="PRON" lemma="je">J'</w>
-            <w pos="PRON" lemma="en">en</w>
-            <w pos="VERB" lemma="avoir">ai</w>
-            <w pos="ADV" lemma="naturellement">naturellement</w>
-            <w pos="VERB" lemma="entendre">entendu</w>
-            <w pos="VERB" lemma="parler">parler</w>
-            <pc unit="s">.</pc>
-            <w pos="PRON" lemma="elle">Elle</w>
-            <w pos="VERB" lemma="être">est</w>
-            <w pos="VERB" lemma="naître">née</w>
-            <w pos="NOUN" lemma="princesse">princesse</w>
-            <w pos="PROPN" lemma="soderini">Soderini</w>
-            <pc unit="clause">,</pc>
-            <w pos="PRON" lemma="ce">c'</w>
-            <w pos="VERB" lemma="être">est</w>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="florentin">Florentine</w>
-            <pc unit="clause">,</pc>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="NOUN" lemma="très-grande">très-grande</w>
-            <w pos="NOUN" lemma="dame">dame</w>
-            <pc unit="clause">,</pc>
-            <w pos="CCONJ" lemma="et">et</w>
-            <w pos="ADV" lemma="tout">tout</w>
-            <w pos="ADV" lemma="aussi">aussi</w>
-            <w pos="ADJ" lemma="riche">riche</w>
-            <w pos="CCONJ" lemma="que">que</w>
-            <w pos="DET" lemma="son">son</w>
-            <w pos="NOUN" lemma="mari">mari</w>
-            <w pos="PRON" lemma="qui">qui</w>
-            <w pos="VERB" lemma="posséder">possède</w>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="ADP" lemma="du">des</w>
-            <w pos="ADV" lemma="plus">plus</w>
-            <w pos="ADJ" lemma="beau">belles</w>
-            <w pos="NOUN" lemma="fortune">fortunes</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="PROPN" lemma="Lombardie">Lombardie</w>
-            <pc unit="s">.</pc>
-            <w pos="DET" lemma="leur">Leur</w>
-            <w pos="NOUN" lemma="villa">villa</w>
-            <w pos="ADP" lemma="sur">sur</w>
-            <w pos="DET" lemma="le">le</w>
-            <w pos="NOUN" lemma="lac">lac</w>
-            <w pos="ADJ" lemma="majeur">Majeur</w>
-            <w pos="VERB" lemma="être">est</w>
-            <w pos="DET" lemma="un">une</w>
-            <w pos="ADP" lemma="du">des</w>
-            <w pos="NOUN" lemma="curiosité">curiosités</w>
-            <w pos="ADP" lemma="de">de</w>
-            <w pos="DET" lemma="le">l'</w>
-            <w pos="PROPN" lemma="Italie">Italie</w>
+            <w xml:id="w23090" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w23091" pos="VERB" lemma="prendre">prends</w>
+            <w xml:id="w23092" pos="DET" lemma="le">les</w>
+            <w xml:id="w23093" pos="NOUN" lemma="nom">noms</w>
+            <w xml:id="w23094" pos="ADP" lemma="du">des</w>
+            <w xml:id="w23095" pos="NOUN" lemma="abonné">abonnés</w>
+            <w xml:id="w23096" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23097" pos="DET" lemma="le">l'</w>
+            <w xml:id="w23098" pos="ADJ" lemma="étranger">étranger</w>
             <pc unit="s">.</pc>
           </s>
         </p>
         <p>
           <s>
-            <w pos="NUM" lemma="deux">Deux</w>
-            <w pos="NOUN" lemma="jour">jours</w>
-            <w pos="ADV" lemma="après">après</w>
+            <w xml:id="w23099" pos="NUM" lemma="deux">Deux</w>
+            <w xml:id="w23100" pos="NOUN" lemma="heure">heures</w>
+            <w xml:id="w23101" pos="CCONJ" lemma="après">après</w>
             <pc unit="clause">,</pc>
-            <w pos="PROPN" lemma="Mariette">Mariette</w>
-            <w pos="VERB" lemma="remettre">remit</w>
-            <w pos="DET" lemma="le">la</w>
-            <w pos="NOUN" lemma="lettre">lettre</w>
-            <w pos="ADJ" lemma="suivant">suivante</w>
-            <w pos="ADP" lemma="à">à</w>
-            <w pos="PROPN" lemma="philomène">Philomène</w>
+            <w xml:id="w23102" pos="NOUN" lemma="monsieur">monsieur</w>
+            <w xml:id="w23103" pos="ADP" lemma="de">de</w>
+            <w xml:id="w23104" pos="PROPN" lemma="watteville">Watteville</w>
+            <w xml:id="w23105" pos="VERB" lemma="dire">dit</w>
+            <w xml:id="w23106" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23107" pos="DET" lemma="son">sa</w>
+            <w xml:id="w23108" pos="NOUN" lemma="fille">fille</w>
+            <w xml:id="w23109" pos="PUNCT" lemma=":" n="PUN">:</w>
+            <w xml:id="w23110" pos="VERB" lemma="—">—</w>
+            <w xml:id="w23111" pos="PRON" lemma="je">J'</w>
+            <w xml:id="w23112" pos="VERB" lemma="avoir">ai</w>
+            <w xml:id="w23113" pos="NOUN" lemma="raison">raison</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23114" pos="PRON" lemma="il">il</w>
+            <w xml:id="w23115" pos="ADV" lemma="ne">n'</w>
+            <w xml:id="w23116" pos="PRON" lemma="y">y</w>
+            <w xml:id="w23117" pos="VERB" lemma="avoir">a</w>
+            <w xml:id="w23118" pos="ADV" lemma="pas">pas</w>
+            <w xml:id="w23119" pos="ADV" lemma="encore">encore</w>
+            <w xml:id="w23120" pos="DET" lemma="un">un</w>
+            <w xml:id="w23121" pos="NOUN" lemma="abonné">abonné</w>
+            <w xml:id="w23122" pos="ADP" lemma="dans">dans</w>
+            <w xml:id="w23123" pos="DET" lemma="le">les</w>
+            <w xml:id="w23124" pos="NOUN" lemma="pays">pays</w>
+            <w xml:id="w23125" pos="ADJ" lemma="étranger">étrangers</w>
+            <pc unit="s">.</pc>
+            <w xml:id="w23126" pos="PRON" lemma="la|le">L'</w>
+            <w xml:id="w23127" pos="PRON" lemma="on">on</w>
+            <w xml:id="w23128" pos="VERB" lemma="espérer">espère</w>
+            <w xml:id="w23129" pos="ADP" lemma="en">en</w>
+            <w xml:id="w23130" pos="VERB" lemma="avoir">avoir</w>
+            <w xml:id="w23131" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23132" pos="NOUN" lemma="neufchâtel">Neufchâtel</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23133" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23134" pos="PROPN" lemma="Berne">Berne</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23135" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23136" pos="PROPN" lemma="Genève">Genève</w>
+            <pc unit="s">.</pc>
+            <w xml:id="w23137" pos="PRON" lemma="on">On</w>
+            <w xml:id="w23138" pos="PRON" lemma="en">en</w>
+            <w xml:id="w23139" pos="VERB" lemma="envoyer">envoie</w>
+            <w xml:id="w23140" pos="ADV" lemma="bien">bien</w>
+            <w xml:id="w23141" pos="DET" lemma="un">un</w>
+            <w xml:id="w23142" pos="NOUN" lemma="exemplaire">exemplaire</w>
+            <w xml:id="w23143" pos="ADP" lemma="en">en</w>
+            <w xml:id="w23144" pos="PROPN" lemma="Italie">Italie</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23145" pos="CCONJ" lemma="mais">mais</w>
+            <w xml:id="w23146" pos="ADV" lemma="gratuitement">gratuitement</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23147" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23148" pos="DET" lemma="un">une</w>
+            <w xml:id="w23149" pos="NOUN" lemma="dame">dame</w>
+            <w xml:id="w23150" pos="ADJ" lemma="milanais">milanaise</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23151" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23152" pos="DET" lemma="son">sa</w>
+            <w xml:id="w23153" pos="NOUN" lemma="campagne">campagne</w>
+            <w xml:id="w23154" pos="ADP" lemma="sur">sur</w>
+            <w xml:id="w23155" pos="DET" lemma="le">le</w>
+            <w xml:id="w23156" pos="NOUN" lemma="lac">lac</w>
+            <w xml:id="w23157" pos="ADJ" lemma="majeur">Majeur</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23158" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23159" pos="PROPN" lemma="belgirate">Belgirate</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w23160" pos="VERB" lemma="–">–</w>
+            <w xml:id="w23161" pos="DET" lemma="son">Son</w>
+            <w xml:id="w23162" pos="NOUN" lemma="nom">nom</w>
+            <w xml:id="w23163" pos="PUNCT" lemma="?" n="SENT">?</w>
+            <w xml:id="w23164" pos="VERB" lemma="dire">dit</w>
+            <w xml:id="w23165" pos="ADV" lemma="vivement">vivement</w>
+            <w xml:id="w23166" pos="PROPN" lemma="philomène">Philomène</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w23167" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w23168" pos="DET" lemma="le">La</w>
+            <w xml:id="w23169" pos="NOUN" lemma="duchesse">duchesse</w>
+            <w xml:id="w23170" pos="ADP" lemma="de">d'</w>
+            <w xml:id="w23171" pos="PROPN" lemma="argaiolo">Argaiolo</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w23172" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w23173" pos="DET" lemma="le">La</w>
+            <w xml:id="w23174" pos="VERB" lemma="connaître">connaissez</w>
+            <w xml:id="w23175" pos="PRON" lemma="vous">-vous</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23176" pos="DET" lemma="mon">mon</w>
+            <w xml:id="w23177" pos="NOUN" lemma="père">père</w>
+            <w xml:id="w23178" pos="PUNCT" lemma="?" n="SENT">?</w>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w23179" pos="NOUN" lemma="–">–</w>
+            <w xml:id="w23180" pos="PRON" lemma="je">J'</w>
+            <w xml:id="w23181" pos="PRON" lemma="en">en</w>
+            <w xml:id="w23182" pos="VERB" lemma="avoir">ai</w>
+            <w xml:id="w23183" pos="ADV" lemma="naturellement">naturellement</w>
+            <w xml:id="w23184" pos="VERB" lemma="entendre">entendu</w>
+            <w xml:id="w23185" pos="VERB" lemma="parler">parler</w>
+            <pc unit="s">.</pc>
+            <w xml:id="w23186" pos="PRON" lemma="elle">Elle</w>
+            <w xml:id="w23187" pos="VERB" lemma="être">est</w>
+            <w xml:id="w23188" pos="VERB" lemma="naître">née</w>
+            <w xml:id="w23189" pos="NOUN" lemma="princesse">princesse</w>
+            <w xml:id="w23190" pos="PROPN" lemma="soderini">Soderini</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23191" pos="PRON" lemma="ce">c'</w>
+            <w xml:id="w23192" pos="VERB" lemma="être">est</w>
+            <w xml:id="w23193" pos="DET" lemma="un">une</w>
+            <w xml:id="w23194" pos="NOUN" lemma="florentin">Florentine</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23195" pos="DET" lemma="un">une</w>
+            <w xml:id="w23196" pos="NOUN" lemma="très-grande">très-grande</w>
+            <w xml:id="w23197" pos="NOUN" lemma="dame">dame</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23198" pos="CCONJ" lemma="et">et</w>
+            <w xml:id="w23199" pos="ADV" lemma="tout">tout</w>
+            <w xml:id="w23200" pos="ADV" lemma="aussi">aussi</w>
+            <w xml:id="w23201" pos="ADJ" lemma="riche">riche</w>
+            <w xml:id="w23202" pos="CCONJ" lemma="que">que</w>
+            <w xml:id="w23203" pos="DET" lemma="son">son</w>
+            <w xml:id="w23204" pos="NOUN" lemma="mari">mari</w>
+            <w xml:id="w23205" pos="PRON" lemma="qui">qui</w>
+            <w xml:id="w23206" pos="VERB" lemma="posséder">possède</w>
+            <w xml:id="w23207" pos="DET" lemma="un">une</w>
+            <w xml:id="w23208" pos="ADP" lemma="du">des</w>
+            <w xml:id="w23209" pos="ADV" lemma="plus">plus</w>
+            <w xml:id="w23210" pos="ADJ" lemma="beau">belles</w>
+            <w xml:id="w23211" pos="NOUN" lemma="fortune">fortunes</w>
+            <w xml:id="w23212" pos="ADP" lemma="de">de</w>
+            <w xml:id="w23213" pos="DET" lemma="le">la</w>
+            <w xml:id="w23214" pos="PROPN" lemma="Lombardie">Lombardie</w>
+            <pc unit="s">.</pc>
+            <w xml:id="w23215" pos="DET" lemma="leur">Leur</w>
+            <w xml:id="w23216" pos="NOUN" lemma="villa">villa</w>
+            <w xml:id="w23217" pos="ADP" lemma="sur">sur</w>
+            <w xml:id="w23218" pos="DET" lemma="le">le</w>
+            <w xml:id="w23219" pos="NOUN" lemma="lac">lac</w>
+            <w xml:id="w23220" pos="ADJ" lemma="majeur">Majeur</w>
+            <w xml:id="w23221" pos="VERB" lemma="être">est</w>
+            <w xml:id="w23222" pos="DET" lemma="un">une</w>
+            <w xml:id="w23223" pos="ADP" lemma="du">des</w>
+            <w xml:id="w23224" pos="NOUN" lemma="curiosité">curiosités</w>
+            <w xml:id="w23225" pos="ADP" lemma="de">de</w>
+            <w xml:id="w23226" pos="DET" lemma="le">l'</w>
+            <w xml:id="w23227" pos="PROPN" lemma="Italie">Italie</w>
+            <pc unit="s">.</pc>
+          </s>
+        </p>
+        <p>
+          <s>
+            <w xml:id="w23228" pos="NUM" lemma="deux">Deux</w>
+            <w xml:id="w23229" pos="NOUN" lemma="jour">jours</w>
+            <w xml:id="w23230" pos="ADV" lemma="après">après</w>
+            <pc unit="clause">,</pc>
+            <w xml:id="w23231" pos="PROPN" lemma="Mariette">Mariette</w>
+            <w xml:id="w23232" pos="VERB" lemma="remettre">remit</w>
+            <w xml:id="w23233" pos="DET" lemma="le">la</w>
+            <w xml:id="w23234" pos="NOUN" lemma="lettre">lettre</w>
+            <w xml:id="w23235" pos="ADJ" lemma="suivant">suivante</w>
+            <w xml:id="w23236" pos="ADP" lemma="à">à</w>
+            <w xml:id="w23237" pos="PROPN" lemma="philomène">Philomène</w>
             <pc unit="s">.</pc>
           </s>
         </p>

@@ -1,42 +1,34 @@
+import { resourceRoute, loadResourceIndex } from './services/resources.js';
 import { createRouter, createWebHistory } from 'vue-router';
-import { destinations, publicPath } from './navigation.js';
-import App from './App.vue';
+import { legacyRoutes, legacyEntry } from './services/legacyRoutes.js';
+import NotFound from './components/NotFound.vue';
 
-const routes = [];
-for (const [key, meta] of destinations) {
-    const path = publicPath(key);
-    const component = key === 'knowledge-graph' ? () => import('./components/KnowledgeGraph.vue') : App;
-    routes.push({ path, name: key || 'home', component, meta });
-    if (key === 'entities') {
-        routes.push({ path: path + '/:person', name: 'biography', component: App, meta });
-    }
-    if (key.endsWith('/texts')) {
-        const name = key + '/entry';
-        const legacy = '/' + meta.item.language + '/corpus';
-        routes.push({ path: legacy, redirect: { name: key } });
-        routes.push({ path: legacy + '/:id', redirect: { name } });
-        routes.push({ path: path + '/:id', name, component: App, meta });
-        routes.push({ path: '/' + key + '/:id', redirect: { name } });
-    }
-    if (path !== '/' + key) {
-        routes.push({ path: '/' + key, redirect: path });
-    }
-}
-routes.push(
-    { path: '/languages', redirect: '/' },
-    { path: '/texts', redirect: '/' },
-    { path: '/words', redirect: '/' }
-);
-routes.push({
-    path: '/:pathMatch(.*)*', component: App,
-    meta: { item: { title: 'Page not found' }, parent: '' }
-});
+const catalogue = () => import('./components/CatalogueView.vue');
+const routes = [
+    { path: '/', name: 'home', component: catalogue, meta: { catalogue: true } },
+    { path: '/id/class/:kind', name: 'class', component: catalogue, meta: { catalogue: true } },
+    { path: '/id/language/:code', name: 'language', component: catalogue, meta: { catalogue: true } },
+    { path: '/search', name: 'search', component: () => import('./components/SearchResults.vue') },
+    { path: '/knowledge-graph', name: 'knowledge-graph', component: () => import('./components/KnowledgeGraph.vue') },
+    { path: resourceRoute, name: 'resource', component: () => import('./components/ResourceView.vue') },
+    ...legacyRoutes(NotFound),
+    { path: '/:pathMatch(.*)*', component: NotFound }
+];
 
-export default createRouter({
+const router = createRouter({
     history: createWebHistory(),
     routes,
     scrollBehavior(to, from, saved) {
+        if ((to.meta.catalogue || to.name === 'resource') && to.query.view !== from.query.view) return { top: 0 };
         if (from.matched.length && to.path === from.path) return false;
         return saved || { top: 0 };
     }
 });
+
+router.beforeEach(async to => {
+    if (!to.meta.legacy) return;
+    const destination = legacyEntry(await loadResourceIndex(), to);
+    if (destination) return { ...destination, replace: true };
+});
+
+export default router;

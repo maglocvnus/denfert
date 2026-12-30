@@ -44,7 +44,7 @@ test('Albert Savarus links complete expressions to registered people, preserving
     files.unshift('tei/balzac/albert-savarus-Q2740921/master.xml');
     const xml = (await Promise.all(files.map(file => read(base + file)))).join('\n');
     assert.doesNotMatch(xml, /<w\b[^>]*corresp="token:person:/);
-    const spans = [...xml.matchAll(/<rs type="person" corresp="token:person:([^"]+)">([\s\S]*?)<\/rs>/g)];
+    const spans = [...xml.matchAll(/<rs xml:id="m\d+" type="person" corresp="token:person:([^"]+)">([\s\S]*?)<\/rs>/g)];
     for (const [, key] of spans) assert.ok(Object.hasOwn(persons, key));
     const phrases = spans.map(([, , body]) => body.replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' '));
     assert.ok(phrases.includes('madame la baronne de Watteville'));

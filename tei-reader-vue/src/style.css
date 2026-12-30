@@ -362,3 +362,10 @@ h1 {
 .register-intro { text-align:left; }
 .register-intro ul { padding-left:1.3em; }
 .register-intro li + li { margin-top:.5em; }
+
+#reader .text-target {
+    background: #ffdf86;
+    outline: 2px solid #95611d;
+    border-radius: 3px;
+    box-decoration-break: clone;
+}

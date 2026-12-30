@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
+import { resourcePath } from '../services/resources.js';
 import cytoscape from 'cytoscape';
 import { spreadLabels, authorPositions } from '../services/graphLayout.js';
 
@@ -8,6 +9,7 @@ const props = defineProps({
     selectedId: String,
     authorId: String,
     table: Boolean,
+    resource: Boolean,
     loading: Boolean,
     error: String
 });
@@ -30,7 +32,8 @@ function select(id) {
 }
 const singular = {
     person: 'Historical person', character: 'Character', collection: 'Collection',
-    work: 'Work', chapter: 'Chapter or section'
+    work: 'Work', chapter: 'Chapter or section',
+    concept: 'Concept', lexeme: 'Lexeme', sense: 'Lexical sense'
 };
 
 // Keep the full title in search and details, with at most three lines on the canvas.
@@ -51,8 +54,11 @@ function caption(label) {
     return lines.join('\n');
 }
 const colors = {
+    dataset: ['#f7ebce', '#a17a2a'], class: ['#dceaf6', '#426e97'], language: ['#d9efef', '#277377'],
     person: ['#dceaf6', '#426e97'], character: ['#eee3f5', '#885999'],
     work: ['#dceee6', '#36785d'], collection: ['#f7ebce', '#a17a2a'],
+    mention: ['#f4e3f0', '#8c4477'], occurrence: ['#fff0cf', '#a57523'],
+    concept: ['#e1e6ff', '#5864a4'], lexeme: ['#fae1da', '#a85738'], sense: ['#d9efef', '#277377'],
     chapter: ['#eceeec', '#727d82']
 };
 const styles = [
@@ -105,10 +111,26 @@ function fit() {
 }
 function layout() {
     if (!cy?.nodes().length) return;
+    if (props.resource) {
+        cy.layout({
+            name: 'concentric', animate: false, minNodeSpacing: 30,
+            concentric: node => node.id() === props.selectedId ? 1 : 0,
+            levelWidth: () => 1
+        }).run();
+        highlight();
+        fit();
+        return;
+    }
     if (props.authorId) {
         narrow = cy.width() < 550;
         const positions = authorPositions(visible.value, props.authorId, narrow);
         cy.nodes().positions(node => positions.get(node.id()));
+        highlight();
+        return;
+    }
+    // Large dictionaries contain many isolated entries. Avoid a force layout for these.
+    if (cy.nodes().length > 250) {
+        cy.layout({ name: 'grid', animate: false, spacingFactor: 1.3 }).run();
         highlight();
         return;
     }
@@ -142,6 +164,7 @@ function zoom(factor) {
 }
 watch(visible, render);
 watch(selected, () => {
+    if (props.resource) return; // Changing focus also replaces the neighbourhood.
     if (canvas.value?.clientWidth) highlight();
     else pendingSelection = true;
 });
@@ -175,7 +198,7 @@ onBeforeUnmount(() => {
 
 <template>
     <div v-show="!table" class="sheet">
-        <div ref="canvas" class="canvas" role="img" :aria-label="authorId ? 'Author network. Use Select entity to explore by keyboard.' : 'Interactive network. Use Find an entity in Filters to explore by keyboard.'"></div>
+        <div ref="canvas" class="canvas" role="img" :aria-label="resource ? 'Resource network. Follow links in the relationships table below.' : authorId ? 'Author network. Use Select entity to explore by keyboard.' : 'Interactive network. Use Find an entity in Filters to explore by keyboard.'"></div>
         <div v-if="error || loading || !visible.nodes.length" class="message">
             {{ error || (loading ? 'Loading graph…' : 'No entities visible.') }}
             <button v-if="!loading && !error" @click="emit('reset')">Reset filters</button>
@@ -185,18 +208,16 @@ onBeforeUnmount(() => {
             <button aria-label="Zoom out" @click="zoom(.8)">−</button>
             <button aria-label="Zoom in" @click="zoom(1.25)">+</button>
             <button @click="fit">Fit</button>
-            <button @click="layout">{{ authorId ? 'Reset layout' : 'Rearrange' }}</button>
+            <button v-if="!resource" @click="layout">{{ authorId ? 'Reset layout' : 'Rearrange' }}</button>
         </div>
     </div>
-    <section v-if="selected" aria-label="Selected entity">
+    <section v-if="selected && !resource" aria-label="Selected entity">
         <div class="detail">
             <div>
                 <small>{{ singular[selected.kind] }}</small>
                 <h2>{{ selected.label }}</h2>
             </div>
-            <RouterLink v-if="selected.to" :to="selected.to">
-                {{ selected.kind === 'person' ? 'Biography' : selected.kind === 'collection' ? 'Bibliography' : 'Open in reader' }}
-            </RouterLink>
+            <RouterLink v-if="authorId" :to="{path: resourcePath(selected), query:{view:'graph'}}">Explore resource</RouterLink>
             <button aria-label="Clear selection" @click="select()">×</button>
         </div>
         <div class="links">

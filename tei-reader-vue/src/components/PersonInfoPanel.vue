@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, inject, nextTick, ref, watch } from 'vue';
 import { relatedPeople } from '../services/persons.js';
 import PersonDetails from './PersonDetails.vue';
 import PersonConcept from './PersonConcept.vue';
@@ -14,6 +14,7 @@ const props = defineProps({
     error: String
 });
 defineEmits(['close']);
+const personPath = inject('personPath');
 // Browsing the register leaves the chapter's selected mention unchanged.
 const trail = ref([]);
 const currentKey = computed(() => trail.value.at(-1) ?? props.personKey);
@@ -91,7 +92,7 @@ async function returnToPerson() {
                 <h3>{{ person.type === 'fictional' ? 'Historical counterparts' : 'Fictional counterparts' }}</h3>
                 <p v-for="link in counterparts" :key="link.key">
                     <RouterLink v-if="persons[link.key].type === 'historical'" class="counterpart" lang="fr"
-                        :to="{ name: 'biography', params: { person: link.key } }">{{ link.name }}</RouterLink>
+                        :to="personPath(link.key)">{{ link.name }}</RouterLink>
                     <button v-else type="button" class="counterpart" lang="fr"
                         @click="showPerson(link.key)">{{ link.name }}</button>
                     ({{ link.certainty }})

@@ -2,11 +2,11 @@
 import { inject } from 'vue';
 
 defineProps({ author: { type: Object, required: true } });
-const language = inject('language');
+const personPath = inject('personPath');
 </script>
 
 <template>
-    <RouterLink v-if="language === 'fr'" :to="{ name: 'biography', params: { person: author.id } }"
+    <RouterLink v-if="personPath(author.id)" :to="personPath(author.id)"
         :title="'Biography of ' + author.name">{{ author.name }}</RouterLink>
     <template v-else>{{ author.name }}</template>
 </template>

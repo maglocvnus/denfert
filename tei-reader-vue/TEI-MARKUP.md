@@ -780,3 +780,28 @@ Enclose each complete personal reference, including a single name or pronoun, in
 **Paragraphs 1–2. Nouns and adjectives approved** — Added number to 61 common nouns (43 singular and 18 plural) and number and gender to 15 adjectives. Retained the existing feminine singular agreement on *très-intime*.
 
 **Paragraphs 1–2. Verbs approved** — Added morphology to nine past participles, four infinitives, *sais* and *valant*. In *s’était fait son propre sommelier*, *fait* agrees with the preceding direct object *s’* (masculine singular). The present participle *valant* is invariable.
+
+## Persistent word and expression identifiers
+
+Every catalogued TEI `w` and `rs` gets a corpus-wide `xml:id`. For example,
+`/id/occurrence/w9` identifies *archevêque* and `/id/mention/m1` identifies
+*l'archevêque de Besançon*. Append `?view=read` to focus the passage in the reader.
+The numeric suffix is an allocated identifier, independent of position.
+
+- Preserve the ID when moving or correcting an existing element. Omit it on newly inserted
+  elements, including copies. Never recycle a deleted ID.
+- Run `npm run tei:assign` after inserting words or expressions. It adds missing IDs and
+  refreshes the index. Commit the changed XML and `scripts/tei-counters.json` together.
+  On parallel branches, check for collisions before merging.
+- `npm run tei:index` validates IDs and rebuilds the generated files in
+  `public/text-index/` using Python 3 and its standard library. It runs before
+  `npm run dev` and `npm run build`. Rerun after edits during development and reload.
+  Serve the generated directory alongside the other public assets. Its JSON chunks
+  are gzip compressed and the browser reads them on demand.
+- The index follows the bibliography and reader division order. It includes front matter
+  in the master file for split works. An occurrence outside a reader division has a
+  TEI source link and a context excerpt. Excerpts reconstruct spacing from nearby
+  words and punctuation. The XML is authoritative.
+- A lemma link requires an existing lexical entry with matching language, lemma and
+  part of speech. A sense link additionally requires an explicit matching `ana`.
+  Referring expressions use their own `corresp`. No sense is inferred.

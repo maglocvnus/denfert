@@ -1,5 +1,6 @@
 <script setup>
 import { inject, ref, shallowRef, watch } from 'vue';
+import { resourcePath } from '../services/resources.js';
 import PersonDetails from './PersonDetails.vue';
 import { describePersonType, loadPersonOntology } from '../services/personOntology.js';
 
@@ -33,6 +34,7 @@ watch(selected, async (reference, _, onCleanup) => {
         <template v-else-if="details">
             <h3 :class="{ 'person-heading': personKey }" aria-live="polite">{{ details.label }}</h3>
             <p>{{ details.definition }}</p>
+            <RouterLink :to="resourcePath({ kind: 'concept', id: details.ref })">Explore concept</RouterLink>
             <dl>
                 <template v-if="personKey">
                     <dt>Classification</dt>

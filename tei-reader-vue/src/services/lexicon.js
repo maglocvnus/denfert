@@ -44,3 +44,18 @@ export async function lookupLemma(lemma, pos, language = 'fr') {
 
     return lexicon[key] || null;
 }
+
+export async function loadLexicon(language) {
+    const files = [...Object.values(lexiconFiles), 'other.json'];
+    const dictionaries = await Promise.all(files.map(file =>
+        loadLexiconFile('/' + language + '/lexicon/' + file)));
+    return dictionaries.flatMap(dictionary => Object.values(dictionary));
+}
+
+export function lexemeId(language, { lemma, pos }) {
+    return `lexeme:${language}:${pos.toLowerCase()}:${lemma}`;
+}
+
+export function senseId(language, word, sense) {
+    return lexemeId(language, word).replace(/^lexeme:/, 'sense:') + ':' + sense.id;
+}

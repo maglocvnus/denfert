@@ -81,15 +81,7 @@ const highlighted = computed(() => !!group.value && group.value === selectedGrou
 const person = computed(() => group.value?.first === props.node
     ? persons.value?.[group.value.key] ?? {} : null);
 
-const isClickableWord = computed(() => {
-    if (teiName.value !== 'w' || mode.value !== 'Reader') return false;
-    const pos = props.node.getAttribute('pos');
-    if (pos === 'VERB') {
-        const lemma = props.node.getAttribute('lemma')?.toLowerCase();
-        return lemma !== 'être' && lemma !== 'avoir';
-    }
-    return pos === 'NOUN' || pos === 'ADJ';
-});
+const isClickableWord = computed(() => teiName.value === 'w' && mode.value === 'Reader');
 
 function isSimplePast(word) {
     if (word.getAttribute('pos') !== 'VERB') return false;
@@ -147,6 +139,7 @@ function handleClick(event) {
     <component
         v-if="node.namespaceURI === TEI_NS && !isHiddenNote"
         :is="htmlTag"
+        :id="teiName === 'w' || teiName === 'rs' ? node.getAttribute('xml:id') : undefined"
         :lang="node.getAttribute('xml:lang')"
         :class="cssClasses"
         :data-gender="group ? persons?.[group.key]?.gender : undefined"

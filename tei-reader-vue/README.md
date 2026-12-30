@@ -1,5 +1,7 @@
 # Res Maglocuni
 
+[Remaining work after stage 5e](docs/remaining-work.md) covers the research prototype, publication checks and deferred work on assertions.
+
 > **Handover for Codex.** This README describes the intended architecture and the implementation developed through an iterative Copilot conversation. It is **not an audit of the current repository**: the actual files have not been inspected. Verify each feature and file against the checkout before modifying code.
 
 ## Purpose
@@ -362,11 +364,15 @@ without redirecting. This lets a fresh request for a novel such as
 page routes share names with data directories, so serve their JSON files
 directly and send the page routes to the app.
 
-Choose French or German from the main menu to browse its Bibliography and Lexicon.
-For example, French uses `/fr/bibliography` and `/fr/lexicon`. Shared resources use
-`/thesaurus`, `/prosopography` and `/knowledge-graph`. Older page URLs under `/fr/corpus` and `/de/corpus`
-redirect to the corresponding bibliography pages. Catalogue and TEI files
-live in the corresponding `public/fr/bibliography/` and `public/de/bibliography/` directories.
-Older links to `/languages`, `/texts` and `/words` redirect to the homepage.
-While a resource is open, the `menu` query parameter records independent
-sidebar navigation.
+Start at `/` or use Browse to open a class such as `/id/class/work`.
+Language pages live at `/id/language/fr` and `/id/language/de`. Search,
+History and Copy URI share the resource browser. The advanced graph remains
+at `/knowledge-graph`. The reader sidebar is reserved for the table of contents.
+
+Legacy URLs are resolved by `src/services/legacyRoutes.js`. Language-specific
+bibliographies and lexicons open filtered classes. Author and biography
+identifiers open person resources. For example,
+`/fr/corpus/FRA00501_Balzac?division=2` opens
+`/id/work/Q2740921?division=2&view=read`. The reader preserves contents menus
+and character targets. Legacy author collection menus open the collection
+resource. Unknown identifiers display a missing-resource page.

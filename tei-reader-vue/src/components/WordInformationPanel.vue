@@ -4,7 +4,9 @@ import TabSelector from './TabSelector.vue';
 import GrammarPanel from './GrammarPanel.vue';
 import MeaningPanel from './MeaningPanel.vue';
 import EtymologyPanel from './EtymologyPanel.vue';
-import { lookupLemma } from '../services/lexicon.js';
+import { textPath } from '../services/textResources.js';
+import { resourcePath } from '../services/resources.js';
+import { lexemeId, senseId, lookupLemma } from '../services/lexicon.js';
 
 const language = inject('language');
 const props = defineProps({ word: Object, embedded: Boolean });
@@ -14,6 +16,7 @@ const wordInfo = computed(() => related.value || props.word);
 watch(() => props.word, () => { related.value = null; });
 
 const lexicalEntry = ref(null);
+const selectedSense = computed(() => lexicalEntry.value?.senses?.find(s => s.id === wordInfo.value?.senseId));
 const lexicalLoading = ref(false);
 const lexicalError = ref('');
 const activeTab = defineModel('activeTab', { type: String, default: 'Grammar' });
@@ -57,6 +60,12 @@ watch(wordInfo, async (word) => {
                 ← Back to <em :lang="language">{{ word.text }}</em>
             </a>
             <h2 :lang="language" aria-live="polite">{{ standalone ? wordInfo.lemma : wordInfo.text }}</h2>
+            <nav v-if="lexicalEntry || wordInfo.occurrence" class="resource-links" aria-label="Lexical resources">
+                <RouterLink v-if="wordInfo.occurrence" :to="textPath(wordInfo.occurrence)">Explore occurrence</RouterLink>
+                <RouterLink v-if="wordInfo.mention" :to="textPath(wordInfo.mention)">Explore expression</RouterLink>
+                <RouterLink v-if="lexicalEntry" :to="resourcePath({ kind: 'lexeme', id: lexemeId(language, lexicalEntry) })">Explore lexeme</RouterLink>
+                <RouterLink v-if="selectedSense" :to="resourcePath({ kind: 'sense', id: senseId(language, lexicalEntry, selectedSense) })">Explore sense</RouterLink>
+            </nav>
             <TabSelector v-model="activeTab" class="word-tabs" :tabs="['Grammar', 'Meaning', 'Etymology']"
                 label="Word information" panel-id="word-panel" prefix="word-tab" />
             <section id="word-panel" role="tabpanel" :aria-labelledby="'word-tab-' + activeTab" tabindex="0">
@@ -74,6 +83,8 @@ watch(wordInfo, async (word) => {
 </template>
 
 <style scoped>
+.resource-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 1rem; font: .9rem system-ui; }
+.resource-links a { color: #21577b; }
 h2 { overflow-wrap: anywhere; }
 .word-tabs { margin-bottom: 1rem; }
 .word-tabs :deep(button) {

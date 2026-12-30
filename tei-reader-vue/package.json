@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "lexicon:sync": "node scripts/sync-lexicon.js",
-    "predev": "npm run lexicon:sync",
-    "prebuild": "npm run lexicon:sync",
+    "tei:assign": "python3 scripts/tei-index.py --assign",
+    "tei:index": "python3 scripts/tei-index.py",
+    "predev": "npm run lexicon:sync && npm run tei:index",
+    "prebuild": "npm run lexicon:sync && npm run tei:index",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
