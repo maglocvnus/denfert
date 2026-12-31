@@ -3,7 +3,7 @@ import { computed, inject, provide, ref, shallowRef, watch, onMounted, onUnmount
 import ResourceDetails from './ResourceDetails.vue';
 import TabSelector from './TabSelector.vue';
 import { textPath } from '../services/textResources.js';
-import { types } from '../services/resources.js';
+import ResourceHeading from './ResourceHeading.vue';
 
 const props = defineProps({ originId: String });
 const emit = defineEmits(['close', 'highlight']);
@@ -100,10 +100,7 @@ function drag(event) {
             <p v-if="error" role="alert">{{ error }}</p>
             <p v-else-if="!resource" role="status">Loading resource…</p>
             <template v-else>
-                <header aria-live="polite">
-                    <small>{{ types[resource.kind] }} · {{ resource.id }}</small>
-                    <h2>{{ resource.label }}</h2>
-                </header>
+                <ResourceHeading embedded :resource="resource" aria-live="polite" />
                 <label v-if="['lexeme','sense','concept','mention','occurrence','character','person'].includes(resource.kind)">
                     <input type="checkbox" v-model="highlight" /> Highlight in text
                 </label>
@@ -129,9 +126,8 @@ button:disabled { opacity:.32; cursor:default; }
 button:enabled:hover, nav a:hover { background:#dfe9ef; }
 .origin { font-size:.86rem; margin-right:auto; }
 .body { padding:18px 20px 24px; overflow:auto; overscroll-behavior:contain; overflow-wrap:anywhere; }
-small,label { color:#52697a; font-size:.81rem; }
+label { color:#52697a; font-size:.81rem; }
 label { display:flex; align-items:center; gap:5px; margin-bottom:8px; }
-h2 { font:normal 1.8rem/1.18 Georgia,serif; margin:4px 0 10px; }
 .tabs { justify-content:start; margin-bottom:12px; }
 .mobile { display:none; }
 @media(max-width:960px) {
