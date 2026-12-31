@@ -1,0 +1,103 @@
+{
+  "@context": "/contexts/lexicon.jsonld",
+  "@graph": [
+    {
+      "@id": "/id/concept/person/person",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@value": "person",
+        "@language": "en"
+      },
+      "rdfs:comment": {
+        "@value": "a human individual",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": []
+    },
+    {
+      "@id": "/id/concept/person/cleric",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@value": "cleric",
+        "@language": "en"
+      },
+      "rdfs:comment": {
+        "@value": "a member of the clergy",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/person"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/priest",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@value": "priest",
+        "@language": "en"
+      },
+      "rdfs:comment": {
+        "@value": "a cleric ordained to the priesthood",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/cleric"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/bishop",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@value": "bishop",
+        "@language": "en"
+      },
+      "rdfs:comment": {
+        "@value": "a priest consecrated to the episcopate",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/priest"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/archbishop",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@value": "archbishop",
+        "@language": "en"
+      },
+      "rdfs:comment": {
+        "@value": "a bishop of higher rank or office",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/bishop"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/archbishop-of-besancon",
+      "@type": "owl:Class",
+      "rdfs:label": {
+        "@value": "archbishop of Besançon",
+        "@language": "en"
+      },
+      "rdfs:comment": {
+        "@value": "an archbishop who heads the archdiocese of Besançon",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/archbishop"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "@context": "/contexts/lexicon.jsonld",
+  "@graph": [
+    {
+      "@id": "/id/lexeme/fr/prefix/arche-",
+      "@type": "Prefix",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "arche-"
+        }
+      }
+    }
+  ]
+}

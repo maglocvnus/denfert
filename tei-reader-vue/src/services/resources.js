@@ -17,14 +17,13 @@ export function resourcePath({ kind, id }) {
 const fields = {
     birthDate: 'Born', birthPlace: 'Birthplace', deathDate: 'Died', deathPlace: 'Place of death',
     datePublished: 'Published', inLanguage: 'Language', position: 'Position', gender: 'Gender',
-    nationality: 'Nationality', alternateName: 'Also known as', identifier: 'Identifier', definition: 'Definition', lemma: 'Lemma', pos: 'Part of speech',
-    plural: 'Plural', feminine: 'Feminine', translations: 'Translations', morphology: 'Word formation'
+    nationality: 'Nationality', alternateName: 'Also known as', identifier: 'Identifier', definition: 'Definition', lemma: 'Lemma', pos: 'Part of speech'
 };
 
 const inverse = {
     'broader concept': 'Narrower concept', 'instance of': 'Has instance',
     'has sense': 'Sense of', denotes: 'Lexicalised by',
-    'derived from': 'Has derivative', 'has component': 'Component of',
+    'has component': 'Component of',
     'author of': 'Author', 'part of': 'Has part', 'appears in': 'Has character',
     'parent of': 'Child of', 'spouse of': 'Spouse of', 'great-nephew of': 'Great-aunt or great-uncle of'
 };

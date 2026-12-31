@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import jsonld from 'jsonld';
+import { indexLexicon, lexiconFiles } from '../src/services/lexicon.js';
+
+const read = async file => JSON.parse(await readFile(new URL('../public/' + file, import.meta.url)));
+const docs = await Promise.all(lexiconFiles.map(name => read('fr/lexicon/' + name + '.jsonld')));
+const context = await read('contexts/lexicon.jsonld');
+
+test('JSON-LD produces OntoLex senses, class references, components and typed HTML', async () => {
+    const base = 'https://example.org/';
+    const graph = await jsonld.toRDF({
+        ...context, '@graph': [...docs, await read('thesaurus/persons.jsonld')].flatMap(d => d['@graph'])
+    }, { base, safe: true });
+    const { ontolex, lexinfo, decomp, rdfs, rdf, owl } = context['@context'];
+    const noun = base + 'id/lexeme/fr/noun/archevêque';
+    const prefix = base + 'id/lexeme/fr/prefix/arche-';
+    const sense = base + 'id/sense/fr/noun/archevêque/archevêque-archbishop';
+    const concept = base + 'id/concept/person/archbishop';
+    function objects(subject, predicate) {
+        return graph.filter(q => q.subject.value === subject && q.predicate.value === predicate)
+            .map(q => q.object);
+    }
+    function includes(subject, predicate, object) {
+        assert.ok(objects(subject, predicate).some(term => term.value === object), predicate);
+    }
+    includes(noun, ontolex + 'sense', sense);
+    includes(sense, ontolex + 'reference', concept);
+    includes(concept, rdf + 'type', owl + 'Class');
+    includes(noun, lexinfo + 'partOfSpeech', lexinfo + 'noun');
+    includes(noun, decomp + 'subterm', prefix);
+    includes(prefix, rdf + 'type', lexinfo + 'Prefix');
+    assert.equal(objects(noun, rdfs + 'comment')[0].datatype.value, rdf + 'HTML');
+    const form = objects(noun, ontolex + 'canonicalForm')[0];
+    const text = objects(form.value, ontolex + 'writtenRep')[0];
+    assert.equal(text.language, 'fr');
+    assert.equal(text.value, 'archevêque');
+});
+
+test('reject duplicate lexemes, broken component links and inconsistent sense IDs', () => {
+    assert.throws(() => indexLexicon('fr', [...docs, docs[0]]), /Duplicate lexeme/);
+    assert.throws(() => indexLexicon('fr', docs.slice(0, -1)), /Unknown component/);
+    const broken = structuredClone(docs);
+    broken[0]['@graph'].find(n => n.senses).senses[0]['@id'] = '/incorrect';
+    assert.throws(() => indexLexicon('fr', broken), /Invalid or duplicate sense/);
+});

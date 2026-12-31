@@ -62,20 +62,19 @@ export function buildGraph(people, persons, types, corpora, concepts = {}) {
         for (const parent of concept.parents) connect(id, parent, 'hierarchy', 'broader concept');
     }
     for (const { code, graph, books, characters, lexicon = [] } of corpora) {
-        // Reverse links are derived by the resource index, including derivatives and compounds.
+        // Reverse links are derived by the resource index, including component membership.
         for (const word of lexicon) {
             const id = lexemeId(code, word);
             const context = { inLanguage: code, lemma: word.lemma, pos: word.pos };
             add(id, 'lexeme', word.lemma, undefined, { ...word, ...context });
-            const morphology = word.morphology;
-            if (morphology?.base) connect(id, lexemeId(code, morphology.base), 'morphology', 'derived from');
-            for (const component of morphology?.components ?? []) {
+            for (const component of word.components ?? []) {
                 connect(id, lexemeId(code, component), 'morphology', 'has component');
             }
             for (const sense of word.senses ?? []) {
                 const ref = senseId(code, word, sense);
-                const label = word.lemma + ' — ' + (sense.translations?.join(', ') || sense.definition || sense.id);
-                add(ref, 'sense', label, undefined, { ...sense, ...context });
+                const concept = nodes.get(sense.concept);
+                const label = word.lemma + ' — ' + (concept?.label ?? sense.id);
+                add(ref, 'sense', label, undefined, { ...sense, ...context, definition: concept?.record.definition });
                 connect(id, ref, 'sense', 'has sense');
                 if (sense.concept) connect(ref, sense.concept, 'denotation', 'denotes');
             }

@@ -47,5 +47,7 @@ function describeGrammar(form, pos, msd, lemma, entry) {
         }
         return { phrase: attributes ? `a ${attributes} adjective form` : 'an adjective' };
     }
+    if (pos === 'PREFIX') return { phrase: 'a prefix' };
+    if (pos === 'SUFFIX') return { phrase: 'a suffix' };
     return { phrase: 'a word' };
 }

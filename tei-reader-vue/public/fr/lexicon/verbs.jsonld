@@ -1,0 +1,1027 @@
+{
+  "@context": "/contexts/lexicon.jsonld",
+  "@graph": [
+    {
+      "@id": "/id/lexeme/fr/verb/produire",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "produire"
+        }
+      },
+      "etymology": "Latin <b>prōdūcō</b>, <b>prōdūcere</b> <i>vb.</i> ‘lead forth’; derived from <b>dūcō</b>, <b>dūcere</b> <i>vb.</i> ‘lead’",
+      "senses": [
+        {
+          "@id": "/id/sense/fr/verb/produire/produire-reflexive-perform",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/affectionner",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "affectionner"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/affection"
+      ],
+      "etymology": "<i>qv.</i> <b>affection</b> <i>fem.</i> ‘affection, fondness, love’",
+      "senses": [
+        {
+          "@id": "/id/sense/fr/verb/affectionner/affectionner-main",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/restaurer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "restaurer"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/fendre",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fendre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/marier",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "marier"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/mari"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/naître",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "naître"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/succéder",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "succéder"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/observer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "observer"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/tourner",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "tourner"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/tour"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/exister",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "exister"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/collecter",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "collecter"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/collecte"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/tendre",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "tendre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/aliéner",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "aliéner"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/contredire",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "contredire"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/dire"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/débuter",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "débuter"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/but"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/occuper",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "occuper"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/hériter",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "hériter"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/considérer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "considérer"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/mourir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mourir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/être",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "être"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/raconter",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "raconter"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/conter"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/avoir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "avoir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/vivre",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "vivre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/épouser",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "épouser"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/époux"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/réunir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "réunir"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/unir"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/mettre",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mettre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/décider",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "décider"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/faire",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "faire"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/nommer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "nommer"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/nom"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/liquider",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "liquider"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/liquide"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/vendre",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "vendre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/établir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "établir"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/stable"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/étendre",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "étendre"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/tendre"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/donner",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "donner"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/unir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "unir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/conter",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "conter"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/user",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "user"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/savoir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "savoir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/ardre",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "ardre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/paraître",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "paraître"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/pouvoir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "pouvoir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/jouir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "jouir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/dire",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "dire"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/venir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "venir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/manquer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "manquer"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/porter",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "porter"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/voir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "voir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/jeter",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "jeter"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/collectionner",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "collectionner"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/collection"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/amasser",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "amasser"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/masse"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/emporter",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "emporter"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/porter"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/devenir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "devenir"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/venir"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/prétendre",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "prétendre"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/tendre"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/passer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "passer"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/pas"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/marquer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "marquer"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/marque"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/remarquer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "remarquer"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/marquer"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/adonner",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "adonner"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/donner"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/ressentir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "ressentir"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/sentir"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/confondre",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "confondre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/briller",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "briller"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/tailler",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "tailler"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/servir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "servir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/orner",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "orner"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/choisir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "choisir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/consister",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "consister"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/valoir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "valoir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/augmenter",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "augmenter"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/impatroniser",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "impatroniser"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/patron"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/haïr",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "haïr"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/rendre",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "rendre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/ranger",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "ranger"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/rang"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/annoncer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "annoncer"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/livrer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "livrer"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/lier",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "lier"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/dîner",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "dîner"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/commencer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "commencer"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/croiser",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "croiser"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/croix"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/acclamer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "acclamer"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/plaire",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "plaire"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/ignorer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "ignorer"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/partir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "partir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/départir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "départir"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/partir"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/dorer",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "dorer"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/or"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/verb/sentir",
+      "@type": "Word",
+      "pos": "verb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "sentir"
+        }
+      }
+    }
+  ]
+}

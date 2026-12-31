@@ -1,0 +1,810 @@
+{
+  "@context": "/contexts/lexicon.jsonld",
+  "@graph": [
+    {
+      "@id": "/id/lexeme/fr/adj/grand",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "grand"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/adj/grand/grand-1",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/petit",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "petit"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/gentil",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "gentil"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/social",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "social"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/blond",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "blond"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/plaisant",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "plaisant"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/plaire"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/ignorant",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "ignorant"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/ignorer"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/fou",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fou"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/féminin",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "féminin"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/femme"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/considérable",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "considérable"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/considérer"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/fameux",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fameux"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/fame"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/heureux",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "heureux"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/heur"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/illustre",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "illustre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/extraordinaire",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "extraordinaire"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/ordinaire"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/historique",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "historique"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/histoire"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/tranquille",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "tranquille"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/turbulent",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "turbulent"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/célèbre",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "célèbre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/suisse",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "suisse"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/Suisse"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/vieux",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "vieux"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/second",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "second"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/mort",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mort"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/mourir"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/beau",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "beau"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/vaste",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "vaste"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/jeune",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "jeune"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/dévot",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "dévot"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/saint",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "saint"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/haut",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "haut"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/sombre",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "sombre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/prude",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "prude"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/ordinaire",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "ordinaire"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/liquide",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "liquide"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/stable",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "stable"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/sec",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "sec"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/maigre",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "maigre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/usé",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "usé"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/user"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/proverbial",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "proverbial"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/proverbe"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/pointu",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "pointu"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/pointe"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/savant",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "savant"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/savoir"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/unique",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "unique"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/riche",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "riche"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/premier",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "premier"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/géologique",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "géologique"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/géologie"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/bon",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "bon"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/cras",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "cras"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/ardent",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "ardent"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/ardre"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/philosophe",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "philosophe"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/philosophe"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/mécanique",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mécanique"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/mécanique"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/mental",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mental"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/certain",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "certain"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/digne",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "digne"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/doré",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "doré"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/dorer"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/noir",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "noir"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/exquis",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "exquis"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/propre",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "propre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/départemental",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "départemental"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/département"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/inutile",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "inutile"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/utile"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/très-intime",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "très-intime"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adv/très",
+        "/id/lexeme/fr/adj/intime"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/remarquable",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "remarquable"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/remarquer"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/spirituel",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "spirituel"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/esprit"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/noble",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "noble"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/meuble",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "meuble"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/domestique",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "domestique"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/divers",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "divers"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/intime",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "intime"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adj/utile",
+      "@type": "Word",
+      "pos": "adjective",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "utile"
+        }
+      }
+    }
+  ]
+}

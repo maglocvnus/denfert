@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { catalogue as createCatalogue } from '../src/services/catalogueView.js';
 import { loadResourceIndex, canRead } from '../src/services/resources.js';
-import { loadTextIndex, textPath } from '../src/services/textResources.js';
+import { attestedForms, loadTextIndex, textPath } from '../src/services/textResources.js';
 
 test('TEI IDs persist through insertions, with paged reverse links and reader targets', async t => {
     const dir = await mkdtemp(join(tmpdir(), 'tei-index-'));
@@ -18,7 +18,7 @@ test('TEI IDs persist through insertions, with paged reverse links and reader ta
     await mkdir(join(dir, 'scripts'));
     await mkdir(join(dir, 'public/fr/lexicon'));
     await copyFile(original('scripts/tei-index.py'), script);
-    await copyFile(original('public/fr/lexicon/nouns.json'), join(dir, 'public/fr/lexicon/nouns.json'));
+    await copyFile(original('public/fr/lexicon/nouns.jsonld'), join(dir, 'public/fr/lexicon/nouns.jsonld'));
     const catalogue = JSON.parse(await readFile(original('public/fr/bibliography/bibliography.jsonld')));
     const book = catalogue['@graph'].find(node => node['@id'] === 'wd:Q2740921');
     const chapter = catalogue['@graph'].find(node => node['@id'] === '#albert-savarus-chapitre-01');
@@ -55,6 +55,10 @@ test('TEI IDs persist through insertions, with paged reverse links and reader ta
     const word = await texts.resolve(textPath('w9'));
     const mention = await texts.resolve(textPath('m1'));
     assert.equal(word.label, 'archevêque');
+    const forms = await attestedForms('lexeme:fr:noun:archevêque');
+    assert.ok(forms.some(row => row.form === 'archevêque' && row.first === 'w9' && row.msd === 'Number=Sing'));
+    assert.equal(forms.reduce((sum, row) => sum + row.count, 0),
+        texts.lists(index.get('lexeme:fr:noun:archevêque')).w[1]);
     assert.equal(mention.label, "l'archevêque de Besançon");
     assert.equal(word.to.query.division, '1');
     assert.ok(canRead(mention));

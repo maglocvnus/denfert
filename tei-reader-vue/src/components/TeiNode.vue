@@ -14,7 +14,7 @@ const props = defineProps({
     }
 });
 
-const emit = defineEmits(['select-word']);
+const emit = defineEmits(['select-resource']);
 const TEI_NS = 'http://www.tei-c.org/ns/1.0';
 const showTranslation = ref(false);
     
@@ -74,14 +74,16 @@ const htmlTag = computed(() => {
 });
 
 const mode = inject('readingMode');
-const { mentions, persons, selectedGroup, toggle } = inject('personReferences');
+const match = inject('readerMatch', null);
+const { mentions, persons } = inject('personReferences');
 const group = computed(() => teiName.value === 'rs' && mode.value === 'People'
     ? mentions.value.get(props.node) : null);
-const highlighted = computed(() => !!group.value && group.value === selectedGroup.value);
 const person = computed(() => group.value?.first === props.node
     ? persons.value?.[group.value.key] ?? {} : null);
 
-const isClickableWord = computed(() => teiName.value === 'w' && mode.value === 'Reader');
+const isEvent = computed(() => mode.value === 'Events' && teiName.value === 'w' && isSimplePast(props.node));
+const isButton = computed(() => !!group.value || isEvent.value);
+const selectable = computed(() => isButton.value || (teiName.value === 'w' && mode.value === 'Reader'));
 
 function isSimplePast(word) {
     if (word.getAttribute('pos') !== 'VERB') return false;
@@ -95,11 +97,11 @@ const cssClasses = computed(() => {
 
     const classes = [`tei-${teiName.value}`];
 
-    if (teiName.value === 'w' && mode.value === 'Events' && isSimplePast(props.node)) {
+    if (isEvent.value) {
         classes.push('event-highlight');
     }
-    if (highlighted.value) classes.push('person-highlight');
-    if (isClickableWord.value) {
+    if (teiName.value === 'w' && match?.value?.(props.node)) classes.push('resource-match');
+    if (selectable.value) {
         classes.push('clickable');
         if (props.node === props.selectedNode) {
             classes.push('selected');
@@ -123,14 +125,20 @@ const children = computed(() =>
     Array.from(props.node.childNodes || [])
 );
 
-// Handle word selection
+function activateResource(event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    handleClick(event);
+}
+
+// In People mode, let clicks on words bubble to the innermost person reference.
 function handleClick(event) {
 
-    if (!isClickableWord.value) return;
+    if (!selectable.value) return;
 
     event.stopPropagation();
 
-    emit('select-word', props.node);
+    emit('select-resource', props.node);
 }
 </script>
 
@@ -143,28 +151,28 @@ function handleClick(event) {
         :lang="node.getAttribute('xml:lang')"
         :class="cssClasses"
         :data-gender="group ? persons?.[group.key]?.gender : undefined"
+        :role="isButton ? 'button' : undefined"
+        :tabindex="isButton ? 0 : undefined"
+        :aria-pressed="isButton ? node === selectedNode : undefined"
+        v-on="isButton ? { keydown: activateResource } : {}"
         @click="handleClick"
     >
         <span v-if="teiName === 'milestone' && node.getAttribute('rend') === 'asterisk'"
             class="asterism" role="separator">⁂</span>
         <small v-if="caption && teiName === 'head'" class="division-caption">{{ caption }}</small>
-        <button v-if="person" class="person-marker" type="button"
-            :aria-pressed="highlighted" aria-controls="person-info"
-            @click.stop="toggle(group)"
-            :aria-label="person.name || 'Person'" :title="person.name"
-        >
+        <span v-if="person" class="person-marker" aria-hidden="true" :title="person.name">
             <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">
                 <circle cx="12" cy="7" r="5" />
                 <path d="M2 21c0-5 4-7.5 10-7.5S22 16 22 21a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z" />
             </svg>
-        </button>
+        </span>
         <template v-for="(child, index) in children" :key="index">
             <template v-if="child.nodeType === 3">{{ displayText(child) }}</template>
             <TeiNode v-else-if="child.nodeType === 1"
                 :node="child"
                 :caption="child.localName === 'head' ? caption : undefined"
                 :selected-node="selectedNode"
-                @select-word="emit('select-word', $event)"
+                @select-resource="emit('select-resource', $event)"
             />
         </template>
         <template v-if="teiName === 's' && translation">

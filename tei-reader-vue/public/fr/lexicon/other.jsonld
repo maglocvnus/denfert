@@ -1,0 +1,89 @@
+{
+  "@context": "/contexts/lexicon.jsonld",
+  "@graph": [
+    {
+      "@id": "/id/lexeme/fr/det/le",
+      "@type": "Word",
+      "pos": "determiner",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "le"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/det/le/le-det-1",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/pron/le",
+      "@type": "Word",
+      "pos": "pronoun",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "le"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/pron/le/le-pron-1",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adp/avec",
+      "@type": "Word",
+      "pos": "preposition",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "avec"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/adp/avec/avec-1",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/adp/sur",
+      "@type": "Word",
+      "pos": "preposition",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "sur"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/pron/tout",
+      "@type": "Word",
+      "pos": "pronoun",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "tout"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/adv/très",
+      "@type": "Word",
+      "pos": "adverb",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "très"
+        }
+      }
+    }
+  ]
+}

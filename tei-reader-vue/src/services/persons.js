@@ -45,7 +45,7 @@ export function indexPersonMentions(chapters) {
             if (!reference?.startsWith(PERSON_PREFIX)) continue;
             const key = reference.slice(PERSON_PREFIX.length);
             if (!key || expression.closest('head, note')) continue;
-            // All mentions in this chapter share one selection identity.
+            // Group by person for the first-mention marker, keeping each expression as its own map key.
             if (!groups.has(key)) groups.set(key, { key, first: expression });
             mentions.set(expression, groups.get(key));
         }

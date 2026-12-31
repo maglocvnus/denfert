@@ -1,0 +1,43 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "ontolex": "http://www.w3.org/ns/lemon/ontolex#",
+    "lexinfo": "http://www.lexinfo.net/ontology/3.0/lexinfo#",
+    "decomp": "http://www.w3.org/ns/lemon/decomp#",
+
+    "LexicalEntry": "ontolex:LexicalEntry",
+    "Word": "ontolex:Word",
+    "MultiWordExpression": "ontolex:MultiWordExpression",
+    "Affix": "ontolex:Affix",
+    "Prefix": "lexinfo:Prefix",
+    "Suffix": "lexinfo:Suffix",
+    "Form": "ontolex:Form",
+    "LexicalSense": "ontolex:LexicalSense",
+
+    "pos": {"@id": "lexinfo:partOfSpeech", "@type": "@vocab"},
+    "noun": "lexinfo:noun",
+    "verb": "lexinfo:verb",
+    "adjective": "lexinfo:adjective",
+    "adverb": "lexinfo:adverb",
+    "pronoun": "lexinfo:pronoun",
+    "determiner": "lexinfo:determiner",
+    "preposition": "lexinfo:preposition",
+    "conjunction": "lexinfo:conjunction",
+    "interjection": "lexinfo:interjection",
+
+    "gender": {"@id": "lexinfo:gender", "@type": "@vocab"},
+    "masculine": "lexinfo:masculine",
+    "feminine": "lexinfo:feminine",
+    "neuter": "lexinfo:neuter",
+
+    "canonicalForm": "ontolex:canonicalForm",
+    "writtenRep": {"@id": "ontolex:writtenRep", "@container": "@language"},
+    "components": {"@id": "decomp:subterm", "@type": "@id", "@container": "@set"},
+    "etymology": {"@id": "rdfs:comment", "@type": "rdf:HTML"},
+    "senses": {"@id": "ontolex:sense", "@container": "@set"},
+    "concept": {"@id": "ontolex:reference", "@type": "@id"}
+  }
+}

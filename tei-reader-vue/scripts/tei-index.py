@@ -95,6 +95,7 @@ def build():
     pending = defaultdict(list)
     shards = defaultdict(dict)
     seen = set()
+    attested = defaultdict(dict)
     counts = defaultdict(int)
     def link(key, kind, row):
         groups = manifest['groups'].setdefault(key, {})
@@ -148,6 +149,10 @@ def build():
                 data.update(lemma=lemma,pos=pos,msd=el.get('msd'),sense=sense,mention=mentions.get(el))
                 key = f'{lang}:{pos.lower()}:{lemma}'
                 if (lang,lemma,pos) in lexemes:
+                    variants = attested['lexeme:'+key]
+                    features = '|'.join(sorted(filter(None, (el.get('msd') or '').split('|'))))
+                    variant = variants.setdefault((label, features), dict(form=label, msd=features, count=0, first=uid))
+                    variant['count'] += 1
                     link('lexeme:'+key,prefix,row)
                     if sense:
                         link('sense:'+key+':'+sense,prefix,row)
@@ -168,6 +173,8 @@ def build():
         for number,count in groups.values():
             if pending[number]:
                 write(f'g{number}-{count//SIZE}',pending[number])
+    write('forms', {key: sorted(rows.values(), key=lambda row: -row['count'])
+                    for key, rows in attested.items()})
     write('manifest',manifest)
     print('Indexed sources:', len(manifest['sources']))
     print('Indexed', counts['w'], 'words and', counts['m'], 'mentions')
@@ -179,6 +186,9 @@ if __name__ == '__main__':
         for path,*_ in sources():
             assign(path,counters)
         COUNTERS.write_text(json.dumps(counters)+'\n')
-    lexemes = {(f.parent.parent.name,word['lemma'],word['pos'])
-               for f in PUBLIC.glob('*/lexicon/*.json') for word in json.loads(f.read_bytes()).values()}
+    lexemes = set()
+    for file in PUBLIC.glob('*/lexicon/*.jsonld'):
+        for entry in json.loads(file.read_bytes())['@graph']:
+            _, _, _, lang, pos, lemma = entry['@id'].split('/', 5)
+            lexemes.add((lang, lemma, pos.upper()))
     build()

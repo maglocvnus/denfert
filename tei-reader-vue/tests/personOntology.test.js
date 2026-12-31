@@ -1,3 +1,4 @@
+import { indexLexicon, lexiconFiles } from '../src/services/lexicon.js';
 import { readPersonRegister } from '../scripts/read-person-register.js';
 import { describePersonType } from '../src/services/personOntology.js';
 import test from 'node:test';
@@ -12,10 +13,8 @@ async function readJSON(path) {
 const concepts = await readJSON('thesaurus/persons.json');
 
 test('published reverse links match the lexicons, person register and immediate parents', async () => {
-    const entries = [];
-    for (const file of ['nouns', 'verbs', 'adjectives', 'other']) {
-        entries.push(...Object.values(await readJSON(`fr/lexicon/${file}.json`)));
-    }
+    const docs = await Promise.all(lexiconFiles.map(name => readJSON(`fr/lexicon/${name}.jsonld`)));
+    const entries = indexLexicon('fr', docs).values();
     const rebuilt = structuredClone(concepts);
     const persons = readPersonRegister();
     syncOntologyLinks(rebuilt, { fr: entries }, persons);
@@ -100,12 +99,12 @@ test('every person type has a definition and all parent paths lead to person', (
 });
 
 test('French noun senses resolve to the corresponding person types', async () => {
-    const nouns = await readJSON('fr/lexicon/nouns.json');
+    const nouns = (await readJSON('fr/lexicon/nouns.jsonld'))['@graph'];
     for (const [lemma, id] of Object.entries({
         archevêque: 'archbishop', évêque: 'bishop', prêtre: 'priest', clerc: 'cleric', personne: 'person'
     })) {
-        const sense = nouns[lemma].senses.find(s => s.id === `${lemma}-${id}`);
-        assert.equal(sense?.concept, `type:person:${id}`, lemma);
+        const sense = nouns.find(n => n.canonicalForm.writtenRep.fr === lemma).senses.find(s => s['@id'].endsWith('/' + lemma + '-' + id));
+        assert.equal(sense?.concept, `/id/concept/person/${id}`, lemma);
         assert.ok(Object.hasOwn(concepts, id), id);
     }
 });

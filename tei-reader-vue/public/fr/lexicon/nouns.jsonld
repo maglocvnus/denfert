@@ -1,0 +1,2379 @@
+{
+  "@context": "/contexts/lexicon.jsonld",
+  "@graph": [
+    {
+      "@id": "/id/lexeme/fr/noun/salon",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "salon"
+        }
+      },
+      "etymology": "Italian <b>salone</b> <i>masc.</i> ‘a living/sitting room’; augmentative of <b>sala</b> <i>fem.</i> ‘a room, hall’; from Lombardic (West Germanic) <b>sala</b> <i>masc.</i> ‘a house, a room’.",
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/salon/salon-room",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/archevêque",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "archevêque"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/prefix/arche-",
+        "/id/lexeme/fr/noun/évêque"
+      ],
+      "etymology": "Latin <b>archiepiscopus</b> <i>II. masc.</i> ‘an archibishop’; borrowed from Greek <b>ἀρχιεπίσκοπος</b> <i>II. masc.</i> ‘an archbishop’; <i>qv.</i> <b>ᾰ̓́ρχω</b> <i>vb.</i> ‘begin, lead, govern’; <b>ἐπίσκοπος</b> <i>II. masc.</i> ‘a watcher, guardian, overseer, bishop’; <b>ἐπῐ-</b> <i>prfx.</i> ‘on (top of), over’; <b>σκοπός</b> <i>II. masc.</i> ‘a watcher, a watchman, a lookout man’; <b>σκέπτομαι</b> <i>vb.</i> ‘look at, examine’.",
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/archevêque/archevêque-archbishop",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/archbishop"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/madame",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "madame"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/dame"
+      ],
+      "etymology": "French <b>ma</b> ‘my’ and <b>dame</b> <i>fem.</i> ‘lady’.",
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/madame/madame-title",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/restauration",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "restauration"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/restaurer"
+      ],
+      "etymology": "Late Latin <b>restauratio, -onis</b> <i>III. fem.</i> ‘renewal, restoration’, from <b>restaurare</b> <i>vb.</i> ‘to restore, renew’.",
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/restauration/restauration-bourbon",
+          "@type": "LexicalSense"
+        },
+        {
+          "@id": "/id/sense/fr/noun/restauration/restauration-physical",
+          "@type": "LexicalSense"
+        },
+        {
+          "@id": "/id/sense/fr/noun/restauration/restauration-recovery",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/baronne",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "baronne"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/baron"
+      ],
+      "etymology": "Feminine of French <b>baron</b> <i>masc.</i>, from Germanic <b>*baro</b> ‘a free man’.",
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/baronne/baronne-marriage",
+          "@type": "LexicalSense"
+        },
+        {
+          "@id": "/id/sense/fr/noun/baronne/baronne-title",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/mot",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mot"
+        }
+      },
+      "etymology": "Late Latin <b>muttum</b> <i>II. neut.</i> ‘a sound’, from <b>muttire</b> <i>vb.</i> ‘to mutter’.",
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/mot/mot-remark",
+          "@type": "LexicalSense"
+        },
+        {
+          "@id": "/id/sense/fr/noun/mot/mot-word",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/dame",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "dame"
+        }
+      },
+      "etymology": "Latin <b>domina</b> <i>I. fem.</i> ‘mistress of the household, lady’.",
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/dame/dame-rank",
+          "@type": "LexicalSense"
+        },
+        {
+          "@id": "/id/sense/fr/noun/dame/dame-polite",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/personnage",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "personnage"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/personne"
+      ],
+      "etymology": "French <b>personne</b> <i>fem.</i> ‘a person’ with the suffix <b>-age</b>.",
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/personnage/personnage-figure",
+          "@type": "LexicalSense"
+        },
+        {
+          "@id": "/id/sense/fr/noun/personnage/personnage-character",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/monsieur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "monsieur"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/sieur"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/petit-neveu",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "petit-neveu"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/petit",
+        "/id/lexeme/fr/noun/neveu"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/meurtrier",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "meurtrier"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/meurtre"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/renégat",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "renégat"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/aventure",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "aventure"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/grand-oncle",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "grand-oncle"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/grand",
+        "/id/lexeme/fr/noun/oncle"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/comté",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "comté"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/comte"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/cloporte",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "cloporte"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/fente",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fente"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/fendre"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/boiserie",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "boiserie"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/bois"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/héritière",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "héritière"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/héritier"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/famille",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "famille"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/mademoiselle",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mademoiselle"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/demoiselle"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/franc",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "franc"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/rente",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "rente"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/terre",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "terre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/bien-fonds",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "bien-fonds"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/bien",
+        "/id/lexeme/fr/noun/fonds"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/baron",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "baron"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/écusson",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "écusson"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/écu"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/gentilhomme",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "gentilhomme"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/gentil",
+        "/id/lexeme/fr/noun/homme"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/abîme",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "abîme"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/mariage",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mariage"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/marier"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/an",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "an"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/naissance",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "naissance"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/naître"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/fille",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fille"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/parent",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "parent"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/succession",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "succession"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/succéder"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/maison",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "maison"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/rue",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "rue"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/préfecture",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "préfecture"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/préfet"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/hôtel",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "hôtel"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/jardin",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "jardin"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/perron",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "perron"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/pierre"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/reine",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "reine"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/confrérie",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "confrérie"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/confrère"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/société",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "société"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/social"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/air",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "air"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/façon",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "façon"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/harmonie",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "harmonie"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/caractère",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "caractère"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/ville",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "ville"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/homme",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "homme"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/esprit",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "esprit"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/ignorance",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "ignorance"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/ignorant"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/femme",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "femme"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/blond",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "blond"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/blond"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/nature",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "nature"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/plaisant",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "plaisant"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/plaisant"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/magistrature",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "magistrature"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/magistrat"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/roche",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "roche"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/observateur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "observateur"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/observer"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/fruit",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fruit"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/vie",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "vie"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/atelier",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "atelier"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/tourneur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "tourneur"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/tourner"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/complément",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "complément"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/existence",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "existence"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/exister"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/fantaisie",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fantaisie"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/collection",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "collection"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/collecter"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/médecin",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "médecin"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/étude",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "étude"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/folie",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "folie"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/fou"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/tendance",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "tendance"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/tendre"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/degré",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "degré"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/aliénation",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "aliénation"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/aliéner"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/chose",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "chose"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/coquillage",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "coquillage"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/coquille"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/insecte",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "insecte"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/fragment",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fragment"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/territoire",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "territoire"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/contradicteur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "contradicteur"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/contredire"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/âme",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "âme"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/début",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "début"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/débuter"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/occupation",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "occupation"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/occuper"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/chère",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "chère"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/évêque",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "évêque"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/évêque/évêque-bishop",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/bishop"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/prêtre",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "prêtre"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/prêtre/prêtre-priest",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/priest"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/clerc",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "clerc"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/clerc/clerc-cleric",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/cleric"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/personne",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "personne"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/personne/personne-person",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/person"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/sieur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "sieur"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/neveu",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "neveu"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/meurtre",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "meurtre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/oncle",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "oncle"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/bois",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "bois"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/héritier",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "héritier"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/hériter"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/demoiselle",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "demoiselle"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/bien",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "bien"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/fonds",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fonds"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/écu",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "écu"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/préfet",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "préfet"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/confrère",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "confrère"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/frère"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/magistrat",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "magistrat"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/coquille",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "coquille"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/frère",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "frère"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/histoire",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "histoire"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/fame",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fame"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/heur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "heur"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/Suisse",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "Suisse"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/affection",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "affection"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/nom",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "nom"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/époux",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "époux"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/proverbe",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "proverbe"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/pointe",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "pointe"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/géologie",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "géologie"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/philosophe",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "philosophe"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/mécanique",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mécanique"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/masse",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "masse"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/tour",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "tour"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/pas",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "pas"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/splendeur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "splendeur"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/noblesse",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "noblesse"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/noble"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/luxe",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "luxe"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/mode",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mode"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/lustre",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "lustre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/cristal",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "cristal"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/forme",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "forme"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/feuille",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "feuille"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/lampas",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "lampas"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/damas",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "damas"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/tapis",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "tapis"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/meuble",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "meuble"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/meuble"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/livrée",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "livrée"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/livrer"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/domestique",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "domestique"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/domestique"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/argenterie",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "argenterie"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/argent"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/surtout",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "surtout"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adp/sur",
+        "/id/lexeme/fr/pron/tout"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/glace",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "glace"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/porcelaine",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "porcelaine"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/vin",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "vin"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/diversité",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "diversité"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/divers"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/sommelier",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "sommelier"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/sommier"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/sorte",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "sorte"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/célébrité",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "célébrité"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/adj/célèbre"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/fortune",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fortune"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/mari",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mari"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/livre",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "livre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/héritage",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "héritage"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/hériter"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/liaison",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "liaison"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/lier"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/abbé",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "abbé"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/archevêché",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "archevêché"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/noun/archevêque"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/table",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "table"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/dîner",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "dîner"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/dîner"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/apparat",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "apparat"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/noce",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "noce"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/commencement",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "commencement"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/commencer"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/mois",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "mois"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/septembre",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "septembre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/moment",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "moment"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/cercle",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "cercle"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/cheminée",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "cheminée"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/groupe",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "groupe"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/croisée",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "croisée"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/croiser"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/acclamation",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "acclamation"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/acclamer"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/vue",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "vue"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/voir"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/argent",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "argent"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/sommier",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "sommier"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/sommier/sommier-pack-animal",
+          "@type": "LexicalSense"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/croix",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "croix"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/comte",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "comte"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/pierre",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "pierre"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/département",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "département"
+        }
+      },
+      "components": [
+        "/id/lexeme/fr/verb/départir"
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/or",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "or"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/collecte",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "collecte"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/marque",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "marque"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/but",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "but"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/rang",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "rang"
+        }
+      }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/patron",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "patron"
+        }
+      }
+    }
+  ]
+}

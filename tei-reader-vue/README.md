@@ -21,18 +21,15 @@ Key design principles:
 
 The keys in [the person ontology](public/thesaurus/persons.json) identify concepts shared across words and languages. Each concept has an English label and definition. Keep JSON keys local and use qualified references for links. List only immediate parent references in `parents`. Every branch leads to `type:person:person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
 
-Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.json). That sense points to `type:person:archbishop`, a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `corresp="token:person:archeveque-besancon"` reference for the individual in [the French character register](public/fr/bibliography/characters.jsonld).
+Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.jsonld). That sense points to `/id/concept/person/archbishop` (internally `type:person:archbishop`), a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `corresp="token:person:archeveque-besancon"` reference for the individual in [the French character register](public/fr/bibliography/characters.jsonld).
 
-Run `npm run lexicon:sync` after editing `parents`, a sense’s `concept` or a person’s `occupationalCategory`. The same sync runs before development and production builds. It regenerates each concept’s `children` (qualified immediate child references), `instances` (directly classified individuals) and `lexicalisations` (the language tag, lemma, POS and sense ID of each referring sense). Each lexicalisation gets its BCP 47 `lang` tag from its source lexicon. The four current files share `fr`. Pass future lexicons under their own language tags in the same call to `syncOntologyLinks` so that all languages are indexed together. Commit the updated ontology with the source edits. Do not edit the reverse links by hand.
+Run `npm run lexicon:sync` after editing `parents`, a sense’s `concept` or a person’s `occupationalCategory`. The same sync runs before development and production builds. It regenerates each concept’s `children` (qualified immediate child references), `instances` (directly classified individuals) and `lexicalisations` (the language tag, lemma, POS and sense ID of each referring sense). Each lexicalisation gets its BCP 47 `lang` tag from its source lexicon. Pass future lexicons under their own language tags in the same call to `syncOntologyLinks` so that all languages are indexed together. Commit the updated ontology with the source edits. Do not edit the reverse links by hand.
 
-## Maintaining derivative and compound links
+## Maintaining lexical links
 
-- For a derived word, record its immediate base in `morphology.base`. The base entry lists the word in `derivatives`.
-- For a compound, list its constituents in `morphology.components`. Each recorded constituent lists the compound once in `compounds`. Omit the possessive determiners in *madame*, *monsieur* and *mademoiselle*.
+List immediate component URIs in `components` (Decomp subterms). This includes base words and explicitly analysed affixes. The reader generates “Component of” links across files. RDF subterms are unordered. Omit unknown components and leave word formation unclassified.
 
-Use `lemma` and `pos` for each reference and add any missing lexical entries. Run `npm run lexicon:sync` before committing and include the updated lexicon files. The same sync runs automatically before `npm run dev` and `npm run build`.
-
-The script rebuilds both arrays across all four lexicons, removes obsolete links and omits empty arrays. Only direct morphology references create links. Avoid editing generated arrays by hand.
+Run `npm run lexicon:sync` to validate each JSON-LD graph offline, check links and regenerate the thesaurus reverse links and [OWL class export](public/thesaurus/persons.jsonld). Edit [persons.json](public/thesaurus/persons.json) for definitions and class parents. Run `npm run tei:index` to refresh occurrence lists and attested forms. Both commands run before development and production builds.
 
 ## History and development
 
@@ -91,7 +88,7 @@ tei-reader-vue/
         └── lexicon.js
 ```
 
-`public/` files are served at root URLs: `public/fr/bibliography/tei/balzac/example.xml` becomes `/fr/bibliography/tei/balzac/example.xml`; `public/fr/lexicon/verbs.json` becomes `/fr/lexicon/verbs.json`.
+`public/` files are served at root URLs: `public/fr/bibliography/tei/balzac/example.xml` becomes `/fr/bibliography/tei/balzac/example.xml`; `public/fr/lexicon/verbs.jsonld` becomes `/fr/lexicon/verbs.jsonld`.
 
 ## Architecture and data flow
 
@@ -111,7 +108,7 @@ bibliography.jsonld + authors.jsonld + others.jsonld → catalogue.js → Slidin
                                           │                      │
                                     word click ────────────────┤
                                                                  │
-                       lemma + POS → lexicon.js → one JSON file ──┤
+                       lemma + POS → lexicon.js → JSON-LD index ──┤
                        TEI @ana → sense ID → matching sense ──────┘
 ```
 
@@ -121,7 +118,7 @@ bibliography.jsonld + authors.jsonld + others.jsonld → catalogue.js → Slidin
 - **`src/components/TeiNode.vue`**: recursive component receives an XML DOM node, renders text nodes and maps TEI elements to HTML. Emits `select-word` on a `w` click; applies selected-word class; hides English translation notes from ordinary rendering; provides per-sentence translation toggles (proposed implementation).
 - **`src/components/SlidingSidebar.vue`** displays the author, novel and TEI contents menus.
 - **`src/App.vue`**: owns selected novel, parsed body, chapters, selected XML word, and lexical lookup state; switches between catalogue and reader; renders the word-information sidebar.
-- **`src/services/lexicon.js`**: maps POS to one of four JSON files; lazily fetches and caches them; returns an entry for the selected lemma/POS.
+- **`src/services/lexicon.js`**: indexes the JSON-LD graphs by language, part of speech and lemma.
 
 ## TEI conventions currently discussed
 
@@ -149,53 +146,22 @@ A typical annotated sentence:
 
 ## Shared lexical database
 
-There are **four** separate static JSON files:
+Each language has five JSON-LD graphs under `public/{language}/lexicon/` for nouns, adjectives, verbs, other words and affixes. They use the [shared context](public/contexts/lexicon.jsonld). See the [French nouns](public/fr/lexicon/nouns.jsonld) for a complete example.
 
-| File | Entries |
-| --- | --- |
-| `verbs.json` | `VERB` lemmas |
-| `nouns.json` | `NOUN` lemmas |
-| `adjectives.json` | `ADJ` lemmas |
-| `other.json` | All other POS, including `DET`, `PRON`, `ADP`, etc. |
+- Keep the canonical spelling and language in `canonicalForm.writtenRep`. Use the TEI tag in lowercase in `/id/lexeme/{lang}/{tag}/{lemma}` and the corresponding LexInfo alias in `pos`. Prefix and suffix entries use their class in place of a POS.
+- Keep the final segment of `/id/sense/{lang}/{tag}/{lemma}/{sense-id}` stable. TEI references it via `ana`. Link an optional concept via `/id/concept/person/{key}`. Other lexicalisations and definitions come from that concept.
+- Record inherent noun gender and optional HTML etymology. The forms table groups TEI tokens by exact written form and features, including unannotated spellings. Each row links to its first occurrence. It only covers attested forms.
+- The original files are archived under `archive/pre-jsonld/` outside the web root. To reproduce the initial conversion, run `python3 scripts/migrate-lexicon.py <empty-directory>`. This is a one-time migration, separate from normal builds.
 
-The proposed key convention is plain lemma in the first three files and `lemma|POS` in `other.json` to distinguish homographs such as `le|DET` and `le|PRON`. Preserve case and diacritics as encoded in TEI. A future schema revision could standardise keys across all files.
+### Exploring resources while reading
 
-Example `verbs.json` fragment:
+Click a word to inspect its occurrence in the reader. Information and Graph share the full browser’s resource data and relationships. Following a link or graph node keeps the reading route unchanged. The panel has its own Back, Forward and return-to-word controls. Selecting a word starts a new exploration. The arrow pointing outwards opens the current resource in another tab.
 
-```json
-{
-  "dire": {
-    "lemma": "dire",
-    "pos": "VERB",
-    "auxiliary": "avoir",
-    "senses": [
-      {
-        "id": "dire-1",
-        "definition": "Exprimer quelque chose par la parole.",
-        "translations": ["to say", "to tell"]
-      },
-      {
-        "id": "dire-2",
-        "definition": "Exprimer une opinion.",
-        "translations": ["to state", "to express"]
-      }
-    ],
-    "etymology": "From Latin <i>dicere</i>."
-  }
-}
-```
+In People mode, click any underlined person reference or focus it and press Enter or Space. The panel opens that specific referring expression, even when the same person appears several times. The icon marks the first reference to each person in the division. Follow “Refers to” to explore the person or “Contains” to inspect individual words.
 
-Entries are illustrative, not verified dictionary content. Other proposed optional fields include `transitivity`, `gender`, `plural`, `feminine`, `notes`, and etymology. Each sense needs a **stable ID**: do not renumber referenced senses casually.
+In Events mode, click a highlighted simple-past verb or activate it with Enter or Space to explore its word occurrence.
 
-### Lookup behaviour
-
-1. Selecting a TEI `w` yields `lemma`, `pos`, `msd`, and optional `ana`.
-2. `lexicon.js` selects the appropriate file by POS, fetches it on demand, and caches the **Promise** to avoid duplicate simultaneous downloads; on failure it removes the failed Promise so a later lookup can retry.
-3. `App.vue` watches the selected word and loads the lexical entry asynchronously. A request-version counter prevents slow, stale lookups from overwriting a newer selection.
-4. The panel displays the selected sense where `sense.id === ana` without its initial `#`; otherwise it reports an unassigned or missing sense. Distinguish a missing **entry** from a missing **sense**.
-5. Etymology may contain a small subset of HTML. Before `v-html`, sanitise with DOMPurify, restricting tags to `i`, `b`, `em`, `strong`, `sup`, `sub` and disallowing attributes. Never render unsanitised lexical HTML.
-
-The panel heading was changed to the **lemma** (`wordInfo?.lemma || 'Word information'`), with the surface word optionally shown below it.
+The gold selection marks the original word or expression. Optional green highlights follow related annotations in this division. Drag the divider or use its arrow keys to resize. On small screens the panel slides over the text. Close it with × or Escape.
 
 ## Reader UI and styling
 
@@ -367,7 +333,7 @@ directly and send the page routes to the app.
 
 Select **Res Maglocuni** to return to the home catalogue and open a class such as `/id/class/work`.
 Language pages live at `/id/language/fr` and `/id/language/de`. Search,
-History and Copy URI share the resource browser. Legacy `/knowledge-graph` links open the home graph and retain the selected entity. The reader sidebar is reserved for the table of contents.
+History and Copy URI share the resource browser. Legacy `/knowledge-graph` links open the home graph and retain the selected entity. The left sidebar holds the table of contents and the right panel explores resources.
 
 Legacy URLs are resolved by `src/services/legacyRoutes.js`. Language-specific
 bibliographies and lexicons open filtered classes. Author and biography

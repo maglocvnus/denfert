@@ -15,6 +15,15 @@ async function read(file) {
     return new Response(stream).json();
 }
 
+let forms;
+export async function attestedForms(id) {
+    forms ??= read('forms').catch(error => {
+        forms = undefined;
+        throw error;
+    });
+    return (await forms)[id] ?? [];
+}
+
 function item(id, label, context) {
     return { id, label, context, path: textPath(id), kind: id.startsWith('m') ? 'mention' : 'occurrence' };
 }

@@ -75,8 +75,8 @@ test('concepts, senses and word formation connect to distinct individuals and le
     assert.ok(sense.links.some(l => l.label === 'denotes' && l.other === concept));
     const word = index.resolve(encodeURI('/id/lexeme/fr/noun/archevêque'));
     assert.equal(sense.links.find(l => l.label === 'Sense of').other, word);
-    assert.ok(word.links.some(l => l.label === 'derived from' && l.other.label === 'évêque'));
-    assert.ok(word.links.some(l => l.label === 'Has derivative' && l.other.label === 'archevêché'));
+    assert.ok(word.links.some(l => l.label === 'has component' && l.other.label === 'évêque'));
+    assert.ok(word.links.some(l => l.label === 'Component of' && l.other.label === 'archevêché'));
     const dame = index.resolve('/id/lexeme/fr/noun/dame');
     assert.ok(dame.links.some(l => l.label === 'Component of' && l.other.label === 'madame'));
     const det = index.resolve('/id/lexeme/fr/det/le');
@@ -85,8 +85,8 @@ test('concepts, senses and word formation connect to distinct individuals and le
     assert.notEqual(det.path, pron.path);
     for (const node of graph.nodes.filter(n => n.kind === 'lexeme')) {
         const word = index.get(node.id);
-        const { senses = [], derivatives = [], compounds = [] } = word.record;
-        for (const [label, refs] of [['has sense', senses], ['Has derivative', derivatives], ['Component of', compounds]]) {
+        const { senses = [], componentOf = [] } = word.record;
+        for (const [label, refs] of [['has sense', senses], ['Component of', componentOf]]) {
             assert.equal(word.links.filter(l => l.label === label).length, refs.length, word.id);
         }
     }

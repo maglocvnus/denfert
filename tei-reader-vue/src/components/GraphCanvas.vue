@@ -9,6 +9,7 @@ const props = defineProps({
     selectedId: String,
     authorId: String,
     resource: Boolean,
+    compact: Boolean,
     loading: Boolean,
     error: String
 });
@@ -110,6 +111,22 @@ function fit() {
 }
 function layout() {
     if (!cy?.nodes().length) return;
+    if (props.compact) {
+        const others = cy.nodes().filter(node => node.id() !== props.selectedId);
+        cy.getElementById(props.selectedId).position({ x: 0, y: 0 });
+        const rows = Math.ceil(others.length / 2);
+        others.forEach((node, i) => {
+            const row = Math.floor(i / 2);
+            const single = row * 2 === others.length - 1;
+            node.position({
+                x: single ? 0 : (i % 2 ? 88 : -88),
+                y: row < Math.ceil(rows / 2) ? -100 * (Math.ceil(rows / 2) - row) : (row + 1 - Math.ceil(rows / 2)) * 100
+            });
+        });
+        highlight();
+        fit();
+        return;
+    }
     if (props.resource) {
         cy.layout({
             name: 'concentric', animate: false, minNodeSpacing: 30,
@@ -184,6 +201,7 @@ onMounted(() => {
             pendingSelection = false;
             highlight();
         }
+        if (props.compact) fit();
         if (props.authorId && narrow !== (cy.width() < 550)) layout();
     });
     observer.observe(canvas.value);
@@ -227,7 +245,7 @@ onBeforeUnmount(() => {
             <small v-if="!links.length">No visible relationships</small>
         </div>
     </section>
-    <p v-else>Select an entity to explore its relationships. Drag nodes to move them or the background to pan.</p>
+    <p v-else-if="!resource">Select an entity to explore its relationships. Drag nodes to move them or the background to pan.</p>
 </template>
 
 <style scoped>

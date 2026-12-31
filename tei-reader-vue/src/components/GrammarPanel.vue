@@ -1,5 +1,7 @@
 <script setup>
 import { inject, computed, ref, watch } from 'vue';
+import AttestedForms from './AttestedForms.vue';
+import { lexemeId } from '../services/lexicon.js';
 import LexicalLink from './LexicalLink.vue';
 import { describeWordMorphology, describeWordFamily } from '../utils/wordMorphology.js';
 import { describeWord } from '../utils/wordDescription.js';
@@ -58,5 +60,6 @@ watch(() => props.entry, async (entry, _, onCleanup) => {
             </li>
         </ul>
     </section>
+    <AttestedForms v-if="entry" :id="lexemeId(language, entry)" :language="language" />
     <p v-if="error" class="error">{{ error }}</p>
 </template>

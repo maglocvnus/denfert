@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readerMatcher } from '../src/services/readerHighlights.js';
+
+function token(ana) {
+    const attrs = { 'xml:id': 'w9', lemma: 'archevêque', pos: 'NOUN', ana };
+    return {
+        getAttribute: key => attrs[key],
+        closest: () => ({ getAttribute: key => key === 'xml:id' ? 'm1' : 'token:person:ab' })
+    };
+}
+const word = token('#archbishop');
+const lexeme = { kind: 'lexeme', id: 'lexeme:fr:noun:archevêque', record: { pos: 'NOUN' } };
+const sense = { kind: 'sense', id: 'sense:fr:noun:archevêque:archbishop' };
+
+test('reader highlights respect language and explicitly assigned senses', () => {
+    assert.ok(readerMatcher(lexeme, 'fr')(word));
+    assert.ok(!readerMatcher(lexeme, 'de')(word));
+    const concept = { kind: 'concept', links: [{ label: 'Lexicalised by', other: sense }] };
+    for (const node of [sense, concept]) {
+        const matches = readerMatcher(node, 'fr');
+        assert.ok(matches(word));
+        assert.ok(!matches(token()));
+        assert.ok(!matches(token('#another')));
+    }
+});
+
+test('affix, reference and token highlights follow the respective links', () => {
+    const prefix = { kind: 'lexeme', record: { pos: 'PREFIX' }, links: [{ label: 'Component of', other: lexeme }] };
+    assert.ok(readerMatcher(prefix, 'fr')(word));
+    assert.ok(readerMatcher({ kind: 'mention', id: 'm1' }, 'fr')(word));
+    assert.ok(readerMatcher({ kind: 'character', record: { identifier: 'ab' } }, 'fr')(word));
+    assert.ok(readerMatcher({ kind: 'occurrence', id: 'w9' }, 'fr')(word));
+    assert.ok(!readerMatcher({ kind: 'occurrence', id: 'w10' }, 'fr')(word));
+    assert.equal(readerMatcher(null, 'fr'), null);
+});

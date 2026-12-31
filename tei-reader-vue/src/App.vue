@@ -1,14 +1,14 @@
 <script setup>
-import { shallowRef, triggerRef, ref, computed, watch, nextTick, provide } from 'vue';
+import { shallowRef, ref, computed, watch, nextTick, provide } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { loadCatalogue } from './services/catalogue.js';
 import AuthorLink from './components/AuthorLink.vue';
-import PersonInfoPanel from './components/PersonInfoPanel.vue';
 import TabSelector from './components/TabSelector.vue';
-import { indexPersonMentions, loadPersons, loadRelationshipTypes } from './services/persons.js';
+import { indexPersonMentions, loadPersons } from './services/persons.js';
 import TeiNode from './components/TeiNode.vue';
 import SlidingSidebar from './components/SlidingSidebar.vue';
-import WordInformationPanel from './components/WordInformationPanel.vue';
+import ReaderExplorer from './components/ReaderExplorer.vue';
+import { readerMatcher } from './services/readerHighlights.js';
 import {
     loadTEI,
     partContainer,
@@ -55,31 +55,13 @@ const selectedNovel = ref(null);
 const mode = ref('Reader');
 const peopleMode = computed(() => mode.value === 'People');
 const persons = ref(null);
-const relationshipTypes = ref(null);
 const mentions = computed(() => indexPersonMentions(chapter.value ? [chapter.value] : []));
 provide('readingMode', mode);
-const selectedGroup = shallowRef(null);
-const personsError = ref('');
-provide('personReferences', {
-    mentions, persons, selectedGroup,
-    toggle(group) {
-        selectedGroup.value = selectedGroup.value === group ? null : group;
-    }
-});
+provide('personReferences', { mentions, persons });
 
 watch(mode, async () => {
     selectedNode.value = null;
-    selectedGroup.value = null;
-    if (peopleMode.value && !persons.value) {
-        personsError.value = '';
-        try {
-            const [register, types] = await Promise.all([loadPersons(), loadRelationshipTypes()]);
-            relationshipTypes.value = types;
-            persons.value = register;
-        } catch (err) {
-            personsError.value = err.message;
-        }
-    }
+    if (peopleMode.value && !persons.value) persons.value = await loadPersons();
 });
 watch([language, () => props.readerTarget.params.id], async ([code, id], _, onCleanup) => {
     let cancelled = false;
@@ -155,12 +137,10 @@ function resetReader() {
     partBodies.clear();
     chapters.value = [];
     contentsStacks.value = new Map();
-    selectedGroup.value = null;
     error.value = '';
 }
 watch(chapterIndex, index => {
     selectedNode.value = null;
-    selectedGroup.value = null;
     if (index === -1) {
         mode.value = 'Reader';
         collapsed.value = false;
@@ -170,19 +150,18 @@ watch(chapterIndex, index => {
     nextTick(() => reader.value?.scrollIntoView({ block: 'start' }));
 });
 
-// A biography link targets the same group as the first visible person marker.
-watch([chapter, () => route.query.character, persons], async ([current, key, register]) => {
+// A biography link opens the first visible expression for this person.
+watch([chapter, () => route.query.character], async ([current, key]) => {
     if (!current || !key) return;
     const group = Array.from(mentions.value.values()).find(item => item.key === key);
     if (!group) return;
     if (compact.matches) collapsed.value = true;
     mode.value = 'People';
-    if (!register?.[key]) return;
     await nextTick();
     if (current !== chapter.value || key !== route.query.character || !peopleMode.value) return;
-    selectedGroup.value = group;
+    selectResource(group.first);
     await nextTick();
-    reader.value?.querySelector('.person-marker[aria-pressed="true"]')?.scrollIntoView({ block: 'center' });
+    reader.value?.querySelector('.tei-rs.selected')?.scrollIntoView({ block: 'center' });
 }, { flush: 'post' });
 
 async function navigateChapter(index) {
@@ -226,25 +205,31 @@ watch([reader, () => props.focusId, chapter], ([article, id, current], _, onClea
     });
 }, { flush: 'post' });
 
-// Handle selected words
-function selectWord(node) {
-    // Reselecting the same token also returns from a related entry.
-    if (node === selectedNode.value) triggerRef(selectedNode);
-    else selectedNode.value = node;
+const explorerWidth = ref(420);
+const exploration = shallowRef(null);
+const selection = ref(0);
+provide('readerMatch', computed(() => readerMatcher(exploration.value, language.value)));
+function selectResource(node) {
+    selection.value++;
+    selectedNode.value = node;
 }
-// Extract word information
-const wordInfo = computed(() => {
-    if (!selectedNode.value) return null;
-    const node = selectedNode.value;
-    return {
-        text: node.textContent.trim(),
-        occurrence: node.getAttribute('xml:id'),
-        mention: node.closest('rs')?.getAttribute('xml:id'),
-        lemma: node.getAttribute('lemma'),
-        pos: node.getAttribute('pos'),
-        msd: node.getAttribute('msd'),
-        senseId: node.getAttribute('ana')?.replace(/^#/, '') || null
-    };
+function closeExplorer() {
+    const origin = document.getElementById(selectedNode.value?.getAttribute('xml:id'));
+    selectedNode.value = null;
+    (origin?.hasAttribute('tabindex') ? origin : reader.value)?.focus({ preventScroll: true });
+}
+// Preserve the text's vertical position when a column opens, closes or resizes.
+watch([selectedNode, explorerWidth], ([node], [previous]) => {
+    if (node !== previous) exploration.value = null;
+    const token = document.getElementById((node || previous)?.getAttribute('xml:id'));
+    if (!token || !reader.value?.contains(token)) return;
+    const top = token.getBoundingClientRect().top;
+    if (top < 60 || top > window.innerHeight) return;
+    nextTick(() => {
+        if (!token.isConnected) return;
+        const target = node && window.matchMedia('(max-width:960px)').matches ? 82 : top;
+        window.scrollBy(0, token.getBoundingClientRect().top - target);
+    });
 });
 </script>
 
@@ -272,7 +257,9 @@ const wordInfo = computed(() => {
                 </p>
                 <TabSelector v-model="mode" class="reading-modes" :tabs="['Reader', 'People', 'Events']"
                     label="Reading mode" panel-id="reading-panel" prefix="mode" />
-                <div id="reading-panel" role="tabpanel" :aria-labelledby="'mode-' + mode" class="reader-layout">
+                <div id="reading-panel" role="tabpanel" :aria-labelledby="'mode-' + mode" class="reader-layout"
+                    :class="{ exploring: !!selectedNode }"
+                    :style="{ '--explorer-width': explorerWidth + 'px' }">
                     <!-- Novel -->
                     <article id="reader" ref="reader" tabindex="-1" :aria-label="chapter.title">
                         <h2 v-if="chapter.caption && !chapter.hasHeading" class="tei-head">{{ chapter.caption }}</h2>
@@ -282,7 +269,7 @@ const wordInfo = computed(() => {
                             :id="chapter.id"
                             :node="chapter.element"
                             :selected-node="selectedNode"
-                            @select-word="selectWord"
+                            @select-resource="selectResource"
                         />
                         <nav v-if="chapters.length > 1" class="chapter-nav" aria-label="Chapter navigation">
                             <button type="button" :disabled="chapterIndex === 0"
@@ -292,17 +279,9 @@ const wordInfo = computed(() => {
                                 @click="navigateChapter(chapterIndex + 1)">Next →</button>
                         </nav>
                     </article>
-                    <!-- Word information -->
-                    <WordInformationPanel v-if="mode === 'Reader'" :word="wordInfo" />
-                    <PersonInfoPanel v-else-if="peopleMode"
-                        :active="!!selectedGroup"
-                        :person-key="selectedGroup?.key"
-                        :persons="persons"
-                        :relationship-types="relationshipTypes"
-                        :loading="!persons && !personsError"
-                        :error="personsError"
-                        @close="selectedGroup = null"
-                    />
+                    <ReaderExplorer v-if="selectedNode" :key="selection"
+                        v-model:width="explorerWidth" :origin-id="selectedNode.getAttribute('xml:id')"
+                        @highlight="exploration = $event" @close="closeExplorer" />
                 </div>
             </template>
         </main>
