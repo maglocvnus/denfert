@@ -1,28 +1,31 @@
 <script setup>
 import { labelStyle } from '../utils/resourceLabel.js';
+import ResourceLink from './ResourceLink.vue';
 import ResourceLabel from './ResourceLabel.vue';
 import { computed, inject, shallowRef, ref, watch, defineAsyncComponent } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import { catalogue, classes, columns, dataset, languageNodes, multilingual, sections, textual } from '../services/catalogueView.js';
+import { catalogue, catalogueRoot, classes, columns, dataset, languageNodes, multilingual, sections, textual } from '../services/catalogueView.js';
 import { loadResourceIndex } from '../services/resources.js';
 import { loadTextIndex } from '../services/textResources.js';
 import ViewSwitcher from './ViewSwitcher.vue';
 import GraphCanvas from './GraphCanvas.vue';
 
 const KnowledgeGraph = defineAsyncComponent(() => import('./KnowledgeGraph.vue'));
-const route = useRoute();
+const props = defineProps({ location: Object });
+const tab = defineModel({ type: String });
+const explore = inject('exploreResource', null);
+const pageRoute = useRoute();
+const route = computed(() => props.location ?? pageRoute);
 const router = useRouter();
 const data = shallowRef();
 const result = shallowRef();
 const error = ref('');
-const kind = computed(() => route.params.kind);
-const root = computed(() => route.name === 'home' ? dataset :
-    route.name === 'language' ? languageNodes.find(l => l.code === route.params.code) :
-    classes.find(c => c.key === kind.value));
+const root = computed(() => catalogueRoot(route.value.path.replace(/\/$/, '') || '/'));
+const kind = computed(() => root.value?.key);
 const currentResource = inject('currentResource');
-watch(root, node => { currentResource.value = node; }, { immediate: true });
-const graph = computed(() => route.query.view === 'graph');
-const homeGraph = computed(() => root.value === dataset && graph.value);
+if (!explore) watch(root, node => { currentResource.value = node; }, { immediate: true });
+const graph = computed(() => route.value.query.view === 'graph');
+const homeGraph = computed(() => !explore && root.value === dataset && graph.value);
 const isText = computed(() => textual.includes(kind.value));
 const listing = computed(() => root.value?.kind === 'class');
 const groups = computed(() => sections.map(([title, keys]) => ({
@@ -41,15 +44,19 @@ function target(node) {
 }
 function select(id) {
     const node = items.value.find(n => n.id === id);
-    if (node) router.push(target(node));
+    if (node) navigate(target(node));
+}
+function navigate(to, replace = false) {
+    if (explore) explore(to);
+    else router[replace ? 'replace' : 'push'](to);
 }
 function update(changes, replace = false) {
-    const query = { ...route.query, page: undefined, ...changes };
-    router[replace ? 'replace' : 'push']({ path: route.path, query });
+    const query = { ...route.value.query, page: undefined, ...changes };
+    navigate({ path: route.value.path, query }, replace);
 }
 function sort(i) {
-    const same = Number(route.query.sort || 0) === i;
-    update({ sort: i, order: same && route.query.order !== 'desc' ? 'desc' : 'asc' });
+    const same = Number(route.value.query.sort || 0) === i;
+    update({ sort: i, order: same && route.value.query.order !== 'desc' ? 'desc' : 'asc' });
 }
 const cells = value => Array.isArray(value) ? value : value == null ? [] : [value];
 const needsCatalogue = computed(() => !homeGraph.value && !data.value);
@@ -61,9 +68,9 @@ watch(needsCatalogue, async (needed) => {
         data.value = catalogue(index, await loadTextIndex(index));
     } catch (err) { error.value = err.message; }
 }, { immediate: true });
-watch([data, root, () => route.query], async ([source, current, query], _, onCleanup) => {
+watch([data, root, () => route.value.query], async ([source, current, query], _, onCleanup) => {
     if (homeGraph.value) return;
-    document.title = current ? current.label + (current === dataset ? '' : ' · Res Maglocuni') : 'Resource not found';
+    if (!explore) document.title = current ? current.label + (current === dataset ? '' : ' · Res Maglocuni') : 'Resource not found';
     result.value = null;
     if (!source || !listing.value) return;
     error.value = '';
@@ -77,12 +84,12 @@ watch([data, root, () => route.query], async ([source, current, query], _, onCle
 </script>
 
 <template>
-    <div class="catalogue" :class="{ overview: homeGraph }">
+    <div class="catalogue" :class="{ overview: homeGraph, embedded: !!explore }">
         <h1 v-if="!root">Resource not found</h1>
         <template v-else>
-            <ViewSwitcher :resource="root">
+            <ViewSwitcher v-model="tab" :embedded="!!explore" :resource="root">
                 <KnowledgeGraph v-if="homeGraph" />
-                <main v-else>
+                <component v-else :is="explore ? 'div' : 'main'">
                     <p v-if="error" role="alert">{{ error }}</p>
                     <p v-else-if="!data">Loading dataset…</p>
                     <template v-else>
@@ -112,7 +119,7 @@ watch([data, root, () => route.query], async ([source, current, query], _, onCle
                                 </select>
                                 <button @click="sort(0)">Text order {{ route.query.order === 'desc' ? '↓' : '↑' }}</button>
                             </template>
-                            <RouterLink :to="target(root)">Reset</RouterLink>
+                            <ResourceLink :to="target(root)">Reset</ResourceLink>
                             <span v-if="result" role="status">{{ result.total.toLocaleString() }} {{ result.total === 1 ? 'result' : 'results' }}</span>
                         </div>
                         <p v-if="listing && !result">Loading records…</p>
@@ -124,9 +131,9 @@ watch([data, root, () => route.query], async ([source, current, query], _, onCle
                             <div v-if="!listing" class="sections">
                                 <section v-for="group in groups" :key="group.title">
                                     <h2>{{ group.title }}</h2>
-                                    <RouterLink v-for="c in group.items" :key="c.id" :to="target(c)">
+                                    <ResourceLink v-for="c in group.items" :key="c.id" :to="target(c)">
                                         {{ c.label }} <strong>{{ data.count(c.key, root.code).toLocaleString() }}</strong>
-                                    </RouterLink>
+                                    </ResourceLink>
                                 </section>
                             </div>
                             <template v-else>
@@ -150,7 +157,7 @@ watch([data, root, () => route.query], async ([source, current, query], _, onCle
                                                 <span v-if="!cells(cell).length">—</span>
                                                 <template v-for="(value,j) in cells(cell)" :key="j">
                                                     <span v-if="j">, </span>
-                                                    <RouterLink v-if="value.path" :to="target(value)"><ResourceLabel :resource="value" /></RouterLink>
+                                                    <ResourceLink v-if="value.path" :to="target(value)"><ResourceLabel :resource="value" /></ResourceLink>
                                                     <ResourceLabel v-else-if="kind === 'occurrence' && i === 1" :resource="{ kind: 'lexeme', label: value }" />
                                                     <template v-else>{{ value }}</template>
                                                 </template>
@@ -162,7 +169,7 @@ watch([data, root, () => route.query], async ([source, current, query], _, onCle
                             </template>
                         </template>
                     </template>
-                </main>
+                </component>
             </ViewSwitcher>
         </template>
     </div>
@@ -170,6 +177,11 @@ watch([data, root, () => route.query], async ([source, current, query], _, onCle
 
 <style scoped>
 .catalogue { margin:auto; max-width:1080px; padding:0 clamp(16px,4vw,48px) clamp(16px,4vw,48px); color:#243c54; font: .96rem/1.5 system-ui; }
+.catalogue.embedded { padding:0; font:inherit; }
+.embedded .sections { grid-template-columns:1fr; }
+.embedded .controls, .embedded nav { gap:6px; }
+.embedded td,.embedded th { padding:8px; min-width:7em; }
+.embedded .network { height:35dvh; min-height:220px; }
 .catalogue.overview {
     --switcher-inset: max(clamp(16px,4vw,48px), (100vw - 1080px) / 2);
     --switcher-gap: 0px;

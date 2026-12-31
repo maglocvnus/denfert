@@ -1,4 +1,5 @@
 <script setup>
+import ResourceLink from './ResourceLink.vue';
 import ResourceLabel from './ResourceLabel.vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
@@ -11,11 +12,8 @@ const props = defineProps({
 const route = useRoute();
 const classLocation = computed(() => {
     // The dataset root lists the resource classes.
-    const target = props.resource.kind === 'class'
-        ? { name: 'home' }
-        : { name: 'class', params: { kind: props.resource.kind } };
-    if (!props.embedded && route.query.view) target.query = { view: route.query.view };
-    return target;
+    const path = props.resource.kind === 'class' ? '/' : '/id/class/' + props.resource.kind;
+    return { path, query: !props.embedded && route.query.view ? { view: route.query.view } : {} };
 });
 </script>
 
@@ -23,9 +21,7 @@ const classLocation = computed(() => {
     <header class="identity" :class="{ embedded }">
         <div>
             <nav v-if="resource.kind !== 'dataset'" aria-label="Resource navigation">
-                <RouterLink :to="classLocation" :target="embedded ? '_blank' : undefined"
-                    :rel="embedded ? 'noopener' : undefined"
-                    :title="embedded ? 'Open class in a new tab' : undefined">{{ typeNames[resource.kind] }}</RouterLink>
+                <ResourceLink :to="classLocation">{{ typeNames[resource.kind] }}</ResourceLink>
                 <span aria-hidden="true"> · </span>
                 <code>{{ decodeURI(resource.path) }}</code>
             </nav>

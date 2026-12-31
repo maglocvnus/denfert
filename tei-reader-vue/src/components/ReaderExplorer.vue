@@ -1,5 +1,7 @@
 <script setup>
 import { computed, inject, provide, ref, shallowRef, watch, onMounted, onUnmounted } from 'vue';
+import CatalogueView from './CatalogueView.vue';
+import { catalogueRoot } from '../services/catalogueView.js';
 import ResourceDetails from './ResourceDetails.vue';
 import ViewSwitcher from './ViewSwitcher.vue';
 import { textPath } from '../services/textResources.js';
@@ -17,6 +19,7 @@ const mobileExpanded = ref(false);
 const entries = ref([]);
 const cursor = ref(0);
 const current = computed(() => entries.value[cursor.value]);
+const catalogueNode = computed(() => catalogueRoot(current.value.path));
 const location = computed(() => ({
     path: current.value.path,
     query: { ...current.value.query, view: tab.value }
@@ -45,7 +48,7 @@ watch([() => current.value.path, texts, textError], async ([path, text, unavaila
     error.value = '';
     if (body.value) body.value.scrollTop = 0;
     try {
-        const direct = index.value.resolve(path);
+        const direct = catalogueNode.value ?? index.value.resolve(path);
         if (!direct && !text && !unavailable) return;
         const result = direct ?? await text?.resolve(path);
         if (!active) return;
@@ -97,6 +100,7 @@ function drag(event) {
         <div ref="body" class="body">
             <p v-if="error" role="alert">{{ error }}</p>
             <p v-else-if="!resource" role="status">Loading resource…</p>
+            <CatalogueView v-else-if="catalogueNode" v-model="tab" :location="location" />
             <template v-else>
                 <ViewSwitcher v-model="tab" embedded :resource="resource">
                     <ResourceDetails embedded :location="location" :resource="resource" :texts="texts" @navigate="navigate" />

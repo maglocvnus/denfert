@@ -16,6 +16,9 @@ export const classes = sections.flatMap(([, kinds]) => kinds.map(kind => ({
 export const languageNodes = languages.map(({ code, label }) => ({
     id: 'language:' + code, kind: 'language', code, label, path: '/id/language/' + code
 }));
+const roots = new Map([dataset, ...classes, ...languageNodes].map(node => [node.path, node]));
+export const catalogueRoot = path => roots.get(path);
+
 export const multilingual = ['work', 'chapter', 'lexeme', 'sense', 'mention', 'occurrence'];
 export const textual = ['mention', 'occurrence'];
 export const columns = {
