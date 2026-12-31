@@ -1,405 +1,415 @@
 <div xmlns="http://www.tei-c.org/ns/1.0" xml:lang="fr" type="chapter" n="1">
-        <head>Mme de Watteville</head>
-        <p> <!-- the setting for the first scene -->
-          <s>
-            <w xml:id="w1" pos="DET" lemma="un">Un</w>
-            <w xml:id="w2" pos="ADP" lemma="du">des</w>
-            <w xml:id="w3" pos="PRON" lemma="quelque">quelques</w>
-            <w xml:id="w4" pos="NOUN" lemma="salon" msd="Number=Plur" ana="#salon-room">salons</w>
-            <w xml:id="w5" pos="PRON" lemma="où">où</w>
-            <w xml:id="w6" pos="PRON" lemma="se">se</w>
-            <w xml:id="w7" pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
-            <rs xml:id="m1" type="person" corresp="token:person:archeveque-besancon">
-              <w xml:id="w8" pos="DET" lemma="le">l'</w>
-              <w xml:id="w9" pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
-              <w xml:id="w10" pos="ADP" lemma="de">de</w>
-              <w xml:id="w11" pos="PROPN" lemma="Besançon">Besançon</w>
-            </rs>
-            <w xml:id="w12" pos="ADP" lemma="sous">sous</w>
-            <w xml:id="w13" pos="DET" lemma="le">la</w>
-            <w xml:id="w14" pos="NOUN" lemma="restauration" msd="Number=Sing" ana="#restauration-bourbon">Restauration</w>
-            <pc unit="phrase">,</pc>
-            <w xml:id="w15" pos="CCONJ" lemma="et">et</w>
-            <w xml:id="w16" pos="PRON" lemma="celui">celui</w>
-            <w xml:id="w17" pos="PRON" lemma="que">qu'</w>
-            <rs xml:id="m2" type="person" corresp="token:person:archeveque-besancon">
-              <w xml:id="w18" pos="PRON" lemma="il">il</w>
-            </rs>
-            <w xml:id="w19" pos="VERB" lemma="affectionner" msd="Tense=Imp" ana="#affectionner-main">affectionnait</w>
-            <w xml:id="w20" pos="VERB" lemma="être" msd="Tense=Imp">était</w>
-            <w xml:id="w21" pos="PRON" lemma="celui">celui</w>
-            <w xml:id="w22" pos="ADP" lemma="de">de</w>
-            <rs xml:id="m3" type="person" corresp="token:person:baronne-de-watteville">
-              <w xml:id="w23" pos="NOUN" lemma="madame" msd="Number=Sing" ana="#madame-title">madame
-              </w>
-              <w xml:id="w24" pos="DET" lemma="le">la</w>
-              <w xml:id="w25" pos="NOUN" lemma="baronne" msd="Number=Sing" ana="#baronne-marriage">baronne</w>
-              <w xml:id="w26" pos="ADP" lemma="de">de</w>
-              <w xml:id="w27" pos="PROPN" lemma="Watteville">Watteville</w>
-            </rs>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              One of the few drawing-rooms where, under the Restoration, the Archbishop of Besançon
-              was sometimes to be seen, was that of the Baronne de Watteville, to whom he was
-              particularly attached on account of her religious sentiments.
-            </note>
-          </s>
-          <s> <!-- meta commentary: this is what I'm going to talk about next, an interruption -->
-            <w xml:id="w28" pos="DET" lemma="un">Un</w>
-            <w xml:id="w29" pos="NOUN" lemma="mot" msd="Number=Sing" ana="#mot-remark">mot</w>
-            <w xml:id="w30" pos="ADP" lemma="sur">sur</w>
-            <rs xml:id="m4" type="person" corresp="token:person:baronne-de-watteville">
-              <w xml:id="w31" pos="DET" lemma="ce">cette</w>
-              <w xml:id="w32" pos="NOUN" lemma="dame" msd="Number=Sing" ana="#dame-rank">dame</w>
-            </rs>
-            <pc unit="phrase">,</pc>
-            <w xml:id="w33" pos="DET" lemma="le">le</w>
-            <w xml:id="w34" pos="NOUN" lemma="personnage" msd="Number=Sing" ana="#personnage-figure">personnage</w>
-            <w xml:id="w35" pos="ADJ" lemma="féminin" msd="Number=Sing|Gender=Masc">féminin</w>
-            <w xml:id="w36" pos="DET" lemma="le">le</w>
-            <w xml:id="w37" pos="ADV" lemma="plus">plus</w>
-            <w xml:id="w38" pos="ADJ" lemma="considérable" msd="Number=Sing|Gender=Masc">considérable</w>
-            <w xml:id="w39" pos="ADV" lemma="peut-être">peut-être</w>
-            <w xml:id="w40" pos="ADP" lemma="de">de</w>
-            <w xml:id="w41" pos="PROPN" lemma="Besançon">Besançon</w>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              A word as to this lady, the most important lady of Besançon.
-            </note>
-          </s>
-        </p>
-        <!-- start of subsection introducing Mme de Watteville -->
-        <p>
-          <s>
-            <rs xml:id="m5" type="person" corresp="token:person:monsieur-de-watteville">
-              <w xml:id="w42" pos="NOUN" lemma="monsieur" msd="Number=Sing">Monsieur</w>
-              <w xml:id="w43" pos="ADP" lemma="de">de</w>
-              <w xml:id="w44" pos="PROPN" lemma="Watteville">Watteville</w>
-            </rs>
-            <pc unit="phrase">,</pc>
-            <w xml:id="w45" pos="NOUN" lemma="petit-neveu" msd="Number=Sing">petit-neveu</w>
-            <rs xml:id="m6" type="person" corresp="token:person:fameux-watteville">
-              <w xml:id="w46" pos="ADP" lemma="du">du</w>
-              <w xml:id="w47" pos="ADJ" lemma="fameux" msd="Number=Sing|Gender=Masc">fameux</w>
-              <w xml:id="w48" pos="PROPN" lemma="Watteville">Watteville</w>
-            </rs>
-            <pc unit="phrase">,</pc>
-            <w xml:id="w49" pos="DET" lemma="le">le</w>
-            <w xml:id="w50" pos="ADV" lemma="plus">plus</w>
-            <w xml:id="w51" pos="ADJ" lemma="heureux" msd="Number=Sing|Gender=Masc">heureux</w>
-            <w xml:id="w52" pos="CCONJ" lemma="et">et</w>
-            <w xml:id="w53" pos="DET" lemma="le">le</w>
-            <w xml:id="w54" pos="ADV" lemma="plus">plus</w>
-            <w xml:id="w55" pos="ADJ" lemma="illustre" msd="Number=Sing|Gender=Masc">illustre</w>
-            <w xml:id="w56" pos="ADP" lemma="du">des</w>
-            <w xml:id="w57" pos="NOUN" lemma="meurtrier" msd="Number=Plur">meurtriers</w>
-            <w xml:id="w58" pos="CCONJ" lemma="et">et</w>
-            <w xml:id="w59" pos="ADP" lemma="du">des</w>
-            <w xml:id="w60" pos="NOUN" lemma="renégat" msd="Number=Plur">renégats</w>
-            <w xml:id="w61" pos="PRON" lemma="dont">dont</w>
-            <w xml:id="w62" pos="DET" lemma="le">les</w>
-            <w xml:id="w63" pos="NOUN" lemma="aventure" msd="Number=Plur">aventures</w>
-            <w xml:id="w64" pos="ADJ" lemma="extraordinaire" msd="Number=Plur|Gender=Fem">extraordinaires</w>
-            <w xml:id="w65" pos="VERB" lemma="être" msd="Tense=Pres">sont</w>
-            <w xml:id="w66" pos="ADV" lemma="beaucoup">beaucoup</w>
-            <w xml:id="w67" pos="ADV" lemma="trop">trop</w>
-            <w xml:id="w68" pos="ADJ" lemma="historique" msd="Number=Plur|Gender=Fem">historiques</w>
-            <w xml:id="w69" pos="ADP" lemma="pour">pour</w>
-            <w xml:id="w70" pos="VERB" lemma="être" msd="VerbForm=Inf">être</w>
-            <w xml:id="w71" pos="VERB" lemma="raconter" msd="VerbForm=Part|Tense=Past|Number=Plur|Gender=Fem">racontées</w>
-            <pc unit="phrase">,</pc>
-            <w xml:id="w72" pos="VERB" lemma="être" msd="Tense=Imp">était</w>
-            <w xml:id="w73" pos="ADV" lemma="aussi">aussi</w>
-            <w xml:id="w74" pos="ADJ" lemma="tranquille" msd="Number=Sing|Gender=Masc">tranquille</w>
-            <w xml:id="w75" pos="CCONJ" lemma="que">que</w>
-            <rs xml:id="m7" type="person" corresp="token:person:fameux-watteville">
-              <w xml:id="w76" pos="DET" lemma="son">son</w>
-              <w xml:id="w77" pos="NOUN" lemma="grand-oncle" msd="Number=Sing">grand-oncle</w>
-            </rs>
-            <w xml:id="w78" pos="VERB" lemma="être" msd="Tense=Past">fut</w>
-            <w xml:id="w79" pos="ADJ" lemma="turbulent" msd="Number=Sing|Gender=Masc">turbulent</w>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              Monsieur de Watteville, a descendant of the famous Watteville, the most successful
-              and illustrious of murderers and renegades⁠—his extraordinary adventures are too
-              much a part of history to be related here⁠—this nineteenth century Monsieur de
-              Watteville was as gentle and peaceable as his ancestor of the Grand Siècle had been
-              passionate and turbulent.
-            </note>
-          </s>
-          <s>
-            <w xml:id="w80" pos="ADP" lemma="après">Après</w>
-            <w xml:id="w81" pos="VERB" lemma="avoir" msd="VerbForm=Inf">avoir</w>
-            <w xml:id="w82" pos="VERB" lemma="vivre" msd="VerbForm=Part|Tense=Past">vécu</w>
-            <w xml:id="w83" pos="ADP" lemma="dans">dans</w>
-            <w xml:id="w84" pos="DET" lemma="le">la</w>
-            <w xml:id="w85" pos="NOUN" lemma="comté" msd="Number=Sing">Comté</w>
-            <w xml:id="w86" pos="CCONJ" lemma="comme">comme</w>
-            <w xml:id="w87" pos="DET" lemma="un">un</w>
-            <w xml:id="w88" pos="NOUN" lemma="cloporte" msd="Number=Sing">cloporte</w>
-            <w xml:id="w89" pos="ADP" lemma="dans">dans</w>
-            <w xml:id="w90" pos="DET" lemma="le">la</w>
-            <w xml:id="w91" pos="NOUN" lemma="fente" msd="Number=Sing">fente</w>
-            <w xml:id="w92" pos="ADP" lemma="de">d'</w>
-            <w xml:id="w93" pos="DET" lemma="un">une</w>
-            <w xml:id="w94" pos="NOUN" lemma="boiserie" msd="Number=Sing">boiserie</w>
-            <pc unit="clause">,</pc>
-            <rs xml:id="m8" type="person" corresp="token:person:monsieur-de-watteville">
-              <w xml:id="w95" pos="PRON" lemma="il">il</w>
-            </rs>
-            <w xml:id="w96" pos="VERB" lemma="avoir" msd="Tense=Imp">avait</w>
-            <w xml:id="w97" pos="VERB" lemma="épouser" msd="VerbForm=Part|Tense=Past">épousé</w>
-            <rs xml:id="m9" type="person" corresp="token:person:baronne-de-watteville">
-              <w xml:id="w98" pos="DET" lemma="le">l'</w>
-              <w xml:id="w99" pos="NOUN" lemma="héritière" msd="Number=Sing">héritière</w>
-              <w xml:id="w100" pos="ADP" lemma="de">de</w>
-              <w xml:id="w101" pos="DET" lemma="le">la</w>
-              <w xml:id="w102" pos="ADJ" lemma="célèbre" msd="Number=Sing|Gender=Fem">célèbre</w>
-              <w xml:id="w103" pos="NOUN" lemma="famille" msd="Number=Sing">famille</w>
-              <w xml:id="w104" pos="ADP" lemma="de">de</w>
-              <w xml:id="w105" pos="PROPN" lemma="Rupt">Rupt</w>
-            </rs>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              After living in the Comté1 like a woodlouse in the crack of a wainscot, he had
-              married the heiress of the celebrated house of Rupt.
-            </note>
-          </s>
-          <s>
-            <rs xml:id="m10" type="person" corresp="token:person:baronne-de-watteville">
-              <w xml:id="w106" pos="NOUN" lemma="mademoiselle" msd="Number=Sing">Mademoiselle
-              </w>
-              <w xml:id="w107" pos="ADP" lemma="de">de</w>
-              <w xml:id="w108" pos="PROPN" lemma="Rupt">Rupt</w>
-            </rs>
-            <w xml:id="w109" pos="VERB" lemma="réunir" msd="Tense=Past">réunit</w>
-            <w xml:id="w110" pos="NUM" lemma="vingt">vingt</w>
-            <w xml:id="w111" pos="NUM" lemma="mille">mille</w>
-            <w xml:id="w112" pos="NOUN" lemma="franc" msd="Number=Plur">francs</w>
-            <w xml:id="w113" pos="ADP" lemma="de">de</w>
-            <w xml:id="w114" pos="NOUN" lemma="rente" msd="Number=Plur">rentes</w>
-            <w xml:id="w115" pos="ADP" lemma="en">en</w>
-            <w xml:id="w116" pos="NOUN" lemma="terre" msd="Number=Sing">terre</w>
-            <w xml:id="w117" pos="ADP" lemma="au">aux</w>
-            <w xml:id="w118" pos="NUM" lemma="dix">dix</w>
-            <w xml:id="w119" pos="NUM" lemma="mille">mille</w>
-            <w xml:id="w120" pos="NOUN" lemma="franc" msd="Number=Plur">francs</w>
-            <w xml:id="w121" pos="ADP" lemma="de">de</w>
-            <w xml:id="w122" pos="NOUN" lemma="rente" msd="Number=Plur">rentes</w>
-            <w xml:id="w123" pos="ADP" lemma="en">en</w>
-            <w xml:id="w124" pos="NOUN" lemma="bien-fonds" msd="Number=Plur">biens-fonds</w>
-            <rs xml:id="m11" type="person" corresp="token:person:monsieur-de-watteville">
-              <w xml:id="w125" pos="ADP" lemma="du">du</w>
-              <w xml:id="w126" pos="NOUN" lemma="baron" msd="Number=Sing">baron</w>
-              <w xml:id="w127" pos="ADP" lemma="de">de</w>
-              <w xml:id="w128" pos="PROPN" lemma="Watteville">Watteville</w>
-            </rs>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              Mademoiselle de Rupt brought twenty thousand francs a year in the funds to add to
-              the ten thousand francs a year in real estate of the Baron de Watteville.
-            </note>
-          </s>
-          <s>
-            <w xml:id="w129" pos="DET" lemma="le">L'</w>
-            <w xml:id="w130" pos="NOUN" lemma="écusson" msd="Number=Sing">écusson</w>
-            <rs xml:id="m12" type="person" corresp="token:person:monsieur-de-watteville">
-              <w xml:id="w131" pos="ADP" lemma="du">du</w>
-              <w xml:id="w132" pos="NOUN" lemma="gentilhomme" msd="Number=Sing">gentilhomme</w>
-              <w xml:id="w133" pos="ADJ" lemma="suisse" msd="Number=Sing|Gender=Masc">suisse</w>
-            </rs>
-            <pc unit="clause">,</pc>
-            <w xml:id="w134" pos="DET" lemma="le">les</w>
-            <w xml:id="w135" pos="PROPN" lemma="Watteville">Watteville</w>
-            <w xml:id="w136" pos="VERB" lemma="être" msd="Tense=Pres">sont</w>
-            <w xml:id="w137" pos="ADP" lemma="de">de</w>
-            <w xml:id="w138" pos="PROPN" lemma="Suisse">Suisse</w>
-            <pc unit="clause">,</pc>
-            <w xml:id="w139" pos="VERB" lemma="être" msd="Tense=Past">fut</w>
-            <w xml:id="w140" pos="VERB" lemma="mettre" msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Masc">mis</w>
-            <w xml:id="w141" pos="ADP" lemma="en">en</w>
-            <w xml:id="w142" pos="NOUN" lemma="abîme" msd="Number=Sing">abîme</w>
-            <w xml:id="w143" pos="ADP" lemma="sur">sur</w>
-            <w xml:id="w144" pos="DET" lemma="le">le</w>
-            <w xml:id="w145" pos="ADJ" lemma="vieux" msd="Number=Sing|Gender=Masc">vieil</w>
-            <w xml:id="w146" pos="NOUN" lemma="écusson" msd="Number=Sing">écusson</w>
-            <w xml:id="w147" pos="ADP" lemma="du">des</w>
-            <w xml:id="w148" pos="ADP" lemma="de">de</w>
-            <w xml:id="w149" pos="PROPN" lemma="Rupt">Rupt</w>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              The Swiss gentleman’s coat-of-arms (the Wattevilles are Swiss) was then borne as an
-              escutcheon of pretence on the old shield of the Rupts.
-            </note>
-          </s>
-          <s>
-            <w xml:id="w150" pos="PRON" lemma="ce">Ce</w>
-            <w xml:id="w151" pos="NOUN" lemma="mariage" msd="Number=Sing">mariage</w>
-            <pc unit="clause">,</pc>
-            <w xml:id="w152" pos="VERB" lemma="décider" msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Masc">décidé</w>
-            <w xml:id="w153" pos="ADP" lemma="depuis">depuis</w>
-            <w xml:id="w154" pos="NUM" lemma="@card@">1802</w>
-            <pc unit="clause">,</pc>
-            <w xml:id="w155" pos="PRON" lemma="se">se</w>
-            <w xml:id="w156" pos="VERB" lemma="faire" msd="Tense=Past">fit</w>
-            <w xml:id="w157" pos="ADP" lemma="en">en</w>
-            <w xml:id="w158" pos="NUM" lemma="@card@">1815</w>
-            <pc unit="phrase">,</pc>
-            <w xml:id="w159" pos="ADP" lemma="après">après</w>
-            <w xml:id="w160" pos="DET" lemma="le">la</w>
-            <w xml:id="w161" pos="ADJ" lemma="second" msd="Number=Sing|Gender=Fem">seconde</w>
-            <w xml:id="w162" pos="NOUN" lemma="restauration" msd="Number=Sing">restauration</w>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              The marriage, arranged in 1802, was solemnized in 1815 after the second Restoration.
-            </note>
-          </s>
-          <s>
-            <w xml:id="w163" pos="NUM" lemma="trois">Trois</w>
-            <w xml:id="w164" pos="NOUN" lemma="an" msd="Number=Plur">ans</w>
-            <w xml:id="w165" pos="ADP" lemma="après">après</w>
-            <w xml:id="w166" pos="DET" lemma="le">la</w>
-            <w xml:id="w167" pos="NOUN" lemma="naissance" msd="Number=Sing">naissance</w>
-            <w xml:id="w168" pos="ADP" lemma="de">d'</w>
-            <rs xml:id="m13" type="person" corresp="token:person:philomene-de-watteville">
-              <w xml:id="w169" pos="DET" lemma="un">une</w>
-              <w xml:id="w170" pos="NOUN" lemma="fille" msd="Number=Sing">fille</w>
-            </rs>
-            <w xml:id="w171" pos="PRON" lemma="qui">qui</w>
-            <w xml:id="w172" pos="VERB" lemma="être" msd="Tense=Past">fut</w>
-            <w xml:id="w173" pos="VERB" lemma="nommer" msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Fem">nommée</w>
-            <w xml:id="w174" pos="PROPN" lemma="Philomène">Philomène</w>
-            <pc unit="phrase">,</pc>
-            <w xml:id="w175" pos="PRON" lemma="tout">tous</w>
-            <w xml:id="w176" pos="DET" lemma="le">les</w>
-            <w xml:id="w177" pos="ADJ" lemma="grand" msd="Number=Plur|Gender=Masc">grands</w>
-            <w xml:id="w178" pos="NOUN" lemma="parent" msd="Number=Plur">parents</w>
-            <w xml:id="w179" pos="ADP" lemma="de">de</w>
-            <rs xml:id="m14" type="person" corresp="token:person:baronne-de-watteville">
-              <w xml:id="w180" pos="NOUN" lemma="madame" msd="Number=Sing">madame</w>
-              <w xml:id="w181" pos="ADP" lemma="de">de</w>
-              <w xml:id="w182" pos="PROPN" lemma="Watteville">Watteville</w>
-            </rs>
-            <w xml:id="w183" pos="VERB" lemma="être" msd="Tense=Imp">étaient</w>
-            <w xml:id="w184" pos="ADJ" lemma="mort" msd="Number=Plur|Gender=Masc">morts</w>
-            <w xml:id="w185" pos="CCONJ" lemma="et">et</w>
-            <w xml:id="w186" pos="DET" lemma="leur">leurs</w>
-            <w xml:id="w187" pos="NOUN" lemma="succession" msd="Number=Plur">successions</w>
-            <w xml:id="w188" pos="VERB" lemma="liquider" msd="VerbForm=Part|Tense=Past|Number=Plur|Gender=Fem">liquidées</w>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              Within three years of the birth of a daughter all Madame de Watteville’s
-              grandparents were dead, and their estates wound up.
-            </note>
-          </s>
-          <s>
-            <w xml:id="w189" pos="PRON" lemma="on">On</w>
-            <w xml:id="w190" pos="VERB" lemma="vendre" msd="Tense=Past">vendit</w>
-            <w xml:id="w191" pos="ADV" lemma="alors">alors</w>
-            <w xml:id="w192" pos="DET" lemma="le">la</w>
-            <w xml:id="w193" pos="NOUN" lemma="maison" msd="Number=Sing">maison</w>
-            <w xml:id="w194" pos="ADP" lemma="de">de</w>
-            <rs xml:id="m15" type="person" corresp="token:person:monsieur-de-watteville">
-              <w xml:id="w195" pos="NOUN" lemma="monsieur" msd="Number=Sing">monsieur</w>
-              <w xml:id="w196" pos="ADP" lemma="de">de</w>
-              <w xml:id="w197" pos="PROPN" lemma="Watteville">Watteville</w>
-            </rs>
-            <w xml:id="w198" pos="ADP" lemma="pour">pour</w>
-            <w xml:id="w199" pos="PRON" lemma="se">s'</w>
-            <w xml:id="w200" pos="VERB" lemma="établir" msd="VerbForm=Inf">établir</w>
-            <w xml:id="w201" pos="NOUN" lemma="rue" msd="Number=Sing">rue</w>
-            <w xml:id="w202" pos="ADP" lemma="de">de</w>
-            <w xml:id="w203" pos="DET" lemma="le">la</w>
-            <w xml:id="w204" pos="NOUN" lemma="préfecture" msd="Number=Sing">Préfecture</w>
-            <pc unit="phrase">,</pc>
-            <w xml:id="w205" pos="ADP" lemma="dans">dans</w>
-            <w xml:id="w206" pos="DET" lemma="le">le</w>
-            <w xml:id="w207" pos="ADJ" lemma="beau" msd="Number=Sing|Gender=Masc">bel</w>
-            <w xml:id="w208" pos="NOUN" lemma="hôtel" msd="Number=Sing">hôtel</w>
-            <w xml:id="w209" pos="ADP" lemma="de">de</w>
-            <w xml:id="w210" pos="PROPN" lemma="Rupt">Rupt</w>
-            <w xml:id="w211" pos="PRON" lemma="dont">dont</w>
-            <w xml:id="w212" pos="DET" lemma="le">le</w>
-            <w xml:id="w213" pos="ADJ" lemma="vaste" msd="Number=Sing|Gender=Masc">vaste</w>
-            <w xml:id="w214" pos="NOUN" lemma="jardin" msd="Number=Sing">jardin</w>
-            <w xml:id="w215" pos="PRON" lemma="se">s'</w>
-            <w xml:id="w216" pos="VERB" lemma="étendre" msd="Tense=Pres">étend</w>
-            <w xml:id="w217" pos="ADP" lemma="vers">vers</w>
-            <w xml:id="w218" pos="DET" lemma="le">la</w>
-            <w xml:id="w219" pos="NOUN" lemma="rue" msd="Number=Sing">rue</w>
-            <w xml:id="w220" pos="ADP" lemma="du">du</w>
-            <w xml:id="w221" pos="NOUN" lemma="perron" msd="Number=Sing">Perron</w>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              Monsieur de Watteville’s house was then sold, and they settled in the Rue de la
-              Préfecture in the fine old mansion of the Rupts, with an immense garden stretching
-              to the Rue du Perron.
-            </note>
-          </s>
-          <s>
-            <rs xml:id="m16" type="person" corresp="token:person:baronne-de-watteville">
-              <w xml:id="w222" pos="NOUN" lemma="madame" msd="Number=Sing">Madame</w>
-              <w xml:id="w223" pos="PROPN" lemma="Watteville">Watteville</w>
-            </rs>
-            <pc unit="phrase">,</pc>
-            <w xml:id="w224" pos="ADJ" lemma="jeune" msd="Number=Sing|Gender=Fem">jeune</w>
-            <w xml:id="w225" pos="NOUN" lemma="fille" msd="Number=Sing">fille</w>
-            <w xml:id="w226" pos="ADJ" lemma="dévot" msd="Number=Sing|Gender=Fem">dévote</w>
-            <pc unit="phrase">,</pc>
-            <w xml:id="w227" pos="VERB" lemma="être" msd="Tense=Past">fut</w>
-            <w xml:id="w228" pos="ADV" lemma="encore">encore</w>
-            <w xml:id="w229" pos="ADV" lemma="plus">plus</w>
-            <w xml:id="w230" pos="ADJ" lemma="dévot" msd="Number=Sing|Gender=Fem">dévote</w>
-            <w xml:id="w231" pos="ADP" lemma="après">après</w>
-            <w xml:id="w232" pos="DET" lemma="son">son</w>
-            <w xml:id="w233" pos="NOUN" lemma="mariage" msd="Number=Sing">mariage</w>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              Madame de Watteville, devout as a girl, became even more so after her marriage.
-            </note>
-          </s>
-          <s>
-            <rs xml:id="m17" type="person" corresp="token:person:baronne-de-watteville">
-              <w xml:id="w234" pos="PRON" lemma="elle">Elle</w>
-            </rs>
-            <w xml:id="w235" pos="VERB" lemma="être" msd="Tense=Pres">est</w>
-            <w xml:id="w236" pos="DET" lemma="un">une</w>
-            <w xml:id="w237" pos="ADP" lemma="du">des</w>
-            <w xml:id="w238" pos="NOUN" lemma="reine" msd="Number=Plur">reines</w>
-            <w xml:id="w239" pos="ADP" lemma="de">de</w>
-            <w xml:id="w240" pos="DET" lemma="le">la</w>
-            <w xml:id="w241" pos="ADJ" lemma="saint" msd="Number=Sing|Gender=Fem">sainte</w>
-            <w xml:id="w242" pos="NOUN" lemma="confrérie" msd="Number=Sing">confrérie</w>
-            <w xml:id="w243" pos="PRON" lemma="qui">qui</w>
-            <w xml:id="w244" pos="VERB" lemma="donner" msd="Tense=Pres">donne</w>
-            <w xml:id="w245" pos="ADP" lemma="à">à</w>
-            <w xml:id="w246" pos="DET" lemma="le">la</w>
-            <w xml:id="w247" pos="ADJ" lemma="haut" msd="Number=Sing|Gender=Fem">haute</w>
-            <w xml:id="w248" pos="NOUN" lemma="société" msd="Number=Sing">société</w>
-            <w xml:id="w249" pos="ADP" lemma="de">de</w>
-            <w xml:id="w250" pos="PROPN" lemma="Besançon">Besançon</w>
-            <w xml:id="w251" pos="DET" lemma="un">un</w>
-            <w xml:id="w252" pos="NOUN" lemma="air" msd="Number=Sing">air</w>
-            <w xml:id="w253" pos="ADJ" lemma="sombre" msd="Number=Sing|Gender=Masc">sombre</w>
-            <w xml:id="w254" pos="CCONJ" lemma="et">et</w>
-            <w xml:id="w255" pos="ADP" lemma="du">des</w>
-            <w xml:id="w256" pos="NOUN" lemma="façon" msd="Number=Plur">façons</w>
-            <w xml:id="w257" pos="ADJ" lemma="prude" msd="Number=Plur|Gender=Fem">prudes</w>
-            <w xml:id="w258" pos="ADP" lemma="en">en</w>
-            <w xml:id="w259" pos="NOUN" lemma="harmonie" msd="Number=Sing">harmonie</w>
-            <w xml:id="w260" pos="ADP" lemma="avec">avec</w>
-            <w xml:id="w261" pos="DET" lemma="le">le</w>
-            <w xml:id="w262" pos="NOUN" lemma="caractère" msd="Number=Sing">caractère</w>
-            <w xml:id="w263" pos="ADP" lemma="de">de</w>
-            <w xml:id="w264" pos="PRON" lemma="ce">cette</w>
-            <w xml:id="w265" pos="NOUN" lemma="ville" msd="Number=Sing">ville</w>
-            <pc unit="s">.</pc>
-            <note type="translation" xml:lang="en">
-              She is one of the queens of the saintly brotherhood which gives the upper circles of
-              Besançon a solemn air and prudish manners in harmony with the character of the town.
-            </note>
-          </s>
-          <!-- This is a footnote I think
+  <head>Mme de Watteville</head>
+  <p> <!-- the setting for the first scene -->
+    <s>
+      <w xml:id="w1" pos="DET" lemma="un">Un</w>
+      <w xml:id="w2" pos="ADP" lemma="du">des</w>
+      <w xml:id="w3" pos="PRON" lemma="quelque">quelques</w>
+      <w xml:id="w4" pos="NOUN" lemma="salon" msd="Number=Plur" ana="#salon-room">salons</w>
+      <w xml:id="w5" pos="PRON" lemma="où">où</w>
+      <w xml:id="w6" pos="PRON" lemma="se">se</w>
+      <w xml:id="w7" pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
+      <rs xml:id="m1" type="person" corresp="token:person:archeveque-besancon">
+        <w xml:id="w8" pos="DET" lemma="le">l'</w>
+        <w xml:id="w9" pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
+        <w xml:id="w10" pos="ADP" lemma="de">de</w>
+        <w xml:id="w11" pos="PROPN" lemma="Besançon">Besançon</w>
+      </rs>
+      <w xml:id="w12" pos="ADP" lemma="sous">sous</w>
+      <w xml:id="w13" pos="DET" lemma="le">la</w>
+      <w xml:id="w14" pos="NOUN" lemma="restauration" msd="Number=Sing" ana="#restauration-bourbon">Restauration</w>
+      <pc unit="phrase">,</pc>
+      <w xml:id="w15" pos="CCONJ" lemma="et">et</w>
+      <w xml:id="w16" pos="PRON" lemma="celui">celui</w>
+      <w xml:id="w17" pos="PRON" lemma="que">qu'</w>
+      <rs xml:id="m2" type="person" corresp="token:person:archeveque-besancon">
+        <w xml:id="w18" pos="PRON" lemma="il">il</w>
+      </rs>
+      <w xml:id="w19" pos="VERB" lemma="affectionner" msd="Tense=Imp" ana="#affectionner-main">affectionnait</w>
+      <w xml:id="w20" pos="VERB" lemma="être" msd="Tense=Imp">était</w>
+      <w xml:id="w21" pos="PRON" lemma="celui">celui</w>
+      <w xml:id="w22" pos="ADP" lemma="de">de</w>
+      <rs xml:id="m3" type="person" corresp="token:person:baronne-de-watteville">
+        <w xml:id="w23" pos="NOUN" lemma="madame" msd="Number=Sing" ana="#madame-title">madame
+        </w>
+        <w xml:id="w24" pos="DET" lemma="le">la</w>
+        <w xml:id="w25" pos="NOUN" lemma="baronne" msd="Number=Sing" ana="#baronne-marriage">baronne</w>
+        <w xml:id="w26" pos="ADP" lemma="de">de</w>
+        <w xml:id="w27" pos="PROPN" lemma="Watteville">Watteville</w>
+      </rs>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        One of the few drawing-rooms where, under the Restoration, the Archbishop of Besançon
+        was sometimes to be seen, was that of the Baronne de Watteville, to whom he was
+        particularly attached on account of her religious sentiments.
+      </note>
+    </s>
+    <s> <!-- meta commentary: this is what I'm going to talk about next, an interruption -->
+      <w xml:id="w28" pos="DET" lemma="un">Un</w>
+      <w xml:id="w29" pos="NOUN" lemma="mot" msd="Number=Sing" ana="#mot-remark">mot</w>
+      <w xml:id="w30" pos="ADP" lemma="sur">sur</w>
+      <rs xml:id="m4" type="person" corresp="token:person:baronne-de-watteville">
+        <w xml:id="w31" pos="DET" lemma="ce">cette</w>
+        <w xml:id="w32" pos="NOUN" lemma="dame" msd="Number=Sing" ana="#dame-rank">dame</w>
+      </rs>
+      <pc unit="phrase">,</pc>
+      <w xml:id="w33" pos="DET" lemma="le">le</w>
+      <w xml:id="w34" pos="NOUN" lemma="personnage" msd="Number=Sing" ana="#personnage-figure">personnage</w>
+      <w xml:id="w35" pos="ADJ" lemma="féminin" msd="Number=Sing|Gender=Masc">féminin</w>
+      <w xml:id="w36" pos="DET" lemma="le">le</w>
+      <w xml:id="w37" pos="ADV" lemma="plus">plus</w>
+      <w xml:id="w38" pos="ADJ" lemma="considérable" msd="Number=Sing|Gender=Masc">considérable</w>
+      <w xml:id="w39" pos="ADV" lemma="peut-être">peut-être</w>
+      <w xml:id="w40" pos="ADP" lemma="de">de</w>
+      <w xml:id="w41" pos="PROPN" lemma="Besançon">Besançon</w>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        A word as to this lady, the most important lady of Besançon.
+      </note>
+    </s>
+  </p>
+  <!-- start of subsection introducing Mme de Watteville -->
+  <p>
+    <s>
+      <rs xml:id="m5" type="person" corresp="token:person:monsieur-de-watteville">
+        <w xml:id="w42" pos="NOUN" lemma="monsieur" msd="Number=Sing">Monsieur</w>
+        <w xml:id="w43" pos="ADP" lemma="de">de</w>
+        <w xml:id="w44" pos="PROPN" lemma="Watteville">Watteville</w>
+      </rs>
+      <pc unit="phrase">,</pc>
+      <w xml:id="w45" pos="NOUN" lemma="petit-neveu" msd="Number=Sing">petit-neveu</w>
+      <rs xml:id="m6" type="person" corresp="token:person:fameux-watteville">
+        <w xml:id="w46" pos="ADP" lemma="du">du</w>
+        <w xml:id="w47" pos="ADJ" lemma="fameux" msd="Number=Sing|Gender=Masc">fameux</w>
+        <w xml:id="w48" pos="PROPN" lemma="Watteville">Watteville</w>
+      </rs>
+      <pc unit="phrase">,</pc>
+      <w xml:id="w49" pos="DET" lemma="le">le</w>
+      <w xml:id="w50" pos="ADV" lemma="plus">plus</w>
+      <w xml:id="w51" pos="ADJ" lemma="heureux" msd="Number=Sing|Gender=Masc">heureux</w>
+      <w xml:id="w52" pos="CCONJ" lemma="et">et</w>
+      <w xml:id="w53" pos="DET" lemma="le">le</w>
+      <w xml:id="w54" pos="ADV" lemma="plus">plus</w>
+      <w xml:id="w55" pos="ADJ" lemma="illustre" msd="Number=Sing|Gender=Masc">illustre</w>
+      <w xml:id="w56" pos="ADP" lemma="du">des</w>
+      <w xml:id="w57" pos="NOUN" lemma="meurtrier" msd="Number=Plur">meurtriers</w>
+      <w xml:id="w58" pos="CCONJ" lemma="et">et</w>
+      <w xml:id="w59" pos="ADP" lemma="du">des</w>
+      <w xml:id="w60" pos="NOUN" lemma="renégat" msd="Number=Plur">renégats</w>
+      <w xml:id="w61" pos="PRON" lemma="dont">dont</w>
+      <w xml:id="w62" pos="DET" lemma="le">les</w>
+      <w xml:id="w63" pos="NOUN" lemma="aventure" msd="Number=Plur">aventures</w>
+      <w xml:id="w64" pos="ADJ" lemma="extraordinaire" msd="Number=Plur|Gender=Fem">extraordinaires</w>
+      <w xml:id="w65" pos="VERB" lemma="être" msd="Tense=Pres">sont</w>
+      <w xml:id="w66" pos="ADV" lemma="beaucoup">beaucoup</w>
+      <w xml:id="w67" pos="ADV" lemma="trop">trop</w>
+      <w xml:id="w68" pos="ADJ" lemma="historique" msd="Number=Plur|Gender=Fem">historiques</w>
+      <w xml:id="w69" pos="ADP" lemma="pour">pour</w>
+      <w xml:id="w70" pos="VERB" lemma="être" msd="VerbForm=Inf">être</w>
+      <w xml:id="w71" pos="VERB" lemma="raconter"
+        msd="VerbForm=Part|Tense=Past|Number=Plur|Gender=Fem">racontées
+      </w>
+      <pc unit="phrase">,</pc>
+      <w xml:id="w72" pos="VERB" lemma="être" msd="Tense=Imp">était</w>
+      <w xml:id="w73" pos="ADV" lemma="aussi">aussi</w>
+      <w xml:id="w74" pos="ADJ" lemma="tranquille" msd="Number=Sing|Gender=Masc">tranquille</w>
+      <w xml:id="w75" pos="CCONJ" lemma="que">que</w>
+      <rs xml:id="m7" type="person" corresp="token:person:fameux-watteville">
+        <w xml:id="w76" pos="DET" lemma="son">son</w>
+        <w xml:id="w77" pos="NOUN" lemma="grand-oncle" msd="Number=Sing">grand-oncle</w>
+      </rs>
+      <w xml:id="w78" pos="VERB" lemma="être" msd="Tense=Past">fut</w>
+      <w xml:id="w79" pos="ADJ" lemma="turbulent" msd="Number=Sing|Gender=Masc">turbulent</w>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        Monsieur de Watteville, a descendant of the famous Watteville, the most successful
+        and illustrious of murderers and renegades⁠—his extraordinary adventures are too
+        much a part of history to be related here⁠—this nineteenth century Monsieur de
+        Watteville was as gentle and peaceable as his ancestor of the Grand Siècle had been
+        passionate and turbulent.
+      </note>
+    </s>
+    <s>
+      <w xml:id="w80" pos="ADP" lemma="après">Après</w>
+      <w xml:id="w81" pos="VERB" lemma="avoir" msd="VerbForm=Inf">avoir</w>
+      <w xml:id="w82" pos="VERB" lemma="vivre" msd="VerbForm=Part|Tense=Past">vécu</w>
+      <w xml:id="w83" pos="ADP" lemma="dans">dans</w>
+      <w xml:id="w84" pos="DET" lemma="le">la</w>
+      <w xml:id="w85" pos="NOUN" lemma="comté" msd="Number=Sing">Comté</w>
+      <w xml:id="w86" pos="CCONJ" lemma="comme">comme</w>
+      <w xml:id="w87" pos="DET" lemma="un">un</w>
+      <w xml:id="w88" pos="NOUN" lemma="cloporte" msd="Number=Sing">cloporte</w>
+      <w xml:id="w89" pos="ADP" lemma="dans">dans</w>
+      <w xml:id="w90" pos="DET" lemma="le">la</w>
+      <w xml:id="w91" pos="NOUN" lemma="fente" msd="Number=Sing">fente</w>
+      <w xml:id="w92" pos="ADP" lemma="de">d'</w>
+      <w xml:id="w93" pos="DET" lemma="un">une</w>
+      <w xml:id="w94" pos="NOUN" lemma="boiserie" msd="Number=Sing">boiserie</w>
+      <pc unit="clause">,</pc>
+      <rs xml:id="m8" type="person" corresp="token:person:monsieur-de-watteville">
+        <w xml:id="w95" pos="PRON" lemma="il">il</w>
+      </rs>
+      <w xml:id="w96" pos="VERB" lemma="avoir" msd="Tense=Imp">avait</w>
+      <w xml:id="w97" pos="VERB" lemma="épouser" msd="VerbForm=Part|Tense=Past">épousé</w>
+      <rs xml:id="m9" type="person" corresp="token:person:baronne-de-watteville">
+        <w xml:id="w98" pos="DET" lemma="le">l'</w>
+        <w xml:id="w99" pos="NOUN" lemma="héritière" msd="Number=Sing">héritière</w>
+        <w xml:id="w100" pos="ADP" lemma="de">de</w>
+        <w xml:id="w101" pos="DET" lemma="le">la</w>
+        <w xml:id="w102" pos="ADJ" lemma="célèbre" msd="Number=Sing|Gender=Fem">célèbre</w>
+        <w xml:id="w103" pos="NOUN" lemma="famille" msd="Number=Sing">famille</w>
+        <w xml:id="w104" pos="ADP" lemma="de">de</w>
+        <w xml:id="w105" pos="PROPN" lemma="Rupt">Rupt</w>
+      </rs>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        After living in the Comté1 like a woodlouse in the crack of a wainscot, he had
+        married the heiress of the celebrated house of Rupt.
+      </note>
+    </s>
+    <s>
+      <rs xml:id="m10" type="person" corresp="token:person:baronne-de-watteville">
+        <w xml:id="w106" pos="NOUN" lemma="mademoiselle" msd="Number=Sing">Mademoiselle
+        </w>
+        <w xml:id="w107" pos="ADP" lemma="de">de</w>
+        <w xml:id="w108" pos="PROPN" lemma="Rupt">Rupt</w>
+      </rs>
+      <w xml:id="w109" pos="VERB" lemma="réunir" msd="Tense=Past">réunit</w>
+      <w xml:id="w110" pos="NUM" lemma="vingt">vingt</w>
+      <w xml:id="w111" pos="NUM" lemma="mille">mille</w>
+      <w xml:id="w112" pos="NOUN" lemma="franc" msd="Number=Plur">francs</w>
+      <w xml:id="w113" pos="ADP" lemma="de">de</w>
+      <w xml:id="w114" pos="NOUN" lemma="rente" msd="Number=Plur">rentes</w>
+      <w xml:id="w115" pos="ADP" lemma="en">en</w>
+      <w xml:id="w116" pos="NOUN" lemma="terre" msd="Number=Sing">terre</w>
+      <w xml:id="w117" pos="ADP" lemma="au">aux</w>
+      <w xml:id="w118" pos="NUM" lemma="dix">dix</w>
+      <w xml:id="w119" pos="NUM" lemma="mille">mille</w>
+      <w xml:id="w120" pos="NOUN" lemma="franc" msd="Number=Plur">francs</w>
+      <w xml:id="w121" pos="ADP" lemma="de">de</w>
+      <w xml:id="w122" pos="NOUN" lemma="rente" msd="Number=Plur">rentes</w>
+      <w xml:id="w123" pos="ADP" lemma="en">en</w>
+      <w xml:id="w124" pos="NOUN" lemma="bien-fonds" msd="Number=Plur">biens-fonds</w>
+      <rs xml:id="m11" type="person" corresp="token:person:monsieur-de-watteville">
+        <w xml:id="w125" pos="ADP" lemma="du">du</w>
+        <w xml:id="w126" pos="NOUN" lemma="baron" msd="Number=Sing">baron</w>
+        <w xml:id="w127" pos="ADP" lemma="de">de</w>
+        <w xml:id="w128" pos="PROPN" lemma="Watteville">Watteville</w>
+      </rs>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        Mademoiselle de Rupt brought twenty thousand francs a year in the funds to add to
+        the ten thousand francs a year in real estate of the Baron de Watteville.
+      </note>
+    </s>
+    <s>
+      <w xml:id="w129" pos="DET" lemma="le">L'</w>
+      <w xml:id="w130" pos="NOUN" lemma="écusson" msd="Number=Sing">écusson</w>
+      <rs xml:id="m12" type="person" corresp="token:person:monsieur-de-watteville">
+        <w xml:id="w131" pos="ADP" lemma="du">du</w>
+        <w xml:id="w132" pos="NOUN" lemma="gentilhomme" msd="Number=Sing">gentilhomme</w>
+        <w xml:id="w133" pos="ADJ" lemma="suisse" msd="Number=Sing|Gender=Masc">suisse</w>
+      </rs>
+      <pc unit="clause">,</pc>
+      <w xml:id="w134" pos="DET" lemma="le">les</w>
+      <w xml:id="w135" pos="PROPN" lemma="Watteville">Watteville</w>
+      <w xml:id="w136" pos="VERB" lemma="être" msd="Tense=Pres">sont</w>
+      <w xml:id="w137" pos="ADP" lemma="de">de</w>
+      <w xml:id="w138" pos="PROPN" lemma="Suisse">Suisse</w>
+      <pc unit="clause">,</pc>
+      <w xml:id="w139" pos="VERB" lemma="être" msd="Tense=Past">fut</w>
+      <w xml:id="w140" pos="VERB" lemma="mettre"
+        msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Masc">mis
+      </w>
+      <w xml:id="w141" pos="ADP" lemma="en">en</w>
+      <w xml:id="w142" pos="NOUN" lemma="abîme" msd="Number=Sing">abîme</w>
+      <w xml:id="w143" pos="ADP" lemma="sur">sur</w>
+      <w xml:id="w144" pos="DET" lemma="le">le</w>
+      <w xml:id="w145" pos="ADJ" lemma="vieux" msd="Number=Sing|Gender=Masc">vieil</w>
+      <w xml:id="w146" pos="NOUN" lemma="écusson" msd="Number=Sing">écusson</w>
+      <w xml:id="w147" pos="ADP" lemma="du">des</w>
+      <w xml:id="w148" pos="ADP" lemma="de">de</w>
+      <w xml:id="w149" pos="PROPN" lemma="Rupt">Rupt</w>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        The Swiss gentleman’s coat-of-arms (the Wattevilles are Swiss) was then borne as an
+        escutcheon of pretence on the old shield of the Rupts.
+      </note>
+    </s>
+    <s>
+      <w xml:id="w150" pos="PRON" lemma="ce">Ce</w>
+      <w xml:id="w151" pos="NOUN" lemma="mariage" msd="Number=Sing">mariage</w>
+      <pc unit="clause">,</pc>
+      <w xml:id="w152" pos="VERB" lemma="décider"
+        msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Masc">décidé
+      </w>
+      <w xml:id="w153" pos="ADP" lemma="depuis">depuis</w>
+      <w xml:id="w154" pos="NUM" lemma="@card@">1802</w>
+      <pc unit="clause">,</pc>
+      <w xml:id="w155" pos="PRON" lemma="se">se</w>
+      <w xml:id="w156" pos="VERB" lemma="faire" msd="Tense=Past">fit</w>
+      <w xml:id="w157" pos="ADP" lemma="en">en</w>
+      <w xml:id="w158" pos="NUM" lemma="@card@">1815</w>
+      <pc unit="phrase">,</pc>
+      <w xml:id="w159" pos="ADP" lemma="après">après</w>
+      <w xml:id="w160" pos="DET" lemma="le">la</w>
+      <w xml:id="w161" pos="ADJ" lemma="second" msd="Number=Sing|Gender=Fem">seconde</w>
+      <w xml:id="w162" pos="NOUN" lemma="restauration" msd="Number=Sing">restauration</w>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        The marriage, arranged in 1802, was solemnized in 1815 after the second Restoration.
+      </note>
+    </s>
+    <s>
+      <w xml:id="w163" pos="NUM" lemma="trois">Trois</w>
+      <w xml:id="w164" pos="NOUN" lemma="an" msd="Number=Plur">ans</w>
+      <w xml:id="w165" pos="ADP" lemma="après">après</w>
+      <w xml:id="w166" pos="DET" lemma="le">la</w>
+      <w xml:id="w167" pos="NOUN" lemma="naissance" msd="Number=Sing">naissance</w>
+      <w xml:id="w168" pos="ADP" lemma="de">d'</w>
+      <rs xml:id="m13" type="person" corresp="token:person:philomene-de-watteville">
+        <w xml:id="w169" pos="DET" lemma="un">une</w>
+        <w xml:id="w170" pos="NOUN" lemma="fille" msd="Number=Sing">fille</w>
+      </rs>
+      <w xml:id="w171" pos="PRON" lemma="qui">qui</w>
+      <w xml:id="w172" pos="VERB" lemma="être" msd="Tense=Past">fut</w>
+      <w xml:id="w173" pos="VERB" lemma="nommer"
+        msd="VerbForm=Part|Tense=Past|Number=Sing|Gender=Fem">nommée
+      </w>
+      <w xml:id="w174" pos="PROPN" lemma="Philomène">Philomène</w>
+      <pc unit="phrase">,</pc>
+      <w xml:id="w175" pos="PRON" lemma="tout">tous</w>
+      <w xml:id="w176" pos="DET" lemma="le">les</w>
+      <w xml:id="w177" pos="ADJ" lemma="grand" msd="Number=Plur|Gender=Masc">grands</w>
+      <w xml:id="w178" pos="NOUN" lemma="parent" msd="Number=Plur">parents</w>
+      <w xml:id="w179" pos="ADP" lemma="de">de</w>
+      <rs xml:id="m14" type="person" corresp="token:person:baronne-de-watteville">
+        <w xml:id="w180" pos="NOUN" lemma="madame" msd="Number=Sing">madame</w>
+        <w xml:id="w181" pos="ADP" lemma="de">de</w>
+        <w xml:id="w182" pos="PROPN" lemma="Watteville">Watteville</w>
+      </rs>
+      <w xml:id="w183" pos="VERB" lemma="être" msd="Tense=Imp">étaient</w>
+      <w xml:id="w184" pos="ADJ" lemma="mort" msd="Number=Plur|Gender=Masc">morts</w>
+      <w xml:id="w185" pos="CCONJ" lemma="et">et</w>
+      <w xml:id="w186" pos="DET" lemma="leur">leurs</w>
+      <w xml:id="w187" pos="NOUN" lemma="succession" msd="Number=Plur">successions</w>
+      <w xml:id="w188" pos="VERB" lemma="liquider"
+        msd="VerbForm=Part|Tense=Past|Number=Plur|Gender=Fem">liquidées
+      </w>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        Within three years of the birth of a daughter all Madame de Watteville’s
+        grandparents were dead, and their estates wound up.
+      </note>
+    </s>
+    <s>
+      <w xml:id="w189" pos="PRON" lemma="on">On</w>
+      <w xml:id="w190" pos="VERB" lemma="vendre" msd="Tense=Past">vendit</w>
+      <w xml:id="w191" pos="ADV" lemma="alors">alors</w>
+      <w xml:id="w192" pos="DET" lemma="le">la</w>
+      <w xml:id="w193" pos="NOUN" lemma="maison" msd="Number=Sing">maison</w>
+      <w xml:id="w194" pos="ADP" lemma="de">de</w>
+      <rs xml:id="m15" type="person" corresp="token:person:monsieur-de-watteville">
+        <w xml:id="w195" pos="NOUN" lemma="monsieur" msd="Number=Sing">monsieur</w>
+        <w xml:id="w196" pos="ADP" lemma="de">de</w>
+        <w xml:id="w197" pos="PROPN" lemma="Watteville">Watteville</w>
+      </rs>
+      <w xml:id="w198" pos="ADP" lemma="pour">pour</w>
+      <w xml:id="w199" pos="PRON" lemma="se">s'</w>
+      <w xml:id="w200" pos="VERB" lemma="établir" msd="VerbForm=Inf">établir</w>
+      <w xml:id="w201" pos="NOUN" lemma="rue" msd="Number=Sing">rue</w>
+      <w xml:id="w202" pos="ADP" lemma="de">de</w>
+      <w xml:id="w203" pos="DET" lemma="le">la</w>
+      <w xml:id="w204" pos="NOUN" lemma="préfecture" msd="Number=Sing">Préfecture</w>
+      <pc unit="phrase">,</pc>
+      <w xml:id="w205" pos="ADP" lemma="dans">dans</w>
+      <w xml:id="w206" pos="DET" lemma="le">le</w>
+      <w xml:id="w207" pos="ADJ" lemma="beau" msd="Number=Sing|Gender=Masc">bel</w>
+      <w xml:id="w208" pos="NOUN" lemma="hôtel" msd="Number=Sing">hôtel</w>
+      <w xml:id="w209" pos="ADP" lemma="de">de</w>
+      <w xml:id="w210" pos="PROPN" lemma="Rupt">Rupt</w>
+      <w xml:id="w211" pos="PRON" lemma="dont">dont</w>
+      <w xml:id="w212" pos="DET" lemma="le">le</w>
+      <w xml:id="w213" pos="ADJ" lemma="vaste" msd="Number=Sing|Gender=Masc">vaste</w>
+      <w xml:id="w214" pos="NOUN" lemma="jardin" msd="Number=Sing">jardin</w>
+      <w xml:id="w215" pos="PRON" lemma="se">s'</w>
+      <w xml:id="w216" pos="VERB" lemma="étendre" msd="Tense=Pres">étend</w>
+      <w xml:id="w217" pos="ADP" lemma="vers">vers</w>
+      <w xml:id="w218" pos="DET" lemma="le">la</w>
+      <w xml:id="w219" pos="NOUN" lemma="rue" msd="Number=Sing">rue</w>
+      <w xml:id="w220" pos="ADP" lemma="du">du</w>
+      <w xml:id="w221" pos="NOUN" lemma="perron" msd="Number=Sing">Perron</w>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        Monsieur de Watteville’s house was then sold, and they settled in the Rue de la
+        Préfecture in the fine old mansion of the Rupts, with an immense garden stretching
+        to the Rue du Perron.
+      </note>
+    </s>
+    <s>
+      <rs xml:id="m16" type="person" corresp="token:person:baronne-de-watteville">
+        <w xml:id="w222" pos="NOUN" lemma="madame" msd="Number=Sing">Madame</w>
+        <w xml:id="w223" pos="PROPN" lemma="Watteville">Watteville</w>
+      </rs>
+      <pc unit="phrase">,</pc>
+      <w xml:id="w224" pos="ADJ" lemma="jeune" msd="Number=Sing|Gender=Fem">jeune</w>
+      <w xml:id="w225" pos="NOUN" lemma="fille" msd="Number=Sing">fille</w>
+      <w xml:id="w226" pos="ADJ" lemma="dévot" msd="Number=Sing|Gender=Fem">dévote</w>
+      <pc unit="phrase">,</pc>
+      <w xml:id="w227" pos="VERB" lemma="être" msd="Tense=Past">fut</w>
+      <w xml:id="w228" pos="ADV" lemma="encore">encore</w>
+      <w xml:id="w229" pos="ADV" lemma="plus">plus</w>
+      <w xml:id="w230" pos="ADJ" lemma="dévot" msd="Number=Sing|Gender=Fem">dévote</w>
+      <w xml:id="w231" pos="ADP" lemma="après">après</w>
+      <w xml:id="w232" pos="DET" lemma="son">son</w>
+      <w xml:id="w233" pos="NOUN" lemma="mariage" msd="Number=Sing">mariage</w>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        Madame de Watteville, devout as a girl, became even more so after her marriage.
+      </note>
+    </s>
+    <s>
+      <rs xml:id="m17" type="person" corresp="token:person:baronne-de-watteville">
+        <w xml:id="w234" pos="PRON" lemma="elle">Elle</w>
+      </rs>
+      <w xml:id="w235" pos="VERB" lemma="être" msd="Tense=Pres">est</w>
+      <w xml:id="w236" pos="DET" lemma="un">une</w>
+      <w xml:id="w237" pos="ADP" lemma="du">des</w>
+      <w xml:id="w238" pos="NOUN" lemma="reine" msd="Number=Plur">reines</w>
+      <w xml:id="w239" pos="ADP" lemma="de">de</w>
+      <w xml:id="w240" pos="DET" lemma="le">la</w>
+      <w xml:id="w241" pos="ADJ" lemma="saint" msd="Number=Sing|Gender=Fem">sainte</w>
+      <w xml:id="w242" pos="NOUN" lemma="confrérie" msd="Number=Sing">confrérie</w>
+      <w xml:id="w243" pos="PRON" lemma="qui">qui</w>
+      <w xml:id="w244" pos="VERB" lemma="donner" msd="Tense=Pres">donne</w>
+      <w xml:id="w245" pos="ADP" lemma="à">à</w>
+      <w xml:id="w246" pos="DET" lemma="le">la</w>
+      <w xml:id="w247" pos="ADJ" lemma="haut" msd="Number=Sing|Gender=Fem">haute</w>
+      <w xml:id="w248" pos="NOUN" lemma="société" msd="Number=Sing">société</w>
+      <w xml:id="w249" pos="ADP" lemma="de">de</w>
+      <w xml:id="w250" pos="PROPN" lemma="Besançon">Besançon</w>
+      <w xml:id="w251" pos="DET" lemma="un">un</w>
+      <w xml:id="w252" pos="NOUN" lemma="air" msd="Number=Sing">air</w>
+      <w xml:id="w253" pos="ADJ" lemma="sombre" msd="Number=Sing|Gender=Masc">sombre</w>
+      <w xml:id="w254" pos="CCONJ" lemma="et">et</w>
+      <w xml:id="w255" pos="ADP" lemma="du">des</w>
+      <w xml:id="w256" pos="NOUN" lemma="façon" msd="Number=Plur">façons</w>
+      <w xml:id="w257" pos="ADJ" lemma="prude" msd="Number=Plur|Gender=Fem">prudes</w>
+      <w xml:id="w258" pos="ADP" lemma="en">en</w>
+      <w xml:id="w259" pos="NOUN" lemma="harmonie" msd="Number=Sing">harmonie</w>
+      <w xml:id="w260" pos="ADP" lemma="avec">avec</w>
+      <w xml:id="w261" pos="DET" lemma="le">le</w>
+      <w xml:id="w262" pos="NOUN" lemma="caractère" msd="Number=Sing">caractère</w>
+      <w xml:id="w263" pos="ADP" lemma="de">de</w>
+      <w xml:id="w264" pos="PRON" lemma="ce">cette</w>
+      <w xml:id="w265" pos="NOUN" lemma="ville" msd="Number=Sing">ville</w>
+      <pc unit="s">.</pc>
+      <note type="translation" xml:lang="en">
+        She is one of the queens of the saintly brotherhood which gives the upper circles of
+        Besançon a solemn air and prudish manners in harmony with the character of the town.
+      </note>
+    </s>
+    <!-- This is a footnote I think
             <s>
               <w pos="ADP" lemma="de">De</w>
               <w pos="ADV" lemma="là">là</w>
@@ -463,5 +473,5 @@
               <pc unit="s">.</pc>
             </s>
           -->
-        </p>
-      </div>
+  </p>
+</div>
