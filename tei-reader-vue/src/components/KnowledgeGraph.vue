@@ -86,14 +86,14 @@ onMounted(async () => {
 .network :deep(.lexeme) { --tone: #a85738; }
 .network :deep(.sense) { --tone: #277377; }
 .network :deep(.chapter) { --tone: #727d82; }
-.network main { display: flex; flex-direction: column; gap: 14px; height: calc(100dvh - 61px); min-height: 550px; max-width: none; font: .92rem system-ui, sans-serif; }
+.network main { display: flex; flex-direction: column; gap: 14px; height: calc(100dvh - var(--view-offset)); min-height: 550px; max-width: none; font: .92rem system-ui, sans-serif; }
 header { display: flex; align-items: center; justify-content: space-between; }
 h1 { margin: 0; font: 2rem Georgia, serif; text-align: left; }
 small { color: #556979; font-size: .85rem; }
 button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #d2d9db; background: #fffefa; padding: 7px 11px; border-radius: 6px; }
 button:hover { background: #e0ebf1; }
 @media (max-width: 760px) {
-    .network main { height: calc(100dvh - 78px); padding: 12px; gap: 10px; }
+    .network main { height: calc(100dvh - var(--view-offset)); padding: 12px; gap: 10px; }
     h1 { font-size: 1.55rem; }
 }
 </style>

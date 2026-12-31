@@ -1,4 +1,5 @@
 <script setup>
+import ResourceLabel from './ResourceLabel.vue';
 import { ref, computed } from 'vue';
 import { entities, relations } from '../services/knowledgeGraph.js';
 
@@ -29,7 +30,7 @@ function choose(node) {
                 @focus="open = true" @input="open = true" @keydown.enter.prevent="choose(results[0])">
             <div v-if="open" class="results">
                 <button v-for="node in results" :key="node.id" @click="choose(node)">
-                    <i :class="node.kind"></i>{{ node.label }}
+                    <i :class="node.kind"></i><ResourceLabel :resource="node" />
                     <small v-if="node.record?.pos">{{ node.record.inLanguage }} · {{ node.record.pos }}</small>
                 </button>
                 <small v-if="!results.length">No matching entities</small>

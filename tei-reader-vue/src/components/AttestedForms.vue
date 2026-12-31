@@ -1,5 +1,6 @@
 <script setup>
 import { shallowRef, watch } from 'vue';
+import ResourceLabel from './ResourceLabel.vue';
 import ResourceLink from './ResourceLink.vue';
 import { attestedForms, textPath } from '../services/textResources.js';
 
@@ -27,7 +28,7 @@ watch(() => props.id, async (id, _, onCleanup) => {
             <thead><tr><th>Form</th><th>TEI features</th><th>Count</th></tr></thead>
             <tbody>
                 <tr v-for="row in rows" :key="row.first">
-                    <td><ResourceLink :to="textPath(row.first)" :lang="language">{{ row.form }}</ResourceLink></td>
+                    <td><ResourceLink :to="textPath(row.first)" :lang="language"><ResourceLabel :resource="{ kind: 'occurrence', label: row.form }" /></ResourceLink></td>
                     <td>{{ row.msd || '—' }}</td><td>{{ row.count.toLocaleString() }}</td>
                 </tr>
             </tbody>

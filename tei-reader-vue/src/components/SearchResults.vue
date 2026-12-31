@@ -1,4 +1,6 @@
 <script setup>
+import ResourceLabel from './ResourceLabel.vue';
+import ResourceDetailLine from './ResourceDetailLine.vue';
 import { computed, ref, shallowRef, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { searchResources, typeNames } from '../services/resourceSearch.js';
@@ -41,7 +43,7 @@ watch(query, async (q, _, onCleanup) => {
                 </select>
             </header>
             <RouterLink v-for="item in visible" :key="item.path" :to="item.path">
-                <span>{{ item.label }}<small>{{ item.detail }}</small></span>
+                <span><ResourceLabel :resource="item" /><ResourceDetailLine v-if="item.detail.length" :parts="item.detail" /></span>
                 <small>{{ typeNames[item.kind] }}</small>
             </RouterLink>
         </template>

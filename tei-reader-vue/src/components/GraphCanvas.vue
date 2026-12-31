@@ -1,4 +1,6 @@
 <script setup>
+import { labelStyle, labelText } from '../utils/resourceLabel.js';
+import ResourceLabel from './ResourceLabel.vue';
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import { resourcePath } from '../services/resources.js';
 import cytoscape from 'cytoscape';
@@ -38,20 +40,33 @@ const singular = {
 
 // Keep the full title in search and details, with at most three lines on the canvas.
 const measure = document.createElement('canvas').getContext('2d');
-measure.font = '16px Georgia';
-function caption(label) {
+function caption(node) {
+    measure.font = labelStyle(node.kind) + ' 16px Georgia';
     const lines = [''];
-    for (const word of label.split(/\s+|(?<=-)/)) {
+    for (const word of labelText(node).split(/[ \n]+|(?<=-)/)) {
         const current = lines.at(-1);
         const next = current + (current && !current.endsWith('-') ? ' ' : '') + word;
         if (measure.measureText(next).width <= 137) lines[lines.length - 1] = next;
         else if (lines.length < 3) lines.push(word);
         else {
-            lines[2] = current.replace(/.{1,2}$/, '…');
+            lines[2] = current.replace(/.{1,3}$/, node.kind === 'chapter' ? '…\u00a0»' : '…');
             break;
         }
     }
     return lines.join('\n');
+}
+// Cytoscape uses a single font per label. Draw the textual ID separately
+// so identical occurrences remain distinguishable without italicising IDs.
+function identifierBadge(id) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 300;
+    canvas.height = 36;
+    const ctx = canvas.getContext('2d');
+    ctx.font = '24px system-ui';
+    ctx.fillStyle = '#364e5e';
+    ctx.textAlign = 'center';
+    ctx.fillText(id, 150, 28);
+    return canvas.toDataURL();
 }
 const colors = {
     dataset: ['#f7ebce', '#a17a2a'], class: ['#dceaf6', '#426e97'], language: ['#d9efef', '#277377'],
@@ -64,9 +79,13 @@ const colors = {
 const styles = [
     { selector: 'node', style: {
         shape: 'round-rectangle', width: 150, height: 58,
-        label: 'data(caption)', 'text-wrap': 'wrap', 'text-max-width': 148,
+        label: 'data(caption)', 'font-style': 'data(fontStyle)', 'text-wrap': 'wrap', 'text-max-width': 148,
         'text-valign': 'center', 'font-family': 'Georgia', 'font-size': 16, color: '#1c3244',
         'border-width': 1.6, 'background-color': 'data(fill)', 'border-color': 'data(stroke)'
+    } },
+    { selector: 'node[badge]', style: {
+        height: 76, 'text-margin-y': 9, 'background-image': 'data(badge)',
+        'background-width': 150, 'background-height': 18, 'background-position-y': '0%'
     } },
     { selector: 'edge', style: {
         width: 1.8, 'line-color': '#97a3aa', 'curve-style': 'bezier',
@@ -169,7 +188,11 @@ function render() {
     cy.elements().remove();
     const { nodes, edges } = visible.value;
     cy.add([
-        ...nodes.map(n => ({ data: { ...n, caption: caption(n.label), fill: colors[n.kind][0], stroke: colors[n.kind][1] } })),
+        ...nodes.map(n => ({ data: {
+            ...n, caption: caption(n), fontStyle: labelStyle(n.kind),
+            badge: ['mention', 'occurrence'].includes(n.kind) ? identifierBadge(n.id) : undefined,
+            fill: colors[n.kind][0], stroke: colors[n.kind][1]
+        } })),
         ...edges.map(data => ({ data }))
     ]);
     layout();
@@ -232,15 +255,15 @@ onBeforeUnmount(() => {
         <div class="detail">
             <div>
                 <small>{{ singular[selected.kind] }}</small>
-                <h2>{{ selected.label }}</h2>
+                <h2><ResourceLabel :resource="selected" /></h2>
             </div>
             <RouterLink v-if="authorId" :to="{path: resourcePath(selected), query:{view:'graph'}}">Explore resource</RouterLink>
             <button aria-label="Clear selection" @click="select()">×</button>
         </div>
         <div class="links">
             <button v-for="link in links" :key="link.id" @click="select(link.other.id)" :title="link.note">
-                <template v-if="link.source === selected.id">{{ link.label }} → <b>{{ link.other.label }}</b></template>
-                <template v-else><b>{{ link.other.label }}</b> → {{ link.label }}</template>
+                <template v-if="link.source === selected.id">{{ link.label }} → <b><ResourceLabel :resource="link.other" /></b></template>
+                <template v-else><b><ResourceLabel :resource="link.other" /></b> → {{ link.label }}</template>
             </button>
             <small v-if="!links.length">No visible relationships</small>
         </div>

@@ -1,4 +1,6 @@
 <script setup>
+import ResourceLabel from './ResourceLabel.vue';
+import ResourceDetailLine from './ResourceDetailLine.vue';
 import { computed, ref, shallowRef, watch, defineAsyncComponent, toRefs } from 'vue';
 import { neighbourhood, types } from '../services/resources.js';
 import ExternalLink from './ExternalLink.vue';
@@ -113,7 +115,11 @@ function filter(key, value) {
         <dl v-if="!graph">
             <div v-if="!embedded"><dt>Source ID</dt><dd>{{ resource.id }}</dd></div>
             <div v-for="(field,i) in properties" :key="i">
-                <dt>{{ field.label }}</dt><dd>{{ field.text }}</dd>
+                <dt>{{ field.label }}</dt>
+                <dd>
+                    <ResourceLabel v-if="field.label === 'Lemma'" :resource="{ kind: 'lexeme', label: field.text }" />
+                    <template v-else>{{ field.text }}</template>
+                </dd>
             </div>
             <div v-if="authorities.length">
                 <dt>Identifiers</dt>
@@ -169,9 +175,9 @@ function filter(key, value) {
                 <section v-for="[label, items] in grouped" :key="label">
                     <h3>{{ label }}</h3>
                     <ResourceLink v-for="{other, edge} in items" :key="edge.id" :to="destination(other)">
-                        <span>{{ other.label }} <small>{{ types[other.kind] }}</small></span>
+                        <span><ResourceLabel :resource="other" /> <small>{{ types[other.kind] }}</small></span>
                         <small v-if="edge.note">{{ edge.note }}</small>
-                        <small v-if="other.citation">{{ other.citation }} · {{ other.id }}</small>
+                        <ResourceDetailLine v-if="other.citation" :parts="other.citation" />
                         <small v-if="other.context">… {{ other.context }} …</small>
                     </ResourceLink>
                 </section>
@@ -181,8 +187,8 @@ function filter(key, value) {
                 <tbody>
                     <tr v-for="{ edge, other, label } in links" :key="edge.id">
                         <td>{{ label }}<small v-if="edge.note">{{ edge.note }}</small></td>
-                        <td><ResourceLink :to="destination(other)">{{ other.label }}</ResourceLink>
-                            <small v-if="other.citation">{{ other.citation }} · {{ other.id }}</small>
+                        <td><ResourceLink :to="destination(other)"><ResourceLabel :resource="other" /></ResourceLink>
+                            <ResourceDetailLine v-if="other.citation" :parts="other.citation" />
                             <small v-if="other.context">… {{ other.context }} …</small>
                         </td>
                         <td>{{ types[other.kind] }}
@@ -209,7 +215,7 @@ h2 { font-size: 1.4rem; }
 a { color: #21577b; text-underline-offset: 3px; }
 small, code, dt { display: block; color: #52697a; }
 dt, small { font-size: .82rem; }
-dl { gap: 14px 36px; border-block: 1px solid #d8dad6; padding: 16px 0; }
+dl { gap: 14px 36px; border-bottom: 1px solid #d8dad6; padding: 16px 0; }
 dd { margin: 0; }
 .filters { margin: 24px 0 14px; }
 select { max-width: 100%; padding: 8px; font: inherit; color: inherit; border: 1px solid #ccd4da; border-radius: 6px; background: #fffefa; }

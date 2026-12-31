@@ -1,4 +1,5 @@
 <script setup>
+import ResourceLabel from './ResourceLabel.vue';
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { canonicalUri, historyKey, parseHistory, remember } from '../services/exploration.js';
@@ -100,8 +101,8 @@ async function copy() {
             <button v-if="recent.length" class="clear" @click="save([])">Clear history</button>
             <p v-else>No recent resources.</p>
             <RouterLink v-for="item in recent" :key="item.path" :to="item.fullPath" @click="close()">
-                {{ item.label }}
-                <small>{{ typeNames[item.kind] }} · {{ item.view }}<template v-if="['occurrence','mention'].includes(item.kind)"> · {{ item.id }}</template></small>
+                <ResourceLabel :resource="item" />
+                <small>{{ typeNames[item.kind] }} · {{ item.view === 'read' ? 'Text' : item.view }}<template v-if="['occurrence','mention'].includes(item.kind)"> · {{ item.id }}</template></small>
             </RouterLink>
         </nav>
     </div>

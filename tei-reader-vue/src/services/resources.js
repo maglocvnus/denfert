@@ -112,8 +112,7 @@ export function buildResourceIndex({ nodes, edges }) {
 export function neighbourhood(resource, links = resource.links) {
     const nodes = new Map();
     for (const { id, kind, label } of [resource, ...links.map(link => link.other)]) {
-        const textual = kind === 'mention' || kind === 'occurrence';
-        nodes.set(id, { id, kind, label: textual ? id + ' · ' + label : label });
+        nodes.set(id, { id, kind, label });
     }
     return { nodes: [...nodes.values()], edges: links.map(link => link.edge) };
 }

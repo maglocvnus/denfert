@@ -100,6 +100,11 @@ export function textIndex(index, manifest) {
         return groups[key] ?? {};
     }
 
+    function citationTitle(id) {
+        const { kind, label } = index.get(id);
+        return { kind, label };
+    }
+
     async function page(resource, kind, requested) {
         const [group, count] = lists(resource)[kind];
         const pages = Math.ceil(count / pageSize);
@@ -110,8 +115,8 @@ export function textIndex(index, manifest) {
         const links = rows.slice(start % size, start % size + pageSize).map(([id, label, context, source, division]) => {
             const [, work, owner] = sources[source];
             const other = item(id, label, context);
-            other.citation = [index.get(work).label, owner !== work && index.get(owner).label,
-                division && 'Division ' + division].filter(Boolean).join(' · ');
+            other.citation = [citationTitle(work), owner !== work && citationTitle(owner),
+                division && 'Division ' + division, id].filter(Boolean);
             return link(other, id, resource.id, predicate[resource.kind] ?? 'occurs in',
                 kind === 'm' ? 'Has mention' : 'Has occurrence');
         });

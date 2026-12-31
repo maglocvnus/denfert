@@ -9,10 +9,12 @@ const list = value => value == null ? [] : [].concat(value);
 function describe(node) {
     const r = node.record ?? {};
     const parent = node.links?.find(l => ['appears in', 'part of', 'Author'].includes(l.label));
+    const source = node.book ?? node.work ?? parent?.other;
+    const title = source && { kind: source.kind, label: source.label };
     const detail = node.kind === 'mention' || node.kind === 'occurrence'
-        ? [node.book?.label ?? node.work?.label, node.id]
-        : [parent?.other.label, r.inLanguage, r.pos, r.datePublished, r.birthDate?.slice(0,4)];
-    return { label: node.label, kind: node.kind, path: node.path, detail: detail.filter(Boolean).join(' · ') };
+        ? [title, node.id]
+        : [title, r.inLanguage, r.pos, r.datePublished, r.birthDate?.slice(0,4)];
+    return { label: node.label, kind: node.kind, path: node.path, detail: detail.filter(Boolean) };
 }
 
 function entry(node) {
@@ -80,7 +82,7 @@ export function createSearch(index, texts, mentions = []) {
                 e.name.startsWith(q) ? 2 : e.name.includes(q) ? 3 : alias ? 4 :
                 (id.includes(':') || id.length >= 3) && e.ids.some(value => value.startsWith(id)) ? 5 : -1;
             if (rank < 0) continue;
-            const detail = rank === 4 ? 'Via ' + alias.label : e.result.detail;
+            const detail = rank === 4 ? ['Via ' + alias.label] : e.result.detail;
             matches.push({ ...e.result, detail, rank });
         }
         return matches.sort((a,b) => a.rank - b.rank || a.label.localeCompare(b.label, 'fr'));

@@ -59,6 +59,11 @@ const mentions = computed(() => indexPersonMentions(chapter.value ? [chapter.val
 provide('readingMode', mode);
 provide('personReferences', { mentions, persons });
 
+// Initial loading (including an asynchronously fetched part) leaves the
+// resource heading visible. Only a change of division requests a chapter scroll.
+const pendingDivision = ref(null);
+watch(() => props.division, division => { pendingDivision.value = division; });
+
 watch(mode, async () => {
     selectedNode.value = null;
     if (peopleMode.value && !persons.value) persons.value = await loadPersons();
@@ -118,11 +123,6 @@ watch([selectedNovel, () => route.query.menu, chapterIndex], async ([novel, menu
         const contents = volumeContents(novel);
         chapters.value = contents.chapters;
         contentsStacks.value = contents.stacks;
-        loading.value = false;
-        await nextTick();
-        if (cancelled) return;
-        reader.value?.focus({ preventScroll: true });
-        reader.value?.scrollIntoView({ block: 'start' });
     } catch (err) {
         if (!cancelled) error.value = err.message;
     } finally {
@@ -131,6 +131,7 @@ watch([selectedNovel, () => route.query.menu, chapterIndex], async ([novel, menu
 });
 
 function resetReader() {
+    pendingDivision.value = null;
     mode.value = 'Reader';
     selectedNovel.value = null;
     selectedNode.value = null;
@@ -147,8 +148,19 @@ watch(chapterIndex, index => {
         window.scrollTo(0, 0);
         return;
     }
-    nextTick(() => reader.value?.scrollIntoView({ block: 'start' }));
 });
+
+watch([reader, pendingDivision, chapter], ([article, division, current], _, onCleanup) => {
+    if (!article || !current || !division || division !== props.division) return;
+    // Wait for the new chapter's DOM and the router's scroll restoration.
+    const frame = requestAnimationFrame(() => {
+        pendingDivision.value = null;
+        if (props.focusId || route.query.character) return;
+        article.focus({ preventScroll: true });
+        article.scrollIntoView({ block: 'start' });
+    });
+    onCleanup(() => cancelAnimationFrame(frame));
+}, { flush: 'post' });
 
 // A biography link opens the first visible expression for this person.
 watch([chapter, () => route.query.character], async ([current, key]) => {
@@ -185,12 +197,11 @@ async function navigateChapter(index) {
     }
     if (compact.matches) collapsed.value = true;
     const division = String(index + 1);
+    // Selecting the current chapter again does not change the route.
+    if (division === props.division) pendingDivision.value = division;
     await router.push(props.readingLocation(division, target.menu));
-    await nextTick();
-    reader.value?.focus({ preventScroll: true });
-    reader.value?.scrollIntoView({ block: 'start' });
 }
-// Wait for the chapter's normal scroll and layout before centring a deep link.
+// Deep links go straight to the passage, without a chapter scroll first.
 watch([reader, () => props.focusId, chapter], ([article, id, current], _, onCleanup) => {
     if (!article || !id || !current) return;
     const frame = requestAnimationFrame(() => {
@@ -224,10 +235,11 @@ watch([selectedNode, explorerWidth], ([node], [previous]) => {
     const token = document.getElementById((node || previous)?.getAttribute('xml:id'));
     if (!token || !reader.value?.contains(token)) return;
     const top = token.getBoundingClientRect().top;
-    if (top < 60 || top > window.innerHeight) return;
+    const toolbarBottom = document.querySelector('#resource-Text')?.getBoundingClientRect().bottom ?? 0;
+    if (top < toolbarBottom || top > window.innerHeight) return;
     nextTick(() => {
         if (!token.isConnected) return;
-        const target = node && window.matchMedia('(max-width:960px)').matches ? 82 : top;
+        const target = node && window.matchMedia('(max-width:960px)').matches ? toolbarBottom + 16 : top;
         window.scrollBy(0, token.getBoundingClientRect().top - target);
     });
 });
@@ -250,11 +262,6 @@ watch([selectedNode, explorerWidth], ([node], [previous]) => {
                 <button v-if="collapsed" @click="collapsed = false">Show contents</button>
             </section>
             <template v-else>
-                <h1 class="novel-title">{{ title }}</h1>
-                <p v-if="selectedNovel.author || selectedNovel.year" class="novel-byline">
-                    <AuthorLink v-if="selectedNovel.author" :author="selectedNovel.author" />
-                    <span v-if="selectedNovel.year">({{ selectedNovel.year }})</span>
-                </p>
                 <TabSelector v-model="mode" class="reading-modes" :tabs="['Reader', 'People', 'Events']"
                     label="Reading mode" panel-id="reading-panel" prefix="mode" />
                 <div id="reading-panel" role="tabpanel" :aria-labelledby="'mode-' + mode" class="reader-layout"

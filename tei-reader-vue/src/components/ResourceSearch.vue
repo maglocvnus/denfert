@@ -1,4 +1,6 @@
 <script setup>
+import ResourceLabel from './ResourceLabel.vue';
+import ResourceDetailLine from './ResourceDetailLine.vue';
 import { computed, nextTick, ref, shallowRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { searchResources, typeNames } from '../services/resourceSearch.js';
@@ -87,7 +89,7 @@ async function submit(event) {
                 <RouterLink v-for="(item,i) in choices" :key="item.path" :id="'suggestion-' + i"
                     :to="item.path" role="option" :aria-selected="active === i" tabindex="-1"
                     @mousedown.prevent @click="close">
-                    <span>{{ item.label }}<small v-if="item.detail">{{ item.detail }}</small></span>
+                    <span><ResourceLabel :resource="item" /><ResourceDetailLine v-if="item.detail.length" :parts="item.detail" /></span>
                     <small>{{ typeNames[item.kind] }}</small>
                 </RouterLink>
             </div>

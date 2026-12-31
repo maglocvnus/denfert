@@ -1,4 +1,5 @@
 <script setup>
+import { labelStyle, labelText } from '../utils/resourceLabel.js';
 import { computed, onMounted, ref, shallowRef, watch } from 'vue';
 import { authorGraph, loadKnowledgeGraph } from '../services/knowledgeGraph.js';
 import { loadProsopography } from '../services/prosopography.js';
@@ -60,9 +61,9 @@ onMounted(async () => {
                 <label><input type="checkbox" v-model="options.characters" :disabled="!options.works || !hasCharacters">Characters</label>
                 <label><input type="checkbox" v-model="options.counterparts"
                     :disabled="!options.works || !options.characters || !hasCounterparts">Historical counterparts</label>
-                <select aria-label="Select entity" v-model="selectedId">
+                <select :style="{ fontStyle: labelStyle(visible.nodes.find(n => n.id === selectedId)?.kind) }" aria-label="Select entity" v-model="selectedId">
                     <option value="">Select entity…</option>
-                    <option v-for="node in visible.nodes" :key="node.id" :value="node.id">{{ node.label }}</option>
+                    <option v-for="node in visible.nodes" :key="node.id" :value="node.id" :style="{ fontStyle: labelStyle(node.kind) }">{{ labelText(node) }}</option>
                 </select>
             </div>
             <GraphCanvas :graph="visible" :author-id="authorId" :selected-id="selectedId"

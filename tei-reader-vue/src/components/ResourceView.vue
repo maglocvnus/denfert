@@ -2,7 +2,7 @@
 import { computed, inject, provide, watch, watchEffect, onMounted, ref, shallowRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { loadTextIndex } from '../services/textResources.js';
-import ResourceHeading from './ResourceHeading.vue';
+import ViewSwitcher from './ViewSwitcher.vue';
 import ResourceDetails from './ResourceDetails.vue';
 import App from '../App.vue';
 import { canRead, readerDivision, loadResourceIndex } from '../services/resources.js';
@@ -63,24 +63,37 @@ function readingLocation(division, menu) {
 </script>
 
 <template>
-    <App v-if="reading" :reader-target="resource.to" :division="readerDivision(resource, route.query)"
-        :reading-location="readingLocation" :focus-id="resource.work ? resource.id : undefined" />
-    <main v-else class="resource">
+    <div class="resource" :class="{ reading }">
         <p v-if="textError" role="alert">{{ textError }}</p>
         <p v-if="error" role="alert">Could not load resources. {{ error }}</p>
         <p v-else-if="loading" role="status">Loading resources…</p>
         <h1 v-else-if="!resource">Resource not found</h1>
         <template v-else>
-            <ResourceHeading :resource="resource">
-                <RouterLink v-if="resource.kind === 'character' && index.firstAppearance(resource)"
-                    :to="index.firstAppearance(resource)">First appearance in reader →</RouterLink>
-            </ResourceHeading>
-            <ResourceDetails :resource="resource" :location="route" :texts="texts" @navigate="router.push($event)" />
+            <ViewSwitcher :resource="resource">
+                <template #action>
+                    <RouterLink v-if="resource.kind === 'character' && index.firstAppearance(resource)"
+                        :to="index.firstAppearance(resource)">First appearance in reader →</RouterLink>
+                </template>
+                <App v-if="reading" :reader-target="resource.to" :division="readerDivision(resource, route.query)"
+                    :reading-location="readingLocation" :focus-id="resource.work ? resource.id : undefined" />
+                <main v-else>
+                    <ResourceDetails :resource="resource" :location="route" :texts="texts" @navigate="router.push($event)" />
+                </main>
+            </ViewSwitcher>
         </template>
-    </main>
+    </div>
 </template>
 
 <style scoped>
-.resource { max-width: 1040px; padding: 24px clamp(12px,4vw,48px); color: #243c54; font: .94rem/1.5 system-ui; overflow-wrap: anywhere; }
+.resource { max-width:1040px; margin:auto; padding:0 clamp(12px,4vw,48px) 24px; }
+.resource > p, .resource:not(.reading) {
+    color:#243c54; font:.94rem/1.5 system-ui; overflow-wrap:anywhere;
+}
+.reading {
+    --switcher-inset: max(clamp(12px,4vw,48px), (100vw - 1040px) / 2);
+    --switcher-gap: 0px;
+    max-width:none;
+    padding:0;
+}
 h1 { text-align:left; font:2.2rem Georgia, serif; }
 </style>

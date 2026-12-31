@@ -1,9 +1,15 @@
 <script setup>
+import ResourceLabel from './ResourceLabel.vue';
 import { computed, ref, watch } from 'vue';
 
 
 const props = defineProps({ stack: Array, title: { type: String, default: 'Contents' }, division: String, collapsed: Boolean });
 const emit = defineEmits(['select', 'toggle', 'browse']);
+
+function contentsLabel(item) {
+    const kind = item.path === 'contents' ? 'work' : item.kind === 'Chapter' ? 'chapter' : '';
+    return { kind, label: item.label };
+}
 
 const current = computed(() => props.stack.at(-1));
 const choices = computed(() => current.value.children);
@@ -40,18 +46,19 @@ watch(current, (item, previous) => {
             <Transition :name="direction" @before-leave="el => el.inert = true">
                 <section ref="panel" :key="current.path">
                     <button v-if="parent" class="back" @click="emit('browse', parent.path)">
-                        <span aria-hidden="true">‹</span> {{ parent.label || parent.caption }}
+                        <span aria-hidden="true">‹</span> <ResourceLabel v-if="parent.label" :resource="contentsLabel(parent)" />
+                        <template v-else>{{ parent.caption }}</template>
                     </button>
                     <h2>
                         <template v-if="current.kind">{{ current.kind }}<span v-if="current.number" class="number">&nbsp;{{ current.number }}</span>{{ current.label ? ' · ' : '' }}</template>
-                        {{ current.label }}
+                        <ResourceLabel :resource="contentsLabel(current)" />
                     </h2>
                     <button v-for="item in choices" :key="item.id ?? item.path" class="choice"
                         :aria-current="division === item.path ? 'location' : undefined"
                         :class="{ ancestor: item.kind && division?.startsWith(item.path + '/') }"
                         @click="item.children ? emit('browse', item.path) : emit('select', item)">
                         <span v-if="item.kind" class="division">
-                            <small>{{ item.kind }}<span v-if="item.number" class="number">&nbsp;{{ item.number }}</span></small>{{ item.label }}
+                            <small>{{ item.kind }}<span v-if="item.number" class="number">&nbsp;{{ item.number }}</span></small><ResourceLabel :resource="contentsLabel(item)" />
                         </span>
                         <template v-else>{{ item.label }}</template>
                         <span v-if="item.children" aria-hidden="true">›</span>
@@ -66,8 +73,8 @@ watch(current, (item, previous) => {
 <style scoped>
 nav {
     position: sticky;
-    top: 61px;
-    height: calc(100dvh - 61px);
+    top: var(--view-offset);
+    height: calc(100dvh - var(--view-offset));
     background: #f0efe9;
     border-right: 1px solid #dcdcd5;
     color: #243c54;
@@ -100,6 +107,9 @@ span[aria-hidden] { font: 1.5rem Georgia, serif; }
 .number { text-transform: none; }
 .division small { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; }
 .ancestor, [aria-current] { background: #dae5ef; color: #123f6b; font-weight: 600; }
+@media (max-width:760px) {
+    nav { position:relative; top:0; }
+}
 @media (prefers-reduced-motion: no-preference) {
     section { transition: transform 230ms ease-in-out; }
     .forward-enter-from, .backward-leave-to { transform: translateX(100%); }

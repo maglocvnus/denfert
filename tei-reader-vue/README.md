@@ -161,7 +161,7 @@ In People mode, click any underlined person reference or focus it and press Ente
 
 In Events mode, click a highlighted simple-past verb or activate it with Enter or Space to explore its word occurrence.
 
-The gold selection marks the original word or expression. Optional green highlights follow related annotations in this division. Drag the divider or use its arrow keys to resize. On small screens the panel slides over the text. Close it with × or Escape.
+The gold selection marks the original word or expression. Green highlights automatically follow the current resource in this division. Closing the panel clears both highlights. Drag the divider or use its arrow keys to resize. On small screens the panel slides over the text. Close it with × or Escape.
 
 ## Reader UI and styling
 
@@ -286,8 +286,8 @@ xmllint --nonet --xinclude public/fr/bibliography/tei/balzac/albert-savarus-Q274
 
 ## Knowledge Graph
 
-Choose **Graph view** on the home page or visit `/?view=graph`.
-**Table view** returns to the dataset catalogue.
+Choose **Graph** on the home page or visit `/?view=graph`.
+**Table** returns to the dataset catalogue.
 Search the register or select a node to see its relationships and open the
 corresponding Res Maglocuni record. Copy the URL to share a selection, for example
 `/?view=graph&entity=wd:Q2740921` for *Albert Savarus*. The URL records
@@ -330,6 +330,8 @@ without redirecting. This lets a fresh request for a novel such as
 `/fr/bibliography/FRA00501_Balzac` load the app. The `/thesaurus` and `/prosopography`
 page routes share names with data directories, so serve their JSON files
 directly and send the page routes to the app.
+
+Use **Table** and **Graph** below the resource heading to change views. The main browser also offers **Text** for readable works, chapters, word occurrences and referring expressions. Existing `?view=read` links open **Text**. The embedded browser has its own independent **Table** and **Graph** tabs.
 
 Select **Res Maglocuni** to return to the home catalogue and open a class such as `/id/class/work`.
 Language pages live at `/id/language/fr` and `/id/language/de`. Search,

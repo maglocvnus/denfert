@@ -1,10 +1,12 @@
 <script setup>
+import { labelStyle } from '../utils/resourceLabel.js';
+import ResourceLabel from './ResourceLabel.vue';
 import { computed, inject, shallowRef, ref, watch, defineAsyncComponent } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { catalogue, classes, columns, dataset, languageNodes, multilingual, sections, textual } from '../services/catalogueView.js';
 import { loadResourceIndex } from '../services/resources.js';
 import { loadTextIndex } from '../services/textResources.js';
-import ResourceHeading from './ResourceHeading.vue';
+import ViewSwitcher from './ViewSwitcher.vue';
 import GraphCanvas from './GraphCanvas.vue';
 
 const KnowledgeGraph = defineAsyncComponent(() => import('./KnowledgeGraph.vue'));
@@ -29,7 +31,7 @@ const groups = computed(() => sections.map(([title, keys]) => ({
 const items = computed(() => listing.value ? result.value?.rows.map(row => row[0]) ?? [] : groups.value.flatMap(g => g.items));
 const network = computed(() => ({
     nodes: [root.value, ...items.value].map(({ id, kind, label }) => ({
-        id, kind, label: textual.includes(kind) ? id + ' · ' + label : label
+        id, kind, label
     })),
     edges: items.value.map(n => ({ id: 'edge-' + n.id, source: root.value.id, target: n.id, label: listing.value ? 'includes' : 'has class' }))
 }));
@@ -75,95 +77,106 @@ watch([data, root, () => route.query], async ([source, current, query], _, onCle
 </script>
 
 <template>
-    <KnowledgeGraph v-if="homeGraph" />
-    <main v-else class="catalogue">
+    <div class="catalogue" :class="{ overview: homeGraph }">
         <h1 v-if="!root">Resource not found</h1>
         <template v-else>
-            <ResourceHeading :resource="root" />
-            <p v-if="error" role="alert">{{ error }}</p>
-            <p v-else-if="!data">Loading dataset…</p>
-            <template v-else>
-                <div v-if="listing" class="controls">
-                    <input v-if="!isText" type="search" aria-label="Filter rows" placeholder="Filter rows…"
-                        :value="route.query.q" @input="update({ q: $event.target.value || undefined }, true)">
-                    <select v-if="kind === 'person'" aria-label="Register" :value="route.query.group || ''"
-                        @change="update({group: $event.target.value || undefined})">
-                        <option value="">All historical people</option>
-                        <option value="authors">Authors</option>
-                        <option value="others">Others</option>
-                    </select>
-                    <select v-if="multilingual.includes(kind)" aria-label="Language" :value="route.query.language || ''"
-                        @change="update({language: $event.target.value || undefined, work: undefined})">
-                        <option value="">All languages</option>
-                        <option v-for="l in languageNodes" :key="l.code" :value="l.code">{{ l.label }}</option>
-                    </select>
-                    <select v-if="['lexeme','sense'].includes(kind)" aria-label="Part of speech" :value="route.query.pos || ''"
-                        @change="update({pos: $event.target.value || undefined})">
-                        <option value="">All parts of speech</option>
-                        <option v-for="pos in data.parts(kind)" :key="pos">{{ pos }}</option>
-                    </select>
-                    <template v-if="isText">
-                        <select aria-label="Work" :value="route.query.work || ''" @change="update({work: $event.target.value || undefined})">
-                            <option value="">All works</option>
-                            <option v-for="b in data.ranges(kind, route.query.language)" :key="b.id" :value="b.id">{{ b.label }}</option>
-                        </select>
-                        <button @click="sort(0)">Text order {{ route.query.order === 'desc' ? '↓' : '↑' }}</button>
-                    </template>
-                    <RouterLink :to="target(root)">Reset</RouterLink>
-                    <span v-if="result" role="status">{{ result.total.toLocaleString() }} {{ result.total === 1 ? 'result' : 'results' }}</span>
-                </div>
-                <p v-if="listing && !result">Loading records…</p>
-                <p v-else-if="listing && !result.total">No resources match these filters.</p>
-                <template v-else>
-                    <div v-if="graph" class="network">
-                        <GraphCanvas resource :graph="network" :selected-id="root.id" @select="select" />
-                    </div>
-                    <div v-if="!listing" class="sections">
-                        <section v-for="group in groups" :key="group.title">
-                            <h2>{{ group.title }}</h2>
-                            <RouterLink v-for="c in group.items" :key="c.id" :to="target(c)">
-                                {{ c.label }} <strong>{{ data.count(c.key, root.code).toLocaleString() }}</strong>
-                            </RouterLink>
-                        </section>
-                    </div>
+            <ViewSwitcher :resource="root">
+                <KnowledgeGraph v-if="homeGraph" />
+                <main v-else>
+                    <p v-if="error" role="alert">{{ error }}</p>
+                    <p v-else-if="!data">Loading dataset…</p>
                     <template v-else>
-                        <nav v-if="result.pages > 1" aria-label="Pages">
-                            <button :disabled="result.page === 1" @click="update({page:result.page-1})">← Previous</button>
-                            <label>Page <input type="number" min="1" :max="result.pages" :value="result.page"
-                                @change="update({page:$event.target.value})"> of {{ result.pages.toLocaleString() }}</label>
-                            <button :disabled="result.page === result.pages" @click="update({page:result.page+1})">Next →</button>
-                        </nav>
-                        <div class="scroll">
-                            <table>
-                                <thead><tr>
-                                    <th v-for="(title,i) in columns[kind]" :key="title"
-                                        :aria-sort="!isText && Number(route.query.sort || 0) === i ? (route.query.order === 'desc' ? 'descending' : 'ascending') : undefined">
-                                        <template v-if="isText">{{ title }}</template>
-                                        <button v-else @click="sort(i)">{{ title }}</button>
-                                    </th>
-                                </tr></thead>
-                                <tbody><tr v-for="row in result.rows" :key="row[0].id">
-                                    <td v-for="(cell,i) in row" :key="i">
-                                        <span v-if="!cells(cell).length">—</span>
-                                        <template v-for="(value,j) in cells(cell)" :key="j">
-                                            <span v-if="j">, </span>
-                                            <RouterLink v-if="value.path" :to="target(value)">{{ value.label }}</RouterLink>
-                                            <template v-else>{{ value }}</template>
-                                        </template>
-                                        <small v-if="isText && !i">{{ row[0].id }}</small>
-                                    </td>
-                                </tr></tbody>
-                            </table>
+                        <div v-if="listing" class="controls">
+                            <input v-if="!isText" type="search" aria-label="Filter rows" placeholder="Filter rows…"
+                                :value="route.query.q" @input="update({ q: $event.target.value || undefined }, true)">
+                            <select v-if="kind === 'person'" aria-label="Register" :value="route.query.group || ''"
+                                @change="update({group: $event.target.value || undefined})">
+                                <option value="">All historical people</option>
+                                <option value="authors">Authors</option>
+                                <option value="others">Others</option>
+                            </select>
+                            <select v-if="multilingual.includes(kind)" aria-label="Language" :value="route.query.language || ''"
+                                @change="update({language: $event.target.value || undefined, work: undefined})">
+                                <option value="">All languages</option>
+                                <option v-for="l in languageNodes" :key="l.code" :value="l.code">{{ l.label }}</option>
+                            </select>
+                            <select v-if="['lexeme','sense'].includes(kind)" aria-label="Part of speech" :value="route.query.pos || ''"
+                                @change="update({pos: $event.target.value || undefined})">
+                                <option value="">All parts of speech</option>
+                                <option v-for="pos in data.parts(kind)" :key="pos">{{ pos }}</option>
+                            </select>
+                            <template v-if="isText">
+                                <select aria-label="Work" :style="{ fontStyle: labelStyle(route.query.work && 'work') }" :value="route.query.work || ''" @change="update({work: $event.target.value || undefined})">
+                                    <option value="" style="font-style: normal">All works</option>
+                                    <option v-for="b in data.ranges(kind, route.query.language)" :key="b.id" :value="b.id" :style="{ fontStyle: labelStyle('work') }">{{ b.label }}</option>
+                                </select>
+                                <button @click="sort(0)">Text order {{ route.query.order === 'desc' ? '↓' : '↑' }}</button>
+                            </template>
+                            <RouterLink :to="target(root)">Reset</RouterLink>
+                            <span v-if="result" role="status">{{ result.total.toLocaleString() }} {{ result.total === 1 ? 'result' : 'results' }}</span>
                         </div>
+                        <p v-if="listing && !result">Loading records…</p>
+                        <p v-else-if="listing && !result.total">No resources match these filters.</p>
+                        <template v-else>
+                            <div v-if="graph" class="network">
+                                <GraphCanvas resource :graph="network" :selected-id="root.id" @select="select" />
+                            </div>
+                            <div v-if="!listing" class="sections">
+                                <section v-for="group in groups" :key="group.title">
+                                    <h2>{{ group.title }}</h2>
+                                    <RouterLink v-for="c in group.items" :key="c.id" :to="target(c)">
+                                        {{ c.label }} <strong>{{ data.count(c.key, root.code).toLocaleString() }}</strong>
+                                    </RouterLink>
+                                </section>
+                            </div>
+                            <template v-else>
+                                <nav v-if="result.pages > 1" aria-label="Pages">
+                                    <button :disabled="result.page === 1" @click="update({page:result.page-1})">← Previous</button>
+                                    <label>Page <input type="number" min="1" :max="result.pages" :value="result.page"
+                                        @change="update({page:$event.target.value})"> of {{ result.pages.toLocaleString() }}</label>
+                                    <button :disabled="result.page === result.pages" @click="update({page:result.page+1})">Next →</button>
+                                </nav>
+                                <div class="scroll">
+                                    <table>
+                                        <thead><tr>
+                                            <th v-for="(title,i) in columns[kind]" :key="title"
+                                                :aria-sort="!isText && Number(route.query.sort || 0) === i ? (route.query.order === 'desc' ? 'descending' : 'ascending') : undefined">
+                                                <template v-if="isText">{{ title }}</template>
+                                                <button v-else @click="sort(i)">{{ title }}</button>
+                                            </th>
+                                        </tr></thead>
+                                        <tbody><tr v-for="row in result.rows" :key="row[0].id">
+                                            <td v-for="(cell,i) in row" :key="i">
+                                                <span v-if="!cells(cell).length">—</span>
+                                                <template v-for="(value,j) in cells(cell)" :key="j">
+                                                    <span v-if="j">, </span>
+                                                    <RouterLink v-if="value.path" :to="target(value)"><ResourceLabel :resource="value" /></RouterLink>
+                                                    <ResourceLabel v-else-if="kind === 'occurrence' && i === 1" :resource="{ kind: 'lexeme', label: value }" />
+                                                    <template v-else>{{ value }}</template>
+                                                </template>
+                                                <small v-if="isText && !i">{{ row[0].id }}</small>
+                                            </td>
+                                        </tr></tbody>
+                                    </table>
+                                </div>
+                            </template>
+                        </template>
                     </template>
-                </template>
-            </template>
+                </main>
+            </ViewSwitcher>
         </template>
-    </main>
+    </div>
 </template>
 
 <style scoped>
-.catalogue { max-width:1080px; padding:clamp(16px,4vw,48px); color:#243c54; font: .96rem/1.5 system-ui; }
+.catalogue { margin:auto; max-width:1080px; padding:0 clamp(16px,4vw,48px) clamp(16px,4vw,48px); color:#243c54; font: .96rem/1.5 system-ui; }
+.catalogue.overview {
+    --switcher-inset: max(clamp(16px,4vw,48px), (100vw - 1080px) / 2);
+    --switcher-gap: 0px;
+    max-width:none;
+    padding-inline:0;
+    padding-bottom:0;
+}
 nav,.controls,.sections a { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
 .sections a { justify-content:space-between; }
 h1,h2 { text-align:left; font:normal clamp(2rem,5vw,3.2rem) Georgia; margin:0; }

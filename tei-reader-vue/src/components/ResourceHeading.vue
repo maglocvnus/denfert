@@ -1,4 +1,5 @@
 <script setup>
+import ResourceLabel from './ResourceLabel.vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { typeNames } from '../services/resourceSearch.js';
@@ -28,7 +29,7 @@ const classLocation = computed(() => {
                 <span aria-hidden="true"> · </span>
                 <code>{{ decodeURI(resource.path) }}</code>
             </nav>
-            <component :is="embedded ? 'h2' : 'h1'">{{ resource.label }}</component>
+            <component :is="embedded ? 'h2' : 'h1'"><ResourceLabel :resource="resource" /></component>
             <p v-if="resource.kind === 'dataset'">Explore texts, people, language and concepts.</p>
         </div>
         <slot />
@@ -36,16 +37,17 @@ const classLocation = computed(() => {
 </template>
 
 <style scoped>
-.identity { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-bottom:20px; border-bottom:1px solid #cad3d6; margin-bottom:22px; }
+.identity { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px 14px; }
 .identity > div { min-width:0; max-width:100%; overflow-wrap:anywhere; }
 nav,p { color:#506575; }
 nav { font:.92rem/1.5 system-ui,sans-serif; }
 nav span { margin:0 3px; }
 code { font-size:.94em; white-space:normal; }
 a { color:#21577b; text-underline-offset:3px; }
-h1,h2 { font:normal clamp(2rem,4vw,2.65rem)/1.18 Georgia,serif; margin:6px 0; text-align:left; color:#243c54; }
+h1,h2 { font:normal clamp(1.65rem,3vw,2.25rem)/1.15 Georgia,serif; margin:2px 0; text-align:left; color:#243c54; }
 p { margin:0; }
 .embedded { padding:0; border:0; margin:0; }
 .embedded nav { font-size:.81rem; }
-.embedded h2 { font-size:1.8rem; margin:4px 0 10px; }
+.embedded h2 { font-size:1.55rem; }
+nav + :is(h1,h2) { margin-top:6px; }
 </style>
