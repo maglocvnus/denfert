@@ -1,0 +1,36 @@
+{
+  "@context": {
+    "fpo": "https://github.com/johnBradley501/FPO/raw/master/fpo.owl#",
+    "wd": "http://www.wikidata.org/entity/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+  },
+  "@graph": [
+    {
+      "@id": "wd:Q1084611",
+      "@type": "fpo:Person",
+      "fpo:hasDisplayName": "Louis-François-Auguste de Rohan-Chabot"
+    },
+    {
+      "@id": "#rohan-chabot-besancon-pop",
+      "@type": "fpo:OfficeFactoid",
+      "rdfs:label": "Archevêque de Besançon",
+      "fpo:hasReference": {
+        "@type": "fpo:ReferenceAsSubject",
+        "fpo:referencesPerson": { "@id": "wd:Q1084611" }
+      },
+      "fpo:dateForAssertion": {
+        "@type": "fpo:DateRange",
+        "fpo:hasTextualDescription": "1828–1833"
+      },
+      "fpo:sourcedFrom": {
+        "@type": "fpo:SourceCitation",
+        "fpo:hasPlaceInSource": "PM25000364, phrase commençant par « Le Cardinal Louis-François-Auguste »",
+        "fpo:fromSource": {
+          "@id": "https://pop.culture.gouv.fr/notice/palissy/PM25000364",
+          "@type": "fpo:Source",
+          "fpo:hasSourceName": "Base Palissy, notice PM25000364"
+        }
+      }
+    }
+  ]
+}

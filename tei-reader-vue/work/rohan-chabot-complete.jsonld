@@ -1,0 +1,140 @@
+{
+  "@context": {
+    "fpo": "https://github.com/johnBradley501/FPO/raw/master/fpo.owl#",
+    "wd": "http://www.wikidata.org/entity/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "denfert": "urn:denfert:vocab:",
+    "type": {
+      "@id": "urn:denfert:type:",
+      "@prefix": true
+    }
+  },
+  "@graph": [
+    {
+      "@id": "wd:Q1084611",
+      "@type": "fpo:Person",
+      "fpo:hasDisplayName": "Louis-François-Auguste de Rohan-Chabot",
+      "fpo:hasLifeDates": {
+        "@type": "fpo:DateRangeTEI",
+        "fpo:isFrom": {
+          "@id": "#birth-date"
+        },
+        "fpo:isTo": {
+          "@id": "#death-date"
+        }
+      }
+    },
+    {
+      "@id": "#rohan-chabot-birth",
+      "@type": "fpo:EventFactoid",
+      "fpo:hasEventName": "Naissance",
+      "fpo:occurredOn": {
+        "@type": "fpo:DateRangeTEI",
+        "fpo:isFrom": {
+          "@id": "#birth-date",
+          "@type": "fpo:Date",
+          "fpo:hasISO8601Date": "1788-02-29"
+        },
+        "fpo:isTo": {
+          "@id": "#birth-date"
+        }
+      },
+      "fpo:hasReference": [
+        {
+          "@type": "fpo:ReferenceAsSubject",
+          "fpo:referencesPerson": {
+            "@id": "wd:Q1084611"
+          }
+        },
+        {
+          "@type": "fpo:LocationReference",
+          "fpo:referencesLocation": {
+            "@type": "fpo:Location",
+            "fpo:hasLocationName": "Paris"
+          }
+        }
+      ],
+      "fpo:sourcedFrom": {
+        "@id": "#senat-opening"
+      }
+    },
+    {
+      "@id": "#rohan-chabot-besancon-pop",
+      "@type": "fpo:OfficeFactoid",
+      "rdfs:label": "Archevêque de Besançon",
+      "fpo:hasReference": {
+        "@type": "fpo:ReferenceAsSubject",
+        "fpo:referencesPerson": {
+          "@id": "wd:Q1084611"
+        }
+      },
+      "fpo:dateForAssertion": {
+        "@type": "fpo:DateRangeTEI",
+        "fpo:isFrom": {
+          "@type": "fpo:Date",
+          "fpo:hasISO8601Date": "1828"
+        },
+        "fpo:isTo": {
+          "@type": "fpo:Date",
+          "fpo:hasISO8601Date": "1833"
+        }
+      },
+      "fpo:sourcedFrom": {
+        "@type": "fpo:SourceCitation",
+        "fpo:hasPlaceInSource": "PM25000364, phrase commençant par « Le Cardinal Louis-François-Auguste »",
+        "fpo:fromSource": {
+          "@id": "https://pop.culture.gouv.fr/notice/palissy/PM25000364",
+          "@type": "fpo:Source",
+          "fpo:hasSourceName": "Base Palissy, notice PM25000364"
+        }
+      },
+      "denfert:office": {
+        "@id": "type:person:archbishop-of-besancon"
+      }
+    },
+    {
+      "@id": "#rohan-chabot-death",
+      "@type": "fpo:EventFactoid",
+      "fpo:hasEventName": "Décès",
+      "fpo:occurredOn": {
+        "@type": "fpo:DateRangeTEI",
+        "fpo:isFrom": {
+          "@id": "#death-date",
+          "@type": "fpo:Date",
+          "fpo:hasISO8601Date": "1833-02-08"
+        },
+        "fpo:isTo": {
+          "@id": "#death-date"
+        }
+      },
+      "fpo:hasReference": [
+        {
+          "@type": "fpo:ReferenceAsSubject",
+          "fpo:referencesPerson": {
+            "@id": "wd:Q1084611"
+          }
+        },
+        {
+          "@type": "fpo:LocationReference",
+          "fpo:referencesLocation": {
+            "@type": "fpo:Location",
+            "fpo:hasLocationName": "Chenecey (Doubs)"
+          }
+        }
+      ],
+      "fpo:sourcedFrom": {
+        "@id": "#senat-opening"
+      }
+    },
+    {
+      "@id": "#senat-opening",
+      "@type": "fpo:SourceCitation",
+      "fpo:hasPlaceInSource": "Notice biographique, première phrase",
+      "fpo:fromSource": {
+        "@id": "https://www.senat.fr/pair-de-france/leon_louis_francois_augustepf1239.html",
+        "@type": "fpo:Source",
+        "fpo:hasSourceName": "Sénat — LÉON Louis-François-Auguste, duc de Rohan-Chabot"
+      }
+    }
+  ]
+}

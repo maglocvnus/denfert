@@ -1,0 +1,832 @@
+diff --git a/work/pg b/work/fc
+index 974a61e..07469c1 100644
+--- a/work/pg
++++ b/work/fc
+@@ -6 +6,3 @@ certaines
+-provinces
++villes
++de
++province
+@@ -431 +433 @@ entière
+-a
++à
+@@ -1831 +1833,2 @@ depuis
+-longtemps
++long
++temps
+@@ -1882 +1885 @@ les
+-retenus
++revenus
+@@ -2345 +2348,2 @@ envisager
+-longtemps
++long
++temps
+@@ -2594 +2598 @@ boston
+-on
++ou
+@@ -2640,2 +2644 @@ le
+-t
+-otal
++total
+@@ -3920 +3923 @@ leurs
+-lazzi
++pazzi
+@@ -3934 +3937 @@ très
+-assidûment
++assidument
+@@ -4069 +4072 @@ grassins
+-a
++à
+@@ -4324 +4327 @@ gros
+-a
++à
+@@ -4377,0 +4381 @@ renie
++les
+@@ -5534 +5538 @@ lui
+-permit
++permît
+@@ -5748 +5752,2 @@ depuis
+-longtemps
++long
++temps
+@@ -5914 +5919 @@ acquis
+-a
++à
+@@ -6003,0 +6009 @@ alors
++à
+@@ -6627 +6633,2 @@ depuis
+-longtemps
++long
++temps
+@@ -7081 +7088 @@ grassins
+-peur
++pour
+@@ -8160 +8167,2 @@ depuis
+-longtemps
++long
++temps
+@@ -8212 +8220 @@ nanon
+-a
++à
+@@ -9203,0 +9212,4 @@ lui
++tendantl
++édition
++furne
++donne
+@@ -9204,0 +9217,28 @@ tenant
++au
++lieu
++de
++tendant
++reproduisant
++une
++erreur
++introduite
++dans
++l
++édition
++béchet
++1833
++1834
++nous
++rétablissons
++la
++leçon
++du
++texte
++paru
++dans
++l
++europe
++littéraire
++19
++septembre
++1833
+@@ -9586,0 +9627 @@ des
++des
+@@ -9913 +9954 @@ jour
+-a
++à
+@@ -10494 +10535 @@ malveillant
+-a
++à
+@@ -10685 +10726 @@ grandet
+-a
++à
+@@ -11230,4 +11270,0 @@ curiosité
+-le
+-cousin
+-de
+-paris
+@@ -11275 +11312 @@ explication
+-a
++à
+@@ -11593 +11630 @@ en
+-ecosse
++écosse
+@@ -11689,0 +11727 @@ pour
++lui
+@@ -11839 +11877 @@ homme
+-a
++à
+@@ -12044 +12082 @@ le
+-vil
++vif
+@@ -12086 +12124,2 @@ depuis
+-longtemps
++long
++temps
+@@ -12652 +12691 @@ en
+-ecosse
++écosse
+@@ -12747 +12786,2 @@ rêver
+-longtemps
++long
++temps
+@@ -13036 +13076 @@ un
+-napperon
++naperon
+@@ -13045 +13085 @@ le
+-napperon
++naperon
+@@ -13280 +13320 @@ ne
+-put
++pût
+@@ -13784 +13824 @@ banquier
+-a
++à
+@@ -13859 +13899 @@ sens
+-la
++le
+@@ -14645 +14685 @@ famille
+-o
++ô
+@@ -14651 +14691 @@ fils
+-ecoute
++écoute
+@@ -15333,2 +15373 @@ et
+-ma
+-dame
++madame
+@@ -15418 +15457 @@ bonsoir
+-a
++à
+@@ -15420 +15459 @@ demain
+-a
++à
+@@ -15585 +15624 @@ parisien
+-a
++à
+@@ -15886 +15925 @@ cousine
+-a
++à
+@@ -16102 +16141 @@ est
+-cachottier
++cachotier
+@@ -16173 +16212 @@ le
+-cortège
++cortége
+@@ -16312,9 +16351 @@ lui
+-et
+-l
+-engluer
+-comme
+-les
+-abeilles
+-enveloppent
+-de
+-cire
++pour
+@@ -16322,5 +16353 @@ le
+-colimaçon
+-tombé
+-dans
+-leur
+-ruche
++tromper
+@@ -16371 +16398 @@ heures
+-a
++à
+@@ -17648 +17675 @@ salé
+-ca
++ça
+@@ -17707,0 +17735,3 @@ autel
++que
++ça
++ferait
+@@ -17747 +17777 @@ qu
+-elle
++alle
+@@ -18743 +18773 @@ tilleuls
+-a
++à
+@@ -19319,0 +19350,3 @@ facile
++méconnaîtreerreur
++du
++furne
+@@ -19320,0 +19354,25 @@ reconnaître
++au
++lieu
++de
++méconnaître
++tous
++les
++états
++imprimés
++du
++texte
++portent
++cette
++erreur
++que
++nous
++corrigeons
++en
++suivant
++la
++leçon
++que
++nous
++propose
++nicole
++mozet
+@@ -19359,3 +19417,5 @@ vierges
+-que
+-donne
+-parfois
++souvent
++dues
++aux
++hasards
++de
+@@ -19363 +19423 @@ la
+-nature
++conception
+@@ -19847 +19907 @@ froid
+-dénuement
++dénûment
+@@ -20164 +20224 @@ pain
+-ca
++ça
+@@ -21009 +21069 @@ où
+-dévalez
++dévallez
+@@ -21239,2 +21299 @@ tou
+-t
+-ou
++tou
+@@ -21341 +21400 @@ ou
+-onze
++ouze
+@@ -21364 +21423 @@ dou
+-onze
++ouze
+@@ -21369,0 +21429 @@ pen
++pen
+@@ -21856 +21916 @@ manquait
+-a
++à
+@@ -22775 +22835 @@ sein
+-a
++à
+@@ -23582 +23642 @@ en
+-ecosse
++écosse
+@@ -23745 +23805 @@ qui
+-aurai
++aurait
+@@ -24202 +24262 @@ y
+-comprit
++comprît
+@@ -24267 +24327 @@ tort
+-a
++à
+@@ -24506 +24566 @@ dit
+-manon
++nanon
+@@ -24559 +24619 @@ fille
+-a
++à
+@@ -24705,2 +24765,2 @@ effrayée
+-c
+-était
++ce
++fut
+@@ -24713 +24772,0 @@ charles
+-dut
+@@ -24715 +24774,6 @@ s
+-étonner
++étonna
++sans
++pouvoir
++se
++l
++expliquer
+@@ -25331 +25395 @@ de
+-banque
++commerce
+@@ -25692,0 +25757,2 @@ grandet
++en
++regardant
+@@ -25693,0 +25760 @@ charles
++qui
+@@ -25696 +25762,0 @@ muet
+-pâlit
+@@ -25697,0 +25764 @@ et
++dont
+@@ -26865 +26931,0 @@ maman
+-pour
+@@ -26869 +26935,2 @@ louis
+-vend
++a
++t
+@@ -26870,0 +26938 @@ on
++d
+@@ -26948 +27016 @@ ans
+-ca
++ça
+@@ -27678 +27746 @@ devant
+-le
++leur
+@@ -28178 +28246 @@ qui
+-80
++70
+@@ -28283 +28351 @@ nanon
+-ca
++ça
+@@ -28372 +28440 @@ l
+-eglise
++église
+@@ -28618,0 +28687 @@ ans
++et
+@@ -29235 +29304 @@ paraissent
+-littéralement
++littérairement
+@@ -30559,6 +30627,0 @@ ville
+-promesses
+-d
+-avare
+-serments
+-d
+-amour
+@@ -30981 +31044,2 @@ tenait
+-longtemps
++long
++temps
+@@ -31032,0 +31097 @@ apparut
++alors
+@@ -31040,0 +31106 @@ spéciale
++et
+@@ -31076 +31141,0 @@ le
+-lui
+@@ -31077,0 +31143,3 @@ servir
++à
++son
++cousin
+@@ -31084 +31151,0 @@ sentiment
+-et
+@@ -31091 +31158 @@ regard
+-ses
++les
+@@ -31092,0 +31160,2 @@ yeux
++du
++parisien
+@@ -31114,0 +31184 @@ elle
++oh
+@@ -31495,2 +31565,2 @@ il
+-lui
+-donnait
++avait
++donné
+@@ -31973 +32043 @@ dîner
+-a
++à
+@@ -31979 +32049 @@ président
+-g
++c
+@@ -32112,0 +32183,3 @@ devriez
++allererreur
++du
++furne
+@@ -32113,0 +32187,4 @@ allez
++au
++lieu
++de
++aller
+@@ -32318 +32395,2 @@ si
+-longtemps
++long
++temps
+@@ -32677 +32755 @@ bonhomme
+-vooouuous
++voooouous
+@@ -32735 +32813 @@ expliquer
+-ecoutez
++écoutez
+@@ -32791 +32869 @@ déconfiture
+-caaaa
++çaaaa
+@@ -32858 +32936 @@ si
+-çaââ
++çaâââ
+@@ -33074 +33152 @@ no
+-ne
++no
+@@ -33082 +33160 @@ cé
+-ce
++cé
+@@ -33111 +33189 @@ dans
+-touous
++tooous
+@@ -33115 +33193 @@ cas
+-sooons
++sooous
+@@ -33145,3 +33223,3 @@ ne
+-ce
+-ce
+-ce
++co
++co
++co
+@@ -33207,2 +33285 @@ signé
+-c
+-a
++ça
+@@ -33234 +33311 @@ qu
+-ooooon
++onooon
+@@ -33387,0 +33465,3 @@ em
++embrrrrououillllaminierreur
++du
++furne
+@@ -33388,0 +33469,8 @@ embrrrrououillllami
++au
++lieu
++de
++embrrrrououillllamini
++nous
++corrigeons
++en
++suivant
+@@ -33518,2 +33606,2 @@ chose
+-ce
+-ce
++co
++co
+@@ -33576,2 +33664,2 @@ fa
+-fa
+-fa
++fâ
++fâ
+@@ -33953 +34041 @@ bon
+-bon
++on
+@@ -34191 +34279 @@ j
+-atermoie
++attermoie
+@@ -34218 +34306 @@ mais
+-nooonous
++nooouous
+@@ -34265 +34353 @@ que
+-voous
++vooous
+@@ -34278,0 +34367 @@ la
++la
+@@ -35271 +35360 @@ heure
+-a
++à
+@@ -35591 +35680 @@ l
+-ecole
++école
+@@ -35802 +35891 @@ ensemble
+-a
++à
+@@ -35817 +35906 @@ froidfond
+-ecoute
++écoute
+@@ -36114 +36203 @@ t
+-il
++i
+@@ -36227 +36316 @@ solide
+-ca
++ça
+@@ -36617 +36706 @@ adresses
+-a
++à
+@@ -36624 +36713 @@ carrossiers
+-a
++à
+@@ -36862 +36951 @@ emportèrent
+-a
++à
+@@ -38335 +38424 @@ son
+-égout
++égoût
+@@ -38437 +38526 @@ ans
+-a
++à
+@@ -39559 +39648 @@ mille
+-a
++à
+@@ -40119 +40208 @@ effrayée
+-ecoutez
++écoutez
+@@ -40144,0 +40234,9 @@ voyez
++vouserreur
++du
++furne
++voyez
++vous
++au
++lieu
++de
++voyez
+@@ -40202 +40300 @@ un
+-sacrilège
++sacrilége
+@@ -40559 +40657 @@ fatigué
+-a
++à
+@@ -40639 +40737 @@ ce
+-dénuement
++dénûment
+@@ -41630 +41728 @@ ses
+-apophtegmes
++apophthegmes
+@@ -42367 +42465 @@ ne
+-vint
++vînt
+@@ -43752 +43850,2 @@ pour
+-longtemps
++long
++temps
+@@ -44363 +44462 @@ mienne
+-a
++à
+@@ -44447 +44546 @@ conduise
+-a
++à
+@@ -44501 +44600 @@ ce
+-cortège
++cortége
+@@ -44918 +45017 @@ réalisèrent
+-a
++à
+@@ -45670 +45769 @@ diable
+-a
++à
+@@ -45755 +45854 @@ déficit
+-a
++à
+@@ -46139,0 +46239 @@ on
++un
+@@ -46256,3 +46355,0 @@ grassins
+-chagrins
+-de
+-famille
+@@ -46457 +46554 @@ vide
+-a
++à
+@@ -46973 +47070 @@ mais
+-rien
++rin
+@@ -47899 +47996,2 @@ célébrer
+-lever
++le
++premier
+@@ -48136,0 +48235,7 @@ et
++luierreur
++du
++furne
++lu
++au
++lieu
++de
+@@ -48190 +48295 @@ avoir
+-paver
++payer
+@@ -48597 +48702 @@ l
+-etat
++état
+@@ -48612 +48717 @@ rente
+-atteignit
++atteignît
+@@ -48741 +48846 @@ hein
+-ca
++ça
+@@ -48954 +49059 @@ morts
+-a
++à
+@@ -48967 +49072 @@ courage
+-ote
++ôte
+@@ -49068 +49173 @@ disparut
+-ecoute
++écoute
+@@ -49165 +49270 @@ province
+-ecoute
++écoute
+@@ -49270,0 +49376,3 @@ de
++tonerreur
++du
++furne
+@@ -49271,0 +49380,4 @@ son
++au
++lieu
++de
++ton
+@@ -50005 +50117 @@ reçu
+-etais
++étais
+@@ -50019 +50131 @@ semblait
+-etait
++était
+@@ -50757 +50869 @@ eau
+-a
++à
+@@ -51120 +51232 @@ vous
+-a
++à
+@@ -51507 +51619 @@ inquiétant
+-a
++à
+@@ -51580 +51692,2 @@ pleuré
+-longtemps
++long
++temps
+@@ -52354 +52467 @@ ignoraient
+-complètement
++complétement
+@@ -52905 +53018 @@ se
+-racornisse
++raccornisse
+@@ -54113 +54226 @@ mère
+-a
++à
+@@ -54288 +54401 @@ vie
+-a
++à
+@@ -54344 +54457 @@ je
+-vais
++vas
+@@ -54376 +54489,2 @@ assez
+-longtemps
++long
++temps
+@@ -55393 +55507,2 @@ vis
+-longtemps
++long
++temps
+@@ -55400 +55515 @@ donc
+-ecoute
++écoute
+@@ -55408 +55523 @@ qui
+-ce
++se
+@@ -56508,0 +56624,9 @@ nue
++propriétécoquille
++du
++furne
++nu
++propriété
++au
++lieu
++de
++nue
+@@ -56798 +56922 @@ maintenant
+-a
++à
+@@ -56924 +57048 @@ francs
+-o
++ô
+@@ -57887,0 +58012 @@ saisir
++et
+@@ -57923,0 +58049,3 @@ moi
++demanda
++t
++elle
+@@ -58654,5 +58782 @@ cornoiller
+-ainsi
+-va
+-le
+-monde
+-a
++à
+@@ -58908 +59032 @@ l
+-evangile
++évangile
+@@ -60153 +60277 @@ tombé
+-a
++à
+@@ -60350,0 +60475,7 @@ les
++mulâtresseserreur
++du
++furne
++mûlatresses
++au
++lieu
++de
+@@ -60374 +60505 @@ effacèrent
+-complètement
++complétement
+@@ -60480 +60611 @@ aux
+-etats
++états
+@@ -60566,0 +60698 @@ neuf
++cent
+@@ -61241 +61373 @@ d
+-etat
++état
+@@ -61346 +61478 @@ brézé
+-ebloui
++ébloui
+@@ -62734 +62866 @@ l
+-etat
++état
+@@ -63061 +63193 @@ vie
+-epouvantable
++épouvantable
+@@ -63502 +63634 @@ l
+-eglise
++église
+@@ -63544 +63676 @@ vous
+-ecoutez
++écoutez
+@@ -63620 +63752,2 @@ de
+-longtemps
++long
++temps
+@@ -64696 +64829 @@ canne
+-a
++à
+@@ -64711 +64844 @@ se
+-sentit
++sentît
+@@ -64972 +65105 @@ voici
+-douze
++quinze
+@@ -64983,2 +65115,0 @@ tirant
+-un
+-papier
+@@ -64987,0 +65119,10 @@ sein
++une
++reconnaissance
++de
++cent
++actions
++de
++la
++banque
++de
++france
+@@ -65119 +65260,2 @@ si
+-longtemps
++long
++temps
+@@ -65185 +65327 @@ lettre
+-a
++à
+@@ -65282 +65424 @@ l
+-etude
++étude
+@@ -65578 +65720 @@ cousine
+-eugenie
++eugénie
+@@ -65890 +66032 @@ prenant
+-sou
++son
+@@ -65961 +66103,2 @@ si
+-longtemps
++long
++temps
+@@ -66431,0 +66575 @@ possession
++de
+@@ -66461,0 +66606,7 @@ pauvre
++recluseerreur
++du
++furne
++récluse
++au
++lieu
++de
+@@ -66567 +66718 @@ trente
+-six
++trois
+@@ -66737 +66888 @@ peut
+-eût
++semblerait
+@@ -66739 +66889,0 @@ elle
+-semblé
+@@ -66844 +66993,0 @@ et
+-lui
+@@ -66851,0 +67001,7 @@ sentiments
++à
++une
++femme
++qui
++était
++tout
++sentiment
+@@ -66885 +67041 @@ un
+-cortège
++cortége

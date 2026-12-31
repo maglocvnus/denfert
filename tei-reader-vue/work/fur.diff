@@ -1,0 +1,568 @@
+diff --git a/work/pg b/work/fur
+index 974a61e..9d4df93 100644
+--- a/work/pg
++++ b/work/fur
+@@ -431 +431 @@ entière
+-a
++à
+@@ -1831 +1831,2 @@ depuis
+-longtemps
++long
++temps
+@@ -1882 +1883 @@ les
+-retenus
++revenus
+@@ -2345 +2346,2 @@ envisager
+-longtemps
++long
++temps
+@@ -2594 +2596 @@ boston
+-on
++ou
+@@ -2640,2 +2642 @@ le
+-t
+-otal
++total
+@@ -3920 +3921 @@ leurs
+-lazzi
++pazzi
+@@ -3934 +3935 @@ très
+-assidûment
++assidument
+@@ -4069 +4070 @@ grassins
+-a
++à
+@@ -4324 +4325 @@ gros
+-a
++à
+@@ -4377,0 +4379 @@ renie
++les
+@@ -5534 +5536 @@ lui
+-permit
++permît
+@@ -5748 +5750,2 @@ depuis
+-longtemps
++long
++temps
+@@ -5914 +5917 @@ acquis
+-a
++à
+@@ -6003,0 +6007 @@ alors
++à
+@@ -6627 +6631,2 @@ depuis
+-longtemps
++long
++temps
+@@ -7081 +7086 @@ grassins
+-peur
++pour
+@@ -8160 +8165,2 @@ depuis
+-longtemps
++long
++temps
+@@ -8212 +8218 @@ nanon
+-a
++à
+@@ -9586,0 +9593 @@ des
++des
+@@ -9913 +9920 @@ jour
+-a
++à
+@@ -10494 +10501 @@ malveillant
+-a
++à
+@@ -10685 +10692 @@ grandet
+-a
++à
+@@ -11230,4 +11236,0 @@ curiosité
+-le
+-cousin
+-de
+-paris
+@@ -11275 +11278 @@ explication
+-a
++à
+@@ -11593 +11596 @@ en
+-ecosse
++écosse
+@@ -11689,0 +11693 @@ pour
++lui
+@@ -11839 +11843 @@ homme
+-a
++à
+@@ -12044 +12048 @@ le
+-vil
++vif
+@@ -12086 +12090,2 @@ depuis
+-longtemps
++long
++temps
+@@ -12652 +12657 @@ en
+-ecosse
++écosse
+@@ -12747 +12752,2 @@ rêver
+-longtemps
++long
++temps
+@@ -13036 +13042 @@ un
+-napperon
++naperon
+@@ -13045 +13051 @@ le
+-napperon
++naperon
+@@ -13280 +13286 @@ ne
+-put
++pût
+@@ -13784 +13790 @@ banquier
+-a
++à
+@@ -13859 +13865 @@ sens
+-la
++le
+@@ -14645 +14651 @@ famille
+-o
++ô
+@@ -14651 +14657 @@ fils
+-ecoute
++écoute
+@@ -15333,2 +15339 @@ et
+-ma
+-dame
++madame
+@@ -15418 +15423 @@ bonsoir
+-a
++à
+@@ -15420 +15425 @@ demain
+-a
++à
+@@ -15585 +15590 @@ parisien
+-a
++à
+@@ -15886 +15891 @@ cousine
+-a
++à
+@@ -16102 +16107 @@ est
+-cachottier
++cachotier
+@@ -16173 +16178 @@ le
+-cortège
++cortége
+@@ -16371 +16376 @@ heures
+-a
++à
+@@ -17648 +17653 @@ salé
+-ca
++ça
+@@ -17747 +17752 @@ qu
+-elle
++alle
+@@ -18743 +18748 @@ tilleuls
+-a
++à
+@@ -19847 +19852 @@ froid
+-dénuement
++dénûment
+@@ -20164 +20169 @@ pain
+-ca
++ça
+@@ -21009 +21014 @@ où
+-dévalez
++dévallez
+@@ -21239,2 +21244 @@ tou
+-t
+-ou
++tou
+@@ -21341 +21345 @@ ou
+-onze
++ouze
+@@ -21364 +21368 @@ dou
+-onze
++ouze
+@@ -21369,0 +21374 @@ pen
++pen
+@@ -21856 +21861 @@ manquait
+-a
++à
+@@ -22775 +22780 @@ sein
+-a
++à
+@@ -23582 +23587 @@ en
+-ecosse
++écosse
+@@ -23745 +23750 @@ qui
+-aurai
++aurait
+@@ -24202 +24207 @@ y
+-comprit
++comprît
+@@ -24267 +24272 @@ tort
+-a
++à
+@@ -24506 +24511 @@ dit
+-manon
++nanon
+@@ -24559 +24564 @@ fille
+-a
++à
+@@ -25698 +25703 @@ et
+-les
++ses
+@@ -26948 +26953 @@ ans
+-ca
++ça
+@@ -27678 +27683 @@ devant
+-le
++leur
+@@ -28283 +28288 @@ nanon
+-ca
++ça
+@@ -28372 +28377 @@ l
+-eglise
++église
+@@ -30559,6 +30563,0 @@ ville
+-promesses
+-d
+-avare
+-serments
+-d
+-amour
+@@ -30981 +30980,2 @@ tenait
+-longtemps
++long
++temps
+@@ -31973 +31973 @@ dîner
+-a
++à
+@@ -31979 +31979 @@ président
+-g
++c
+@@ -32113 +32113,2 @@ devriez
+-allez
++aller
++1
+@@ -32318 +32319,2 @@ si
+-longtemps
++long
++temps
+@@ -32677 +32679 @@ bonhomme
+-vooouuous
++voooouous
+@@ -32735 +32737 @@ expliquer
+-ecoutez
++écoutez
+@@ -32791 +32793 @@ déconfiture
+-caaaa
++çaaaa
+@@ -32858 +32860 @@ si
+-çaââ
++çaâââ
+@@ -33074 +33076 @@ no
+-ne
++no
+@@ -33082 +33084 @@ cé
+-ce
++cé
+@@ -33111 +33113 @@ dans
+-touous
++tooous
+@@ -33115 +33117 @@ cas
+-sooons
++sooous
+@@ -33145,3 +33147,3 @@ ne
+-ce
+-ce
+-ce
++co
++co
++co
+@@ -33207,2 +33209 @@ signé
+-c
+-a
++ça
+@@ -33234 +33235 @@ qu
+-ooooon
++onooon
+@@ -33388,0 +33390 @@ embrrrrououillllami
++2
+@@ -33518,2 +33520,2 @@ chose
+-ce
+-ce
++co
++co
+@@ -33576,2 +33578,2 @@ fa
+-fa
+-fa
++fâ
++fâ
+@@ -33953 +33955 @@ bon
+-bon
++on
+@@ -34191 +34193 @@ j
+-atermoie
++attermoie
+@@ -34218 +34220 @@ mais
+-nooonous
++nooouous
+@@ -34265 +34267 @@ que
+-voous
++vooous
+@@ -34278,0 +34281 @@ la
++la
+@@ -35271 +35274 @@ heure
+-a
++à
+@@ -35591 +35594 @@ l
+-ecole
++école
+@@ -35802 +35805 @@ ensemble
+-a
++à
+@@ -35817 +35820 @@ froidfond
+-ecoute
++écoute
+@@ -36114 +36117 @@ t
+-il
++i
+@@ -36227 +36230 @@ solide
+-ca
++ça
+@@ -36617 +36620 @@ adresses
+-a
++à
+@@ -36624 +36627 @@ carrossiers
+-a
++à
+@@ -36862 +36865 @@ emportèrent
+-a
++à
+@@ -38335 +38338 @@ son
+-égout
++égoût
+@@ -38437 +38440 @@ ans
+-a
++à
+@@ -39559 +39562 @@ mille
+-a
++à
+@@ -40119 +40122 @@ effrayée
+-ecoutez
++écoutez
+@@ -40145,0 +40149 @@ vous
++3
+@@ -40202 +40206 @@ un
+-sacrilège
++sacrilége
+@@ -40559 +40563 @@ fatigué
+-a
++à
+@@ -40639 +40643 @@ ce
+-dénuement
++dénûment
+@@ -41630 +41634 @@ ses
+-apophtegmes
++apophthegmes
+@@ -42367 +42371 @@ ne
+-vint
++vînt
+@@ -43752 +43756,2 @@ pour
+-longtemps
++long
++temps
+@@ -44363 +44368 @@ mienne
+-a
++à
+@@ -44447 +44452 @@ conduise
+-a
++à
+@@ -44501 +44506 @@ ce
+-cortège
++cortége
+@@ -44918 +44923 @@ réalisèrent
+-a
++à
+@@ -45670 +45675 @@ diable
+-a
++à
+@@ -45755 +45760 @@ déficit
+-a
++à
+@@ -46139,0 +46145 @@ on
++un
+@@ -46256,3 +46261,0 @@ grassins
+-chagrins
+-de
+-famille
+@@ -46457 +46460 @@ vide
+-a
++à
+@@ -46973 +46976 @@ mais
+-rien
++rin
+@@ -47899 +47902,2 @@ célébrer
+-lever
++le
++premier
+@@ -48137,0 +48142 @@ lui
++4
+@@ -48190 +48195 @@ avoir
+-paver
++payer
+@@ -48597 +48602 @@ l
+-etat
++état
+@@ -48612 +48617 @@ rente
+-atteignit
++atteignît
+@@ -48741 +48746 @@ hein
+-ca
++ça
+@@ -48954 +48959 @@ morts
+-a
++à
+@@ -48967 +48972 @@ courage
+-ote
++ôte
+@@ -49068 +49073 @@ disparut
+-ecoute
++écoute
+@@ -49165 +49170 @@ province
+-ecoute
++écoute
+@@ -49271 +49276,2 @@ de
+-son
++ton
++5
+@@ -50005 +50011 @@ reçu
+-etais
++étais
+@@ -50019 +50025 @@ semblait
+-etait
++était
+@@ -50757 +50763 @@ eau
+-a
++à
+@@ -51120 +51126 @@ vous
+-a
++à
+@@ -51507 +51513 @@ inquiétant
+-a
++à
+@@ -51580 +51586,2 @@ pleuré
+-longtemps
++long
++temps
+@@ -52354 +52361 @@ ignoraient
+-complètement
++complétement
+@@ -52905 +52912 @@ se
+-racornisse
++raccornisse
+@@ -54113 +54120 @@ mère
+-a
++à
+@@ -54288 +54295 @@ vie
+-a
++à
+@@ -54344 +54351 @@ je
+-vais
++vas
+@@ -54376 +54383,2 @@ assez
+-longtemps
++long
++temps
+@@ -55393 +55401,2 @@ vis
+-longtemps
++long
++temps
+@@ -55400 +55409 @@ donc
+-ecoute
++écoute
+@@ -55408 +55417 @@ qui
+-ce
++se
+@@ -56509,0 +56519 @@ propriété
++6
+@@ -56798 +56808 @@ maintenant
+-a
++à
+@@ -56924 +56934 @@ francs
+-o
++ô
+@@ -58654,5 +58664 @@ cornoiller
+-ainsi
+-va
+-le
+-monde
+-a
++à
+@@ -58908 +58914 @@ l
+-evangile
++évangile
+@@ -60153 +60159 @@ tombé
+-a
++à
+@@ -60351,0 +60358 @@ mulâtresses
++7
+@@ -60374 +60381 @@ effacèrent
+-complètement
++complétement
+@@ -60480 +60487 @@ aux
+-etats
++états
+@@ -60566,0 +60574 @@ neuf
++cent
+@@ -61241 +61249 @@ d
+-etat
++état
+@@ -61346 +61354 @@ brézé
+-ebloui
++ébloui
+@@ -62734 +62742 @@ l
+-etat
++état
+@@ -63061 +63069 @@ vie
+-epouvantable
++épouvantable
+@@ -63502 +63510 @@ l
+-eglise
++église
+@@ -63544 +63552 @@ vous
+-ecoutez
++écoutez
+@@ -63620 +63628,2 @@ de
+-longtemps
++long
++temps
+@@ -64696 +64705 @@ canne
+-a
++à
+@@ -64711 +64720 @@ se
+-sentit
++sentît
+@@ -65119 +65128,2 @@ si
+-longtemps
++long
++temps
+@@ -65185 +65195 @@ lettre
+-a
++à
+@@ -65282 +65292 @@ l
+-etude
++étude
+@@ -65578 +65588 @@ cousine
+-eugenie
++eugénie
+@@ -65890 +65900 @@ prenant
+-sou
++son
+@@ -65961 +65971,2 @@ si
+-longtemps
++long
++temps
+@@ -66431,0 +66443 @@ possession
++de
+@@ -66462,0 +66475 @@ recluse
++8
+@@ -66885 +66898 @@ un
+-cortège
++cortége
