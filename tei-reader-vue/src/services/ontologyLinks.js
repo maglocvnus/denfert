@@ -17,8 +17,8 @@ export function indexPersonClasses(document, lexicons, persons) {
         if (node['@type'] !== 'owl:Class' || Object.hasOwn(types, key)) {
             throw new Error('Invalid or duplicate person class: ' + key);
         }
-        const label = node['rdfs:label']?.['@value'];
-        const definition = node['rdfs:comment']?.['@value'];
+        const label = node['skos:prefLabel']?.['@value'];
+        const definition = node['skos:definition']?.['@value'];
         if (!label?.trim() || !definition?.trim()) throw new Error('Missing label or definition: ' + key);
         const parents = [].concat(node['rdfs:subClassOf'] ?? []).map(parent =>
             'type:person:' + classKey(parent['@id']));

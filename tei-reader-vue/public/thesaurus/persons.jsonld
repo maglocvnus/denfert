@@ -4,11 +4,11 @@
     {
       "@id": "/id/concept/person/person",
       "@type": "owl:Class",
-      "rdfs:label": {
+      "skos:prefLabel": {
         "@value": "person",
         "@language": "en"
       },
-      "rdfs:comment": {
+      "skos:definition": {
         "@value": "a human individual",
         "@language": "en"
       },
@@ -17,11 +17,11 @@
     {
       "@id": "/id/concept/person/cleric",
       "@type": "owl:Class",
-      "rdfs:label": {
+      "skos:prefLabel": {
         "@value": "cleric",
         "@language": "en"
       },
-      "rdfs:comment": {
+      "skos:definition": {
         "@value": "a member of the clergy",
         "@language": "en"
       },
@@ -34,11 +34,11 @@
     {
       "@id": "/id/concept/person/priest",
       "@type": "owl:Class",
-      "rdfs:label": {
+      "skos:prefLabel": {
         "@value": "priest",
         "@language": "en"
       },
-      "rdfs:comment": {
+      "skos:definition": {
         "@value": "a cleric ordained to the priesthood",
         "@language": "en"
       },
@@ -51,11 +51,11 @@
     {
       "@id": "/id/concept/person/bishop",
       "@type": "owl:Class",
-      "rdfs:label": {
+      "skos:prefLabel": {
         "@value": "bishop",
         "@language": "en"
       },
-      "rdfs:comment": {
+      "skos:definition": {
         "@value": "a priest consecrated to the episcopate",
         "@language": "en"
       },
@@ -68,11 +68,11 @@
     {
       "@id": "/id/concept/person/archbishop",
       "@type": "owl:Class",
-      "rdfs:label": {
+      "skos:prefLabel": {
         "@value": "archbishop",
         "@language": "en"
       },
-      "rdfs:comment": {
+      "skos:definition": {
         "@value": "a bishop of higher rank or office",
         "@language": "en"
       },
@@ -85,11 +85,11 @@
     {
       "@id": "/id/concept/person/archbishop-of-besancon",
       "@type": "owl:Class",
-      "rdfs:label": {
+      "skos:prefLabel": {
         "@value": "archbishop of Besançon",
         "@language": "en"
       },
-      "rdfs:comment": {
+      "skos:definition": {
         "@value": "an archbishop who heads the archdiocese of Besançon",
         "@language": "en"
       },

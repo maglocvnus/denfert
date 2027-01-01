@@ -13,7 +13,7 @@ test('JSON-LD produces OntoLex senses, class references, components and typed HT
     const graph = await jsonld.toRDF({
         ...context, '@graph': [...docs, await read('thesaurus/persons.jsonld')].flatMap(d => d['@graph'])
     }, { base, safe: true });
-    const { ontolex, lexinfo, decomp, rdfs, rdf, owl } = context['@context'];
+    const { ontolex, lexinfo, decomp, rdfs, rdf, owl, skos } = context['@context'];
     const noun = base + 'id/lexeme/fr/noun/archevêque';
     const prefix = base + 'id/lexeme/fr/prefix/arche-';
     const sense = base + 'id/sense/fr/noun/archevêque/archevêque-archbishop';
@@ -28,6 +28,12 @@ test('JSON-LD produces OntoLex senses, class references, components and typed HT
     includes(noun, ontolex + 'sense', sense);
     includes(sense, ontolex + 'reference', concept);
     includes(concept, rdf + 'type', owl + 'Class');
+    includes(concept, rdfs + 'subClassOf', base + 'id/concept/person/bishop');
+    assert.equal(skos, 'http://www.w3.org/2004/02/skos/core#');
+    includes(concept, skos + 'prefLabel', 'archbishop');
+    includes(concept, skos + 'definition', 'a bishop of higher rank or office');
+    assert.equal(objects(concept, skos + 'prefLabel')[0].language, 'en');
+    assert.equal(objects(concept, skos + 'definition')[0].language, 'en');
     includes(noun, lexinfo + 'partOfSpeech', lexinfo + 'noun');
     includes(noun, decomp + 'subterm', prefix);
     includes(prefix, rdf + 'type', lexinfo + 'Prefix');

@@ -19,7 +19,7 @@ Key design principles:
 
 ## Person types and lexical senses
 
-Edit [the person ontology](public/thesaurus/persons.jsonld) directly. Each `owl:Class` has a stable `/id/concept/person/{key}` URI, an English `rdfs:label` and an English definition in `rdfs:comment`. List immediate parents in `rdfs:subClassOf` as objects with an `@id`. Every branch leads to `/id/concept/person/person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
+Edit [the person ontology](public/thesaurus/persons.jsonld) directly. Each `owl:Class` has a stable `/id/concept/person/{key}` URI, an English `skos:prefLabel` and an English definition in `skos:definition`. List immediate parents in `rdfs:subClassOf` as objects with an `@id`. Every branch leads to `/id/concept/person/person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
 
 Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.jsonld). That sense points to `/id/concept/person/archbishop` (internally `type:person:archbishop`), a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `corresp="token:person:archeveque-besancon"` reference for the individual in [the French character register](public/fr/bibliography/characters.jsonld).
 
