@@ -1,6 +1,6 @@
 <script setup>
 import ResourceLabel from './ResourceLabel.vue';
-import ResourceDetailLine from './ResourceDetailLine.vue';
+import ResourceRelationships from './ResourceRelationships.vue';
 import { computed, ref, watch, defineAsyncComponent, toRefs } from 'vue';
 import { neighbourhood, types } from '../services/resources.js';
 import ExternalLink from './ExternalLink.vue';
@@ -50,19 +50,6 @@ const properties = computed(() => {
         if (label === 'Reference') return !linked.has('refers to');
         return true;
     });
-});
-const grouped = computed(() => {
-    const result = new Map();
-    for (const link of links.value) {
-        if (!result.has(link.label)) result.set(link.label, []);
-        result.get(link.label).push(link);
-    }
-    if (result.has('occurs in')) {
-        const citations = result.get('occurs in');
-        result.delete('occurs in');
-        result.set('occurs in', citations);
-    }
-    return result;
 });
 const graphPage = ref(0);
 watch(links, () => { graphPage.value = 0; });
@@ -133,34 +120,7 @@ function filter(key, value) {
             <AuthorGraph v-if="networkOpen" :author="{id:resource.record.identifier, name:resource.label}" />
         </details>
         <p v-if="!links.length">No relationships {{ resource.links.length ? 'match these filters' : 'recorded' }}.</p>
-        <template v-else>
-            <div v-if="embedded" class="related">
-                <section v-for="[label, items] in grouped" :key="label">
-                    <h3>{{ label }}</h3>
-                    <ResourceLink v-for="{other, edge} in items" :key="edge.id" :to="destination(other)">
-                        <span><ResourceLabel :resource="other" /> <small>{{ types[other.kind] }}</small></span>
-                        <small v-if="edge.note">{{ edge.note }}</small>
-                        <ResourceDetailLine v-if="other.citation" :parts="other.citation" />
-                        <small v-if="other.context">… {{ other.context }} …</small>
-                    </ResourceLink>
-                </section>
-            </div>
-            <table v-else>
-                <thead><tr><th>Relationship</th><th>Resource</th><th>Type</th></tr></thead>
-                <tbody>
-                    <tr v-for="{ edge, other, label } in links" :key="edge.id">
-                        <td>{{ label }}<small v-if="edge.note">{{ edge.note }}</small></td>
-                        <td><ResourceLink :to="destination(other)"><ResourceLabel :resource="other" /></ResourceLink>
-                            <ResourceDetailLine v-if="other.citation" :parts="other.citation" />
-                            <small v-if="other.context">… {{ other.context }} …</small>
-                        </td>
-                        <td>{{ types[other.kind] }}
-                            <small v-if="other.kind === 'lexeme' || other.kind === 'sense'">{{ other.record.inLanguage }} · {{ other.record.pos }}</small>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </template>
+        <ResourceRelationships v-else :key="resource.id" :links="links" :embedded="embedded" :destination="destination" />
     </div>
 </template>
 
@@ -180,12 +140,6 @@ dd { margin: 0; }
 .filters { margin: 24px 0 14px; }
 select { max-width: 100%; padding: 8px; font: inherit; color: inherit; border: 1px solid #ccd4da; border-radius: 6px; background: #fffefa; }
 .network { display: flex; height: 60dvh; min-height: 320px; margin-bottom: 16px; }
-table { width: 100%; text-align: left; border-collapse: collapse; background: #fffefa; }
-th, td { padding: clamp(6px,1.4vw,14px); border-bottom: 1px solid #dedfdc; }
-th { background: #e6edf2; }
-td:first-child::first-letter { text-transform: uppercase; }
-tr:hover { background: #eef3f6; }
-
 .graph-pages { display:flex; align-items:center; justify-content:space-between; margin:8px 0; }
 .embedded { font-size: .9rem; }
 .embedded .excerpt { padding: 10px 14px; }
@@ -196,10 +150,4 @@ tr:hover { background: #eef3f6; }
 .embedded .filters { gap:6px; margin:14px 0; }
 .embedded .filters h2 { width:100%; font-size:1rem; }
 .embedded select { padding:5px; max-width:100%; }
-.related h3 { font-size:.78rem; font-weight:600; color:#506575; margin:16px 0 3px; }
-.related h3::first-letter { text-transform:uppercase; }
-.related a { display:block; padding:8px 22px 8px 0; position:relative; text-decoration:none; border-bottom:1px solid #e3e8ea; }
-.related a::after { content:'›'; position:absolute; right:5px; top:4px; font-size:1.25rem; }
-.related a:hover { background:#eef4f7; }
-.related span small { display:inline; margin-left:.45em; }
 </style>
