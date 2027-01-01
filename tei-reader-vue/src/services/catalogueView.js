@@ -52,11 +52,11 @@ export function catalogue(index, texts) {
         return byKind.get(kind).filter(n => !language || lang(n) === language).length;
     }
     const parts = kind => [...new Set(byKind.get(kind).map(n => n.record.pos))].sort();
-    function row(n) {
+    function row(n, kind = n.kind) {
         const r = n.record;
         const language = languageNodes.find(l => l.code === lang(n));
         const links = label => related(n, label);
-        switch (n.kind) {
+        switch (kind) {
             case 'work': return [n, links('Author'), language, r.datePublished];
             case 'collection': return [n, links('Author'), links('part of')];
             case 'chapter': return [n, workOf(n), r.position];
@@ -87,7 +87,7 @@ export function catalogue(index, texts) {
                 }
                 return (!language || language === lang(n)) &&
                 (!pos || pos === n.record?.pos);
-            }).map(row)
+            }).map(n => row(n))
                 .filter(cells => !q || cells.some(cell => normalize(value(cell)).includes(normalize(q))));
             rows.sort((a, b) => {
                 const left = value(a[sort]);
@@ -102,7 +102,7 @@ export function catalogue(index, texts) {
         const offset = (page - 1) * pageSize;
         const length = Math.min(pageSize, total - offset);
         const start = ranges && reverse ? total - offset - length : offset;
-        const result = ranges ? (await texts.slice(ranges, start, length)).map(row) : rows.slice(start, start + length);
+        const result = ranges ? (await texts.slice(ranges, start, length)).map(n => row(n, kind)) : rows.slice(start, start + length);
         return { total, page, pages, rows: ranges && reverse ? result.reverse() : result };
     }
     return { count, browse, parts, ranges: texts.ranges };

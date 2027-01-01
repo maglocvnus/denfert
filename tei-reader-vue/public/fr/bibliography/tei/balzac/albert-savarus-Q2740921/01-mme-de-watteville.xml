@@ -7,9 +7,9 @@
       <w xml:id="w3" pos="PRON" lemma="quelque">quelques</w>
       <w xml:id="w4" pos="NOUN" lemma="salon" msd="Number=Plur" ana="#salon-room">salons</w>
       <w xml:id="w5" pos="PRON" lemma="où">où</w>
-      <w xml:id="w6" pos="PRON" lemma="se">se</w>
+      <w xml:id="w6" pos="PRON" lemma="se" msd="Person=3|PronType=Prs|Reflex=Yes" corresp="#m1">se</w>
       <w xml:id="w7" pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
-      <rs xml:id="m1" type="person" corresp="token:person:archeveque-besancon">
+      <rs xml:id="m1" type="person" ref="/id/character/c1">
         <w xml:id="w8" pos="DET" lemma="le">l'</w>
         <w xml:id="w9" pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
         <w xml:id="w10" pos="ADP" lemma="de">de</w>
@@ -22,14 +22,12 @@
       <w xml:id="w15" pos="CCONJ" lemma="et">et</w>
       <w xml:id="w16" pos="PRON" lemma="celui">celui</w>
       <w xml:id="w17" pos="PRON" lemma="que">qu'</w>
-      <rs xml:id="m2" type="person" corresp="token:person:archeveque-besancon">
-        <w xml:id="w18" pos="PRON" lemma="il">il</w>
-      </rs>
+      <w xml:id="w18" pos="PRON" lemma="il" corresp="#m1">il</w>
       <w xml:id="w19" pos="VERB" lemma="affectionner" msd="Tense=Imp" ana="#affectionner-main">affectionnait</w>
       <w xml:id="w20" pos="VERB" lemma="être" msd="Tense=Imp">était</w>
       <w xml:id="w21" pos="PRON" lemma="celui">celui</w>
       <w xml:id="w22" pos="ADP" lemma="de">de</w>
-      <rs xml:id="m3" type="person" corresp="token:person:baronne-de-watteville">
+      <rs xml:id="m3" type="person" ref="/id/character/c2">
         <w xml:id="w23" pos="NOUN" lemma="madame" msd="Number=Sing" ana="#madame-title">madame
         </w>
         <w xml:id="w24" pos="DET" lemma="le">la</w>
@@ -48,20 +46,22 @@
       <w xml:id="w28" pos="DET" lemma="un">Un</w>
       <w xml:id="w29" pos="NOUN" lemma="mot" msd="Number=Sing" ana="#mot-remark">mot</w>
       <w xml:id="w30" pos="ADP" lemma="sur">sur</w>
-      <rs xml:id="m4" type="person" corresp="token:person:baronne-de-watteville">
+      <rs xml:id="m4" type="person" corresp="#m3">
         <w xml:id="w31" pos="DET" lemma="ce">cette</w>
         <w xml:id="w32" pos="NOUN" lemma="dame" msd="Number=Sing" ana="#dame-rank">dame</w>
       </rs>
       <pc unit="phrase">,</pc>
-      <w xml:id="w33" pos="DET" lemma="le">le</w>
-      <w xml:id="w34" pos="NOUN" lemma="personnage" msd="Number=Sing" ana="#personnage-figure">personnage</w>
-      <w xml:id="w35" pos="ADJ" lemma="féminin" msd="Number=Sing|Gender=Masc">féminin</w>
-      <w xml:id="w36" pos="DET" lemma="le">le</w>
-      <w xml:id="w37" pos="ADV" lemma="plus">plus</w>
-      <w xml:id="w38" pos="ADJ" lemma="considérable" msd="Number=Sing|Gender=Masc">considérable</w>
-      <w xml:id="w39" pos="ADV" lemma="peut-être">peut-être</w>
-      <w xml:id="w40" pos="ADP" lemma="de">de</w>
-      <w xml:id="w41" pos="PROPN" lemma="Besançon">Besançon</w>
+      <rs xml:id="m20" type="person" corresp="#m4">
+        <w xml:id="w33" pos="DET" lemma="le">le</w>
+        <w xml:id="w34" pos="NOUN" lemma="personnage" msd="Number=Sing" ana="#personnage-figure">personnage</w>
+        <w xml:id="w35" pos="ADJ" lemma="féminin" msd="Number=Sing|Gender=Masc">féminin</w>
+        <w xml:id="w36" pos="DET" lemma="le">le</w>
+        <w xml:id="w37" pos="ADV" lemma="plus">plus</w>
+        <w xml:id="w38" pos="ADJ" lemma="considérable" msd="Number=Sing|Gender=Masc">considérable</w>
+        <w xml:id="w39" pos="ADV" lemma="peut-être">peut-être</w>
+        <w xml:id="w40" pos="ADP" lemma="de">de</w>
+        <w xml:id="w41" pos="PROPN" lemma="Besançon">Besançon</w>
+      </rs>
       <pc unit="s">.</pc>
       <note type="translation" xml:lang="en">
         A word as to this lady, the most important lady of Besançon.
@@ -71,14 +71,14 @@
   <!-- start of subsection introducing Mme de Watteville -->
   <p>
     <s>
-      <rs xml:id="m5" type="person" corresp="token:person:monsieur-de-watteville">
+      <rs xml:id="m5" type="person" ref="/id/character/c3">
         <w xml:id="w42" pos="NOUN" lemma="monsieur" msd="Number=Sing">Monsieur</w>
         <w xml:id="w43" pos="ADP" lemma="de">de</w>
         <w xml:id="w44" pos="PROPN" lemma="Watteville">Watteville</w>
       </rs>
       <pc unit="phrase">,</pc>
       <w xml:id="w45" pos="NOUN" lemma="petit-neveu" msd="Number=Sing">petit-neveu</w>
-      <rs xml:id="m6" type="person" corresp="token:person:fameux-watteville">
+      <rs xml:id="m6" type="person" ref="/id/character/c5">
         <w xml:id="w46" pos="ADP" lemma="du">du</w>
         <w xml:id="w47" pos="ADJ" lemma="fameux" msd="Number=Sing|Gender=Masc">fameux</w>
         <w xml:id="w48" pos="PROPN" lemma="Watteville">Watteville</w>
@@ -114,7 +114,7 @@
       <w xml:id="w73" pos="ADV" lemma="aussi">aussi</w>
       <w xml:id="w74" pos="ADJ" lemma="tranquille" msd="Number=Sing|Gender=Masc">tranquille</w>
       <w xml:id="w75" pos="CCONJ" lemma="que">que</w>
-      <rs xml:id="m7" type="person" corresp="token:person:fameux-watteville">
+      <rs xml:id="m7" type="person" ref="/id/character/c5">
         <w xml:id="w76" pos="DET" lemma="son">son</w>
         <w xml:id="w77" pos="NOUN" lemma="grand-oncle" msd="Number=Sing">grand-oncle</w>
       </rs>
@@ -146,12 +146,10 @@
       <w xml:id="w93" pos="DET" lemma="un">une</w>
       <w xml:id="w94" pos="NOUN" lemma="boiserie" msd="Number=Sing">boiserie</w>
       <pc unit="clause">,</pc>
-      <rs xml:id="m8" type="person" corresp="token:person:monsieur-de-watteville">
-        <w xml:id="w95" pos="PRON" lemma="il">il</w>
-      </rs>
+      <w xml:id="w95" pos="PRON" lemma="il" corresp="#m5">il</w>
       <w xml:id="w96" pos="VERB" lemma="avoir" msd="Tense=Imp">avait</w>
       <w xml:id="w97" pos="VERB" lemma="épouser" msd="VerbForm=Part|Tense=Past">épousé</w>
-      <rs xml:id="m9" type="person" corresp="token:person:baronne-de-watteville">
+      <rs xml:id="m9" type="person" ref="/id/character/c2">
         <w xml:id="w98" pos="DET" lemma="le">l'</w>
         <w xml:id="w99" pos="NOUN" lemma="héritière" msd="Number=Sing">héritière</w>
         <w xml:id="w100" pos="ADP" lemma="de">de</w>
@@ -168,7 +166,7 @@
       </note>
     </s>
     <s>
-      <rs xml:id="m10" type="person" corresp="token:person:baronne-de-watteville">
+      <rs xml:id="m10" type="person" ref="/id/character/c2">
         <w xml:id="w106" pos="NOUN" lemma="mademoiselle" msd="Number=Sing">Mademoiselle
         </w>
         <w xml:id="w107" pos="ADP" lemma="de">de</w>
@@ -190,7 +188,7 @@
       <w xml:id="w122" pos="NOUN" lemma="rente" msd="Number=Plur">rentes</w>
       <w xml:id="w123" pos="ADP" lemma="en">en</w>
       <w xml:id="w124" pos="NOUN" lemma="bien-fonds" msd="Number=Plur">biens-fonds</w>
-      <rs xml:id="m11" type="person" corresp="token:person:monsieur-de-watteville">
+      <rs xml:id="m11" type="person" ref="/id/character/c3">
         <w xml:id="w125" pos="ADP" lemma="du">du</w>
         <w xml:id="w126" pos="NOUN" lemma="baron" msd="Number=Sing">baron</w>
         <w xml:id="w127" pos="ADP" lemma="de">de</w>
@@ -205,7 +203,7 @@
     <s>
       <w xml:id="w129" pos="DET" lemma="le">L'</w>
       <w xml:id="w130" pos="NOUN" lemma="écusson" msd="Number=Sing">écusson</w>
-      <rs xml:id="m12" type="person" corresp="token:person:monsieur-de-watteville">
+      <rs xml:id="m12" type="person" ref="/id/character/c3">
         <w xml:id="w131" pos="ADP" lemma="du">du</w>
         <w xml:id="w132" pos="NOUN" lemma="gentilhomme" msd="Number=Sing">gentilhomme</w>
         <w xml:id="w133" pos="ADJ" lemma="suisse" msd="Number=Sing|Gender=Masc">suisse</w>
@@ -267,7 +265,7 @@
       <w xml:id="w166" pos="DET" lemma="le">la</w>
       <w xml:id="w167" pos="NOUN" lemma="naissance" msd="Number=Sing">naissance</w>
       <w xml:id="w168" pos="ADP" lemma="de">d'</w>
-      <rs xml:id="m13" type="person" corresp="token:person:philomene-de-watteville">
+      <rs xml:id="m13" type="person" ref="/id/character/c4">
         <w xml:id="w169" pos="DET" lemma="un">une</w>
         <w xml:id="w170" pos="NOUN" lemma="fille" msd="Number=Sing">fille</w>
       </rs>
@@ -283,7 +281,7 @@
       <w xml:id="w177" pos="ADJ" lemma="grand" msd="Number=Plur|Gender=Masc">grands</w>
       <w xml:id="w178" pos="NOUN" lemma="parent" msd="Number=Plur">parents</w>
       <w xml:id="w179" pos="ADP" lemma="de">de</w>
-      <rs xml:id="m14" type="person" corresp="token:person:baronne-de-watteville">
+      <rs xml:id="m14" type="person" ref="/id/character/c2">
         <w xml:id="w180" pos="NOUN" lemma="madame" msd="Number=Sing">madame</w>
         <w xml:id="w181" pos="ADP" lemma="de">de</w>
         <w xml:id="w182" pos="PROPN" lemma="Watteville">Watteville</w>
@@ -309,7 +307,7 @@
       <w xml:id="w192" pos="DET" lemma="le">la</w>
       <w xml:id="w193" pos="NOUN" lemma="maison" msd="Number=Sing">maison</w>
       <w xml:id="w194" pos="ADP" lemma="de">de</w>
-      <rs xml:id="m15" type="person" corresp="token:person:monsieur-de-watteville">
+      <rs xml:id="m15" type="person" ref="/id/character/c3">
         <w xml:id="w195" pos="NOUN" lemma="monsieur" msd="Number=Sing">monsieur</w>
         <w xml:id="w196" pos="ADP" lemma="de">de</w>
         <w xml:id="w197" pos="PROPN" lemma="Watteville">Watteville</w>
@@ -347,7 +345,7 @@
       </note>
     </s>
     <s>
-      <rs xml:id="m16" type="person" corresp="token:person:baronne-de-watteville">
+      <rs xml:id="m16" type="person" ref="/id/character/c2">
         <w xml:id="w222" pos="NOUN" lemma="madame" msd="Number=Sing">Madame</w>
         <w xml:id="w223" pos="PROPN" lemma="Watteville">Watteville</w>
       </rs>
@@ -369,9 +367,7 @@
       </note>
     </s>
     <s>
-      <rs xml:id="m17" type="person" corresp="token:person:baronne-de-watteville">
-        <w xml:id="w234" pos="PRON" lemma="elle">Elle</w>
-      </rs>
+      <w xml:id="w234" pos="PRON" lemma="elle" corresp="#m16">Elle</w>
       <w xml:id="w235" pos="VERB" lemma="être" msd="Tense=Pres">est</w>
       <w xml:id="w236" pos="DET" lemma="un">une</w>
       <w xml:id="w237" pos="ADP" lemma="du">des</w>

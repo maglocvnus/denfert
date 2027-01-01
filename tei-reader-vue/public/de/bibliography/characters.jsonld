@@ -14,10 +14,6 @@
       "@id": "http://purl.org/dc/terms/source",
       "@type": "@id"
     },
-    "character": {
-      "@id": "urn:denfert:character:de:",
-      "@prefix": true
-    },
     "denfert": "urn:denfert:vocab:",
     "appearsIn": {
       "@reverse": "https://schema.org/character"
@@ -29,7 +25,8 @@
     "spouse": {
       "@id": "https://schema.org/spouse",
       "@type": "@id"
-    }
+    },
+    "slug": "urn:denfert:vocab:slug"
   },
   "@graph": []
 }

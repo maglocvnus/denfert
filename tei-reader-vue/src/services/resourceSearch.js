@@ -20,6 +20,11 @@ function describe(node) {
 function entry(node) {
     const record = node.record ?? {};
     const ids = [node.id, record.identifier, record.id, node.code, ...list(record.sameAs)];
+    if (record.slug) ids.push(record.slug, 'token:person:' + record.slug);
+    if (node.legacyPath) {
+        const legacy = node.legacyPath.slice('/id/'.length).replaceAll('/', ':');
+        ids.push(legacy, 'urn:denfert:' + legacy);
+    }
     if (node.id.startsWith('wd:')) ids.push(node.id.slice(3));
     if (['character', 'person'].includes(node.kind)) ids.push('token:person:' + record.identifier);
     if (['concept', 'character'].includes(node.kind)) ids.push('urn:denfert:' + node.id);
@@ -40,6 +45,9 @@ function entry(node) {
 export function createSearch(index, texts, mentions = []) {
     const entries = [...index.all, ...mentions].map(entry);
     const paths = new Map(entries.map(e => [e.result.path, e.result]));
+    for (const node of index.all) {
+        if (node.legacyPath) paths.set(node.legacyPath, paths.get(node.path));
+    }
     async function search(input, origin) {
         const raw = input.trim();
         if (!raw) return [];

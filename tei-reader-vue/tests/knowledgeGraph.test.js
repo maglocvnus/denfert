@@ -25,8 +25,12 @@ test('graph joins the JSON-LD registers and keeps reader routes and historical e
     assert.equal(nodes.get(chapter + '-section-18').to.query.division, '37');
     assert.equal(nodes.get('fr#albert-savarus-chapitre-21').to.query.division, '38');
     assert.equal(nodes.get('wd:Q3548307').to.query.division, '6');
-    const archbishop = 'character:fr:archeveque-besancon';
-    assert.equal(nodes.get(archbishop).to.query.character, 'archeveque-besancon');
+    const archbishop = 'character:c1';
+    assert.equal(nodes.get(archbishop).to.query.character, 'c1');
+    assert.equal(nodes.get(archbishop).label, "L'archevêque de Besançon (Balzac)");
+    for (const node of graph.nodes.filter(n => n.kind === 'character' && n.record.appearsIn?.some(w => w['@id'] === novel))) {
+        assert.equal(node.label, node.record.name + ' (Balzac)');
+    }
     const links = graph.edges.filter(e => e.source === archbishop && e.target === 'wd:Q1084611');
     assert.equal(links.length, 1);
     assert.match(links[0].label, /probable/);
@@ -108,4 +112,21 @@ test('a shared collection does not bring a second author into the hierarchy', ()
         { source: 2, target: 4, kind: 'part' }, { source: 3, target: 4, kind: 'part' }
     ];
     assert.deepEqual(authorGraph({ nodes, edges }, 0).nodes.map(n => n.id), [0, 2, 4]);
+});
+
+test('character labels combine distinct authors and leave unattributed names alone', () => {
+    const people = ['A', 'B'].map(name => ({ '@id': name, identifier: name, name }));
+    const characters = [
+        { identifier: 'c1', name: 'Shared', appearsIn: [{ '@id': 'one' }, { '@id': 'two' }] },
+        { identifier: 'c2', name: 'Unknown' }
+    ];
+    const graph = buildGraph(people, { c1: {}, c2: {} }, {}, [{
+        code: 'fr', books: [], characters, graph: [
+            { '@id': 'one', '@type': 'CreativeWork', name: 'First', author: 'A' },
+            { '@id': 'two', '@type': 'CreativeWork', name: 'Second', author: ['A', 'B'] }
+        ]
+    }]);
+    assert.deepEqual(graph.nodes.filter(n => n.kind === 'character').map(n => n.label),
+        ['Shared (A, B)', 'Unknown']);
+    assert.equal(characters[0].name, 'Shared');
 });

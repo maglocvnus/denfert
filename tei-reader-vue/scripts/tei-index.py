@@ -120,6 +120,17 @@ def build():
         work = book['@id'].replace('#',lang+'#')
         manifest['sources'].append([lang, work, owner, str(path.relative_to(PUBLIC))])
         mentions = {w:m.get(ID) for m in root.iter(NS+'rs') for w in m.iter(NS+'w')}
+        expressions = {e.get(ID): e for e in root.iter() if e.tag in PREFIX and
+                       (e.get('ref') or e.get('corresp'))}
+        def referent(el):
+            visited = set()
+            while el.get('corresp'):
+                pointer = el.get('corresp')
+                if el in visited or el.get('ref') or not pointer.startswith('#') or pointer[1:] not in expressions:
+                    raise ValueError(f'Invalid or cyclic antecedent {pointer} on {el.get(ID)} in {path}')
+                visited.add(el)
+                el = expressions[pointer[1:]]
+            return el.get('ref')
         tokens = [e for e in root.iter() if e.tag in (NS+'w',NS+'pc')]
         positions = {e:i for i,e in enumerate(tokens)}
         forms = [''.join(e.itertext()).strip() for e in tokens]
@@ -143,6 +154,16 @@ def build():
             for key in {owner,work}:
                 link(key,prefix,row)
             data = {'source':source,'division':div,'label':label,'context':context}
+            if uid in expressions:
+                ref = referent(el)
+                data['ref'] = ref
+                if el.get('corresp'):
+                    data['antecedent'] = el.get('corresp')[1:]
+                if prefix == 'w':
+                    counts['single'] += 1
+                    for key in {owner,work}:
+                        link(key,'m',row)
+                link(ref,'m',row)
             if prefix == 'w':
                 lemma, pos = el.get('lemma',''), el.get('pos','')
                 sense = el.get('ana','').lstrip('#')
@@ -157,10 +178,7 @@ def build():
                     if sense:
                         link('sense:'+key+':'+sense,prefix,row)
             else:
-                ref = el.get('corresp','')
-                data.update(ref=ref,words=[w.get(ID) for w in words],category=el.get('type'))
-                if ref:
-                    link(ref,prefix,row)
+                data.update(words=[w.get(ID) for w in words],category=el.get('type'))
             shard = prefix+str(int(uid[1:])//SIZE)
             if shard not in shards:
                 manifest['shards'].append(shard)
@@ -177,7 +195,7 @@ def build():
                     for key, rows in attested.items()})
     write('manifest',manifest)
     print('Indexed sources:', len(manifest['sources']))
-    print('Indexed', counts['w'], 'words and', counts['m'], 'mentions')
+    print('Indexed', counts['w'], 'words and', counts['m'] + counts['single'], 'mentions')
 
 
 if __name__ == '__main__':

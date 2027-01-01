@@ -57,7 +57,15 @@ const peopleMode = computed(() => mode.value === 'People');
 const persons = ref(null);
 const mentions = computed(() => indexPersonMentions(chapter.value ? [chapter.value] : []));
 provide('readingMode', mode);
-provide('personReferences', { mentions, persons });
+const hoveredAntecedent = shallowRef(null);
+const focusedAntecedent = shallowRef(null);
+watch([chapter, mode], () => {
+    hoveredAntecedent.value = focusedAntecedent.value = null;
+});
+const exploration = shallowRef(null);
+const activeCharacter = computed(() => peopleMode.value && exploration.value?.kind === 'character'
+    ? exploration.value.path : null);
+provide('personReferences', { mentions, persons, hoveredAntecedent, focusedAntecedent, activeCharacter });
 
 // Initial loading (including an asynchronously fetched part) leaves the
 // resource heading visible. Only a change of division requests a chapter scroll.
@@ -162,16 +170,22 @@ watch([reader, pendingDivision, chapter], ([article, division, current], _, onCl
     onCleanup(() => cancelAnimationFrame(frame));
 }, { flush: 'post' });
 
-// A biography link opens the first visible expression for this person.
+// A biography link opens the first direct reference when available.
 watch([chapter, () => route.query.character], async ([current, key]) => {
     if (!current || !key) return;
-    const group = Array.from(mentions.value.values()).find(item => item.key === key);
+    const groups = Array.from(mentions.value.values());
+    let group = groups.find(item => item.key === key);
+    if (!group) {
+        const register = await loadPersons();
+        if (current !== chapter.value || key !== route.query.character) return;
+        group = groups.find(item => register[item.key]?.slug === key);
+    }
     if (!group) return;
     if (compact.matches) collapsed.value = true;
     mode.value = 'People';
     await nextTick();
     if (current !== chapter.value || key !== route.query.character || !peopleMode.value) return;
-    selectResource(group.first);
+    selectResource(group.firstDirect ?? group.first);
     await nextTick();
     reader.value?.querySelector('.tei-rs.selected')?.scrollIntoView({ block: 'center' });
 }, { flush: 'post' });
@@ -217,10 +231,10 @@ watch([reader, () => props.focusId, chapter], ([article, id, current], _, onClea
 }, { flush: 'post' });
 
 const explorerWidth = ref(420);
-const exploration = shallowRef(null);
 const selection = ref(0);
-provide('readerMatch', computed(() => readerMatcher(exploration.value, language.value)));
+provide('readerMatch', computed(() => activeCharacter.value ? null : readerMatcher(exploration.value, language.value, mentions.value)));
 function selectResource(node) {
+    if (peopleMode.value) reader.value?.querySelector('.text-target')?.classList.remove('text-target');
     selection.value++;
     selectedNode.value = node;
 }
@@ -228,6 +242,8 @@ function closeExplorer() {
     const origin = document.getElementById(selectedNode.value?.getAttribute('xml:id'));
     selectedNode.value = null;
     (origin?.hasAttribute('tabindex') ? origin : reader.value)?.focus({ preventScroll: true });
+    // Restoring keyboard focus on dismissal should not immediately reopen the preview.
+    focusedAntecedent.value = hoveredAntecedent.value = null;
 }
 // Preserve the text's vertical position when a column opens, closes or resizes.
 watch([selectedNode, explorerWidth], ([node], [previous]) => {

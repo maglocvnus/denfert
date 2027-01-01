@@ -77,7 +77,7 @@ test('legacy reader, register and collection links use catalogue identities', as
     for (const c of index.all.filter(n => n.kind === 'collection' && n.to)) {
         assert.equal((await open('/fr/bibliography/' + c.to.params.id + '?menu=' + c.to.query.menu)).path, c.path);
     }
-    const character = index.get('character:fr:archeveque-besancon');
+    const character = index.get('character:c1');
     assert.deepEqual(index.firstAppearance(character), { path:'/id/work/Q2740921',
-        query:{ division:'1', character:'archeveque-besancon', view:'read' } });
+        query:{ division:'1', character:'c1', view:'read' } });
 });

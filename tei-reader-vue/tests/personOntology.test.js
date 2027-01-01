@@ -32,7 +32,7 @@ test('reverse links are derived without writing them to the class document', asy
     const persons = readPersonRegister();
     const office = 'type:person:archbishop-of-besancon';
     assert.ok(concepts.archbishop.children.includes(office));
-    for (const key of ['archeveque-besancon', 'rohan-chabot']) {
+    for (const key of ['c1', 'rohan-chabot']) {
         assert.deepEqual(persons[key].instanceOf, [office]);
         assert.ok(concepts['archbishop-of-besancon'].instances.includes('token:person:' + key));
         assert.ok(!concepts.archbishop.instances.includes('token:person:' + key));
@@ -148,8 +148,8 @@ test('the reader resolves the archbishop path, French sense and registered indiv
     const office = describePersonType(ontology, 'type:person:archbishop-of-besancon');
     assert.deepEqual(office.parents.map(parent => parent.ref), [result.ref]);
     assert.ok(result.lexicalisations.some(link => link.lemma === 'archevêque'));
-    const archbishop = office.instances.find(item => item.ref === 'token:person:archeveque-besancon');
-    assert.equal(archbishop.person, persons['archeveque-besancon']);
+    const archbishop = office.instances.find(item => item.ref === 'token:person:c1');
+    assert.equal(archbishop.person, persons['c1']);
     assert.equal(archbishop.person.type, 'fictional');
     assert.equal(archbishop.person.identification, undefined);
     const historical = office.instances.find(item => item.ref === 'token:person:rohan-chabot');
@@ -163,7 +163,7 @@ test('the reader resolves the archbishop path, French sense and registered indiv
 
 test('People mode follows the registered type and excludes only the selected individual', async () => {
     const persons = readPersonRegister();
-    const key = 'archeveque-besancon';
+    const key = 'c1';
     const [reference] = persons[key].instanceOf;
     const result = describePersonType({ types: concepts, persons }, reference, key);
     assert.equal(result.label, 'archbishop of Besançon');

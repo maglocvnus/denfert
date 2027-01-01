@@ -21,7 +21,11 @@ test('search resolves local resources and authorities without fetching external 
         'https://www.wikidata.org/wiki/Q9711', 'https://viaf.org/viaf/29529595', '/id/person/Q9711']) {
         assert.deepEqual(await paths(id), ['/id/person/Q9711']);
     }
-    assert.deepEqual(await paths('token:person:archeveque-besancon'), ['/id/character/fr/archeveque-besancon']);
+    assert.equal((await search('c1', origin))[0].label, "L'archevêque de Besançon (Balzac)");
+    for (const alias of ['c1', 'archeveque-besancon', 'token:person:archeveque-besancon',
+        '/id/character/fr/archeveque-besancon', 'urn:denfert:character:fr:archeveque-besancon']) {
+        assert.deepEqual(await paths(alias), ['/id/character/c1']);
+    }
     assert.deepEqual(await paths('type:person:archbishop'), ['/id/concept/person/archbishop']);
     assert.deepEqual(await paths('urn:denfert:type:person:archbishop'), ['/id/concept/person/archbishop']);
     assert.deepEqual(await paths(origin + '/id/class/lexeme?language=fr&pos=NOUN'), ['/id/class/lexeme?language=fr&pos=NOUN']);
@@ -31,7 +35,7 @@ test('search resolves local resources and authorities without fetching external 
     assert.deepEqual(await paths('/id/%zz'), []);
     assert.deepEqual(await paths('https://other.example/id/person/Q9711'), []);
     assert.deepEqual(await paths('   '), []);
-    assert.ok((await paths('Madame Watteville')).includes('/id/character/fr/baronne-de-watteville'));
+    assert.ok((await paths('Madame Watteville')).includes('/id/character/c2'));
     const matches = await search('ARCHEVEQUE', origin);
     assert.equal(matches[0].kind, 'lexeme');
     for (const kind of ['character', 'sense', 'mention', 'concept']) assert.ok(matches.some(r => r.kind === kind));

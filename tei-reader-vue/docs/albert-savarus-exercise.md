@@ -10,9 +10,9 @@ In [chapter 1](../public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-m
 
 These links use the local development server. The paths after the host are the portable part.
 
-- [m1 in context](http://127.0.0.1:5173/id/mention/m1?view=read) highlighted the whole title, words w8–w11. [m2 in context](http://127.0.0.1:5173/id/mention/m2?view=read) highlighted *il* alone, w18. Both TEI expressions carry the same `@corresp`. The [character](http://127.0.0.1:5173/id/character/fr/archeveque-besancon) listed both, and switching to Graph preserved the probable counterpart relationship.
+- [m1 in context](http://127.0.0.1:5173/id/mention/m1?view=read) highlighted the whole title, words w8–w11. [w18 in context](http://127.0.0.1:5173/id/occurrence/w18?view=read) highlighted *il* alone, w18. The pronoun now points to `m1` through `corresp="#m1"`. The [character](http://127.0.0.1:5173/id/character/c1) listed both, and switching to Graph preserved the probable counterpart relationship.
 - Clicking [w9](http://127.0.0.1:5173/id/occurrence/w9) in the Reader offered separate paths to the occurrence, expression and sense. The sense led to [archbishop](http://127.0.0.1:5173/id/concept/person/archbishop), then [archbishop of Besançon](http://127.0.0.1:5173/id/concept/person/archbishop-of-besancon). The latter lists both the character and [Rohan-Chabot](http://127.0.0.1:5173/id/person/Q1084611). Holding the same office alone cannot establish literary influence.
-- Copy URI from m2 in Read view pasted into search as `http://127.0.0.1:5173/id/mention/m2`. Opening that address in a new tab gave the resource for *il*. Include `?view=read` to take a reader straight to the passage. Direct links to the w9 resource and to m1 in Read view also resolved in a new tab. This tested local navigation within one browser profile. Public resolution and a separate installation remain untested.
+- Copy URI from w18 in Read view pasted into search as `http://127.0.0.1:5173/id/occurrence/w18`. Opening that address in a new tab gave the resource for *il*. Include `?view=read` to take a reader straight to the passage. Direct links to the w9 resource and to m1 in Read view also resolved in a new tab. This tested local navigation within one browser profile. Public resolution and a separate installation remain untested.
 
 ## A concordance for editorial review
 

@@ -17,10 +17,10 @@ test('published family links regenerate and display from each relative’s persp
     assert.deepEqual(copy, persons);
     const family = key => Object.fromEntries(relatedPeople(persons[key], persons, types, 'family')
         .map(({ label, key }) => [label, key]));
-    const father = 'monsieur-de-watteville';
-    const mother = 'baronne-de-watteville';
-    const daughter = 'philomene-de-watteville';
-    const uncle = 'fameux-watteville';
+    const father = 'c3';
+    const mother = 'c2';
+    const daughter = 'c4';
+    const uncle = 'c5';
     assert.deepEqual(family(father), { Wife: mother, Daughter: daughter, 'Great-uncle': uncle });
     assert.deepEqual(family(mother), { Husband: father, Daughter: daughter });
     assert.deepEqual(family(daughter), { Father: father, Mother: mother });
@@ -30,15 +30,15 @@ test('published family links regenerate and display from each relative’s persp
 
 test('the two narrative mentions refer to the fictional great-uncle', async () => {
     const xml = await read('fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml');
-    const mentions = [...xml.matchAll(/<rs xml:id="m\d+" type="person" corresp="token:person:fameux-watteville">([\s\S]*?)<\/rs>/g)];
+    const mentions = [...xml.matchAll(/<rs xml:id="m\d+" type="person" ref="\/id\/character\/c5">([\s\S]*?)<\/rs>/g)];
     const phrases = mentions.map(([, content]) => content.replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' '));
     assert.deepEqual(phrases, ['du fameux Watteville', 'son grand-oncle']);
-    assert.doesNotMatch(xml, /corresp="token:person:jean-de-watteville"/);
-    const [link] = persons['fameux-watteville'].relationships.fictionalCounterpartOf;
+    assert.doesNotMatch(xml, /ref="\/id\/character\/jean-de-watteville"/);
+    const [link] = persons['c5'].relationships.fictionalCounterpartOf;
     assert.equal(link.ref, 'token:person:jean-de-watteville');
     assert.equal(link.certainty, 'probable');
     assert.deepEqual(persons['jean-de-watteville'].inverseRelationships.historicalCounterpartOf,
-        [{ ...link, ref: 'token:person:fameux-watteville' }]);
+        [{ ...link, ref: 'token:person:c5' }]);
 });
 
 test('inverse links preserve evidence and disappear when the assertion is removed', () => {
@@ -96,7 +96,7 @@ test('correspondence requires fictional to historical direction, certainty and u
 
 test('People mode resolves both correspondence directions independently of family', () => {
     for (const [fictional, historical] of [
-        ['archeveque-besancon', 'rohan-chabot'], ['fameux-watteville', 'jean-de-watteville']
+        ['c1', 'rohan-chabot'], ['c5', 'jean-de-watteville']
     ]) {
         const links = key => relatedPeople(persons[key], persons, types, 'correspondence');
         assert.deepEqual(links(fictional).map(link => link.key), [historical]);
@@ -138,7 +138,7 @@ test('each historical counterpart links to a registered character in a catalogue
                 });
             }
             const xml = await read('fr/bibliography/' + target.file);
-            assert.ok(xml.includes('corresp="token:person:' + key + '"'));
+            assert.ok(xml.includes('ref="/id/character/' + key + '"'));
         }
     }
 });
@@ -148,9 +148,9 @@ test('browser and build resolve the same JSON-LD people and aliases', async t =>
     t.mock.method(globalThis, 'fetch', async path => new Response(await read(path.slice(1))));
     const loaded = await loadPersons();
     assert.deepEqual(loaded, persons);
-    assert.ok(loaded['baronne-de-watteville'].alternativeNames.includes('Mademoiselle de Rupt'));
+    assert.ok(loaded['c2'].alternativeNames.includes('Mademoiselle de Rupt'));
     assert.equal(loaded['rohan-chabot'].birth, 1788);
     assert.equal(loaded['jean-de-watteville'].death, 1702);
-    assert.equal(loaded['fameux-watteville'].firstAppearance.division, 1);
-    assert.match(loaded['fameux-watteville'].relationships.fictionalCounterpartOf[0].note, /1702/);
+    assert.equal(loaded['c5'].firstAppearance.division, 1);
+    assert.match(loaded['c5'].relationships.fictionalCounterpartOf[0].note, /1702/);
 });

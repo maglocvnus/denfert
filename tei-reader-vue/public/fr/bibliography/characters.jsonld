@@ -14,10 +14,6 @@
       "@id": "http://purl.org/dc/terms/source",
       "@type": "@id"
     },
-    "character": {
-      "@id": "urn:denfert:character:fr:",
-      "@prefix": true
-    },
     "denfert": "urn:denfert:vocab:",
     "appearsIn": {
       "@reverse": "https://schema.org/character"
@@ -29,13 +25,14 @@
     "spouse": {
       "@id": "https://schema.org/spouse",
       "@type": "@id"
-    }
+    },
+    "slug": "urn:denfert:vocab:slug"
   },
   "@graph": [
     {
-      "@id": "character:archeveque-besancon",
+      "@id": "/id/character/c1",
       "@type": "Person",
-      "identifier": "archeveque-besancon",
+      "identifier": "c1",
       "name": "L'archevêque de Besançon",
       "gender": "Male",
       "appearsIn": [
@@ -64,12 +61,13 @@
       "denfert:firstAppearance": {
         "denfert:book": "FRA00501_Balzac",
         "denfert:division": 1
-      }
+      },
+      "slug": "archeveque-besancon"
     },
     {
-      "@id": "character:baronne-de-watteville",
+      "@id": "/id/character/c2",
       "@type": "Person",
-      "identifier": "baronne-de-watteville",
+      "identifier": "c2",
       "name": "Madame la baronne de Watteville",
       "gender": "Female",
       "appearsIn": [
@@ -83,17 +81,18 @@
         "Mademoiselle de Rupt"
       ],
       "children": [
-        "character:philomene-de-watteville"
+        "/id/character/c4"
       ],
       "denfert:firstAppearance": {
         "denfert:book": "FRA00501_Balzac",
         "denfert:division": 1
-      }
+      },
+      "slug": "baronne-de-watteville"
     },
     {
-      "@id": "character:monsieur-de-watteville",
+      "@id": "/id/character/c3",
       "@type": "Person",
-      "identifier": "monsieur-de-watteville",
+      "identifier": "c3",
       "name": "Monsieur le baron de Watteville",
       "gender": "Male",
       "appearsIn": [
@@ -106,29 +105,30 @@
         "Baron de Watteville"
       ],
       "spouse": [
-        "character:baronne-de-watteville"
+        "/id/character/c2"
       ],
       "children": [
-        "character:philomene-de-watteville"
+        "/id/character/c4"
       ],
       "relatedTo": [
         {
           "@type": "Role",
           "roleName": "great-uncle",
           "relatedTo": {
-            "@id": "character:fameux-watteville"
+            "@id": "/id/character/c5"
           }
         }
       ],
       "denfert:firstAppearance": {
         "denfert:book": "FRA00501_Balzac",
         "denfert:division": 1
-      }
+      },
+      "slug": "monsieur-de-watteville"
     },
     {
-      "@id": "character:philomene-de-watteville",
+      "@id": "/id/character/c4",
       "@type": "Person",
-      "identifier": "philomene-de-watteville",
+      "identifier": "c4",
       "name": "Philomène de Watteville",
       "gender": "Female",
       "appearsIn": [
@@ -139,12 +139,13 @@
       "denfert:firstAppearance": {
         "denfert:book": "FRA00501_Balzac",
         "denfert:division": 1
-      }
+      },
+      "slug": "philomene-de-watteville"
     },
     {
-      "@id": "character:fameux-watteville",
+      "@id": "/id/character/c5",
       "@type": "Person",
-      "identifier": "fameux-watteville",
+      "identifier": "c5",
       "name": "Le fameux Watteville",
       "gender": "Male",
       "appearsIn": [
@@ -164,7 +165,8 @@
       "denfert:firstAppearance": {
         "denfert:book": "FRA00501_Balzac",
         "denfert:division": 1
-      }
+      },
+      "slug": "fameux-watteville"
     }
   ]
 }

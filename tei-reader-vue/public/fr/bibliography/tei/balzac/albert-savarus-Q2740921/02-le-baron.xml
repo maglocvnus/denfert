@@ -2,7 +2,7 @@
         <head>Le baron</head>
         <p>
           <s>
-            <rs xml:id="m18" type="person" corresp="token:person:monsieur-de-watteville">
+            <rs xml:id="m18" type="person" ref="/id/character/c3">
               <w xml:id="w266" pos="NOUN" lemma="monsieur" msd="Number=Sing">Monsieur</w>
               <w xml:id="w267" pos="DET" lemma="le">le</w>
               <w xml:id="w268" pos="NOUN" lemma="baron" msd="Number=Sing">baron</w>
@@ -30,9 +30,7 @@
             <w xml:id="w285" pos="PRON" lemma="quoi">quoi</w>
             <pc unit="clause">,</pc>
             <w xml:id="w286" pos="CCONJ" lemma="car">car</w>
-            <rs xml:id="m19" type="person" corresp="token:person:monsieur-de-watteville">
-              <w xml:id="w287" pos="PRON" lemma="il">il</w>
-            </rs>
+            <w xml:id="w287" pos="PRON" lemma="il" corresp="#m18">il</w>
             <w xml:id="w288" pos="VERB" lemma="jouir" msd="Tense=Imp">jouissait</w>
             <w xml:id="w289" pos="ADP" lemma="de">d'</w>
             <w xml:id="w290" pos="DET" lemma="un">une</w>

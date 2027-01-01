@@ -1,6 +1,8 @@
 import { lexemeId, senseId } from './lexicon.js';
 
 export const textPath = id => '/id/' + (id.startsWith('m') ? 'mention/' : 'occurrence/') + id;
+// Retired single-word wrappers remain resolvable through their original occurrence.
+const retiredMentions = { m2: 'w18', m8: 'w95', m17: 'w234', m19: 'w287' };
 const pageSize = 16;
 
 async function read(file) {
@@ -35,8 +37,6 @@ function link(other, source, target, predicate, label = predicate) {
 // Keep the large concordances outside the resident knowledge graph.
 export function textIndex(index, manifest) {
     const { groups, sources, size } = manifest;
-    const people = new Map();
-    for (const node of index.individuals) people.set('token:person:' + node.record.identifier, node);
 
     const cache = new Map();
     async function lookup(id) {
@@ -57,17 +57,19 @@ export function textIndex(index, manifest) {
     async function resolve(path) {
         const match = /^\/id\/(?:mention\/(m[1-9]\d*)|occurrence\/(w[1-9]\d*))$/.exec(path);
         if (!match) return index.resolve(path);
-        const id = match[1] || match[2];
+        const id = retiredMentions[match[1]] ?? match[1] ?? match[2];
         const record = await lookup(id);
         if (!record) return;
         const [lang, workId, ownerId, file] = sources[record.source];
         const work = index.get(workId);
         const owner = index.get(ownerId);
+        // The index also resolves indirect mentions for character lists and counts.
+        const directRef = record.antecedent ? undefined : record.ref;
         const properties = [];
         for (const [label, text] of Object.entries({
             Language: lang, Lemma: record.lemma, 'Part of speech': record.pos,
             Features: record.msd, Sense: record.sense, Type: record.category,
-            Reference: record.ref
+            Reference: directRef
         })) {
             if (text) properties.push({ label, text });
         }
@@ -77,8 +79,12 @@ export function textIndex(index, manifest) {
         }
         connect(owner, 'occurs in');
         if (owner !== work) connect(work, 'occurs in');
+        if (directRef) connect(index.resolve(directRef), 'refers to');
+        if (record.antecedent) {
+            const antecedent = await lookup(record.antecedent);
+            connect(item(record.antecedent, antecedent.label), 'has antecedent');
+        }
         if (record.words) {
-            connect(people.get(record.ref), 'refers to');
             const words = await Promise.all(record.words.map(lookup));
             words.forEach((word, i) => connect(item(record.words[i], word.label), 'contains'));
         } else {
@@ -96,7 +102,7 @@ export function textIndex(index, manifest) {
 
     function lists(resource) {
         const key = ['character','person'].includes(resource.kind)
-            ? 'token:person:' + resource.record.identifier : resource.id;
+            ? resource.path : resource.id;
         return groups[key] ?? {};
     }
 
@@ -150,7 +156,7 @@ export function textIndex(index, manifest) {
         return Promise.all(rows.map(async ([id, label, context, source]) => {
             const [lang, work] = sources[source];
             const record = await lookup(id);
-            return { ...item(id, label, context), record, lang, book: index.get(work), referent: people.get(record.ref) };
+            return { ...item(id, label, context), record, lang, book: index.get(work), referent: index.resolve(record.ref) };
         }));
     }
     return { resolve, lists, page, ranges, slice };

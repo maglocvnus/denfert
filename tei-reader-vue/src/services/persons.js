@@ -4,8 +4,6 @@ import { buildPersonRegister } from './personRegister.js';
 
 const TEI_NS = 'http://www.tei-c.org/ns/1.0';
 
-const PERSON_PREFIX = 'token:person:';
-
 const characterGraphs = new Map();
 export function loadCharacters({ code }) {
     if (!characterGraphs.has(code)) {
@@ -39,15 +37,25 @@ export function indexPersonMentions(chapters) {
     const mentions = new Map();
     for (const { element } of chapters) {
         const groups = new Map();
-        for (const expression of element.getElementsByTagNameNS(TEI_NS, 'rs')) {
-            if (expression.getAttribute('type') !== 'person') continue;
-            const reference = expression.getAttribute('corresp');
-            if (!reference?.startsWith(PERSON_PREFIX)) continue;
-            const key = reference.slice(PERSON_PREFIX.length);
+        const expressions = Array.from(element.querySelectorAll('rs[type="person"], w[ref], w[corresp]'))
+            .filter(node => node.namespaceURI === TEI_NS);
+        const byId = new Map(expressions.map(node => [node.getAttribute('xml:id'), node]));
+        for (const expression of expressions) {
+            let target = expression;
+            const visited = new Set();
+            while (target && !visited.has(target) && target.hasAttribute('corresp')) {
+                visited.add(target);
+                target = byId.get(target.getAttribute('corresp').slice(1));
+            }
+            const key = /^\/id\/character\/(c[1-9]\d*)$/.exec(target?.getAttribute('ref'))?.[1];
             if (!key || expression.closest('head, note')) continue;
-            // Group by person for the first-mention marker, keeping each expression as its own map key.
-            if (!groups.has(key)) groups.set(key, { key, first: expression });
-            mentions.set(expression, groups.get(key));
+            // A pronoun can precede the first direct reference in the chapter.
+            if (!groups.has(key)) groups.set(key, { key, first: expression, firstDirect: null, antecedents: new Map() });
+            const group = groups.get(key);
+            if (expression === target) group.firstDirect ??= expression;
+            // Each direct expression anchors its own chain, even for the same character.
+            group.antecedents.set(expression, target);
+            mentions.set(expression, group);
         }
     }
     return mentions;
@@ -75,7 +83,7 @@ export function relatedPeople(person, persons, types, category) {
             const type = types[kind];
             if (type?.category !== category) continue;
             for (const link of links) {
-                const key = link.ref.slice(PERSON_PREFIX.length);
+                const key = link.ref.slice('token:person:'.length);
                 const relative = persons[key];
                 const label = type.relative?.[relative.gender] ?? type.relative?.default;
                 results.push({ ...link, key, kind, name: relative.name, label });

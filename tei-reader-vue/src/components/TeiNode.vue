@@ -75,10 +75,26 @@ const htmlTag = computed(() => {
 
 const mode = inject('readingMode');
 const match = inject('readerMatch', null);
-const { mentions, persons } = inject('personReferences');
-const group = computed(() => teiName.value === 'rs' && mode.value === 'People'
+const { mentions, persons, hoveredAntecedent, focusedAntecedent, activeCharacter } = inject('personReferences');
+const group = computed(() => mode.value === 'People'
     ? mentions.value.get(props.node) : null);
-const person = computed(() => group.value?.first === props.node
+const antecedent = computed(() => group.value?.antecedents.get(props.node));
+const personEvents = computed(() => group.value ? {
+    mouseover(event) {
+        event.stopPropagation();
+        hoveredAntecedent.value = antecedent.value;
+    },
+    mouseleave() {
+        if (hoveredAntecedent.value === antecedent.value) hoveredAntecedent.value = null;
+    },
+    focus(event) {
+        if (event.target.matches(':focus-visible')) focusedAntecedent.value = antecedent.value;
+    },
+    blur() {
+        if (focusedAntecedent.value === antecedent.value) focusedAntecedent.value = null;
+    }
+} : {});
+const person = computed(() => group.value?.firstDirect === props.node
     ? persons.value?.[group.value.key] ?? {} : null);
 
 const isEvent = computed(() => mode.value === 'Events' && teiName.value === 'w' && isSimplePast(props.node));
@@ -97,13 +113,24 @@ const cssClasses = computed(() => {
 
     const classes = [`tei-${teiName.value}`];
 
+    if (group.value) {
+        if (teiName.value === 'w') classes.push('tei-rs');
+        const preview = hoveredAntecedent.value ?? focusedAntecedent.value;
+        const selected = group.value.antecedents.get(props.selectedNode);
+        if (activeCharacter.value === '/id/character/' + group.value.key) {
+            classes.push('character-highlight');
+        } else if (preview === antecedent.value || (!activeCharacter.value && selected === antecedent.value)) {
+            classes.push('chain-highlight');
+        }
+        if (props.node.hasAttribute('corresp')) classes.push('indirect-reference');
+    }
     if (isEvent.value) {
         classes.push('event-highlight');
     }
     if (teiName.value === 'w' && match?.value?.(props.node)) classes.push('resource-match');
     if (selectable.value) {
         classes.push('clickable');
-        if (props.node === props.selectedNode) {
+        if (props.node === props.selectedNode && !activeCharacter.value) {
             classes.push('selected');
         }
     }
@@ -154,7 +181,7 @@ function handleClick(event) {
         :role="isButton ? 'button' : undefined"
         :tabindex="isButton ? 0 : undefined"
         :aria-pressed="isButton ? node === selectedNode : undefined"
-        v-on="isButton ? { keydown: activateResource } : {}"
+        v-on="isButton ? { keydown: activateResource, ...personEvents } : {}"
         @click="handleClick"
     >
         <span v-if="teiName === 'milestone' && node.getAttribute('rend') === 'asterisk'"

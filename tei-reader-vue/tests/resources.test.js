@@ -27,6 +27,7 @@ test('resource paths round-trip and preserve reader links and both directions', 
     assert.equal(chapter.to.query.division, '1');
     assert.ok(chapter.links.some(link => link.other === novel));
     const bishop = index.resolve('/id/character/fr/archeveque-besancon');
+    assert.equal(bishop, index.resolve('/id/character/c1'));
     assert.equal(canRead(bishop), false);
     assert.equal(canRead(balzac), false);
     assert.equal(canRead(novel), true);

@@ -18,9 +18,9 @@
 
 ## Types, individuals and lexical senses
 
-Use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual. Keep the keys in each JSON file local. An ontological token is the individual being referred to. A word token is one occurrence of a word in the TEI text.
+Within the reader’s internal ontology, use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual. Character identifiers are global across all registers. An ontological token is the individual being referred to. A word token is one occurrence of a word in the TEI text.
 
-- Use `<rs type="person" corresp="token:person:KEY">` to enclose each reference to a person in the [person register](public/fr/bibliography/characters.jsonld). For example, the full expression *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
+- Use `<w>` for one word and `<rs type="person">` for a multiword reference to a person in the [person register](public/fr/bibliography/characters.jsonld). For example, the full expression *l’archevêque de Besançon* identifies `/id/character/c1`.
 - Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `#archevêque-archbishop`. Its [lexical sense](public/fr/lexicon/nouns.jsonld) links to `/id/concept/person/archbishop` through `concept`. Several senses can share a type.
 - Link occupational types through `occupationalCategory.@id` on the occupation, including occupations nested in roles. The [historical register](public/prosopography/README.md) and the character registers share the person thesaurus.
 - In the [ontology](public/thesaurus/persons.jsonld), link each class to its immediate parents via `rdfs:subClassOf`. For example, `/id/concept/person/archbishop` has parent `/id/concept/person/bishop`. The reader derives children, instances and lexicalisations. Run `npm run lexicon:sync` to validate links.
@@ -584,26 +584,50 @@ Check `@pos`, `@lemma` and `@msd` for common nouns, proper nouns, verbs and adje
 
 Review the French narrative one expression at a time. Exclude chapter headings. Mark individuals, including those mentioned inside group descriptions or appositions. Skip groups and appositional descriptions themselves. Exclude predicative noun phrases that attribute a property, status or role to an already identified individual.
 
+### Allocating a character identifier
+
+Search all registers by name, alternate name and slug before creating a character. Reuse the same URI across works and translations when the fictional individual is the same. The register language only determines where the record is stored.
+
+Run `npm run character:add -- --name "Albert Savarus"` for a new character. The command defaults to the French register. Use `--lang de` to store a German record and `--slug albert-savarus-balzac` to disambiguate a name. The command prints the new URI. Add the appropriate work, first appearance and other evidence to the generated record.
+
+Commit the updated register and `scripts/character-counter.json` together. Never renumber, recycle IDs or lower the counter. Coordinate allocations across separate checkouts. Preserve the descriptive `slug` as a searchable alias. Use only the canonical URI in TEI and JSON-LD relationships.
+
 ### Linking a person to a referring expression
 
-Enclose each complete personal reference, including a single name or pronoun, in `<rs type="person" corresp="token:person:KEY">`. Resolve the key in [characters.jsonld](public/fr/bibliography/characters.jsonld). Keep the person reference on the wrapper alone. Preserve the tokens, their grammatical attributes and lexical sense links in `@ana`.
+Use the smallest element that represents the complete expression. For one word, put the link directly on its existing `<w>`. For multiple words, put it on a single `<rs type="person">` around the span. Preserve grammatical attributes and lexical `@ana` links on the words.
 
+- Use `@ref` for a direct identification. Copy the character’s canonical `@id` from the [register](public/fr/bibliography/characters.jsonld). A standalone name used referentially could be encoded as `<w pos="PROPN" lemma="Philomène" ref="/id/character/c4">Philomène</w>`.
+- Use `@corresp` for an anaphoric expression with a known textual antecedent. Point to the antecedent’s `xml:id` in the same chapter with a local fragment such as `#m1` or `#w18`. Choose the antecedent the expression depends on, even when another person is mentioned closer to it. A chain must end at a direct reference. Use only one of these attributes per expression.
+- For a multiword anaphor, place `@corresp` on the complete `<rs>`. In *cette dame*, the demonstrative retrieves *madame la baronne de Watteville* in the preceding sentence. Encode `<rs xml:id="m4" type="person" corresp="#m3">` around `w31` and `w32`. Leave both words’ lexical annotations intact. Sharing a character alone does not establish anaphoric dependence.
+- A single word keeps its occurrence URI, including when listed among a character’s mentions. Do not allocate a separate mention ID. The index records the immediate antecedent and resolves the character for navigation, highlighting and counts.
+- In the browser’s Table and Graph views, display **Refers to** only for an explicit `@ref`. For `@corresp`, display **Has antecedent** and omit the inferred character link and raw Reference field. Follow the antecedent to reach the character. People mode and character mention lists include both direct and indirect references. For example, `w6` and `w18` link to `m1`, and all three count as mentions of `c1`.
+
+- People mode underlines direct references (`@ref`) and leaves indirect references (`@corresp`) unmarked at rest. Hovering over or giving keyboard focus to any member of a chain highlights the direct expression and every expression whose `@corresp` resolves to it in pale yellow. Other expressions with the same character URI stay separate. For example, hovering over any of *se* (`w6`), *l’archevêque de Besançon* (`m1`) or *il* (`w18`) highlights all three. Only the first visible direct reference to each person in a chapter receives an icon. In the opening sentence the icon belongs to `m1`, even though `w6` comes first.
+- Clicking an expression pins its antecedent chain. The selected expression is deep yellow and the remaining members stay pale yellow after the pointer leaves. Hovering over a different chain previews it in pale yellow without moving the selection. Clicking another expression transfers the selection.
+- Opening the character through **Refers to** replaces the yellow selection with pale green across all direct and indirect references to that character in the chapter, including other antecedent chains. Returning to the original expression restores its chain. Close the panel or press Escape to clear the selection.
 - Include honorifics, determiners, titles, modifiers and identifying complements, as in *madame la baronne de Watteville* and *l’héritière de la célèbre famille de Rupt*. Keep contracted tokens intact, as in *du baron de Watteville*.
-- Stop before surrounding punctuation and appositions. In *Monsieur de Watteville, petit-neveu du fameux Watteville*, mark *Monsieur de Watteville* and *du fameux Watteville* separately.
+- Keep punctuation and appositions outside the preceding span. When an apposition itself identifies the same individual, mark it separately and point `@corresp` to the expression it immediately restates. Assess each case individually. In *Monsieur de Watteville, petit-neveu du fameux Watteville*, mark *Monsieur de Watteville* and *du fameux Watteville* separately.
 - Mark an indefinite description only when it introduces a specific individual. In *une fille qui fut nommée Philomène*, mark *une fille* alone. The naming clause supplies the name.
 - Include the possessive determiner in *son grand-oncle* and link the whole phrase to the great-uncle. Do not separately mark the possessor.
-- Wrap personal pronouns with identifiable individual antecedents. Skip relative pronouns and reflexives integral to lexicalised verbs such as *se* in *se produisait*.
+- Link personal pronouns with identifiable individual antecedents. Skip relative pronouns.
+- Give every reflexive pronoun a `@corresp` on its `<w>`, including elided forms and reflexives integral to lexicalised pronominal verbs. Point to the expression identifying its subject, even when the subject follows the verb. In *se produisait l’archevêque de Besançon*, `w6` points forward to `m1`. Preserve the pronominal sense on the verb.
 - Nest independently referring expressions when one contains another. In *la fille de la baronne de Watteville*, the outer `<rs>` identifies the daughter and the inner `<rs>` encloses *la baronne de Watteville*. In People mode, highlight the selected span including all its contents.
 - Defer crossing or discontinuous references for individual review. Do not force them into nested spans or duplicate tokens.
 
 ```xml
-<rs type="person" corresp="token:person:archeveque-besancon">
+<w xml:id="w6" pos="PRON" lemma="se" msd="Person=3|PronType=Prs|Reflex=Yes" corresp="#m1">se</w>
+<w xml:id="w7" pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
+<rs xml:id="m1" type="person" ref="/id/character/c1">
   <w pos="DET" lemma="le">l'</w>
   <w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
   <w pos="ADP" lemma="de">de</w>
   <w pos="PROPN" lemma="Besançon">Besançon</w>
 </rs>
+<!-- Later in the same sentence -->
+<w xml:id="w18" pos="PRON" lemma="il" corresp="#m1">il</w>
 ```
+
+The other pronouns already reviewed are `w95 → m5` (the baron), `w234 → m16` (the baronne) and `w287 → m18` (the baron). Former mention URLs for `m2`, `m8`, `m17` and `m19` resolve to their respective occurrences.
 
 ### Register and review decisions
 
@@ -617,71 +641,71 @@ Enclose each complete personal reference, including a single name or pronoun, in
 - Use the `correspondence` category in the [relationship ontology](public/thesaurus/relationships.json). Read the predicate from the entry to its target. The fictional archbishop **is the fictional counterpart of** Rohan-Chabot.
 - Use `denfert:historicalCounterpart` on the character. Each entry names a historical Wikidata ID in `denfert:person.@id` and records `denfert:certainty` and optionally `denfert:note`. See [the example](public/prosopography/README.md#linking-a-character-to-a-biography).
 - The reader generates the historical inverse in memory, preserving certainty and notes.
-- For *Le fameux Watteville*, link `fameux-watteville` to `jean-de-watteville` with probable certainty. Keep the chronological difficulty in the correspondence note and the narrative kinship in the family category.
+- For *Le fameux Watteville*, link `c5` to `jean-de-watteville` with probable certainty. Keep the chronological difficulty in the correspondence note and the narrative kinship in the family category.
 
 #### Family relationships
 
-- Record kinship and marriage between person entities in [the register](public/fr/bibliography/characters.jsonld). Use the fictional characters for relationships stated in the novel. Do not transfer kinship to historical counterparts. Keep `@corresp` for mentions of people and `@ana` for lexical senses.
-- Use `children` and `spouse` arrays of character IDs. For example, the baron has `"children": ["character:philomene-de-watteville"]`. Record each relationship in one direction only.
-- For more distant kinship, use a `relatedTo` role naming the target’s relationship to the source. For example, the baron links to `character:fameux-watteville` with `roleName` set to `great-uncle`.
+- Record kinship and marriage between person entities in [the register](public/fr/bibliography/characters.jsonld). Use the fictional characters for relationships stated in the novel. Do not transfer kinship to historical counterparts. Keep `@ref` for mentions of people and `@ana` for lexical senses.
+- Use `children` and `spouse` arrays of character IDs. For example, the baron has `"children": ["/id/character/c4"]`. Record each relationship in one direction only.
+- For more distant kinship, use a `relatedTo` role naming the target’s relationship to the source. For example, the baron links to `/id/character/c5` with `roleName` set to `great-uncle`.
 - Each family relationship type defines a label, category, inverse and display labels for the relative. An inverse may depend on the target’s gender. For example, `greatNephewOf` generates `greatUncleOf` on the male target. In People mode, `parentOf` points to a child and `childOf` points to a parent.
 - Run `npm run lexicon:sync` to validate the forward relationships. The reader generates direct inverses without inferring additional kinship.
 
 #### Reviewed person mentions
 
-**1. Approved and updated** — [*l’archevêque de Besançon*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L12) links to `archeveque-besancon`. This is the fictional character in *Albert Savarus*. Louis-François-Auguste de Rohan-Chabot (`rohan-chabot`) is a probable historical counterpart given the [succession dates](https://catholic-hierarchy.org/diocese/dbesa.html) and the later references to the [late archbishop](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/11-entre-mere-et-fille.xml#L55) and [Philomène’s confirmation](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/14-l-etincelle-sur-la-poudre.xml#L104).
+**1. Approved and updated** — [*l’archevêque de Besançon*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L12) links to `c1`. This is the fictional character in *Albert Savarus*. Louis-François-Auguste de Rohan-Chabot (`rohan-chabot`) is a probable historical counterpart given the [succession dates](https://catholic-hierarchy.org/diocese/dbesa.html) and the later references to the [late archbishop](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/11-entre-mere-et-fille.xml#L55) and [Philomène’s confirmation](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/14-l-etincelle-sur-la-poudre.xml#L104).
 
-**2. Approved and updated** — [*il*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L23) in *et celui qu’il affectionnait* reuses `archeveque-besancon`.
+**2. Approved and updated** — [*il*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L23) in *et celui qu’il affectionnait* reuses `c1`.
 
-**3. Approved and updated** — [*madame la baronne de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L28) links to `baronne-de-watteville`.
+**3. Approved and updated** — [*madame la baronne de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L28) links to `c2`.
 
-**4. Approved and updated** — [*cette dame*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L46) reuses `baronne-de-watteville`. Corrected *cette* to `DET`.
+**4. Approved and updated** — [*cette dame*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L49) points to `m3` through `corresp="#m3"` and resolves to `c2`. Corrected *cette* to `DET`.
 
-**5. Skipped** — [*le personnage féminin le plus considérable peut-être de Besançon*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L49) is an apposition.
+**5. Annotated** — [*le personnage féminin le plus considérable peut-être de Besançon*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L54) is a definite description in apposition to *cette dame*. The separate expression `m20` spans `w33` through `w41` and points to `m4`, which in turn points to `m3`. The comma and full stop remain outside the span.
 
-**6. Approved and updated** — [*Monsieur de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L67) links to `monsieur-de-watteville`.
+**6. Approved and updated** — [*Monsieur de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L67) links to `c3`.
 
 **7. Skipped** — [*petit-neveu du fameux Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L71) is an apposition.
 
-**8. Approved and updated** — [*du fameux Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L72) links to the fictional `fameux-watteville`. The correspondence with the historical `jean-de-watteville` is probable despite the chronological difficulty with the stated kinship. See [Jean Gérard Joseph de Watteville](https://hls-dhs-dss.ch/fr/articles/045774/2013-05-16/).
+**8. Approved and updated** — [*du fameux Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L72) links to the fictional `c5`. The correspondence with the historical `jean-de-watteville` is probable despite the chronological difficulty with the stated kinship. See [Jean Gérard Joseph de Watteville](https://hls-dhs-dss.ch/fr/articles/045774/2013-05-16/).
 
 **9. Skipped** — [*le plus heureux et le plus illustre des meurtriers et des renégats*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L76) is an apposition.
 
 **10. Skipped** — [*dont*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L88) is a relative pronoun.
 
-**11. Approved and updated** — [*son grand-oncle*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L104) reuses `fameux-watteville`.
+**11. Approved and updated** — [*son grand-oncle*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L104) reuses `c5`.
 
-**12. Approved and updated** — [*il*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L134) in *il avait épousé* reuses `monsieur-de-watteville`.
+**12. Approved and updated** — [*il*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L134) in *il avait épousé* reuses `c3`.
 
-**13. Approved and updated** — [*l’héritière de la célèbre famille de Rupt*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L137) reuses `baronne-de-watteville`. The family receives no separate annotation because the review covers individuals only.
+**13. Approved and updated** — [*l’héritière de la célèbre famille de Rupt*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L137) reuses `c2`. The family receives no separate annotation because the review covers individuals only.
 
-**14. Approved and updated** — [*Mademoiselle de Rupt*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L152) reuses `baronne-de-watteville`. Her maiden name is recorded in `characters.jsonld`.
+**14. Approved and updated** — [*Mademoiselle de Rupt*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L152) reuses `c2`. Her maiden name is recorded in `characters.jsonld`.
 
-**15. Approved and updated** — [*du baron de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L173) reuses `monsieur-de-watteville`. *Baron de Watteville* is recorded in `alternateName`.
+**15. Approved and updated** — [*du baron de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L173) reuses `c3`. *Baron de Watteville* is recorded in `alternateName`.
 
-**16. Approved and updated** — [*du gentilhomme suisse*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L186) reuses `monsieur-de-watteville`.
+**16. Approved and updated** — [*du gentilhomme suisse*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L186) reuses `c3`.
 
-**17. Approved and updated** — [*une fille*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L242) introduces `philomene-de-watteville`.
+**17. Approved and updated** — [*une fille*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L242) introduces `c4`.
 
-**18. Skipped** — [*Philomène*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L247) in *qui fut nommée Philomène*. Leave this occurrence without `@corresp`.
+**18. Skipped** — [*Philomène*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L247) in *qui fut nommée Philomène*. Leave this occurrence without `@ref`.
 
-**19. Approved and updated** — [*madame de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L254) reuses `baronne-de-watteville`. The grandparents are a group, so only the embedded name is marked. Added *Madame de Watteville* to `alternateName`.
+**19. Approved and updated** — [*madame de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L254) reuses `c2`. The grandparents are a group, so only the embedded name is marked. Added *Madame de Watteville* to `alternateName`.
 
-**20. Approved and updated** — [*monsieur de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L276) in *la maison de monsieur de Watteville*. Linked the full name to `monsieur-de-watteville`.
+**20. Approved and updated** — [*monsieur de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L276) in *la maison de monsieur de Watteville*. Linked the full name to `c3`.
 
-**21. Approved and updated** — [*Madame Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L312). Linked the full name to `baronne-de-watteville` and added *Madame Watteville* to `alternateName`.
+**21. Approved and updated** — [*Madame Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L312). Linked the full name to `c2` and added *Madame Watteville* to `alternateName`.
 
-**22. Approved and updated** — [*Elle*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L332) in *Elle est une des reines* refers to `baronne-de-watteville`.
+**22. Approved and updated** — [*Elle*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L332) in *Elle est une des reines* refers to `c2`.
 
 **23. Skipped** — [*une des reines de la sainte confrérie*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L334). This predicate describes the baroness’s social role.
 
 ## Chapter 2 review of references to people
 
-**1. Approved and updated** — [*Monsieur le baron de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L440). Linked the full name to `monsieur-de-watteville` and used the full title as the default name. *Monsieur de Watteville* is recorded in `alternateName`.
+**1. Approved and updated** — [*Monsieur le baron de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L440). Linked the full name to `c3` and used the full title as the default name. *Monsieur de Watteville* is recorded in `alternateName`.
 
-**2. Approved and updated** — [*il*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L466) in *car il jouissait* refers to `monsieur-de-watteville`.
+**2. Approved and updated** — [*il*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L466) in *car il jouissait* refers to `c3`.
 
-**3. Pending** — [*sa femme*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/02-le-baron.xml#L8). Proposed link on the full expression to `baronne-de-watteville`.
+**3. Pending** — [*sa femme*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/02-le-baron.xml#L8). Proposed link on the full expression to `c2`.
 
 ## Chapter 3 sentence and punctuation review
 
@@ -804,4 +828,4 @@ The numeric suffix is an allocated identifier, independent of position.
   words and punctuation. The XML is authoritative.
 - A lemma link requires an existing lexical entry with matching language, lemma and
   part of speech. A sense link additionally requires an explicit matching `ana`.
-  Referring expressions use their own `corresp`. No sense is inferred.
+  Referring expressions use `ref` or resolve through `corresp`. No sense is inferred.

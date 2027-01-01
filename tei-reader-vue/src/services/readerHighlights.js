@@ -1,13 +1,17 @@
 import { lexemeId, senseId } from './lexicon.js';
 
 // Match only annotations in the displayed division. Never infer an unassigned sense.
-export function readerMatcher(resource, language) {
+export function readerMatcher(resource, language, mentions) {
     if (!resource) return null;
     const { kind, id, record, links } = resource;
     if (kind === 'occurrence' || kind === 'mention') return node =>
         node.getAttribute('xml:id') === id || node.closest('rs')?.getAttribute('xml:id') === id;
-    if (kind === 'character' || kind === 'person') return node =>
-        node.closest('rs')?.getAttribute('corresp') === 'token:person:' + record.identifier;
+    if (kind === 'character' || kind === 'person') return node => {
+        const span = node.closest('rs');
+        const group = mentions?.get(node) ?? mentions?.get(span);
+        if (group) return '/id/character/' + group.key === resource.path;
+        return (node.getAttribute('ref') ?? span?.getAttribute('ref')) === resource.path;
+    };
     if (!['concept', 'sense', 'lexeme'].includes(kind)) return null;
     const targets = new Set([id]);
     if (kind === 'concept' || (kind === 'lexeme' && ['PREFIX', 'SUFFIX', 'AFFIX'].includes(record.pos))) {

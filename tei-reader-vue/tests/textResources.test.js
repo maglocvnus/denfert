@@ -27,7 +27,9 @@ test('TEI IDs persist through insertions, with paged reverse links and reader ta
     }));
     const file = join(base, 'chapter.xml');
     const xml = await readFile(original('public/fr/bibliography/' + chapter.url), 'utf8');
-    await writeFile(file, xml.replace(/ xml:id="[wm]\d+"/g, ''));
+    // Preserve existing antecedent IDs and the gaps left by retired wrappers.
+    await writeFile(join(dir, 'scripts/tei-counters.json'), '{"w":0,"m":20}');
+    await writeFile(file, xml.replace(/ xml:id="w\d+"/g, ''));
     const assign = () => execFileSync('python3', [script, '--assign']);
     assign();
     assert.equal(await readFile(file, 'utf8'), xml);
@@ -51,7 +53,9 @@ test('TEI IDs persist through insertions, with paged reverse links and reader ta
     const reversed = await data.browse('occurrence', { work: book['@id'], order: 'desc' });
     assert.equal(last.rows.at(-1)[0].id, reversed.rows[0][0].id);
     const mentions = await data.browse('mention', {});
-    assert.equal(mentions.rows[0][1].id, 'character:fr:archeveque-besancon');
+    assert.equal(mentions.rows[0][1].id, 'character:c1');
+    assert.deepEqual(mentions.rows.slice(0, 3).map(row => row[0].id), ['w6', 'm1', 'w18']);
+    assert.equal(mentions.rows[1][1].id, 'character:c1');
     const word = await texts.resolve(textPath('w9'));
     const mention = await texts.resolve(textPath('m1'));
     assert.equal(word.label, 'archevêque');
@@ -67,10 +71,41 @@ test('TEI IDs persist through insertions, with paged reverse links and reader ta
         assert.ok(word.links.some(link => link.other.kind === kind), kind);
     }
     const character = mention.links.find(link => link.label === 'refers to').other;
-    assert.equal(character.id, 'character:fr:archeveque-besancon');
-    assert.equal((await texts.page(character, 'm', 1)).links[0].other.id, 'm1');
+    assert.equal(character.id, 'character:c1');
+    for (const id of ['w6', 'w18']) {
+        const occurrence = await texts.resolve(textPath(id));
+        assert.equal(occurrence.links.find(l => l.label === 'has antecedent').other.id, 'm1');
+        assert.ok(!occurrence.links.some(l => l.label === 'refers to'));
+        assert.ok(!occurrence.properties.some(p => p.label === 'Reference'));
+        assert.equal(occurrence.record.ref, character.path);
+    }
+    assert.equal((await texts.resolve('/id/mention/m2')).path, textPath('w18'));
+    const references = await texts.page(character, 'm', 1);
+    assert.equal(references.count, 3);
+    assert.deepEqual(references.links.map(l => l.other.id), ['w6', 'm1', 'w18']);
+    const demonstrative = await texts.resolve(textPath('m4'));
+    assert.deepEqual(demonstrative.record.words, ['w31', 'w32']);
+    assert.equal(demonstrative.links.find(l => l.label === 'has antecedent').other.id, 'm3');
+    assert.ok(!demonstrative.links.some(l => l.label === 'refers to'));
+    const baronne = await texts.page(index.get('character:c2'), 'm', 1);
+    assert.equal(baronne.count, 8);
+    const apposition = await texts.resolve(textPath('m20'));
+    assert.deepEqual(apposition.record.words, Array.from({ length: 9 }, (_, i) => 'w' + (33 + i)));
+    assert.equal(apposition.links.find(l => l.label === 'has antecedent').other.id, 'm4');
+    assert.ok(!apposition.links.some(l => l.label === 'refers to'));
+    assert.ok(baronne.links.some(l => l.other.id === 'm20'));
+    assert.ok(baronne.links.some(l => l.other.id === 'm4'));
     const second = await texts.page(index.get(book['@id']), 'w', 2);
     assert.equal(second.links[0].other.id, 'w16');
     assert.equal(await texts.resolve('/id/mention/w9'), undefined);
     assert.equal(await texts.resolve('/id/occurrence/w9999999'), undefined);
+    await writeFile(file, updated.replace('lemma="il" corresp="#m1"', 'lemma="il" ' + 'ref="/id/character/c1"'));
+    assign();
+    const direct = await (await loadTextIndex(index)).resolve(textPath('w18'));
+    assert.equal(direct.links.find(l => l.label === 'refers to').other, character);
+    assert.ok(!direct.links.some(l => l.label === 'has antecedent'));
+    for (const target of ['w18', 'm999']) {
+        await writeFile(file, updated.replace('lemma="il" corresp="#m1"', 'lemma="il" ' + 'corresp="#' + target + '"'));
+        assert.throws(() => execFileSync('python3', [script], { stdio: 'pipe' }), /Invalid or cyclic antecedent/);
+    }
 });

@@ -21,7 +21,9 @@ Key design principles:
 
 Edit [the person ontology](public/thesaurus/persons.jsonld) directly. Each `owl:Class` has a stable `/id/concept/person/{key}` URI, an English `skos:prefLabel` and an English definition in `skos:definition`. List immediate parents in `rdfs:subClassOf` as objects with an `@id`. Every branch leads to `/id/concept/person/person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
 
-Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.jsonld). That sense points to `/id/concept/person/archbishop` (internally `type:person:archbishop`), a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `corresp="token:person:archeveque-besancon"` reference for the individual in [the French character register](public/fr/bibliography/characters.jsonld).
+Create a character with `npm run character:add -- --name "Albert Savarus"`. See [character allocation](TEI-MARKUP.md#allocating-a-character-identifier) for register selection, aliases and the shared counter.
+
+Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.jsonld). That sense points to `/id/concept/person/archbishop` (internally `type:person:archbishop`), a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `ref="/id/character/c1"` reference for the individual in [the French character register](public/fr/bibliography/characters.jsonld).
 
 The reader derives immediate subclasses from `rdfs:subClassOf`, lexicalisations from sense references across all configured languages, and direct instances from occupation classifications in the historical and fictional registers. These reverse links exist only in memory.
 
@@ -157,7 +159,7 @@ Each language has five JSON-LD graphs under `public/{language}/lexicon/` for nou
 
 Click a word to inspect its occurrence in the reader. Information and Graph share the full browser’s resource data and relationships. Following a link or graph node keeps the reading route unchanged. The panel has its own Back, Forward and return-to-word controls. Selecting a word starts a new exploration. The arrow pointing outwards opens the current resource in another tab.
 
-In People mode, click any underlined person reference or focus it and press Enter or Space. The panel opens that specific referring expression, even when the same person appears several times. The icon marks the first reference to each person in the division. Follow “Refers to” to explore the person or “Contains” to inspect individual words.
+In People mode, click any person reference or focus it and press Enter or Space. The panel opens that specific referring expression, even when the same person appears several times. Direct references have solid underlines. Expressions linked to an antecedent appear as ordinary text. Hover over or keyboard-focus either to highlight the antecedent and its linked expressions together in pale yellow. Click to keep the chain highlighted, with the selected expression in deeper yellow. Opening the character highlights all its chapter references in pale green. Close the panel or press Escape to clear the selection. The icon marks the first visible direct reference to each person in the chapter. Follow “Has antecedent” from an indirect reference, “Refers to” to explore the person or “Contains” to inspect individual words.
 
 In Events mode, click a highlighted simple-past verb or activate it with Enter or Space to explore its word occurrence.
 

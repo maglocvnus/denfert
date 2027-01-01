@@ -55,6 +55,7 @@ const kinshipRoles = {
 
 function describe(node, type) {
     const person = { name: node.name, type, gender: node.gender?.toLowerCase() };
+    if (node.slug) person.slug = node.slug;
     if (node.birthDate) person.birth = Number(node.birthDate.slice(0, 4));
     if (node.deathDate) person.death = Number(node.deathDate.slice(0, 4));
     if (type === 'fictional' && node.alternateName) person.alternativeNames = list(node.alternateName);
@@ -90,8 +91,8 @@ export function buildPersonRegister(characterGraphs, people, types) {
         persons[key] = describe(node, type);
     }
 
+    const keys = new Map(characterGraphs.flat().map(node => [node['@id'], node.identifier]));
     for (const graph of characterGraphs) {
-        const keys = new Map(graph.map(node => [node['@id'], node.identifier]));
         for (const node of graph) {
             add(node, 'fictional');
             const person = persons[node.identifier];

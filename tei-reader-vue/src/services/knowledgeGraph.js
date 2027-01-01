@@ -3,7 +3,7 @@ import { loadLexicon, lexemeId, senseId } from './lexicon.js';
 import { languages } from '../navigation.js';
 import { authorMenus } from '../authors.js';
 import { loadBibliography, loadCatalogue } from './catalogue.js';
-import { loadProsopography } from './prosopography.js';
+import { loadProsopography, surname } from './prosopography.js';
 import { loadCharacters, loadRelationshipTypes } from './persons.js';
 
 export const entities = {
@@ -21,10 +21,10 @@ export const relations = {
 const list = value => value == null ? [] : [].concat(value);
 const entry = (code, id, query = {}) => ({ language: code, params: { id }, query });
 
-// Wikidata IDs are shared. Fragment IDs and character prefixes are local to a register.
+// Wikidata IDs are shared. Fragment IDs are local to a register.
 function key(code, id) {
     if (id.startsWith('#')) return code + id;
-    return id.replace(/^character:/, 'character:' + code + ':');
+    return id;
 }
 
 export async function loadKnowledgeGraph() {
@@ -111,12 +111,13 @@ export function buildGraph(people, persons, types, corpora, concepts = {}) {
             for (const parent of list(node.isPartOf)) connect(id, key(code, parent), 'part', 'part of');
         }
         for (const character of characters) {
-            const id = key(code, character['@id']);
+            const id = 'character:' + character.identifier;
             identifiers.set(character.identifier, id);
             const first = persons[character.identifier].firstAppearance;
             add(id, 'character', character.name, first && entry(code, first.book, {
                 division: String(first.division), character: character.identifier
             }), character);
+            if (character.slug) nodes.get(id).legacyPath = '/id/character/' + code + '/' + character.slug;
             for (const work of list(character.appearsIn)) {
                 connect(id, key(code, work['@id']), 'appearance', 'appears in');
             }
@@ -136,6 +137,20 @@ export function buildGraph(people, persons, types, corpora, concepts = {}) {
                     type.category, label, link.note);
             }
         }
+    }
+    // Qualify graph and resource labels only. The reader uses the original register names.
+    const authorsByCharacter = new Map();
+    for (const { kind, source, target } of edges.values()) {
+        if (kind !== 'appearance') continue;
+        for (const id of list(nodes.get(target)?.record.author)) {
+            const author = nodes.get(id)?.record;
+            if (!author?.name) continue;
+            if (!authorsByCharacter.has(source)) authorsByCharacter.set(source, new Set());
+            authorsByCharacter.get(source).add(surname(author));
+        }
+    }
+    for (const [id, authors] of authorsByCharacter) {
+        nodes.get(id).label += ' (' + [...authors].join(', ') + ')';
     }
     return {
         nodes: [...nodes.values()],

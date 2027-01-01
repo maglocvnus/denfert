@@ -1,3 +1,4 @@
+import { characterState } from './character-ids.js';
 import { readFileSync } from 'node:fs';
 import { readPersonRegister } from './read-person-register.js';
 import { indexPersonClasses } from '../src/services/ontologyLinks.js';
@@ -5,6 +6,7 @@ import { languages } from '../src/navigation.js';
 import { indexLexicon, lexiconFiles } from '../src/services/lexicon.js';
 import jsonld from 'jsonld';
 
+characterState();
 const context = JSON.parse(readFileSync(new URL('../public/contexts/lexicon.jsonld', import.meta.url)));
 const lexicons = {};
 for (const { code } of languages) {

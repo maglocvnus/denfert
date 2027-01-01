@@ -10,7 +10,7 @@ The resource browser resolves URIs, searches across resource types and provides 
 
 The stage 5e production build succeeded and 103 automated tests passed. Browser checks covered representative legacy links, including a nested division, a character target, an author network and a collection. These checks leave corpus-wide accuracy, accessibility, performance at scale and production hosting unverified.
 
-The build indexed **69 TEI sources, 928,705 word occurrences and 19 referring expressions**. Sources are indexing units and may be chapters. The 19 expressions count marked-up references, not distinct people. A search that finds no referring expressions cannot establish that a character is absent. This limitation matters immediately for literary research.
+The build indexed **69 TEI sources, 928,705 word occurrences and 21 referring expressions**. Sources are indexing units and may be chapters. The 21 expressions count marked-up references, not distinct people. A search that finds no referring expressions cannot establish that a character is absent. This limitation matters immediately for literary research.
 
 ## First research exercise
 
@@ -18,7 +18,7 @@ Use [chapter 1 of Albert Savarus](../public/fr/bibliography/tei/balzac/albert-sa
 
 | Question | What to try | Evidence to record |
 | --- | --- | --- |
-| Who is mentioned here? | Locate *l’archevêque de Besançon* at `m1`, follow the character link and locate `m2`. | Can a reader return to the exact occurrence and distinguish the two mentions? |
+| Who is mentioned here? | Locate *l’archevêque de Besançon* at `m1`, follow the character link and locate `w18`. | Can a reader return to the exact occurrence and distinguish the two mentions? |
 | What does the word mean here? | Follow `w9` (*archevêque*) to its assigned sense and the concept of archbishop. | Record any missing link or confusion between the word, office and individual. |
 | What supports the proposed historical identification? | Inspect the character’s historical counterpart and compare the recorded certainty with the passage. | Separate what the text says from what an editor infers. Record any missing source. |
 | Can another researcher repeat the journey? | Copy each resource URI, reopen it in a fresh browser session and compare with the original. | Record which identifiers resolve and which view or reading context must be supplied separately. |
@@ -30,7 +30,7 @@ For each finding, record the URI, source file and XML ID where applicable, expec
 These are proposed checks and completion criteria. An unchecked item does not imply a confirmed defect.
 
 - [ ] **Measure editorial coverage.** Produce a per-work inventory of available TEI divisions, indexed words, linked lemmas, assigned senses, marked references and unresolved targets. Distinguish unavailable texts, unannotated passages and broken links. Manually review a sample against the text to catch omissions that validation cannot detect.
-- [ ] **Check identifiers and links.** Validate existing checks against duplicate IDs, dangling `@corresp` links, invalid `@ana` targets, missing concepts and inconsistent chapter membership. Add tests for gaps. Rebuild after a sample edit in a working copy and confirm existing URIs still identify the same passages.
+- [ ] **Check identifiers and links.** Validate existing checks against duplicate IDs, dangling `@ref` links, invalid `@ana` targets, missing concepts and inconsistent chapter membership. Add tests for gaps. Rebuild after a sample edit in a working copy and confirm existing URIs still identify the same passages.
 - [ ] **Review the Reader against the TEI.** Compare punctuation, spacing, mixed content, quotations, dialogue, emphasis, line and page breaks, nested divisions, notes and translations. Keep examples of each supported construct and document any intentional simplifications.
 - [ ] **Protect navigation.** Automate the research journeys above, plus Back/Forward, changing chapters quickly, switching views, unknown IDs and legacy bookmarks. Check that a previous chapter’s selection or lexical result never appears against the new text.
 - [ ] **Update the handover.** Reconcile the older README sections on menus, author graphs and pending development with the resource interface. Document how to add a work, annotate it, regenerate indexes and verify its links.

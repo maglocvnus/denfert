@@ -17,7 +17,7 @@ export function resourcePath({ kind, id }) {
 const fields = {
     birthDate: 'Born', birthPlace: 'Birthplace', deathDate: 'Died', deathPlace: 'Place of death',
     datePublished: 'Published', inLanguage: 'Language', position: 'Position', gender: 'Gender',
-    nationality: 'Nationality', alternateName: 'Also known as', identifier: 'Identifier', definition: 'Definition', lemma: 'Lemma', pos: 'Part of speech'
+    nationality: 'Nationality', alternateName: 'Also known as', slug: 'Alias', identifier: 'Identifier', definition: 'Definition', lemma: 'Lemma', pos: 'Part of speech'
 };
 
 const inverse = {
@@ -63,6 +63,7 @@ export function buildResourceIndex({ nodes, edges }) {
         const resource = { ...node, path, properties, links: [] };
         byId.set(node.id, resource);
         byPath.set(path, resource);
+        if (node.legacyPath) byPath.set(node.legacyPath, resource);
     }
     for (const edge of edges) {
         const source = byId.get(edge.source);

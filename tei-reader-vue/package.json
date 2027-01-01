@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "character:add": "node scripts/add-character.js",
     "lexicon:sync": "node scripts/sync-lexicon.js",
     "tei:assign": "python3 scripts/tei-index.py --assign",
     "tei:index": "python3 scripts/tei-index.py",
