@@ -331,7 +331,7 @@ without redirecting. This lets a fresh request for a novel such as
 page routes share names with data directories, so serve their JSON files
 directly and send the page routes to the app.
 
-Use **Table** and **Graph** below the resource heading to change views. The main browser also offers **Text** for readable works, chapters, word occurrences and referring expressions. Existing `?view=read` links open **Text**. The embedded browser has its own independent **Table** and **Graph** tabs.
+Use **Table** and **Graph** below the resource heading to change views. The main browser also offers **Text** for readable works, chapters, word occurrences and referring expressions. Existing `?view=read` links open **Text**. **References** loads paginated word occurrences or mentions on demand for resources with indexed references. The embedded browser also offers **References** except on works and chapters.
 
 Select **Res Maglocuni** to return to the home catalogue and open a class such as `/id/class/work`.
 Language pages live at `/id/language/fr` and `/id/language/de`. Search,

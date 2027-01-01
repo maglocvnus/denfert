@@ -1,7 +1,7 @@
 <script setup>
 import ResourceLabel from './ResourceLabel.vue';
 import ResourceDetailLine from './ResourceDetailLine.vue';
-import { computed, ref, shallowRef, watch, defineAsyncComponent, toRefs } from 'vue';
+import { computed, ref, watch, defineAsyncComponent, toRefs } from 'vue';
 import { neighbourhood, types } from '../services/resources.js';
 import ExternalLink from './ExternalLink.vue';
 import ResourceLink from './ResourceLink.vue';
@@ -11,13 +11,11 @@ import GraphCanvas from './GraphCanvas.vue';
 
 const props = defineProps({
     resource: { type: Object, required: true },
-    texts: Object,
     location: { type: Object, required: true },
     embedded: Boolean
 });
-const { resource, texts, location: route } = toRefs(props);
+const { resource, location: route } = toRefs(props);
 const emit = defineEmits(['navigate']);
-const textError = ref('');
 const AuthorGraph = defineAsyncComponent(() => import('./AuthorGraph.vue'));
 const author = computed(() => resource.value?.kind === 'person' &&
     resource.value.links.some(link => link.edge.kind === 'author'));
@@ -35,28 +33,9 @@ const authorities = computed(() => {
     }
     return links;
 });
-const page = shallowRef();
-const groups = computed(() => resource.value && texts.value ? texts.value.lists(resource.value) : {});
-const listing = computed(() => route.value.query.list || (groups.value.m ? 'm' : ''));
-watch([groups, listing, () => route.value.query.page], async ([available, kind, number], _, onCleanup) => {
-    textError.value = '';
-    page.value = null;
-    if (!Object.hasOwn(available, kind)) return;
-    let cancelled = false;
-    onCleanup(() => { cancelled = true; });
-    try {
-        const result = await texts.value.page(resource.value, kind, number);
-        if (!cancelled) page.value = result;
-    } catch (err) {
-        if (!cancelled) textError.value = err.message;
-    }
-}, { immediate: true });
-function listLocation(list, page) {
-    return { path: route.value.path, query: { ...route.value.query, list, page, type: undefined, relation: undefined } };
-}
 const networkOpen = ref(false);
 const graph = computed(() => route.value.query.view === 'graph');
-const allLinks = computed(() => [...resource.value.links, ...(page.value?.links ?? [])]);
+const allLinks = computed(() => resource.value.links);
 const links = computed(() => allLinks.value.filter(({ other, label }) =>
     (!route.value.query.type || other.kind === route.value.query.type) &&
     (!route.value.query.relation || label === route.value.query.relation)));
@@ -64,7 +43,6 @@ const links = computed(() => allLinks.value.filter(({ other, label }) =>
 // when an entry or a sense is missing from the lexicon.
 const properties = computed(() => {
     const { properties, links, kind } = resource.value;
-    if (!props.embedded) return properties;
     const linked = new Set(links.map(link => link.label));
     return properties.filter(({ label }) => {
         if (label === 'Lemma') return kind !== 'lexeme' && !linked.has('has lemma');
@@ -107,13 +85,11 @@ function filter(key, value) {
 
 <template>
     <div class="details" :class="{ embedded }">
-        <p v-if="textError" role="alert">{{ textError }}</p>
         <section v-if="resource.context && (!embedded || !graph)" class="excerpt">
             <p>… {{ resource.context }} …</p>
             <a :href="resource.sourceUrl" target="_blank" rel="noopener">TEI source · {{ resource.id }}</a>
         </section>
-        <dl v-if="!graph">
-            <div v-if="!embedded"><dt>Source ID</dt><dd>{{ resource.id }}</dd></div>
+        <dl v-if="!graph && (properties.length || authorities.length || resource.record?.etymology)">
             <div v-for="(field,i) in properties" :key="i">
                 <dt>{{ field.label }}</dt>
                 <dd>
@@ -132,19 +108,6 @@ function filter(key, value) {
         </dl>
         <AttestedForms v-if="!graph && resource.kind === 'lexeme'" :id="resource.id"
             :language="resource.record.inLanguage" />
-        <nav v-if="groups.m || groups.w" class="concordance" aria-label="Textual references">
-            <ResourceLink v-for="(group,key) in groups" :key="key" :to="listLocation(key)"
-                :aria-current="listing === key ? 'true' : undefined">
-                {{ key === 'm' ? 'Mentions' : 'Word occurrences' }} ({{ group[1].toLocaleString() }})
-            </ResourceLink>
-            <ResourceLink v-if="listing && listing !== 'none'" :to="listLocation('none')">Hide references</ResourceLink>
-            <template v-if="page && page.pages > 1">
-                <ResourceLink v-if="page.number > 1" :to="listLocation(listing,page.number-1)">← Previous</ResourceLink>
-                <label>Page <input type="number" min="1" :max="page.pages" :value="page.number"
-                    @change="emit('navigate', listLocation(listing, $event.target.value))"> of {{ page.pages }}</label>
-                <ResourceLink v-if="page.number < page.pages" :to="listLocation(listing,page.number+1)">Next →</ResourceLink>
-            </template>
-        </nav>
         <div class="filters" v-if="!embedded || links.length > 6 || route.query.type || route.query.relation">
             <h2>Relationships ({{ links.length }})</h2>
             <select aria-label="Resource type" :value="route.query.type || ''" @change="filter('type', $event.target.value)">
@@ -206,9 +169,6 @@ function filter(key, value) {
 summary { cursor:pointer; padding:12px 0; color:#21577b; }
 .excerpt { padding: 12px 18px; border-left: 3px solid #a57523; background: #fffefa; }
 .excerpt p { font: 1.2rem/1.5 Georgia; margin: 0 0 8px; }
-.concordance { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
-.concordance input { width: 5em; padding: 6px; font: inherit; color: inherit; }
-.concordance [aria-current] { font-weight: 600; }
 dl, .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 h1, h2 { text-align: left; margin: 0 auto 0 0; font: 2.2rem Georgia, serif; }
 h2 { font-size: 1.4rem; }

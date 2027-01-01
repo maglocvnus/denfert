@@ -67,7 +67,7 @@ export function textIndex(index, manifest) {
         for (const [label, text] of Object.entries({
             Language: lang, Lemma: record.lemma, 'Part of speech': record.pos,
             Features: record.msd, Sense: record.sense, Type: record.category,
-            Reference: record.ref, 'Reader division': record.division
+            Reference: record.ref
         })) {
             if (text) properties.push({ label, text });
         }

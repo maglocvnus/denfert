@@ -50,6 +50,7 @@ export function buildResourceIndex({ nodes, edges }) {
         if (byPath.has(path)) throw new Error('Duplicate resource path ' + path);
         const properties = [];
         for (const [field, label] of Object.entries(fields)) {
+            if (field === 'identifier' && (node.kind === 'work' || node.kind === 'person')) continue;
             const value = node.record?.[field];
             const text = Array.isArray(value) ? value.join(', ') : value?.name ?? value?.type ?? value;
             if (typeof text === 'string' || typeof text === 'number') properties.push({ label, text });

@@ -2,6 +2,7 @@
 import { computed, inject, provide, ref, shallowRef, watch, onMounted, onUnmounted } from 'vue';
 import CatalogueView from './CatalogueView.vue';
 import { catalogueRoot } from '../services/catalogueView.js';
+import ResourceReferences from './ResourceReferences.vue';
 import ResourceDetails from './ResourceDetails.vue';
 import ViewSwitcher from './ViewSwitcher.vue';
 import { textPath } from '../services/textResources.js';
@@ -14,11 +15,14 @@ const panel = ref(null);
 const body = ref(null);
 const resource = shallowRef();
 const error = ref('');
-const tab = ref('table');
 const mobileExpanded = ref(false);
 const entries = ref([]);
 const cursor = ref(0);
 const current = computed(() => entries.value[cursor.value]);
+const tab = computed({
+    get: () => current.value.tab,
+    set: value => { current.value.tab = value; }
+});
 const catalogueNode = computed(() => catalogueRoot(current.value.path));
 const location = computed(() => ({
     path: current.value.path,
@@ -27,7 +31,7 @@ const location = computed(() => ({
 
 function reset() {
     cursor.value = 0;
-    entries.value = [{ path: textPath(props.originId), query: {} }];
+    entries.value = [{ path: textPath(props.originId), query: {}, tab: current.value?.tab === 'graph' ? 'graph' : 'table' }];
 }
 watch(() => props.originId, reset, { immediate: true });
 function navigate(to) {
@@ -36,7 +40,7 @@ function navigate(to) {
         current.value.query = query;
         return;
     }
-    entries.value.splice(cursor.value + 1, Infinity, { path, query });
+    entries.value.splice(cursor.value + 1, Infinity, { path, query, tab: tab.value === 'graph' ? 'graph' : 'table' });
     cursor.value++;
 }
 provide('exploreResource', navigate);
@@ -102,8 +106,11 @@ function drag(event) {
             <p v-else-if="!resource" role="status">Loading resource…</p>
             <CatalogueView v-else-if="catalogueNode" v-model="tab" :location="location" />
             <template v-else>
-                <ViewSwitcher v-model="tab" embedded :resource="resource">
-                    <ResourceDetails embedded :location="location" :resource="resource" :texts="texts" @navigate="navigate" />
+                <ViewSwitcher v-model="tab" embedded :resource="resource" :texts="texts">
+                    <template #references="{ groups }">
+                        <ResourceReferences :resource="resource" :groups="groups" :texts="texts" :location="location" @navigate="navigate" />
+                    </template>
+                    <ResourceDetails embedded :location="location" :resource="resource" @navigate="navigate" />
                 </ViewSwitcher>
             </template>
         </div>

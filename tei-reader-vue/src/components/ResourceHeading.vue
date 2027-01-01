@@ -13,7 +13,7 @@ const route = useRoute();
 const classLocation = computed(() => {
     // The dataset root lists the resource classes.
     const path = props.resource.kind === 'class' ? '/' : '/id/class/' + props.resource.kind;
-    return { path, query: !props.embedded && route.query.view ? { view: route.query.view } : {} };
+    return { path, query: !props.embedded && route.query.view === 'graph' ? { view: route.query.view } : {} };
 });
 </script>
 

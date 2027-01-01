@@ -3,6 +3,7 @@ import { computed, inject, provide, watch, watchEffect, onMounted, ref, shallowR
 import { useRoute, useRouter } from 'vue-router';
 import { loadTextIndex } from '../services/textResources.js';
 import ViewSwitcher from './ViewSwitcher.vue';
+import ResourceReferences from './ResourceReferences.vue';
 import ResourceDetails from './ResourceDetails.vue';
 import App from '../App.vue';
 import { canRead, readerDivision, loadResourceIndex } from '../services/resources.js';
@@ -69,7 +70,10 @@ function readingLocation(division, menu) {
         <p v-else-if="loading" role="status">Loading resources…</p>
         <h1 v-else-if="!resource">Resource not found</h1>
         <template v-else>
-            <ViewSwitcher :resource="resource">
+            <ViewSwitcher :resource="resource" :texts="texts">
+                <template #references="{ groups }">
+                    <ResourceReferences :resource="resource" :groups="groups" :texts="texts" :location="route" @navigate="router.push($event)" />
+                </template>
                 <template #action>
                     <RouterLink v-if="resource.kind === 'character' && index.firstAppearance(resource)"
                         :to="index.firstAppearance(resource)">First appearance in reader →</RouterLink>
@@ -77,7 +81,7 @@ function readingLocation(division, menu) {
                 <App v-if="reading" :reader-target="resource.to" :division="readerDivision(resource, route.query)"
                     :reading-location="readingLocation" :focus-id="resource.work ? resource.id : undefined" />
                 <main v-else>
-                    <ResourceDetails :resource="resource" :location="route" :texts="texts" @navigate="router.push($event)" />
+                    <ResourceDetails :resource="resource" :location="route" @navigate="router.push($event)" />
                 </main>
             </ViewSwitcher>
         </template>

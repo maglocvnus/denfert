@@ -15,7 +15,11 @@ test('resource paths round-trip and preserve reader links and both directions', 
     }
     assert.equal(index.resolve('/id/work/missing'), undefined);
     const balzac = index.resolve('/id/person/Q9711');
+    assert.equal(balzac.record.identifier, 'balzac');
+    assert.ok(!balzac.properties.some(field => field.label === 'Identifier'));
     const novel = index.resolve('/id/work/Q2740921');
+    assert.equal(novel.record.identifier, 'FRA00501_Balzac');
+    assert.ok(!novel.properties.some(field => field.label === 'Identifier'));
     assert.ok(novel.properties.some(field => field.text === '1842'));
     assert.ok(balzac.links.some(link => link.other === novel && link.label === 'author of'));
     assert.ok(novel.links.some(link => link.other === balzac && link.label === 'Author'));

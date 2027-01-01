@@ -11,6 +11,7 @@ const resolved = shallowRef();
 provide('currentResource', resolved);
 const current = computed(() => managedView.value && resolved.value?.path === route.path ? resolved.value : undefined);
 const activeView = computed(() => {
+    if (route.query.view === 'references') return 'references';
     if (route.query.view === 'read' && canRead(current.value)) return 'read';
     return route.query.view === 'graph' ? 'graph' : 'table';
 });
