@@ -4,21 +4,32 @@ import { describePersonType } from '../src/services/personOntology.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { syncOntologyLinks } from '../scripts/ontology-links.js';
+import { indexPersonClasses, syncOntologyLinks } from '../src/services/ontologyLinks.js';
 
 async function readJSON(path) {
     return JSON.parse(await readFile(new URL('../public/' + path, import.meta.url), 'utf8'));
 }
 
-const concepts = await readJSON('thesaurus/persons.json');
+const ontologyDocument = await readJSON('thesaurus/persons.jsonld');
+const docs = await Promise.all(lexiconFiles.map(name => readJSON(`fr/lexicon/${name}.jsonld`)));
+const concepts = indexPersonClasses(ontologyDocument, { fr: indexLexicon('fr', docs).values() }, readPersonRegister());
 
-test('published reverse links match the lexicons, person register and immediate parents', async () => {
-    const docs = await Promise.all(lexiconFiles.map(name => readJSON(`fr/lexicon/${name}.jsonld`)));
-    const entries = indexLexicon('fr', docs).values();
-    const rebuilt = structuredClone(concepts);
+test('class indexing rejects duplicate IDs, invalid parents and cycles', () => {
+    const doc = structuredClone(ontologyDocument);
+    const nodes = doc['@graph'];
+    const bishop = nodes.find(node => node['@id'].endsWith('/bishop'));
+    nodes.push(bishop);
+    assert.throws(() => indexPersonClasses(doc, {}), /duplicate/);
+    nodes.pop();
+    bishop['rdfs:subClassOf'] = [{ '@id': '/id/concept/place/person' }];
+    assert.throws(() => indexPersonClasses(doc, {}), /Invalid person class URI/);
+    bishop['rdfs:subClassOf'] = [{ '@id': '/id/concept/person/archbishop' }];
+    assert.throws(() => indexPersonClasses(doc, {}), /Circular/);
+});
+
+test('reverse links are derived without writing them to the class document', async () => {
+    assert.deepEqual(ontologyDocument, await readJSON('thesaurus/persons.jsonld'));
     const persons = readPersonRegister();
-    syncOntologyLinks(rebuilt, { fr: entries }, persons);
-    assert.deepEqual(rebuilt, concepts);
     const office = 'type:person:archbishop-of-besancon';
     assert.ok(concepts.archbishop.children.includes(office));
     for (const key of ['archeveque-besancon', 'rohan-chabot']) {

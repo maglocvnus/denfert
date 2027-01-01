@@ -19,17 +19,17 @@ Key design principles:
 
 ## Person types and lexical senses
 
-The keys in [the person ontology](public/thesaurus/persons.json) identify concepts shared across words and languages. Each concept has an English label and definition. Keep JSON keys local and use qualified references for links. List only immediate parent references in `parents`. Every branch leads to `type:person:person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
+Edit [the person ontology](public/thesaurus/persons.jsonld) directly. Each `owl:Class` has a stable `/id/concept/person/{key}` URI, an English `rdfs:label` and an English definition in `rdfs:comment`. List immediate parents in `rdfs:subClassOf` as objects with an `@id`. Every branch leads to `/id/concept/person/person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
 
 Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.jsonld). That sense points to `/id/concept/person/archbishop` (internally `type:person:archbishop`), a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `corresp="token:person:archeveque-besancon"` reference for the individual in [the French character register](public/fr/bibliography/characters.jsonld).
 
-Run `npm run lexicon:sync` after editing `parents`, a sense’s `concept` or a person’s `occupationalCategory`. The same sync runs before development and production builds. It regenerates each concept’s `children` (qualified immediate child references), `instances` (directly classified individuals) and `lexicalisations` (the language tag, lemma, POS and sense ID of each referring sense). Each lexicalisation gets its BCP 47 `lang` tag from its source lexicon. Pass future lexicons under their own language tags in the same call to `syncOntologyLinks` so that all languages are indexed together. Commit the updated ontology with the source edits. Do not edit the reverse links by hand.
+The reader derives immediate subclasses from `rdfs:subClassOf`, lexicalisations from sense references across all configured languages, and direct instances from occupation classifications in the historical and fictional registers. These reverse links exist only in memory.
 
 ## Maintaining lexical links
 
 List immediate component URIs in `components` (Decomp subterms). This includes base words and explicitly analysed affixes. The reader generates “Component of” links across files. RDF subterms are unordered. Omit unknown components and leave word formation unclassified.
 
-Run `npm run lexicon:sync` to validate each JSON-LD graph offline, check links and regenerate the thesaurus reverse links and [OWL class export](public/thesaurus/persons.jsonld). Edit [persons.json](public/thesaurus/persons.json) for definitions and class parents. Run `npm run tei:index` to refresh occurrence lists and attested forms. Both commands run before development and production builds.
+Run `npm run lexicon:sync` to validate the lexicons, person ontology and their links offline. This check is read-only. Run `npm run tei:index` to refresh occurrence lists and attested forms. Both commands run before development and production builds.
 
 ## History and development
 

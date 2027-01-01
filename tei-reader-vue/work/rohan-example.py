@@ -16,8 +16,11 @@ def event(k,name,d,place):
  key='#'+k+'-date'
  return {'@id':'#rohan-chabot-'+k,'@type':'fpo:EventFactoid','fpo:hasEventName':name,'fpo:occurredOn':span(ref(key)|date(d),ref(key)),'fpo:hasReference':[office['fpo:hasReference'],{'@type':'fpo:LocationReference','fpo:referencesLocation':{'@type':'fpo:Location','fpo:hasLocationName':place}}],'fpo:sourcedFrom':ref('#senat-opening')}
 key='archbishop-of-besancon'
-term=json.load(open('public/thesaurus/persons.json'))[key]
-assert 'token:person:rohan-chabot' in term['instances']
+classes=json.load(open('public/thesaurus/persons.jsonld'))['@graph']
+assert any(c['@id']=='/id/concept/person/'+key for c in classes)
+register=json.load(open('public/prosopography/others.jsonld'))['@graph']
+rohan=next(p for p in register if p.get('identifier')=='rohan-chabot')
+assert any(role.get('hasOccupation',role).get('occupationalCategory',{}).get('@id')=='type:person:'+key for role in rohan['hasOccupation'])
 office['fpo:dateForAssertion']=span(date('1828'),date('1833'))
 office['denfert:office']=ref('type:person:'+key)
 doc={'@context':ctx,'@graph':[person,event('birth','Naissance','1788-02-29','Paris'),office,event('death','Décès','1833-02-08','Chenecey (Doubs)'),source]}

@@ -12,7 +12,7 @@ The distinction between a person and a character matters. Balzac's *L'archevêqu
 | [others.jsonld](others.jsonld) | All other historical people. Move a record to the authors file when adding their first work. Keep the same identifiers. |
 | [French characters](../fr/bibliography/characters.jsonld) and [German characters](../de/bibliography/characters.jsonld) | Fictional people, family relationships, first appearances and editorial links to historical people. |
 | [French catalogue](../fr/bibliography/bibliography.jsonld) | Works, publication years and authorship. The biography page derives each author's list of works from these entries. |
-| [Person thesaurus](../thesaurus/persons.json) | Definitions and hierarchies of concepts such as archbishop and archbishop of Besançon. |
+| [Person thesaurus](../thesaurus/persons.jsonld) | Definitions and hierarchies of concepts such as archbishop and archbishop of Besançon. |
 | [Relationship vocabulary](../thesaurus/relationships.json) | Relationship types and the names of their inverses. |
 
 The People panel and the thesaurus build combine each language’s characters with the shared historical records in memory. Keep local `identifier` values unique across these files because the existing TEI references use a shared `token:person:` namespace. The reader resolves character links within their own language and historical links by Wikidata ID.
@@ -103,6 +103,6 @@ The People panel links to the biography. The biography uses the generated invers
 
 Run these commands from the project root.
 
-1. After changing relationships or classifications, run `npm run lexicon:sync`. It validates relationships and regenerates thesaurus links. The reader derives inverse relationships in memory. Edit the forward relationships only.
+1. After changing relationships or classifications, run `npm run lexicon:sync`. It validates relationships and thesaurus links without writing files. The reader derives inverse relationships in memory. Edit the forward relationships only.
 2. Run `node --test tests/*.test.js` and `npm run build`.
 3. Check the biography in the alphabetical index. For an author, follow a title and return via the byline. For a historical counterpart, follow the character link, verify the selected mention and follow the historical name back.

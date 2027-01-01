@@ -23,7 +23,7 @@ Use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual
 - Use `<rs type="person" corresp="token:person:KEY">` to enclose each reference to a person in the [person register](public/fr/bibliography/characters.jsonld). For example, the full expression *l’archevêque de Besançon* identifies `token:person:archeveque-besancon`.
 - Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `#archevêque-archbishop`. Its [lexical sense](public/fr/lexicon/nouns.jsonld) links to `/id/concept/person/archbishop` through `concept`. Several senses can share a type.
 - Link occupational types through `occupationalCategory.@id` on the occupation, including occupations nested in roles. The [historical register](public/prosopography/README.md) and the character registers share the person thesaurus.
-- Use qualified type references in the [ontology](public/thesaurus/persons.json) for immediate parents and children. For example, the local key `archbishop` has parent `type:person:bishop`. Edit `parents` and lexical sense links, then run `npm run lexicon:sync` to regenerate `children`, `instances` and language-specific `lexicalisations`.
+- In the [ontology](public/thesaurus/persons.jsonld), link each class to its immediate parents via `rdfs:subClassOf`. For example, `/id/concept/person/archbishop` has parent `/id/concept/person/bishop`. The reader derives children, instances and lexicalisations. Run `npm run lexicon:sync` to validate links.
 
 ## Dialogue in narrative prose
 

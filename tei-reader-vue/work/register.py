@@ -29,7 +29,7 @@ add('flaubert',43444,'Gustave','Flaubert','1821-12-12',place('Rouen',30974),'188
 add('proust',7199,'Marcel','Proust','1871-07-10',paris,'1922-11-18',paris,'32001793','119207126')
 r=add('rohan-chabot',1084611,'Louis-François-Auguste','de Rohan-Chabot','1788-02-29',paris,'1833-02-08',place('Chenecey'),'204869180','107477882')
 concept=old['rohan-chabot']['instanceOf'][0]
-assert concept.split(':')[-1] in read('public/thesaurus/persons.json')
+assert '/id/concept/person/'+concept.split(':')[-1] in {c['@id'] for c in read('public/thesaurus/persons.jsonld')['@graph']}
 r['hasOccupation']=[{'@type':'Role','startDate':'1828','endDate':'1833','hasOccupation':job('Archevêque de Besançon')|{'denfert:concept':{'@id':concept}},'source':'https://pop.culture.gouv.fr/notice/palissy/PM25000364'}]
 r['source']='https://www.senat.fr/pair-de-france/leon_louis_francois_augustepf1239.html'
 j=add('jean-de-watteville',3175764,'Jean Gérard Joseph','de Watteville','1618-11-01',place('Milan',490),'1702-01-04',place('Baume-les-Messieurs',675625),'17149043')
