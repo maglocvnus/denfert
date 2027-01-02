@@ -22,12 +22,46 @@
         "@language": "en"
       },
       "skos:definition": {
-        "@value": "a member of the clergy",
+        "@value": "a person formally recognised by the Church as having a religious office or function",
         "@language": "en"
       },
       "rdfs:subClassOf": [
         {
           "@id": "/id/concept/person/person"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/ordained-cleric",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "ordained cleric",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a cleric who has received holy orders",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/cleric"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/deacon",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "deacon",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a cleric ordained to the diaconate",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/ordained-cleric"
         }
       ]
     },
@@ -44,7 +78,7 @@
       },
       "rdfs:subClassOf": [
         {
-          "@id": "/id/concept/person/cleric"
+          "@id": "/id/concept/person/ordained-cleric"
         }
       ]
     },
@@ -73,7 +107,7 @@
         "@language": "en"
       },
       "skos:definition": {
-        "@value": "a bishop of higher rank or office",
+        "@value": "a bishop of higher rank, typically the head of an archdiocese",
         "@language": "en"
       },
       "rdfs:subClassOf": [
@@ -107,7 +141,7 @@
         "@language": "en"
       },
       "skos:definition": {
-        "@value": "the superior of an abbey",
+        "@value": "the head of an abbey",
         "@language": "en"
       },
       "rdfs:subClassOf": [

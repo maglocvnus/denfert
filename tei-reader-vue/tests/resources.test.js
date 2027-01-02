@@ -1,3 +1,5 @@
+import { catalogue } from '../src/services/catalogueView.js';
+import { denotedConcept, displayProperties, senseDefinition, senseGloss } from '../src/services/resourceDisplay.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -71,6 +73,10 @@ test('concepts, senses and word formation connect to distinct individuals and le
         new Response(await readFile(new URL('../public' + path, import.meta.url))));
     const graph = await loadKnowledgeGraph();
     const index = buildResourceIndex(graph);
+    for (const node of index.all.filter(n => n.kind === 'sense')) {
+        assert.ok(!Object.hasOwn(node.record, 'definition'));
+        assert.ok(!node.properties.some(field => field.label === 'Definition'));
+    }
     const abbotSense = index.resolve(encodeURI('/id/sense/fr/noun/abbé/s1'));
     const title = abbotSense.links.find(l => l.label === 'has subsense').other;
     assert.ok(abbotSense.links.some(l => l.other === index.resolve('/id/concept/person/abbot')));
@@ -94,8 +100,26 @@ test('concepts, senses and word formation connect to distinct individuals and le
     assert.ok(sense.links.some(l => l.label === 'denotes' && l.other === concept));
     const word = index.resolve(encodeURI('/id/lexeme/fr/noun/archevêque'));
     const chess = index.resolve(encodeURI('/id/sense/fr/noun/archevêque/s2'));
+    assert.deepEqual([sense, chess, abbotSense, title].map(senseGloss), [
+        'a bishop of higher rank, typically the head of an archdiocese',
+        'a fairy chess piece that moves and captures like a bishop or a knight',
+        'the head of an abbey',
+        'title used for a clergyman'
+    ]);
+    assert.deepEqual([sense, chess, abbotSense, title].map(s => denotedConcept(s).path), [
+        '/id/concept/person/archbishop', '/id/concept/chess/archbishop',
+        '/id/concept/person/abbot', '/id/concept/person/cleric'
+    ]);
+    assert.equal(denotedConcept({ links: [] }), undefined);
+    assert.equal(senseDefinition(title), 'a person formally recognised by the Church as having a religious office or function');
+    assert.match(title.record.usageNote, /ordination/);
+    assert.match(chess.record.usageNote, /princesse/);
+    for (const shared of [sense, chess, abbotSense]) {
+        assert.equal(shared.record.gloss, undefined);
+        assert.equal(senseGloss(shared), shared.links.find(l => l.label === 'denotes').other.record.definition);
+    }
     assert.equal(chess.label, 'archevêque — chess piece');
-    assert.match(chess.record.definition, /bishop or a knight/);
+    assert.match(senseDefinition(chess), /bishop or a knight/);
     const piece = index.resolve('/id/concept/chess/archbishop');
     assert.equal(chess.links.find(l => l.label === 'denotes').other, piece);
     assert.equal(piece.links.find(l => l.label === 'Lexicalised by').other, chess);
@@ -116,8 +140,9 @@ test('concepts, senses and word formation connect to distinct individuals and le
     const pawn = index.resolve('/id/concept/chess/pawn');
     assert.deepEqual(pawn.links.filter(l => l.label === 'broader concept').map(l => l.other.id), [general.id]);
     assert.ok(general.links.some(l => l.label === 'Narrower concept' && l.other === pawn));
+    assert.equal(senseGloss(broad), general.record.definition);
     assert.equal(broad.label, 'pièce — chess piece');
-    assert.match(broad.record.definition, /including a pawn/);
+    assert.match(senseDefinition(broad), /including a pawn/);
     assert.equal(broad.links.find(l => l.label === 'denotes').other, general);
     assert.equal(general.links.find(l => l.label === 'Lexicalised by').other, broad);
     const narrow = index.resolve(encodeURI('/id/sense/fr/noun/pièce/s2'));
@@ -178,4 +203,20 @@ test('concepts, senses and word formation connect to distinct individuals and le
             assert.equal(word.links.filter(l => l.label === label).length, refs.length, word.id);
         }
     }
+});
+
+test('sense views follow denotes at display time, including after a definition changes', async () => {
+    const concept = { record: { definition: 'original' } };
+    const sense = { kind: 'sense', record: {}, properties: [], links: [{ label: 'denotes', other: concept }] };
+    const view = catalogue({ all: [sense] }, {});
+    for (const text of ['original', 'revised']) {
+        concept.record.definition = text;
+        assert.equal(senseGloss(sense), text);
+        assert.deepEqual(displayProperties(sense), [{ label: 'Definition', text }]);
+        assert.equal((await view.browse('sense', {})).rows[0][2], text);
+        assert.deepEqual(sense.properties, []);
+    }
+    sense.links = [];
+    assert.equal(senseDefinition(sense), undefined);
+    assert.deepEqual(displayProperties(sense), []);
 });

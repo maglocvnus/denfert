@@ -18,7 +18,7 @@ export function resourcePath({ kind, id }) {
 const fields = {
     birthDate: 'Born', birthPlace: 'Birthplace', deathDate: 'Died', deathPlace: 'Place of death',
     datePublished: 'Published', inLanguage: 'Language', position: 'Position', gender: 'Gender',
-    nationality: 'Nationality', alternateName: 'Also known as', slug: 'Alias', legacyId: 'Former identifier', identifier: 'Identifier', definition: 'Definition', lemma: 'Lemma', pos: 'Part of speech'
+    nationality: 'Nationality', alternateName: 'Also known as', slug: 'Alias', legacyId: 'Former identifier', identifier: 'Identifier', definition: 'Definition', gloss: 'Gloss', usageNote: 'Usage note', lemma: 'Lemma', pos: 'Part of speech'
 };
 
 const inverse = {

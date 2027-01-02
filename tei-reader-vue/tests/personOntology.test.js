@@ -140,9 +140,18 @@ test('French noun senses resolve to the corresponding person types', async () =>
     }
 });
 
-test('the archbishop hierarchy reaches person through bishop, priest and cleric', () => {
+test('deacon and priest are both kinds of ordained cleric', () => {
+    const ordained = concepts['ordained-cleric'];
+    assert.deepEqual(ordained.parents, ['type:person:cleric']);
+    for (const kind of ['priest', 'deacon']) {
+        assert.deepEqual(concepts[kind].parents, ['type:person:ordained-cleric']);
+        assert.ok(ordained.children.includes('type:person:' + kind));
+    }
+});
+
+test('the archbishop hierarchy reaches person through ordained cleric', () => {
     let id = 'archbishop';
-    for (const parent of ['bishop', 'priest', 'cleric', 'person']) {
+    for (const parent of ['bishop', 'priest', 'ordained-cleric', 'cleric', 'person']) {
         assert.ok(concepts[id].parents.includes(`type:person:${parent}`), id);
         id = parent;
     }
@@ -164,7 +173,7 @@ test('the reader resolves the archbishop path, French sense and registered indiv
     const ontology = { types: concepts, persons };
     const result = describePersonType(ontology, 'type:person:archbishop');
     assert.deepEqual(result.paths[0].map(type => type.label),
-        ['person', 'cleric', 'priest', 'bishop', 'archbishop']);
+        ['person', 'cleric', 'ordained cleric', 'priest', 'bishop', 'archbishop']);
     const office = describePersonType(ontology, 'type:person:archbishop-of-besancon');
     assert.deepEqual(office.parents.map(parent => parent.ref), [result.ref]);
     assert.ok(result.lexicalisations.some(link => link.lemma === 'archevêque'));

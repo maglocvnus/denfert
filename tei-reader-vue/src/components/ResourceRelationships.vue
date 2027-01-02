@@ -9,6 +9,7 @@ const props = defineProps({
     display: { type: Object, required: true },
     links: { type: Array, required: true },
     destination: { type: Function, required: true },
+    numbered: Boolean,
     embedded: Boolean
 });
 const limit = computed(() => props.embedded ? 3 : 5);
@@ -22,7 +23,7 @@ function toggle(label) {
 const senseRoots = computed(() => {
     const senses = props.links.filter(l => l.label === 'has sense').map(l => l.other);
     const roots = senses.filter(s => !s.record?.parentId);
-    return roots.length && roots.length < senses.length ? roots : null;
+    return roots.length && (props.numbered || roots.length < senses.length) ? roots : null;
 });
 
 const grouped = computed(() => relationshipGroups(props.links));
@@ -35,7 +36,7 @@ const grouped = computed(() => relationshipGroups(props.links));
             <tr v-for="[label, items] in grouped" :key="label">
                 <th scope="row">{{ display.relationshipLabels[label] ?? label }}</th>
                 <td v-if="label === 'has sense' && senseRoots">
-                    <SenseTree :senses="senseRoots" :destination="destination" />
+                    <SenseTree :numbered="numbered" :senses="senseRoots" :destination="destination" />
                 </td>
                 <td v-else>
                     <template v-for="({ other, edge }, i) in expanded.has(label) ? items : items.slice(0, limit)" :key="edge.id">

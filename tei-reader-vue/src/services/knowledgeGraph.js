@@ -72,8 +72,8 @@ export function buildGraph(people, persons, types, corpora, concepts = new Map()
             for (const sense of word.senses ?? []) {
                 const ref = senseId(code, word, sense);
                 const concept = nodes.get(sense.concept);
-                const label = word.lemma + ' — ' + (sense.gloss ?? concept?.label ?? sense.id);
-                add(ref, 'sense', label, undefined, { ...sense, ...context, definition: sense.definition ?? concept?.record.definition });
+                const label = word.lemma + ' — ' + (sense.shortLabel ?? sense.gloss ?? concept?.label ?? sense.id);
+                add(ref, 'sense', label, undefined, { ...sense, ...context });
                 connect(id, ref, 'sense', 'has sense');
                 if (sense.parentId) {
                     const parent = senseId(code, word, { id: sense.parentId });

@@ -75,7 +75,18 @@ function ordered(items, order) {
 
 // Keep raw TEI values when the corresponding link is missing.
 const linkedFields = new Map([['Lemma', 'has lemma'], ['Sense', 'has sense'], ['Reference', 'refers to']]);
-export function displayProperties({ kind, properties, links }) {
+export function displayProperties(resource) {
+    const { kind, links } = resource;
+    let properties = resource.properties;
+    // Derive the field only for the current view, without changing the indexed sense.
+    if (kind === 'sense') {
+        const text = senseDefinition(resource);
+        if (text) {
+            const next = properties.findIndex(field =>
+                ['Gloss', 'Usage note', 'Lemma', 'Part of speech'].includes(field.label));
+            properties = properties.toSpliced(next < 0 ? properties.length : next, 0, { label: 'Definition', text });
+        }
+    }
     const rules = displayFor(kind);
     const linked = new Set(links.map(link => link.label));
     return ordered(properties.filter(({ label }) => !rules.omitProperties.includes(label) &&
@@ -103,4 +114,17 @@ export function relationshipGroups(links) {
         parts.sort((a, b) => a.other.record.position - b.other.record.position);
     }
     return result;
+}
+
+export function denotedConcept(sense) {
+    return sense.links.find(link => link.label === 'denotes')?.other;
+}
+
+export function senseDefinition(sense) {
+    return denotedConcept(sense)?.record?.definition;
+}
+
+export function senseGloss(sense) {
+    return sense.record?.gloss ?? senseDefinition(sense) ?? denotedConcept(sense)?.label
+        ?? sense.record?.id ?? sense.label;
 }

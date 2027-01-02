@@ -5,7 +5,7 @@
       "@id": "/id/concept/chess/piece",
       "@type": "owl:Class",
       "skos:prefLabel": { "@value": "chess piece", "@language": "en" },
-      "skos:definition": { "@value": "a playing piece used in chess or a chess variant", "@language": "en" },
+      "skos:definition": { "@value": "any playing piece in chess or a chess variant, including a pawn", "@language": "en" },
       "rdfs:subClassOf": [{ "@id": "/id/concept/artifact/artifact" }]
     },
     {
@@ -68,7 +68,7 @@
       "@id": "/id/concept/chess/archbishop",
       "@type": "owl:Class",
       "skos:prefLabel": { "@value": "archbishop (chess piece)", "@language": "en" },
-      "skos:definition": { "@value": "a piece in some chess variants that can move and capture like either a bishop or a knight", "@language": "en" },
+      "skos:definition": { "@value": "a fairy chess piece that moves and captures like a bishop or a knight", "@language": "en" },
       "rdfs:subClassOf": [
         { "@id": "/id/concept/chess/fairy-piece" },
         { "@id": "/id/concept/chess/non-pawn-piece" }

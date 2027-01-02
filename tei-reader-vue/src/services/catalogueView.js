@@ -1,3 +1,4 @@
+import { senseDefinition } from './resourceDisplay.js';
 import { lexemeId } from './lexicon.js';
 import { languages } from '../navigation.js';
 import { entities } from './knowledgeGraph.js';
@@ -65,7 +66,7 @@ export function catalogue(index, texts) {
             case 'character': return [n, links('appears in'), links('instance of')];
             case 'concept': return [n, r.definition, links('broader concept')];
             case 'lexeme': return [n, language, r.pos, links('has sense').length];
-            case 'sense': return [n, links('Sense of'), r.definition, links('denotes')];
+            case 'sense': return [n, links('Sense of'), senseDefinition(n), links('denotes')];
             case 'language': return [n, n.code, count('work', n.code), count('lexeme', n.code)];
             case 'persName':
             case 'expression': return [n, n.referent, n.book, n.context];

@@ -60,7 +60,7 @@ export function indexLexicon(language, documents) {
                     }
                     seen.add(alias);
                 }
-                return { id, parentId, concept, legacyId: sense.legacyId, gloss: sense.gloss, definition: sense.definition };
+                return { id, parentId, concept, legacyId: sense.legacyId, shortLabel: sense.shortLabel, gloss: sense.gloss, usageNote: sense.usageNote };
             });
             const entry = { lemma, pos, gender: node.gender, etymology: node.etymology,
                 senses, components: [], componentOf: [] };

@@ -111,7 +111,7 @@ function filter(key, value) {
             <AuthorGraph v-if="networkOpen" :author="{id:resource.record.identifier, name:resource.label}" />
         </details>
         <p v-if="!links.length">No relationships {{ resource.links.length ? 'match these filters' : 'recorded' }}.</p>
-        <ResourceRelationships v-else :display="display" :key="resource.id" :links="links" :embedded="embedded" :destination="destination" />
+        <ResourceRelationships v-else :numbered="!graph && display.senseTree" :display="display" :key="resource.id" :links="links" :embedded="embedded" :destination="destination" />
     </div>
 </template>
 

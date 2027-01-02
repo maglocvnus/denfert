@@ -32,7 +32,7 @@ test('JSON-LD produces OntoLex senses, class references, components and typed HT
     includes(concept, rdfs + 'subClassOf', base + 'id/concept/person/bishop');
     assert.equal(skos, 'http://www.w3.org/2004/02/skos/core#');
     includes(concept, skos + 'prefLabel', 'archbishop');
-    includes(concept, skos + 'definition', 'a bishop of higher rank or office');
+    includes(concept, skos + 'definition', 'a bishop of higher rank, typically the head of an archdiocese');
     assert.equal(objects(concept, skos + 'prefLabel')[0].language, 'en');
     assert.equal(objects(concept, skos + 'definition')[0].language, 'en');
     includes(noun, lexinfo + 'partOfSpeech', lexinfo + 'noun');

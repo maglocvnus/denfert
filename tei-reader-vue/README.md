@@ -351,6 +351,14 @@ defaults. Array and object overrides replace the corresponding default.
 - `readable` and `embeddedReferences` control tab eligibility. Availability
   still depends on the resource's reading target and reference lists.
 
+Lexeme tables number senses by their position in the sense tree. The gloss
+links to the sense. An arrow leads to a separate link to the denoted concept
+when available. The gloss defaults to the denoted concept’s English `skos:definition`. Use a sense
+`gloss` only when the lexical use needs different wording, and `usageNote` for
+additional linguistic details. An optional `shortLabel` keeps graph and search
+labels compact. For incomplete entries the table falls back to the concept
+label or the local sense ID.
+
 ## Browser navigation
 
 Res Maglocuni uses Vue Router with HTML5 history. When serving the production build,
