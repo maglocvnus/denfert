@@ -1,4 +1,5 @@
 <script setup>
+import { displayFor } from '../services/resourceDisplay.js';
 import { labelStyle, labelText } from '../utils/resourceLabel.js';
 import ResourceLabel from './ResourceLabel.vue';
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
@@ -37,12 +38,6 @@ function select(id) {
     if (id && selected.value?.id === id) highlight();
     emit('select', id);
 }
-const singular = {
-    person: 'Historical person', character: 'Character', collection: 'Collection',
-    work: 'Work', chapter: 'Chapter or section',
-    concept: 'Concept', lexeme: 'Lexeme', sense: 'Lexical sense'
-};
-
 // Keep the full title in search and details, with at most three lines on the canvas.
 const measure = document.createElement('canvas').getContext('2d');
 function caption(node) {
@@ -54,7 +49,7 @@ function caption(node) {
         if (measure.measureText(next).width <= 137) lines[lines.length - 1] = next;
         else if (lines.length < 3) lines.push(word);
         else {
-            lines[2] = current.replace(/.{1,3}$/, node.kind === 'chapter' ? '…\u00a0»' : '…');
+            lines[2] = current.replace(/.{1,3}$/, displayFor(node.kind).truncation);
             break;
         }
     }
@@ -73,14 +68,6 @@ function identifierBadge(id) {
     ctx.fillText(id, 150, 28);
     return canvas.toDataURL();
 }
-const colors = {
-    dataset: ['#f7ebce', '#a17a2a'], class: ['#dceaf6', '#426e97'], language: ['#d9efef', '#277377'],
-    person: ['#dceaf6', '#426e97'], character: ['#eee3f5', '#885999'],
-    work: ['#dceee6', '#36785d'], collection: ['#f7ebce', '#a17a2a'],
-    persName: ['#e0eef8', '#446d91'], expression: ['#f4e3f0', '#8c4477'], occurrence: ['#fff0cf', '#a57523'],
-    concept: ['#e1e6ff', '#5864a4'], lexeme: ['#fae1da', '#a85738'], sense: ['#d9efef', '#277377'],
-    chapter: ['#eceeec', '#727d82']
-};
 const styles = [
     { selector: 'node', style: {
         shape: 'round-rectangle', width: 150, height: 58,
@@ -100,6 +87,7 @@ const styles = [
         'text-wrap': 'wrap', 'text-max-width': 110
     } },
     { selector: 'edge[kind = "correspondence"]', style: { 'line-style': 'dashed' } },
+    { selector: 'edge[label = "has subsense"]', style: { label: 'data(label)' } },
     { selector: 'edge.labelled', style: { label: 'data(label)' } },
     { selector: '.dim', style: { opacity: 0.17 } },
     { selector: 'node.focus', style: { 'border-width': 4, 'border-color': '#173954' } },
@@ -112,7 +100,7 @@ function highlight() {
         cy.elements().removeClass('dim focus');
         cy.edges().toggleClass('labelled', labels.value);
         if (node?.length) {
-            cy.elements().difference(node.closedNeighborhood()).addClass('dim');
+            if (!props.resource) cy.elements().difference(node.closedNeighborhood()).addClass('dim');
             node.addClass('focus');
             node.connectedEdges().addClass('focus');
         }
@@ -135,6 +123,16 @@ function fit() {
 }
 function layout() {
     if (!cy?.nodes().length) return;
+    if (props.resource && displayFor(selected.value?.kind).senseTree &&
+        visible.value.edges.some(edge => edge.label === 'has subsense')) {
+        cy.layout({
+            name: 'breadthfirst', roots: [props.selectedId], directed: false,
+            animate: false, spacingFactor: 1.15, avoidOverlap: true
+        }).run();
+        highlight();
+        fit();
+        return;
+    }
     if (props.compact) {
         const others = cy.nodes().filter(node => node.id() !== props.selectedId);
         cy.getElementById(props.selectedId).position({ x: 0, y: 0 });
@@ -196,7 +194,7 @@ function render() {
         ...nodes.map(n => ({ data: {
             ...n, caption: caption(n), fontStyle: labelStyle(n.kind),
             badge: ['persName', 'expression', 'occurrence'].includes(n.kind) ? identifierBadge(n.id) : undefined,
-            fill: colors[n.kind][0], stroke: colors[n.kind][1]
+            fill: displayFor(n.kind).colors[0], stroke: displayFor(n.kind).colors[1]
         } })),
         ...edges.map(data => ({ data }))
     ]);
@@ -261,7 +259,7 @@ onBeforeUnmount(() => {
     <section v-if="selected && !resource" aria-label="Selected entity">
         <div class="detail">
             <div>
-                <small>{{ singular[selected.kind] }}</small>
+                <small>{{ displayFor(selected.kind).graphTitle }}</small>
                 <h2><ResourceLabel :resource="selected" /></h2>
             </div>
             <RouterLink v-if="authorId" :to="{path: resourcePath(selected), query:{view:'graph'}}">Explore resource</RouterLink>

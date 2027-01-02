@@ -98,6 +98,57 @@
           "@id": "/id/concept/person/archbishop"
         }
       ]
+    },
+    {
+      "@id": "/id/concept/person/abbot",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "abbot",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "the superior of an abbey",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/cleric"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/vicar-general",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "vicar general",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a cleric exercising general administrative authority on behalf of a diocesan bishop",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/cleric"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/vicar-general-of-besancon",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "vicar general of Besançon",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a vicar general serving the archdiocese of Besançon",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/vicar-general"
+        }
+      ]
     }
   ]
 }

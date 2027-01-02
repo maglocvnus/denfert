@@ -19,6 +19,10 @@ Key design principles:
 
 ## Person types and lexical senses
 
+A lexeme’s `senses` array contains its principal senses. Each sense can contain a recursive `subsenses` array. The project property `urn:denfert:vocab:hasSubsense` represents editorial grouping without asserting historical derivation or a subclass relation between concepts. Within a lexeme every sense has its own stable ID regardless of depth. Moving a sense leaves TEI references intact.
+
+The reader derives membership of the lexeme for every descendant. The lexeme graph shows the parent–child path, and sense pages expose **Has subsense** and **Subsense of**. For example, the chess sense of *archevêque* (`s2`) sits under the ecclesiastical sense (`s1`).
+
 Edit [the person ontology](public/thesaurus/persons.jsonld) directly. Each `owl:Class` has a stable `/id/concept/person/{key}` URI, an English `skos:prefLabel` and an English definition in `skos:definition`. List immediate parents in `rdfs:subClassOf` as objects with an `@id`. Every branch leads to `/id/concept/person/person`, whose parent list is empty. The initial ecclesiastical hierarchy follows the Catholic context of *Albert Savarus*.
 
 Create a character with `npm run character:add -- --name "Albert Savarus"`. See [character allocation](TEI-MARKUP.md#allocating-a-character-identifier) for register selection, aliases and the shared counter.
@@ -330,6 +334,22 @@ Select a node or use **Select entity** to inspect its links. **Open Knowledge
 Graph** opens the global view with the author selected. Both pages use
 `GraphCanvas.vue`. The author layout ranks nodes by their distance along
 the hierarchy, excluding kinship edges from the ranking.
+
+## Resource display
+
+Edit the overrides in `src/services/resourceDisplay.js` to customise a resource
+class in the full reader and embedded explorer. Each `kind` inherits the shared
+defaults. Array and object overrides replace the corresponding default.
+
+- `omitFields` uses record keys during indexing. `omitProperties` and
+  `propertyOrder` use displayed property names in the table.
+- `hideRelationships` and `relationshipOrder` use the original relationship
+  labels and affect the links supplied to both views. `relationshipLabels`
+  changes the wording in the table and filter while preserving URL values.
+- `formatLabel` and `fontStyle` control resource labels. `colors` gives the
+  graph fill and border. `senseTree` enables the lexeme graph hierarchy.
+- `readable` and `embeddedReferences` control tab eligibility. Availability
+  still depends on the resource's reading target and reference lists.
 
 ## Browser navigation
 

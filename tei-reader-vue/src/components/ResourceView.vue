@@ -1,4 +1,5 @@
 <script setup>
+import { displayFor } from '../services/resourceDisplay.js';
 import { computed, inject, provide, watch, watchEffect, onMounted, ref, shallowRef } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { loadTextIndex } from '../services/textResources.js';
@@ -75,7 +76,7 @@ function readingLocation(division, menu) {
                     <ResourceReferences :resource="resource" :groups="groups" :texts="texts" :location="route" @navigate="router.push($event)" />
                 </template>
                 <template #action>
-                    <RouterLink v-if="resource.kind === 'character' && index.firstAppearance(resource)"
+                    <RouterLink v-if="displayFor(resource.kind).firstAppearance && index.firstAppearance(resource)"
                         :to="index.firstAppearance(resource)">First appearance in reader →</RouterLink>
                 </template>
                 <App v-if="reading" :reader-target="resource.to" :division="readerDivision(resource, route.query)"

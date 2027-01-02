@@ -1,9 +1,12 @@
 <script setup>
 import { computed, reactive, watch } from 'vue';
+import { relationshipGroups } from '../services/resourceDisplay.js';
+import SenseTree from './SenseTree.vue';
 import ResourceLabel from './ResourceLabel.vue';
 import ResourceLink from './ResourceLink.vue';
 
 const props = defineProps({
+    display: { type: Object, required: true },
     links: { type: Array, required: true },
     destination: { type: Function, required: true },
     embedded: Boolean
@@ -16,23 +19,13 @@ function toggle(label) {
     else expanded.add(label);
 }
 
-const grouped = computed(() => {
-    const result = new Map();
-    for (const link of props.links) {
-        if (!result.has(link.label)) result.set(link.label, []);
-        result.get(link.label).push(link);
-    }
-    if (result.has('occurs in')) {
-        const citations = result.get('occurs in');
-        result.delete('occurs in');
-        result.set('occurs in', citations);
-    }
-    const parts = result.get('Has part');
-    if (parts?.every(({ other }) => other.record?.position != null)) {
-        parts.sort((a, b) => a.other.record.position - b.other.record.position);
-    }
-    return result;
+const senseRoots = computed(() => {
+    const senses = props.links.filter(l => l.label === 'has sense').map(l => l.other);
+    const roots = senses.filter(s => !s.record?.parentId);
+    return roots.length && roots.length < senses.length ? roots : null;
 });
+
+const grouped = computed(() => relationshipGroups(props.links));
 </script>
 
 <template>
@@ -40,8 +33,11 @@ const grouped = computed(() => {
         <thead v-if="!embedded"><tr><th scope="col">Relationship</th><th scope="col">Resources</th></tr></thead>
         <tbody>
             <tr v-for="[label, items] in grouped" :key="label">
-                <th scope="row">{{ label }}</th>
-                <td>
+                <th scope="row">{{ display.relationshipLabels[label] ?? label }}</th>
+                <td v-if="label === 'has sense' && senseRoots">
+                    <SenseTree :senses="senseRoots" :destination="destination" />
+                </td>
+                <td v-else>
                     <template v-for="({ other, edge }, i) in expanded.has(label) ? items : items.slice(0, limit)" :key="edge.id">
                         <template v-if="i">, </template>
                         <ResourceLink :to="destination(other)"><ResourceLabel :resource="other" /></ResourceLink>

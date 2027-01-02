@@ -1,4 +1,5 @@
 <script setup>
+import { displayFor } from '../services/resourceDisplay.js';
 import ResourceLink from './ResourceLink.vue';
 import ResourceLabel from './ResourceLabel.vue';
 import { computed } from 'vue';
@@ -10,9 +11,10 @@ const props = defineProps({
     embedded: Boolean
 });
 const route = useRoute();
+const display = computed(() => displayFor(props.resource.kind));
 const classLocation = computed(() => {
     // The dataset root lists the resource classes.
-    const path = props.resource.kind === 'class' ? '/' : '/id/class/' + props.resource.kind;
+    const path = display.value.parentPath ?? '/id/class/' + props.resource.kind;
     return { path, query: !props.embedded && route.query.view === 'graph' ? { view: route.query.view } : {} };
 });
 </script>
@@ -20,13 +22,13 @@ const classLocation = computed(() => {
 <template>
     <header class="identity" :class="{ embedded }">
         <div>
-            <nav v-if="resource.kind !== 'dataset'" aria-label="Resource navigation">
+            <nav v-if="display.navigation" aria-label="Resource navigation">
                 <ResourceLink :to="classLocation">{{ typeNames[resource.kind] }}</ResourceLink>
                 <span aria-hidden="true"> · </span>
                 <code>{{ decodeURI(resource.path) }}</code>
             </nav>
             <component :is="embedded ? 'h2' : 'h1'"><ResourceLabel :resource="resource" /></component>
-            <p v-if="resource.kind === 'dataset'">Explore texts, people, language and concepts.</p>
+            <p v-if="display.description">{{ display.description }}</p>
         </div>
         <slot />
     </header>

@@ -42,14 +42,16 @@
           "@id": "/id/sense/fr/noun/archevêque/s1",
           "legacyId": "archevêque-archbishop",
           "@type": "LexicalSense",
-          "concept": "/id/concept/person/archbishop"
-        },
-        {
-          "@id": "/id/sense/fr/noun/archevêque/s2",
-          "@type": "LexicalSense",
-          "concept": "/id/concept/chess/archbishop",
-          "gloss": "chess piece",
-          "definition": "A piece in some chess variants that can move and capture like either a bishop or a knight. Also called a princesse in French."
+          "concept": "/id/concept/person/archbishop",
+          "subsenses": [
+            {
+              "@id": "/id/sense/fr/noun/archevêque/s2",
+              "@type": "LexicalSense",
+              "concept": "/id/concept/chess/archbishop",
+              "gloss": "chess piece",
+              "definition": "A piece in some chess variants that can move and capture like either a bishop or a knight. Also called a princesse in French."
+            }
+          ]
         }
       ]
     },
@@ -468,6 +470,25 @@
           "fr": "baron"
         }
       }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/vicaire-général",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "vicaire-général"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/vicaire-général/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/vicar-general"
+        }
+      ]
     },
     {
       "@id": "/id/lexeme/fr/noun/écusson",
@@ -2059,7 +2080,23 @@
         "writtenRep": {
           "fr": "abbé"
         }
-      }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/abbé/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/abbot",
+          "subsenses": [
+            {
+              "@id": "/id/sense/fr/noun/abbé/s2",
+              "@type": "LexicalSense",
+              "concept": "/id/concept/person/cleric",
+              "gloss": "clergyman (title)",
+              "definition": "A title used for a clergyman without necessarily implying priestly ordination."
+            }
+          ]
+        }
+      ]
     },
     {
       "@id": "/id/lexeme/fr/noun/archevêché",
@@ -2429,13 +2466,15 @@
           "@id": "/id/sense/fr/noun/pièce/s1",
           "@type": "LexicalSense",
           "concept": "/id/concept/chess/piece",
-          "definition": "Any playing piece in chess or a chess variant, including a pawn."
-        },
-        {
-          "@id": "/id/sense/fr/noun/pièce/s2",
-          "@type": "LexicalSense",
-          "concept": "/id/concept/chess/non-pawn-piece",
-          "definition": "Any chess piece other than a pawn."
+          "definition": "Any playing piece in chess or a chess variant, including a pawn.",
+          "subsenses": [
+            {
+              "@id": "/id/sense/fr/noun/pièce/s2",
+              "@type": "LexicalSense",
+              "concept": "/id/concept/chess/non-pawn-piece",
+              "definition": "Any chess piece other than a pawn."
+            }
+          ]
         }
       ]
     },

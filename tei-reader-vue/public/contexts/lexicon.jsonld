@@ -41,6 +41,7 @@
     "gloss": {"@id": "rdfs:label", "@language": "en"},
     "definition": {"@id": "skos:definition", "@language": "en"},
     "legacyId": "http://purl.org/dc/terms/identifier",
+    "subsenses": {"@id": "urn:denfert:vocab:hasSubsense", "@container": "@set"},
     "senses": {"@id": "ontolex:sense", "@container": "@set"},
     "concept": {"@id": "ontolex:reference", "@type": "@id"}
   }

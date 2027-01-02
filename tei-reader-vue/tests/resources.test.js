@@ -71,6 +71,15 @@ test('concepts, senses and word formation connect to distinct individuals and le
         new Response(await readFile(new URL('../public' + path, import.meta.url))));
     const graph = await loadKnowledgeGraph();
     const index = buildResourceIndex(graph);
+    const abbotSense = index.resolve(encodeURI('/id/sense/fr/noun/abbé/s1'));
+    const title = abbotSense.links.find(l => l.label === 'has subsense').other;
+    assert.ok(abbotSense.links.some(l => l.other === index.resolve('/id/concept/person/abbot')));
+    assert.ok(title.links.some(l => l.other === index.resolve('/id/concept/person/cleric')));
+    const vicar = index.resolve('/id/concept/person/vicar-general');
+    assert.ok(vicar.links.some(l => l.label === 'Lexicalised by' &&
+        l.other === index.resolve(encodeURI('/id/sense/fr/noun/vicaire-général/s1'))));
+    assert.ok(vicar.links.some(l => l.label === 'Narrower concept' &&
+        l.other === index.resolve('/id/concept/person/vicar-general-of-besancon')));
     const office = index.resolve('/id/concept/person/archbishop-of-besancon');
     const instances = office.links.filter(l => l.label === 'Has instance');
     assert.deepEqual(new Set(instances.map(l => l.other.kind)), new Set(['character', 'person']));
@@ -147,6 +156,13 @@ test('concepts, senses and word formation connect to distinct individuals and le
     assert.equal(chessBishop.links.find(l => l.label === 'Lexicalised by').other, fou);
     assert.deepEqual(word.links.filter(l => l.label === 'has sense').map(l => l.other.id), [sense.id, chess.id]);
     assert.equal(sense.links.find(l => l.label === 'Sense of').other, word);
+    assert.equal(sense.links.find(l => l.label === 'has subsense').other, chess);
+    assert.equal(chess.links.find(l => l.label === 'Subsense of').other, sense);
+    const tree = neighbourhood(word);
+    assert.deepEqual(tree.edges.filter(e => e.kind === 'sense').map(e => [e.source, e.label, e.target]),
+        [[word.id, 'has sense', sense.id], [sense.id, 'has subsense', chess.id]]);
+    const filtered = neighbourhood(word, word.links.filter(l => l.other === chess));
+    assert.equal(filtered.edges[0].source, word.id);
     assert.ok(word.links.some(l => l.label === 'has component' && l.other.label === 'évêque'));
     assert.ok(word.links.some(l => l.label === 'Component of' && l.other.label === 'archevêché'));
     const dame = index.resolve('/id/lexeme/fr/noun/dame');

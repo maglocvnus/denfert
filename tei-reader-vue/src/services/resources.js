@@ -1,3 +1,4 @@
+import { displayFor } from './resourceDisplay.js';
 import { dataset, classes, languageNodes } from './catalogueView.js';
 import { loadKnowledgeGraph } from './knowledgeGraph.js';
 export const resourceRoute = '/id/:resource+';
@@ -22,7 +23,7 @@ const fields = {
 
 const inverse = {
     'broader concept': 'Narrower concept', 'instance of': 'Has instance',
-    'has sense': 'Sense of', denotes: 'Lexicalised by',
+    'has sense': 'Sense of', 'has subsense': 'Subsense of', denotes: 'Lexicalised by',
     'has component': 'Component of',
     'author of': 'Author', 'part of': 'Has part', 'appears in': 'Has character',
     'parent of': 'Child of', 'spouse of': 'Spouse of', 'great-nephew of': 'Great-aunt or great-uncle of'
@@ -36,7 +37,7 @@ function relationship(edge, outgoing) {
 }
 
 export function canRead(resource) {
-    return !!resource?.to && ['chapter', 'work', 'occurrence', 'persName', 'expression'].includes(resource.kind);
+    return !!resource?.to && displayFor(resource.kind).readable;
 }
 
 export function readerDivision(resource, query) {
@@ -51,7 +52,7 @@ export function buildResourceIndex({ nodes, edges }) {
         if (byPath.has(path)) throw new Error('Duplicate resource path ' + path);
         const properties = [];
         for (const [field, label] of Object.entries(fields)) {
-            if (field === 'identifier' && (node.kind === 'work' || node.kind === 'person')) continue;
+            if (displayFor(node.kind).omitFields.includes(field)) continue;
             const value = node.record?.[field];
             const text = Array.isArray(value) ? value.join(', ') : value?.name ?? value?.type ?? value;
             if (typeof text === 'string' || typeof text === 'number') properties.push({ label, text });
@@ -120,7 +121,14 @@ export function neighbourhood(resource, links = resource.links) {
     for (const { id, kind, label } of [resource, ...links.map(link => link.other)]) {
         nodes.set(id, { id, kind, label });
     }
-    return { nodes: [...nodes.values()], edges: links.map(link => link.edge) };
+    // Show the editorial tree without parallel lexeme shortcuts. A filtered
+    // or paged view still needs a direct edge if the parent is off screen.
+    const edges = links.map(({ other, edge }) => {
+        if (!displayFor(resource.kind).senseTree || !other.record?.parentId) return edge;
+        const parent = other.links.find(l => l.label === 'Subsense of');
+        return parent && nodes.has(parent.other.id) ? parent.edge : edge;
+    });
+    return { nodes: [...nodes.values()], edges };
 }
 
 export async function loadResourceIndex() {

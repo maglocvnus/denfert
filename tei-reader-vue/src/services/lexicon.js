@@ -18,6 +18,15 @@ export function matchesLemma(key, lemma) {
     return key === lemma || (key.startsWith(lemma + '-') && /^[1-9]\d*$/.test(key.slice(lemma.length + 1)));
 }
 
+// A preorder index keeps all senses searchable while preserving the immediate parent.
+function* senseTree(senses = [], parentId) {
+    if (!Array.isArray(senses)) throw new Error('Expected an array of lexical senses');
+    for (const sense of senses) {
+        yield { sense, parentId };
+        yield* senseTree(sense.subsenses, sense['@id'].split('/').at(-1));
+    }
+}
+
 export function indexLexicon(language, documents) {
     const entries = new Map();
     const byUri = new Map();
@@ -35,8 +44,8 @@ export function indexLexicon(language, documents) {
                 throw new Error('Inconsistent lexeme ' + uri);
             }
             if (byUri.has(uri)) throw new Error('Duplicate lexeme ' + uri);
-            const senses = (node.senses ?? []).map(sense => {
-                const path = sense['@id'];
+            const senses = Array.from(senseTree(node.senses), ({ sense, parentId }) => {
+                const path = sense?.['@id'] ?? '';
                 const id = path.split('/').at(-1);
                 if (!/^s[1-9]\d*$/.test(id) || sense['@type'] !== 'LexicalSense' || seen.has(path) ||
                     path !== uri.replace('/lexeme/', '/sense/') + '/' + id) {
@@ -51,7 +60,7 @@ export function indexLexicon(language, documents) {
                     }
                     seen.add(alias);
                 }
-                return { id, concept, legacyId: sense.legacyId, gloss: sense.gloss, definition: sense.definition };
+                return { id, parentId, concept, legacyId: sense.legacyId, gloss: sense.gloss, definition: sense.definition };
             });
             const entry = { lemma, pos, gender: node.gender, etymology: node.etymology,
                 senses, components: [], componentOf: [] };

@@ -37,12 +37,14 @@
           "@id": "/id/sense/de/noun/Figur/s1",
           "@type": "LexicalSense",
           "concept": "/id/concept/chess/piece",
-          "definition": "Any playing piece in chess or a chess variant, including a pawn."
-        },
-        {
-          "@id": "/id/sense/de/noun/Figur/s2",
-          "@type": "LexicalSense",
-          "concept": "/id/concept/chess/non-pawn-piece"
+          "definition": "Any playing piece in chess or a chess variant, including a pawn.",
+          "subsenses": [
+            {
+              "@id": "/id/sense/de/noun/Figur/s2",
+              "@type": "LexicalSense",
+              "concept": "/id/concept/chess/non-pawn-piece"
+            }
+          ]
         }
       ]
     },

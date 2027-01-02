@@ -75,6 +75,10 @@ export function buildGraph(people, persons, types, corpora, concepts = new Map()
                 const label = word.lemma + ' — ' + (sense.gloss ?? concept?.label ?? sense.id);
                 add(ref, 'sense', label, undefined, { ...sense, ...context, definition: sense.definition ?? concept?.record.definition });
                 connect(id, ref, 'sense', 'has sense');
+                if (sense.parentId) {
+                    const parent = senseId(code, word, { id: sense.parentId });
+                    connect(parent, ref, 'sense', 'has subsense');
+                }
                 if (sense.concept) connect(ref, sense.concept, 'denotation', 'denotes');
             }
         }

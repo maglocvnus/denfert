@@ -225,6 +225,12 @@ def build():
     print('Indexed', counts['w'], 'words and', counts['m'], 'spans including', counts['names'], 'names')
 
 
+def walk_senses(senses):
+    for sense in senses:
+        yield sense
+        yield from walk_senses(sense.get('subsenses', []))
+
+
 if __name__ == '__main__':
     if '--assign' in sys.argv:
         counters = json.loads(COUNTERS.read_bytes()) if COUNTERS.exists() else {'w':0,'m':0}
@@ -239,6 +245,6 @@ if __name__ == '__main__':
             key = lemma.replace('%20', ' ')
             lemma = entry['canonicalForm']['writtenRep'][lang]
             lexemes[lang, key, pos.upper()] = lemma
-            for sense in entry.get('senses', []):
+            for sense in walk_senses(entry.get('senses', [])):
                 sense_keys[sense['@id']] = (lang, lemma, pos.upper(), key)
     build()

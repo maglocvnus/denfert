@@ -1,4 +1,5 @@
 <script setup>
+import { displayFor, displayLinks, displayProperties } from '../services/resourceDisplay.js';
 import ResourceLabel from './ResourceLabel.vue';
 import ResourceRelationships from './ResourceRelationships.vue';
 import { computed, ref, watch, defineAsyncComponent, toRefs } from 'vue';
@@ -17,7 +18,8 @@ const props = defineProps({
 const { resource, location: route } = toRefs(props);
 const emit = defineEmits(['navigate']);
 const AuthorGraph = defineAsyncComponent(() => import('./AuthorGraph.vue'));
-const author = computed(() => resource.value?.kind === 'person' &&
+const display = computed(() => displayFor(resource.value.kind));
+const author = computed(() => display.value.authorNetwork &&
     resource.value.links.some(link => link.edge.kind === 'author'));
 const authorities = computed(() => {
     const node = resource.value;
@@ -35,22 +37,11 @@ const authorities = computed(() => {
 });
 const networkOpen = ref(false);
 const graph = computed(() => route.value.query.view === 'graph');
-const allLinks = computed(() => resource.value.links);
+const allLinks = computed(() => displayLinks(resource.value));
 const links = computed(() => allLinks.value.filter(({ other, label }) =>
     (!route.value.query.type || other.kind === route.value.query.type) &&
     (!route.value.query.relation || label === route.value.query.relation)));
-// Linked values are already navigable in the panel. Retain raw TEI fields
-// when an entry or a sense is missing from the lexicon.
-const properties = computed(() => {
-    const { properties, links, kind } = resource.value;
-    const linked = new Set(links.map(link => link.label));
-    return properties.filter(({ label }) => {
-        if (label === 'Lemma') return kind !== 'lexeme' && !linked.has('has lemma');
-        if (label === 'Sense') return !linked.has('has sense');
-        if (label === 'Reference') return !linked.has('refers to');
-        return true;
-    });
-});
+const properties = computed(() => displayProperties(resource.value));
 const graphPage = ref(0);
 watch(links, () => { graphPage.value = 0; });
 const network = computed(() => neighbourhood(resource.value, props.embedded
@@ -93,7 +84,7 @@ function filter(key, value) {
                 <dd><EtymologyPanel :etymology="resource.record.etymology" /></dd>
             </div>
         </dl>
-        <AttestedForms v-if="!graph && resource.kind === 'lexeme'" :id="resource.id"
+        <AttestedForms v-if="!graph && display.attestedForms" :id="resource.id"
             :language="resource.record.inLanguage" />
         <div class="filters" v-if="!embedded || links.length > 6 || route.query.type || route.query.relation">
             <h2>Relationships ({{ links.length }})</h2>
@@ -103,7 +94,7 @@ function filter(key, value) {
             </select>
             <select aria-label="Relationship" :value="route.query.relation || ''" @change="filter('relation', $event.target.value)">
                 <option value="">All relationships</option>
-                <option v-for="label in relations" :key="label">{{ label }}</option>
+                <option v-for="label in relations" :key="label">{{ display.relationshipLabels[label] ?? label }}</option>
             </select>
             <ResourceLink v-if="route.query.type || route.query.relation" :to="destination(resource)">Clear filters</ResourceLink>
         </div>
@@ -120,7 +111,7 @@ function filter(key, value) {
             <AuthorGraph v-if="networkOpen" :author="{id:resource.record.identifier, name:resource.label}" />
         </details>
         <p v-if="!links.length">No relationships {{ resource.links.length ? 'match these filters' : 'recorded' }}.</p>
-        <ResourceRelationships v-else :key="resource.id" :links="links" :embedded="embedded" :destination="destination" />
+        <ResourceRelationships v-else :display="display" :key="resource.id" :links="links" :embedded="embedded" :destination="destination" />
     </div>
 </template>
 

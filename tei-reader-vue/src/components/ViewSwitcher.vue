@@ -1,4 +1,5 @@
 <script setup>
+import { displayFor } from '../services/resourceDisplay.js';
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { canRead } from '../services/resources.js';
@@ -15,7 +16,7 @@ const route = useRoute();
 const router = useRouter();
 const prefix = computed(() => props.embedded ? 'explore' : 'resource');
 const groups = computed(() => {
-    if (props.embedded && ['work', 'chapter'].includes(props.resource.kind)) return {};
+    if (props.embedded && !displayFor(props.resource.kind).embeddedReferences) return {};
     return props.texts?.lists(props.resource) ?? {};
 });
 const tabs = computed(() => {

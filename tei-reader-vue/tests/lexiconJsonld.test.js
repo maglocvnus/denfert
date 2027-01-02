@@ -27,6 +27,7 @@ test('JSON-LD produces OntoLex senses, class references, components and typed HT
     }
     includes(noun, ontolex + 'sense', sense);
     includes(sense, ontolex + 'reference', concept);
+    includes(sense, 'urn:denfert:vocab:hasSubsense', base + 'id/sense/fr/noun/archevêque/s2');
     includes(concept, rdf + 'type', owl + 'Class');
     includes(concept, rdfs + 'subClassOf', base + 'id/concept/person/bishop');
     assert.equal(skos, 'http://www.w3.org/2004/02/skos/core#');
@@ -64,4 +65,17 @@ test('sense numbers are stable within each lexeme and may repeat across lexemes'
         senses[0]['@id'] = first.replace(/s3$/, invalid);
         assert.throws(() => indexLexicon('fr', copy), /Invalid or duplicate sense/);
     }
+});
+
+test('nested senses retain their immediate parent and share one ID space per lexeme', () => {
+    const copy = structuredClone(docs);
+    const entry = copy[0]['@graph'].find(n => n['@id'].endsWith('/restauration'));
+    const [first, second, third] = entry.senses;
+    entry.senses = [first];
+    first.subsenses = [second];
+    second.subsenses = [third];
+    const indexed = indexLexicon('fr', copy).get('lexeme:fr:noun:restauration');
+    assert.deepEqual(indexed.senses.map(s => s.parentId), [undefined, 's1', 's2']);
+    third['@id'] = first['@id'];
+    assert.throws(() => indexLexicon('fr', copy), /duplicate sense/);
 });
