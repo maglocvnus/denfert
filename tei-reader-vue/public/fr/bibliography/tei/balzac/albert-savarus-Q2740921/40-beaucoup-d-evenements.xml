@@ -32,7 +32,7 @@
             <pc unit="clause">;</pc>
             <w xml:id="w38107" pos="CCONJ" lemma="mais">mais</w>
             <w xml:id="w38108" pos="DET" lemma="le">la</w>
-            <w xml:id="w38109" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38109" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w38110" pos="VERB" lemma="avoir">avait</w>
             <w xml:id="w38111" pos="VERB" lemma="dire">dit</w>
             <w xml:id="w38112" pos="ADV" lemma="confidentiellement">confidentiellement</w>
@@ -73,7 +73,7 @@
             <w xml:id="w38140" pos="DET" lemma="un">un</w>
             <w xml:id="w38141" pos="NOUN" lemma="jour">jour</w>
             <w xml:id="w38142" pos="DET" lemma="le">la</w>
-            <w xml:id="w38143" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38143" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w38144" pos="ADP" lemma="à">à</w>
             <w xml:id="w38145" pos="NOUN" lemma="monsieur">monsieur</w>
             <w xml:id="w38146" pos="ADP" lemma="de">de</w>
@@ -136,7 +136,7 @@
             <pc unit="clause">,</pc>
             <w xml:id="w38190" pos="VERB" lemma="dire">dit</w>
             <w xml:id="w38191" pos="DET" lemma="le">la</w>
-            <w xml:id="w38192" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38192" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <pc unit="clause">,</pc>
             <w xml:id="w38193" pos="PRON" lemma="il">il</w>
             <w xml:id="w38194" pos="VERB" lemma="falloir">faut</w>
@@ -243,7 +243,7 @@
             <pc unit="clause">,</pc>
             <w xml:id="w38279" pos="VERB" lemma="dire">dit</w>
             <w xml:id="w38280" pos="DET" lemma="le">la</w>
-            <w xml:id="w38281" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38281" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <pc unit="clause">,</pc>
             <w xml:id="w38282" pos="CCONJ" lemma="que">que</w>
             <w xml:id="w38283" pos="PRON" lemma="ce">ce</w>
@@ -300,7 +300,7 @@
             <pc unit="clause">,</pc>
             <w xml:id="w38329" pos="VERB" lemma="dire">dit</w>
             <w xml:id="w38330" pos="DET" lemma="le">la</w>
-            <w xml:id="w38331" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38331" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <pc unit="s">.</pc>
           </s>
         </p>
@@ -370,7 +370,7 @@
             <pc unit="clause">,</pc>
             <w xml:id="w38377" pos="VERB" lemma="dire">dit</w>
             <w xml:id="w38378" pos="DET" lemma="le">la</w>
-            <w xml:id="w38379" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38379" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <pc unit="s">.</pc>
           </s>
         </p>
@@ -559,7 +559,7 @@
             <w xml:id="w38519" pos="PUNCT" lemma="!" n="SENT">!</w>
             <w xml:id="w38520" pos="VERB" lemma="dire">dit</w>
             <w xml:id="w38521" pos="DET" lemma="le">la</w>
-            <w xml:id="w38522" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38522" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <pc unit="s">.</pc>
             <w xml:id="w38523" pos="PRON" lemma="vous">Vous</w>
             <w xml:id="w38524" pos="ADV" lemma="ne">n'</w>
@@ -613,7 +613,7 @@
             <w xml:id="w38561" pos="PUNCT" lemma="..." n="PUN">...</w>
             <w xml:id="w38562" pos="VERB" lemma="reprendre">reprit</w>
             <w xml:id="w38563" pos="DET" lemma="le">la</w>
-            <w xml:id="w38564" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38564" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w38565" pos="ADP" lemma="en">en</w>
             <w xml:id="w38566" pos="VERB" lemma="sourire">souriant</w>
             <w xml:id="w38567" pos="ADP" lemma="avec">avec</w>
@@ -691,7 +691,7 @@
             <w xml:id="w38618" pos="VERB" lemma="répliquer">répliqua</w>
             <w xml:id="w38619" pos="NOUN" lemma="séchement">séchement</w>
             <w xml:id="w38620" pos="DET" lemma="le">la</w>
-            <w xml:id="w38621" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38621" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w38622" pos="ADP" lemma="en">en</w>
             <w xml:id="w38623" pos="VERB" lemma="contenir">contenant</w>
             <w xml:id="w38624" pos="DET" lemma="un">une</w>
@@ -868,7 +868,7 @@
             <w xml:id="w38776" pos="NOUN" lemma="serre">serre</w>
             <pc unit="clause">,</pc>
             <w xml:id="w38777" pos="DET" lemma="le">la</w>
-            <w xml:id="w38778" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38778" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w38779" pos="VERB" lemma="reconnaître">reconnut</w>
             <w xml:id="w38780" pos="PRON" lemma="quelque">quelque</w>
             <w xml:id="w38781" pos="NOUN" lemma="levain">levain</w>
@@ -965,7 +965,7 @@
             <w xml:id="w38862" pos="NOUN" lemma="fête">fête</w>
             <w xml:id="w38863" pos="ADP" lemma="de">de</w>
             <w xml:id="w38864" pos="DET" lemma="le">la</w>
-            <w xml:id="w38865" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38865" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <pc unit="clause">,</pc>
             <w xml:id="w38866" pos="PRON" lemma="qui">qui</w>
             <w xml:id="w38867" pos="PRON" lemma="se">se</w>
@@ -1037,7 +1037,7 @@
             <w xml:id="w38920" pos="PROPN" lemma="rouxey">Rouxey</w>
             <pc unit="clause">,</pc>
             <w xml:id="w38921" pos="DET" lemma="le">la</w>
-            <w xml:id="w38922" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w38922" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w38923" pos="VERB" lemma="faire">faisait</w>
             <w xml:id="w38924" pos="VERB" lemma="passer">passer</w>
             <w xml:id="w38925" pos="ADP" lemma="à">à</w>
@@ -1759,7 +1759,7 @@
             <pc unit="clause">,</pc>
             <w xml:id="w39534" pos="PRON" lemma="où">où</w>
             <w xml:id="w39535" pos="DET" lemma="le">la</w>
-            <w xml:id="w39536" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w39536" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w39537" pos="VERB" lemma="faire">fit</w>
             <w xml:id="w39538" pos="VERB" lemma="élever">élever</w>
             <w xml:id="w39539" pos="DET" lemma="un">un</w>

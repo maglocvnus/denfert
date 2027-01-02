@@ -38,6 +38,9 @@
     "writtenRep": {"@id": "ontolex:writtenRep", "@container": "@language"},
     "components": {"@id": "decomp:subterm", "@type": "@id", "@container": "@set"},
     "etymology": {"@id": "rdfs:comment", "@type": "rdf:HTML"},
+    "gloss": {"@id": "rdfs:label", "@language": "en"},
+    "definition": {"@id": "skos:definition", "@language": "en"},
+    "legacyId": "http://purl.org/dc/terms/identifier",
     "senses": {"@id": "ontolex:sense", "@container": "@set"},
     "concept": {"@id": "ontolex:reference", "@type": "@id"}
   }

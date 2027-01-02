@@ -16,7 +16,7 @@ test('JSON-LD produces OntoLex senses, class references, components and typed HT
     const { ontolex, lexinfo, decomp, rdfs, rdf, owl, skos } = context['@context'];
     const noun = base + 'id/lexeme/fr/noun/archevêque';
     const prefix = base + 'id/lexeme/fr/prefix/arche-';
-    const sense = base + 'id/sense/fr/noun/archevêque/archevêque-archbishop';
+    const sense = base + 'id/sense/fr/noun/archevêque/s1';
     const concept = base + 'id/concept/person/archbishop';
     function objects(subject, predicate) {
         return graph.filter(q => q.subject.value === subject && q.predicate.value === predicate)
@@ -50,4 +50,18 @@ test('reject duplicate lexemes, broken component links and inconsistent sense ID
     const broken = structuredClone(docs);
     broken[0]['@graph'].find(n => n.senses).senses[0]['@id'] = '/incorrect';
     assert.throws(() => indexLexicon('fr', broken), /Invalid or duplicate sense/);
+});
+
+test('sense numbers are stable within each lexeme and may repeat across lexemes', () => {
+    const copy = structuredClone(docs);
+    const senses = copy[0]['@graph'].find(n => n['@id'].endsWith('/restauration')).senses;
+    senses.reverse();
+    const entries = indexLexicon('fr', copy);
+    assert.equal(entries.get('lexeme:fr:noun:restauration').senses.find(s => s.id === 's1').legacyId, 'restauration-bourbon');
+    assert.equal(entries.get('lexeme:fr:noun:archevêque').senses[0].id, 's1');
+    const first = senses[0]['@id'];
+    for (const invalid of ['s0', 's01', 'descriptive', 's1']) {
+        senses[0]['@id'] = first.replace(/s3$/, invalid);
+        assert.throws(() => indexLexicon('fr', copy), /Invalid or duplicate sense/);
+    }
 });

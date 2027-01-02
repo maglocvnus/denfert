@@ -14,7 +14,8 @@
       "etymology": "Latin <b>prōdūcō</b>, <b>prōdūcere</b> <i>vb.</i> ‘lead forth’; derived from <b>dūcō</b>, <b>dūcere</b> <i>vb.</i> ‘lead’",
       "senses": [
         {
-          "@id": "/id/sense/fr/verb/produire/produire-reflexive-perform",
+          "@id": "/id/sense/fr/verb/produire/s1",
+          "legacyId": "produire-reflexive-perform",
           "@type": "LexicalSense"
         }
       ]
@@ -35,7 +36,8 @@
       "etymology": "<i>qv.</i> <b>affection</b> <i>fem.</i> ‘affection, fondness, love’",
       "senses": [
         {
-          "@id": "/id/sense/fr/verb/affectionner/affectionner-main",
+          "@id": "/id/sense/fr/verb/affectionner/s1",
+          "legacyId": "affectionner-main",
           "@type": "LexicalSense"
         }
       ]

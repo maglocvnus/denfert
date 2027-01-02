@@ -9,9 +9,9 @@ function token(ana) {
         closest: () => ({ getAttribute: key => ({ 'xml:id': 'm1', ref: '/id/character/c1' })[key] })
     };
 }
-const word = token('#archbishop');
+const word = token('/id/sense/fr/noun/archevêque/s1');
 const lexeme = { kind: 'lexeme', id: 'lexeme:fr:noun:archevêque', record: { pos: 'NOUN' } };
-const sense = { kind: 'sense', id: 'sense:fr:noun:archevêque:archbishop' };
+const sense = { kind: 'sense', id: 'sense:fr:noun:archevêque:s1' };
 
 test('reader highlights respect language and explicitly assigned senses', () => {
     assert.ok(readerMatcher(lexeme, 'fr')(word));
@@ -21,7 +21,8 @@ test('reader highlights respect language and explicitly assigned senses', () => 
         const matches = readerMatcher(node, 'fr');
         assert.ok(matches(word));
         assert.ok(!matches(token()));
-        assert.ok(!matches(token('#another')));
+        assert.ok(!matches(token('/id/sense/fr/noun/archevêque/s2')));
+        assert.ok(!matches(token('/id/sense/fr/noun/évêque/s1')));
     }
 });
 

@@ -135,7 +135,7 @@
             <w xml:id="w3989" pos="NOUN" lemma="vie">vie</w>
             <pc unit="s">.</pc>
             <w xml:id="w3990" pos="DET" lemma="le">La</w>
-            <w xml:id="w3991" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w3991" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w3992" pos="VERB" lemma="apprendre">apprit</w>
             <w xml:id="w3993" pos="ADP" lemma="à">à</w>
             <w xml:id="w3994" pos="DET" lemma="son">sa</w>
@@ -229,7 +229,7 @@
             <w xml:id="w4072" pos="ADV" lemma="près">près</w>
             <w xml:id="w4073" pos="ADP" lemma="de">de</w>
             <w xml:id="w4074" pos="DET" lemma="le">la</w>
-            <w xml:id="w4075" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w4075" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w4076" pos="ADP" lemma="jusque">jusqu'</w>
             <w xml:id="w4077" pos="ADP" lemma="à">à</w>
             <w xml:id="w4078" pos="DET" lemma="le">l'</w>

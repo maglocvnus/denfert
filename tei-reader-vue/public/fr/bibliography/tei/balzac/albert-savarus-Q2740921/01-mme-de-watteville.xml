@@ -5,33 +5,33 @@
       <w xml:id="w1" pos="DET" lemma="un">Un</w>
       <w xml:id="w2" pos="ADP" lemma="du">des</w>
       <w xml:id="w3" pos="PRON" lemma="quelque">quelques</w>
-      <w xml:id="w4" pos="NOUN" lemma="salon" msd="Number=Plur" ana="#salon-room">salons</w>
+      <w xml:id="w4" pos="NOUN" lemma="salon" msd="Number=Plur" ana="/id/sense/fr/noun/salon/s1">salons</w>
       <w xml:id="w5" pos="PRON" lemma="où">où</w>
       <w xml:id="w6" pos="PRON" lemma="se" msd="Person=3|PronType=Prs|Reflex=Yes" corresp="#m1">se</w>
-      <w xml:id="w7" pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
+      <w xml:id="w7" pos="VERB" lemma="produire" msd="Tense=Imp" ana="/id/sense/fr/verb/produire/s1">produisait</w>
       <persName xml:id="m1" ref="/id/character/c1">
         <w xml:id="w8" pos="DET" lemma="le">l'</w>
-        <w xml:id="w9" pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
+        <w xml:id="w9" pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="/id/sense/fr/noun/archevêque/s1">archevêque</w>
         <w xml:id="w10" pos="ADP" lemma="de">de</w>
         <w xml:id="w11" pos="PROPN" lemma="Besançon">Besançon</w>
       </persName>
       <w xml:id="w12" pos="ADP" lemma="sous">sous</w>
       <w xml:id="w13" pos="DET" lemma="le">la</w>
-      <w xml:id="w14" pos="NOUN" lemma="restauration" msd="Number=Sing" ana="#restauration-bourbon">Restauration</w>
+      <w xml:id="w14" pos="NOUN" lemma="restauration" msd="Number=Sing" ana="/id/sense/fr/noun/restauration/s1">Restauration</w>
       <pc unit="phrase">,</pc>
       <w xml:id="w15" pos="CCONJ" lemma="et">et</w>
       <w xml:id="w16" pos="PRON" lemma="celui">celui</w>
       <w xml:id="w17" pos="PRON" lemma="que">qu'</w>
       <w xml:id="w18" pos="PRON" lemma="il" corresp="#m1">il</w>
-      <w xml:id="w19" pos="VERB" lemma="affectionner" msd="Tense=Imp" ana="#affectionner-main">affectionnait</w>
+      <w xml:id="w19" pos="VERB" lemma="affectionner" msd="Tense=Imp" ana="/id/sense/fr/verb/affectionner/s1">affectionnait</w>
       <w xml:id="w20" pos="VERB" lemma="être" msd="Tense=Imp">était</w>
       <w xml:id="w21" pos="PRON" lemma="celui">celui</w>
       <w xml:id="w22" pos="ADP" lemma="de">de</w>
       <persName xml:id="m3" ref="/id/character/c2">
-        <w xml:id="w23" pos="NOUN" lemma="madame" msd="Number=Sing" ana="#madame-title">madame
+        <w xml:id="w23" pos="NOUN" lemma="madame" msd="Number=Sing" ana="/id/sense/fr/noun/madame/s1">madame
         </w>
         <w xml:id="w24" pos="DET" lemma="le">la</w>
-        <w xml:id="w25" pos="NOUN" lemma="baronne" msd="Number=Sing" ana="#baronne-marriage">baronne</w>
+        <w xml:id="w25" pos="NOUN" lemma="baronne" msd="Number=Sing" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
         <w xml:id="w26" pos="ADP" lemma="de">de</w>
         <w xml:id="w27" pos="PROPN" lemma="Watteville">Watteville</w>
       </persName>
@@ -44,16 +44,16 @@
     </s>
     <s> <!-- meta commentary: this is what I'm going to talk about next, an interruption -->
       <w xml:id="w28" pos="DET" lemma="un">Un</w>
-      <w xml:id="w29" pos="NOUN" lemma="mot" msd="Number=Sing" ana="#mot-remark">mot</w>
+      <w xml:id="w29" pos="NOUN" lemma="mot" msd="Number=Sing" ana="/id/sense/fr/noun/mot/s1">mot</w>
       <w xml:id="w30" pos="ADP" lemma="sur">sur</w>
       <rs xml:id="m4" type="person" corresp="#m3">
         <w xml:id="w31" pos="DET" lemma="ce">cette</w>
-        <w xml:id="w32" pos="NOUN" lemma="dame" msd="Number=Sing" ana="#dame-rank">dame</w>
+        <w xml:id="w32" pos="NOUN" lemma="dame" msd="Number=Sing" ana="/id/sense/fr/noun/dame/s1">dame</w>
       </rs>
       <pc unit="phrase">,</pc>
       <rs xml:id="m20" type="person" corresp="#m4">
         <w xml:id="w33" pos="DET" lemma="le">le</w>
-        <w xml:id="w34" pos="NOUN" lemma="personnage" msd="Number=Sing" ana="#personnage-figure">personnage</w>
+        <w xml:id="w34" pos="NOUN" lemma="personnage" msd="Number=Sing" ana="/id/sense/fr/noun/personnage/s1">personnage</w>
         <w xml:id="w35" pos="ADJ" lemma="féminin" msd="Number=Sing|Gender=Masc">féminin</w>
         <w xml:id="w36" pos="DET" lemma="le">le</w>
         <w xml:id="w37" pos="ADV" lemma="plus">plus</w>

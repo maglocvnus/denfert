@@ -13,7 +13,8 @@
       },
       "senses": [
         {
-          "@id": "/id/sense/fr/det/le/le-det-1",
+          "@id": "/id/sense/fr/det/le/s1",
+          "legacyId": "le-det-1",
           "@type": "LexicalSense"
         }
       ]
@@ -30,7 +31,8 @@
       },
       "senses": [
         {
-          "@id": "/id/sense/fr/pron/le/le-pron-1",
+          "@id": "/id/sense/fr/pron/le/s1",
+          "legacyId": "le-pron-1",
           "@type": "LexicalSense"
         }
       ]
@@ -47,7 +49,8 @@
       },
       "senses": [
         {
-          "@id": "/id/sense/fr/adp/avec/avec-1",
+          "@id": "/id/sense/fr/adp/avec/s1",
+          "legacyId": "avec-1",
           "@type": "LexicalSense"
         }
       ]

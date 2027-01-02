@@ -4,7 +4,7 @@ import { describePersonType } from '../src/services/personOntology.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { indexPersonClasses, syncOntologyLinks } from '../src/services/ontologyLinks.js';
+import { indexPersonClasses, indexOntologies, syncOntologyLinks } from '../src/services/ontologyLinks.js';
 
 async function readJSON(path) {
     return JSON.parse(await readFile(new URL('../public/' + path, import.meta.url), 'utf8'));
@@ -12,7 +12,27 @@ async function readJSON(path) {
 
 const ontologyDocument = await readJSON('thesaurus/persons.jsonld');
 const docs = await Promise.all(lexiconFiles.map(name => readJSON(`fr/lexicon/${name}.jsonld`)));
-const concepts = indexPersonClasses(ontologyDocument, { fr: indexLexicon('fr', docs).values() }, readPersonRegister());
+const german = await Promise.all(lexiconFiles.map(name => readJSON(`de/lexicon/${name}.jsonld`)));
+const { types: concepts, classes } = indexOntologies({
+    artifact: await readJSON('thesaurus/artifacts.jsonld'),
+    person: ontologyDocument, chess: await readJSON('thesaurus/chess.jsonld')
+}, { fr: indexLexicon('fr', docs).values(), de: indexLexicon('de', german).values() }, readPersonRegister());
+
+test('each chess concept is lexicalised by French and German nouns', () => {
+    for (const [id, concept] of classes) {
+        if (!id.startsWith('type:chess:')) continue;
+        for (const lang of ['fr', 'de']) {
+            assert.ok(concept.lexicalisations.some(l => l.lang === lang && l.pos === 'NOUN'), lang + ' ' + id);
+        }
+    }
+});
+
+test('the two archbishop classes have independent lexicalisations', () => {
+    assert.deepEqual(classes.get('type:chess:archbishop').lexicalisations,
+        [{ lang: 'fr', lemma: 'archevêque', pos: 'NOUN', sense: 's2' },
+         { lang: 'de', lemma: 'Erzbischof', pos: 'NOUN', sense: 's1' }]);
+    assert.deepEqual(concepts.archbishop.lexicalisations.map(l => l.sense), ['s1']);
+});
 
 test('class indexing rejects duplicate IDs, invalid parents and cycles', () => {
     const doc = structuredClone(ontologyDocument);
@@ -39,7 +59,7 @@ test('reverse links are derived without writing them to the class document', asy
     }
     assert.ok(concepts.bishop.children.includes('type:person:archbishop'));
     assert.ok(concepts.bishop.lexicalisations.some(link =>
-        link.lang === 'fr' && link.lemma === 'évêque' && link.pos === 'NOUN' && link.sense === 'évêque-bishop'));
+        link.lang === 'fr' && link.lemma === 'évêque' && link.pos === 'NOUN' && link.sense === 's1'));
 });
 
 test('instances are direct, unique and removed when the register changes', () => {
@@ -114,7 +134,7 @@ test('French noun senses resolve to the corresponding person types', async () =>
     for (const [lemma, id] of Object.entries({
         archevêque: 'archbishop', évêque: 'bishop', prêtre: 'priest', clerc: 'cleric', personne: 'person'
     })) {
-        const sense = nouns.find(n => n.canonicalForm.writtenRep.fr === lemma).senses.find(s => s['@id'].endsWith('/' + lemma + '-' + id));
+        const sense = nouns.find(n => n.canonicalForm.writtenRep.fr === lemma).senses.find(s => s['@id'] === '/id/sense/fr/noun/' + lemma + '/s1');
         assert.equal(sense?.concept, `/id/concept/person/${id}`, lemma);
         assert.ok(Object.hasOwn(concepts, id), id);
     }
@@ -132,7 +152,7 @@ test('ontology references require a person type, even when the local key matches
     for (const ref of ['bishop', 'token:person:bishop', 'type:place:bishop']) {
         const types = { bishop: { parents: [] } };
         assert.throws(() => syncOntologyLinks(types, { fr: [
-            { lemma: 'évêque', pos: 'NOUN', senses: [{ id: 'évêque-bishop', concept: ref }] }
+            { lemma: 'évêque', pos: 'NOUN', senses: [{ id: 's1', concept: ref }] }
         ] }), /Unknown concept/);
         types.archbishop = { parents: [ref] };
         assert.throws(() => syncOntologyLinks(types, {}), /Unknown parent/);
@@ -158,7 +178,7 @@ test('the reader resolves the archbishop path, French sense and registered indiv
     assert.deepEqual(historical.person.inverseRelationships.historicalCounterpartOf, [{ ref: archbishop.ref, certainty: 'probable' }]);
     const bishop = describePersonType(ontology, 'type:person:bishop');
     assert.ok(bishop.children.some(child => child.ref === result.ref));
-    assert.ok(bishop.lexicalisations.some(link => link.sense === 'évêque-bishop'));
+    assert.ok(bishop.lexicalisations.some(link => link.sense === 's1'));
 });
 
 test('People mode follows the registered type and excludes only the selected individual', async () => {

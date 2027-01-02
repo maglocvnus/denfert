@@ -151,7 +151,7 @@
             <w xml:id="w29181" pos="NOUN" lemma="baron">baron</w>
             <w xml:id="w29182" pos="CCONJ" lemma="et">et</w>
             <w xml:id="w29183" pos="DET" lemma="le">la</w>
-            <w xml:id="w29184" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w29184" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w29185" pos="VERB" lemma="éprouver">éprouvaient</w>
             <w xml:id="w29186" pos="DET" lemma="le">le</w>
             <w xml:id="w29187" pos="NOUN" lemma="désir">désir</w>

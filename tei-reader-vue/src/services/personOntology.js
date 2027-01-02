@@ -1,20 +1,21 @@
 import { languages } from '../navigation.js';
 import { loadLexicon } from './lexicon.js';
-import { indexPersonClasses } from './ontologyLinks.js';
+import { domains, indexOntologies } from './ontologyLinks.js';
 import { loadPersons } from './persons.js';
 
 let pending;
 
 export function loadPersonOntology() {
     pending ??= Promise.all([
-        fetch('/thesaurus/persons.jsonld').then(response => {
-            if (!response.ok) throw new Error('Could not load the person ontology.');
-            return response.json();
-        }),
+        Promise.all(Object.entries(domains).map(async ([domain, { file }]) => {
+            const response = await fetch('/thesaurus/' + file);
+            if (!response.ok) throw new Error(`Could not load the ${domain} ontology.`);
+            return [domain, await response.json()];
+        })),
         loadPersons(),
         Promise.all(languages.map(async ({ code }) => [code, await loadLexicon(code)]))
-    ]).then(([document, persons, lexicons]) => ({
-        types: indexPersonClasses(document, Object.fromEntries(lexicons), persons), persons
+    ]).then(([documents, persons, lexicons]) => ({
+        ...indexOntologies(Object.fromEntries(documents), Object.fromEntries(lexicons), persons), persons
     })).catch(error => {
         pending = null;
         throw error;

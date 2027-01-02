@@ -14,7 +14,7 @@
             <w xml:id="w5266" pos="VERB" lemma="adresser">adressant</w>
             <w xml:id="w5267" pos="ADP" lemma="à">à</w>
             <w xml:id="w5268" pos="DET" lemma="le">la</w>
-            <w xml:id="w5269" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w5269" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w5270" pos="ADP" lemma="en">en</w>
             <w xml:id="w5271" pos="VERB" lemma="attendre">attendant</w>
             <w xml:id="w5272" pos="CCONJ" lemma="que">que</w>
@@ -289,7 +289,7 @@
             <w xml:id="w5498" pos="PUNCT" lemma="!" n="SENT">!</w>
             <w xml:id="w5499" pos="VERB" lemma="dire">dit</w>
             <w xml:id="w5500" pos="DET" lemma="le">la</w>
-            <w xml:id="w5501" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w5501" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <pc unit="s">.</pc>
           </s>
         </p>
@@ -687,7 +687,7 @@
             <w xml:id="w5814" pos="PUNCT" lemma="?" n="SENT">?</w>
             <w xml:id="w5815" pos="VERB" lemma="dire">dit</w>
             <w xml:id="w5816" pos="DET" lemma="le">la</w>
-            <w xml:id="w5817" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w5817" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w5818" pos="ADP" lemma="en">en</w>
             <w xml:id="w5819" pos="VERB" lemma="rendre">rendant</w>
             <w xml:id="w5820" pos="ADV" lemma="ainsi">ainsi</w>

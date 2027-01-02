@@ -1,4 +1,4 @@
-import { lexemeId, senseId } from './lexicon.js';
+import { lexemeId, matchesLemma, senseId } from './lexicon.js';
 
 // Match only annotations in the displayed division. Never infer an unassigned sense.
 export function readerMatcher(resource, language, mentions) {
@@ -21,8 +21,14 @@ export function readerMatcher(resource, language, mentions) {
     return node => {
         const word = { lemma: node.getAttribute('lemma'), pos: node.getAttribute('pos') };
         if (!word.lemma || !word.pos) return false;
-        if (kind === 'lexeme') return targets.has(lexemeId(language, word));
-        const sense = node.getAttribute('ana')?.replace(/^#/, '');
-        return !!sense && targets.has(senseId(language, word, { id: sense }));
+        const annotation = node.getAttribute('ana');
+        const prefix = `/id/sense/${language}/${word.pos.toLowerCase()}/`;
+        if (annotation?.startsWith(prefix)) {
+            const [key, sense] = annotation.slice(prefix.length).split('/');
+            word.lexemeKey = key.replaceAll('%20', ' ');
+            if (!matchesLemma(word.lexemeKey, word.lemma)) return false;
+            if (kind !== 'lexeme') return !!sense && targets.has(senseId(language, word, { id: sense }));
+        }
+        return kind === 'lexeme' && targets.has(lexemeId(language, word));
     };
 }

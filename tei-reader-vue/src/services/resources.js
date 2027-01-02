@@ -17,7 +17,7 @@ export function resourcePath({ kind, id }) {
 const fields = {
     birthDate: 'Born', birthPlace: 'Birthplace', deathDate: 'Died', deathPlace: 'Place of death',
     datePublished: 'Published', inLanguage: 'Language', position: 'Position', gender: 'Gender',
-    nationality: 'Nationality', alternateName: 'Also known as', slug: 'Alias', identifier: 'Identifier', definition: 'Definition', lemma: 'Lemma', pos: 'Part of speech'
+    nationality: 'Nationality', alternateName: 'Also known as', slug: 'Alias', legacyId: 'Former identifier', identifier: 'Identifier', definition: 'Definition', lemma: 'Lemma', pos: 'Part of speech'
 };
 
 const inverse = {
@@ -30,7 +30,8 @@ const inverse = {
 
 function relationship(edge, outgoing) {
     if (outgoing) return edge.label;
-    if (edge.kind === 'correspondence') return 'Fictional counterpart (' + edge.label + ')';
+    if (edge.kind === 'correspondence') return edge.label.replace('historical counterpart', 'fictional counterpart')
+        .replace(/^./, initial => initial.toUpperCase());
     return inverse[edge.label] ?? '← ' + edge.label;
 }
 
@@ -61,9 +62,12 @@ export function buildResourceIndex({ nodes, edges }) {
             if (name) properties.push({ label: 'Occupation', text: dates ? name + ' (' + dates + ')' : name });
         }
         const resource = { ...node, path, properties, links: [] };
+        if (node.kind === 'sense' && node.record?.legacyId) {
+            resource.legacyPath = path.slice(0, path.lastIndexOf('/') + 1) + encodeURIComponent(node.record.legacyId);
+        }
         byId.set(node.id, resource);
         byPath.set(path, resource);
-        if (node.legacyPath) byPath.set(node.legacyPath, resource);
+        if (resource.legacyPath) byPath.set(resource.legacyPath, resource);
     }
     for (const edge of edges) {
         const source = byId.get(edge.source);

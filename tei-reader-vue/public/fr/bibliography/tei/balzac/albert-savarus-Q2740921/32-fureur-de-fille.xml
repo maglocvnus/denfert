@@ -426,7 +426,7 @@
             <pc unit="clause">,</pc>
             <w xml:id="w31992" pos="VERB" lemma="dire">dit</w>
             <w xml:id="w31993" pos="DET" lemma="le">la</w>
-            <w xml:id="w31994" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w31994" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <pc unit="clause">,</pc>
             <w xml:id="w31995" pos="PRON" lemma="il">il</w>
             <w xml:id="w31996" pos="VERB" lemma="être">est</w>
@@ -558,7 +558,7 @@
             <w xml:id="w32103" pos="NOUN" lemma="moment">moment</w>
             <w xml:id="w32104" pos="PRON" lemma="où">où</w>
             <w xml:id="w32105" pos="DET" lemma="le">la</w>
-            <w xml:id="w32106" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w32106" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w32107" pos="VERB" lemma="être">était</w>
             <w xml:id="w32108" pos="ADP" lemma="en">en</w>
             <w xml:id="w32109" pos="ADP" lemma="avant">avant</w>

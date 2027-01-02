@@ -415,7 +415,7 @@
             <w xml:id="w22556" pos="PROPN" lemma="Mariette">Mariette</w>
             <w xml:id="w22557" pos="PUNCT" lemma="(" n="PUN">(</w>
             <w xml:id="w22558" pos="DET" lemma="le">la</w>
-            <w xml:id="w22559" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w22559" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w22560" pos="VERB" lemma="être">était</w>
             <w xml:id="w22561" pos="VERB" lemma="indisposer">indisposée</w>
             <w xml:id="w22562" pos="PUNCT" lemma=")" n="PUN">)</w>

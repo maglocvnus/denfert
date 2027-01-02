@@ -38,10 +38,10 @@ export async function loadKnowledgeGraph() {
     const [people, ontology, types, corpora] = await Promise.all([
         loadProsopography(), loadPersonOntology(), loadRelationshipTypes(), Promise.all(resources)
     ]);
-    return buildGraph(people, ontology.persons, types, corpora, ontology.types);
+    return buildGraph(people, ontology.persons, types, corpora, ontology.classes);
 }
 
-export function buildGraph(people, persons, types, corpora, concepts = {}) {
+export function buildGraph(people, persons, types, corpora, concepts = new Map()) {
     const nodes = new Map();
     const edges = new Map();
     const identifiers = new Map();
@@ -56,8 +56,7 @@ export function buildGraph(people, persons, types, corpora, concepts = {}) {
         identifiers.set(person.identifier, person['@id']);
         add(person['@id'], 'person', person.name, undefined, person);
     }
-    for (const [key, concept] of Object.entries(concepts)) {
-        const id = 'type:person:' + key;
+    for (const [id, concept] of concepts) {
         add(id, 'concept', concept.label, undefined, concept);
         for (const parent of concept.parents) connect(id, parent, 'hierarchy', 'broader concept');
     }
@@ -73,8 +72,8 @@ export function buildGraph(people, persons, types, corpora, concepts = {}) {
             for (const sense of word.senses ?? []) {
                 const ref = senseId(code, word, sense);
                 const concept = nodes.get(sense.concept);
-                const label = word.lemma + ' — ' + (concept?.label ?? sense.id);
-                add(ref, 'sense', label, undefined, { ...sense, ...context, definition: concept?.record.definition });
+                const label = word.lemma + ' — ' + (sense.gloss ?? concept?.label ?? sense.id);
+                add(ref, 'sense', label, undefined, { ...sense, ...context, definition: sense.definition ?? concept?.record.definition });
                 connect(id, ref, 'sense', 'has sense');
                 if (sense.concept) connect(ref, sense.concept, 'denotation', 'denotes');
             }

@@ -90,5 +90,5 @@ test('Albert Savarus links complete expressions to registered people, preserving
         ['w6', 'm1', 'se'], ['w18', 'm1', 'il'], ['w95', 'm5', 'il'], ['w234', 'm16', 'Elle'], ['w287', 'm18', 'il']
     ]);
     assert.ok(phrases.includes('une fille'));
-    assert.match(spans[0][2], /ana="#archevêque-archbishop"/);
+    assert.match(spans[0][2], /ana="\/id\/sense\/fr\/noun\/archevêque\/s1"/);
 });

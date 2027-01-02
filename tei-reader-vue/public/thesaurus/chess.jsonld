@@ -1,0 +1,78 @@
+{
+  "@context": "/contexts/lexicon.jsonld",
+  "@graph": [
+    {
+      "@id": "/id/concept/chess/piece",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "chess piece", "@language": "en" },
+      "skos:definition": { "@value": "a playing piece used in chess or a chess variant", "@language": "en" },
+      "rdfs:subClassOf": [{ "@id": "/id/concept/artifact/artifact" }]
+    },
+    {
+      "@id": "/id/concept/chess/pawn",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "pawn", "@language": "en" },
+      "skos:definition": { "@value": "a chess piece that normally moves one square straight forward and captures one square diagonally forward", "@language": "en" },
+      "rdfs:subClassOf": [{ "@id": "/id/concept/chess/piece" }]
+    },
+    {
+      "@id": "/id/concept/chess/non-pawn-piece",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "non-pawn chess piece", "@language": "en" },
+      "skos:definition": { "@value": "any chess piece other than a pawn", "@language": "en" },
+      "rdfs:subClassOf": [{ "@id": "/id/concept/chess/piece" }]
+    },
+    {
+      "@id": "/id/concept/chess/bishop",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "bishop (chess piece)", "@language": "en" },
+      "skos:definition": { "@value": "a chess piece that moves any unobstructed distance diagonally", "@language": "en" },
+      "rdfs:subClassOf": [{ "@id": "/id/concept/chess/non-pawn-piece" }]
+    },
+    {
+      "@id": "/id/concept/chess/rook",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "rook", "@language": "en" },
+      "skos:definition": { "@value": "a chess piece that moves any unobstructed distance along a rank or file", "@language": "en" },
+      "rdfs:subClassOf": [{ "@id": "/id/concept/chess/non-pawn-piece" }]
+    },
+    {
+      "@id": "/id/concept/chess/knight",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "knight", "@language": "en" },
+      "skos:definition": { "@value": "a chess piece that jumps two squares along one axis and one along the other", "@language": "en" },
+      "rdfs:subClassOf": [{ "@id": "/id/concept/chess/non-pawn-piece" }]
+    },
+    {
+      "@id": "/id/concept/chess/queen",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "queen (chess piece)", "@language": "en" },
+      "skos:definition": { "@value": "a chess piece that moves any unobstructed distance along a rank, file or diagonal", "@language": "en" },
+      "rdfs:subClassOf": [{ "@id": "/id/concept/chess/non-pawn-piece" }]
+    },
+    {
+      "@id": "/id/concept/chess/king",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "king (chess piece)", "@language": "en" },
+      "skos:definition": { "@value": "the royal chess piece that normally moves one square in any direction and whose checkmate ends the game", "@language": "en" },
+      "rdfs:subClassOf": [{ "@id": "/id/concept/chess/non-pawn-piece" }]
+    },
+    {
+      "@id": "/id/concept/chess/fairy-piece",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "fairy chess piece", "@language": "en" },
+      "skos:definition": { "@value": "a type of chess piece used in chess problems or variants but absent from orthodox chess", "@language": "en" },
+      "rdfs:subClassOf": [{ "@id": "/id/concept/chess/piece" }]
+    },
+    {
+      "@id": "/id/concept/chess/archbishop",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "archbishop (chess piece)", "@language": "en" },
+      "skos:definition": { "@value": "a piece in some chess variants that can move and capture like either a bishop or a knight", "@language": "en" },
+      "rdfs:subClassOf": [
+        { "@id": "/id/concept/chess/fairy-piece" },
+        { "@id": "/id/concept/chess/non-pawn-piece" }
+      ]
+    }
+  ]
+}

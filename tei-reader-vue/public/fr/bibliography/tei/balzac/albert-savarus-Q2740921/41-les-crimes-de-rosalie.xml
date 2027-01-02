@@ -9,7 +9,7 @@
             <w xml:id="w39558" pos="NOUN" lemma="événement">événement</w>
             <pc unit="clause">,</pc>
             <w xml:id="w39559" pos="DET" lemma="le">la</w>
-            <w xml:id="w39560" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w39560" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w39561" pos="CCONJ" lemma="et">et</w>
             <w xml:id="w39562" pos="DET" lemma="son">sa</w>
             <w xml:id="w39563" pos="NOUN" lemma="fille">fille</w>

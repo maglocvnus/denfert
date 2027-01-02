@@ -13,7 +13,8 @@
       },
       "senses": [
         {
-          "@id": "/id/sense/fr/adj/grand/grand-1",
+          "@id": "/id/sense/fr/adj/grand/s1",
+          "legacyId": "grand-1",
           "@type": "LexicalSense"
         }
       ]

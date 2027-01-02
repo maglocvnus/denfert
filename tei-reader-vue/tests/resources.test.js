@@ -28,6 +28,9 @@ test('resource paths round-trip and preserve reader links and both directions', 
     assert.ok(chapter.links.some(link => link.other === novel));
     const bishop = index.resolve('/id/character/fr/archeveque-besancon');
     assert.equal(bishop, index.resolve('/id/character/c1'));
+    const historical = index.resolve('/id/person/Q1084611');
+    assert.equal(historical.links.find(l => l.other === bishop).label, 'Probable fictional counterpart');
+    assert.equal(bishop.links.find(l => l.other === historical).label, 'probable historical counterpart');
     assert.equal(canRead(bishop), false);
     assert.equal(canRead(balzac), false);
     assert.equal(canRead(novel), true);
@@ -76,9 +79,73 @@ test('concepts, senses and word formation connect to distinct individuals and le
     assert.ok(concept.links.some(l => l.other.label === 'bishop' && l.label === 'broader concept'));
     const sense = concept.links.find(l => l.label === 'Lexicalised by').other;
     assert.equal(sense.kind, 'sense');
-    assert.equal(sense.record.id, 'archevêque-archbishop');
+    assert.equal(sense.record.id, 's1');
+    assert.equal(sense.path, encodeURI('/id/sense/fr/noun/archevêque/s1'));
+    assert.equal(index.resolve(encodeURI('/id/sense/fr/noun/archevêque/archevêque-archbishop')), sense);
     assert.ok(sense.links.some(l => l.label === 'denotes' && l.other === concept));
     const word = index.resolve(encodeURI('/id/lexeme/fr/noun/archevêque'));
+    const chess = index.resolve(encodeURI('/id/sense/fr/noun/archevêque/s2'));
+    assert.equal(chess.label, 'archevêque — chess piece');
+    assert.match(chess.record.definition, /bishop or a knight/);
+    const piece = index.resolve('/id/concept/chess/archbishop');
+    assert.equal(chess.links.find(l => l.label === 'denotes').other, piece);
+    assert.equal(piece.links.find(l => l.label === 'Lexicalised by').other, chess);
+    const fairy = index.resolve('/id/concept/chess/fairy-piece');
+    const nonPawn = index.resolve('/id/concept/chess/non-pawn-piece');
+    assert.deepEqual(new Set(piece.links.filter(l => l.label === 'broader concept').map(l => l.other.id)),
+        new Set([fairy.id, nonPawn.id]));
+    assert.deepEqual(nonPawn.links.filter(l => l.label === 'Narrower concept').map(l => l.other.path).sort(),
+        ['archbishop', 'bishop', 'king', 'knight', 'queen', 'rook'].map(key => '/id/concept/chess/' + key));
+    assert.equal(nonPawn.links.find(l => l.label === 'broader concept').other.path, '/id/concept/chess/piece');
+    assert.equal(fairy.links.find(l => l.label === 'Narrower concept').other, piece);
+    assert.equal(fairy.links.find(l => l.label === 'broader concept').other.path, '/id/concept/chess/piece');
+    const broad = index.resolve(encodeURI('/id/sense/fr/noun/pièce/s1'));
+    const general = index.resolve('/id/concept/chess/piece');
+    const artifact = index.resolve('/id/concept/artifact/artifact');
+    assert.equal(general.links.find(l => l.label === 'broader concept').other, artifact);
+    assert.equal(artifact.links.find(l => l.label === 'Narrower concept').other, general);
+    const pawn = index.resolve('/id/concept/chess/pawn');
+    assert.deepEqual(pawn.links.filter(l => l.label === 'broader concept').map(l => l.other.id), [general.id]);
+    assert.ok(general.links.some(l => l.label === 'Narrower concept' && l.other === pawn));
+    assert.equal(broad.label, 'pièce — chess piece');
+    assert.match(broad.record.definition, /including a pawn/);
+    assert.equal(broad.links.find(l => l.label === 'denotes').other, general);
+    assert.equal(general.links.find(l => l.label === 'Lexicalised by').other, broad);
+    const narrow = index.resolve(encodeURI('/id/sense/fr/noun/pièce/s2'));
+    assert.equal(narrow.label, 'pièce — non-pawn chess piece');
+    assert.equal(narrow.links.find(l => l.label === 'denotes').other, nonPawn);
+    assert.equal(nonPawn.links.find(l => l.label === 'Lexicalised by').other, narrow);
+    const germanSenses = {
+        'Schachfigur/s1': 'piece', 'Figur/s1': 'piece', 'Figur/s2': 'non-pawn-piece',
+        'Märchenfigur/s1': 'fairy-piece', 'Bauer/s1': 'pawn', 'Läufer/s1': 'bishop',
+        'Turm/s1': 'rook', 'Springer/s1': 'knight', 'Dame/s1': 'queen',
+        'König/s1': 'king', 'Erzbischof/s1': 'archbishop'
+    };
+    for (const [suffix, key] of Object.entries(germanSenses)) {
+        const sense = index.resolve(encodeURI('/id/sense/de/noun/' + suffix));
+        const target = index.resolve('/id/concept/chess/' + key);
+        assert.equal(sense.links.find(l => l.label === 'denotes').other, target);
+        assert.ok(target.links.some(l => l.label === 'Lexicalised by' && l.other === sense));
+    }
+    const chessNames = {
+        piece: ['pièce'], 'non-pawn-piece': ['pièce'], 'fairy-piece': ['pièce féerique'],
+        pawn: ['pion'], bishop: ['fou'], rook: ['tour-2'], knight: ['cavalier'],
+        king: ['roi'], queen: ['dame', 'reine'], archbishop: ['archevêque']
+    };
+    for (const [key, names] of Object.entries(chessNames)) {
+        const node = index.resolve('/id/concept/chess/' + key);
+        const paths = node.links.filter(l => l.label === 'Lexicalised by')
+            .map(l => l.other.links.find(r => r.label === 'Sense of').other.path);
+        for (const name of names) assert.ok(paths.includes(encodeURI('/id/lexeme/fr/noun/' + name)), key);
+    }
+    assert.equal(index.resolve('/id/lexeme/fr/noun/tour').record.gender, 'masculine');
+    assert.equal(index.resolve('/id/lexeme/fr/noun/tour-2').record.gender, 'feminine');
+    const fou = index.resolve('/id/sense/fr/noun/fou/s1');
+    const chessBishop = index.resolve('/id/concept/chess/bishop');
+    assert.equal(fou.links.find(l => l.label === 'Sense of').other.path, '/id/lexeme/fr/noun/fou');
+    assert.equal(fou.links.find(l => l.label === 'denotes').other, chessBishop);
+    assert.equal(chessBishop.links.find(l => l.label === 'Lexicalised by').other, fou);
+    assert.deepEqual(word.links.filter(l => l.label === 'has sense').map(l => l.other.id), [sense.id, chess.id]);
     assert.equal(sense.links.find(l => l.label === 'Sense of').other, word);
     assert.ok(word.links.some(l => l.label === 'has component' && l.other.label === 'évêque'));
     assert.ok(word.links.some(l => l.label === 'Component of' && l.other.label === 'archevêché'));

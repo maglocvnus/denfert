@@ -19,6 +19,7 @@ test('TEI IDs persist through insertions, with paged reverse links and reader ta
     await mkdir(join(dir, 'public/fr/lexicon'));
     await copyFile(original('scripts/tei-index.py'), script);
     await copyFile(original('public/fr/lexicon/nouns.jsonld'), join(dir, 'public/fr/lexicon/nouns.jsonld'));
+    await copyFile(original('public/fr/lexicon/verbs.jsonld'), join(dir, 'public/fr/lexicon/verbs.jsonld'));
     const catalogue = JSON.parse(await readFile(original('public/fr/bibliography/bibliography.jsonld')));
     const book = catalogue['@graph'].find(node => node['@id'] === 'wd:Q2740921');
     const chapter = catalogue['@graph'].find(node => node['@id'] === '#albert-savarus-chapitre-01');
@@ -76,6 +77,9 @@ test('TEI IDs persist through insertions, with paged reverse links and reader ta
     assert.deepEqual(mentions.links.slice(0, 3).map(l => l.other.id), ['w6', 'm1', 'w18']);
     const word = await texts.resolve(textPath('w9'));
     const mention = await texts.resolve(textPath('m1'));
+    const assigned = word.links.find(l => l.label === 'has sense').other;
+    assert.equal(assigned.path, encodeURI('/id/sense/fr/noun/archevêque/s1'));
+    assert.deepEqual((await texts.page(assigned, 'w', 1)).links.map(l => l.other.id), ['w9']);
     assert.equal(mention.path, '/id/expression/m1');
     assert.equal(word.record.expression, 'm1');
     for (const resource of [mention, daughter, await texts.resolve(textPath('w6'))]) {
@@ -143,6 +147,8 @@ test('TEI IDs persist through insertions, with paged reverse links and reader ta
     assert.deepEqual((await referredToBy(modified, character.path)).map(l => l.other.id), ['m1', 'w18']);
     assert.equal(direct.links.find(l => l.label === 'refers to').other, character);
     assert.ok(!direct.links.some(l => l.label === 'has antecedent'));
+    await writeFile(file, updated.replace('/id/sense/fr/noun/archevêque/s1', '/id/sense/fr/noun/salon/s1'));
+    assert.throws(() => execFileSync('python3', [script], { stdio: 'pipe' }), /Invalid lexical sense/);
     for (const target of ['w18', 'm999']) {
         await writeFile(file, updated.replace('lemma="il" corresp="#m1"', 'lemma="il" ' + 'corresp="#' + target + '"'));
         assert.throws(() => execFileSync('python3', [script], { stdio: 'pipe' }), /Invalid or cyclic antecedent/);

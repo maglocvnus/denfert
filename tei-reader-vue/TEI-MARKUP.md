@@ -21,7 +21,7 @@
 Within the reader’s internal ontology, use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual. Character identifiers are global across all registers. An ontological token is the individual being referred to. A word token is one occurrence of a word in the TEI text.
 
 - Use `<persName>` for proper and descriptive personal names. For other person references use `<w>` or, for multiword expressions, `<rs type="person">`.
-- Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `#archevêque-archbishop`. Its [lexical sense](public/fr/lexicon/nouns.jsonld) links to `/id/concept/person/archbishop` through `concept`. Several senses can share a type.
+- Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `/id/sense/fr/noun/archevêque/s1`. Its [lexical sense](public/fr/lexicon/nouns.jsonld) links to `/id/concept/person/archbishop` through `concept`. Several senses can share a type.
 - Link occupational types through `occupationalCategory.@id` on the occupation, including occupations nested in roles. The [historical register](public/prosopography/README.md) and the character registers share the person thesaurus.
 - In the [ontology](public/thesaurus/persons.jsonld), link each class to its immediate parents via `rdfs:subClassOf`. For example, `/id/concept/person/archbishop` has parent `/id/concept/person/bishop`. The reader derives children, instances and lexicalisations. Run `npm run lexicon:sync` to validate links.
 
@@ -622,10 +622,10 @@ Use the smallest element that represents the complete expression. For one word, 
 
 ```xml
 <w xml:id="w6" pos="PRON" lemma="se" msd="Person=3|PronType=Prs|Reflex=Yes" corresp="#m1">se</w>
-<w xml:id="w7" pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
+<w xml:id="w7" pos="VERB" lemma="produire" msd="Tense=Imp" ana="/id/sense/fr/verb/produire/s1">produisait</w>
 <persName xml:id="m1" ref="/id/character/c1">
   <w pos="DET" lemma="le">l'</w>
-  <w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
+  <w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="/id/sense/fr/noun/archevêque/s1">archevêque</w>
   <w pos="ADP" lemma="de">de</w>
   <w pos="PROPN" lemma="Besançon">Besançon</w>
 </persName>

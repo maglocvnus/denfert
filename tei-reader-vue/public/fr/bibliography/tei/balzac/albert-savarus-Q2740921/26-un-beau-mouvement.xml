@@ -338,7 +338,7 @@
             <pc unit="clause">,</pc>
             <w xml:id="w28334" pos="VERB" lemma="dire">dit</w>
             <w xml:id="w28335" pos="DET" lemma="le">la</w>
-            <w xml:id="w28336" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w28336" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w28337" pos="ADP" lemma="à">à</w>
             <w xml:id="w28338" pos="DET" lemma="son">sa</w>
             <w xml:id="w28339" pos="NOUN" lemma="fille">fille</w>

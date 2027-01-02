@@ -31,12 +31,15 @@ const conceptIntroduction = computed(() => {
     <p v-else-if="!entry">No dictionary entry available.</p>
     <p v-else-if="!senses.length && word.senseId">Sense {{ word.senseId }} not found.</p>
     <p v-else-if="!senses.length">No senses are listed for this word.</p>
-    <p v-else-if="!personConcepts.length">
+    <p v-else-if="!personConcepts.length && !senses.some(s => s.definition)">
         {{ senses.length === 1 ? 'No ontological concept has been linked to this sense.'
             : 'No ontological concepts have been linked to these senses.' }}
     </p>
     <template v-else>
-        <p>{{ conceptIntroduction }}</p>
+        <p v-for="sense in senses.filter(s => s.definition)" :key="sense.id">
+            <strong v-if="sense.gloss">{{ sense.gloss }}. </strong>{{ sense.definition }}
+        </p>
+        <p v-if="personConcepts.length">{{ conceptIntroduction }}</p>
         <PersonConcept v-for="concept in personConcepts" :key="concept"
             :concept="concept" :lemma="word.lemma" :pos="word.pos" />
     </template>

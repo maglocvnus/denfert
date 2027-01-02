@@ -21,7 +21,10 @@ test('dataset, class and language addresses resolve independently of ontology co
     assert.equal(works.rows.at(-1)[3], undefined);
     assert.ok(works.rows[0][3] >= works.rows[1][3]);
     assert.equal(data.count('chapter', 'fr'), data.count('chapter'));
-    assert.equal((await data.browse('lexeme', {language: 'de'})).total, 0);
+    const german = await data.browse('lexeme', { language: 'de', q: 'Figur' });
+    const figur = german.rows.find(row => row[0].label === 'Figur');
+    assert.equal(figur[1].path, '/id/language/de');
+    assert.equal(figur[3], 2);
     const page = await data.browse('lexeme', {page: '2'});
     assert.equal(page.rows.length, pageSize);
     assert.equal(page.page, 2);

@@ -1,4 +1,202 @@
 {
   "@context": "/contexts/lexicon.jsonld",
-  "@graph": []
+  "@graph": [
+    {
+      "@id": "/id/lexeme/de/noun/Schachfigur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "de": "Schachfigur"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/de/noun/Schachfigur/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/piece",
+          "definition": "Any playing piece in chess or a chess variant, including a pawn."
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/de/noun/Figur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "de": "Figur"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/de/noun/Figur/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/piece",
+          "definition": "Any playing piece in chess or a chess variant, including a pawn."
+        },
+        {
+          "@id": "/id/sense/de/noun/Figur/s2",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/non-pawn-piece"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/de/noun/Märchenfigur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "de": "Märchenfigur"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/de/noun/Märchenfigur/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/fairy-piece"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/de/noun/Bauer",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "de": "Bauer"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/de/noun/Bauer/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/pawn"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/de/noun/Läufer",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "de": "Läufer"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/de/noun/Läufer/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/bishop"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/de/noun/Turm",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "de": "Turm"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/de/noun/Turm/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/rook"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/de/noun/Springer",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "de": "Springer"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/de/noun/Springer/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/knight"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/de/noun/Dame",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "de": "Dame"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/de/noun/Dame/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/queen"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/de/noun/König",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "de": "König"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/de/noun/König/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/king"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/de/noun/Erzbischof",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "de": "Erzbischof"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/de/noun/Erzbischof/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/archbishop"
+        }
+      ]
+    }
+  ]
 }

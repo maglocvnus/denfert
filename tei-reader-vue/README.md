@@ -23,7 +23,11 @@ Edit [the person ontology](public/thesaurus/persons.jsonld) directly. Each `owl:
 
 Create a character with `npm run character:add -- --name "Albert Savarus"`. See [character allocation](TEI-MARKUP.md#allocating-a-character-identifier) for register selection, aliases and the shared counter.
 
-Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="#archevêque-archbishop"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.jsonld). That sense points to `/id/concept/person/archbishop` (internally `type:person:archbishop`), a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `ref="/id/character/c1"` reference for the individual in [the French character register](public/fr/bibliography/characters.jsonld).
+The [chess ontology](public/thesaurus/chess.jsonld) defines `/id/concept/chess/archbishop` as a subclass of `/id/concept/chess/fairy-piece`, which is a subclass of `/id/concept/chess/piece`. The archbishop is also a subclass of `/id/concept/chess/non-pawn-piece`, alongside the bishop, rook, knight, king and queen. The French noun *archevêque* denotes this chess piece in sense `s2`. The person and chess hierarchies use separate namespaces.
+
+Every chess concept has French and German noun senses. German *Schachfigur* and *Figur* (s1) include pawns. *Figur* (s2) excludes them. The multiword noun *pièce féerique* uses `MultiWordExpression` and encodes the space as `%20` in its URI. Homonyms can take a numeric suffix without changing the written form. Masculine *tour* keeps `/id/lexeme/fr/noun/tour`, while feminine *tour* (rook) uses `/id/lexeme/fr/noun/tour-2`. For the rook, use `lemma="tour"` with `ana="/id/sense/fr/noun/tour-2/s1"`.
+
+Put the optional `concept` reference on the relevant lexical sense. In Chapter 1, `ana="/id/sense/fr/noun/archevêque/s1"` selects a sense of *archevêque* in [the noun lexicon](public/fr/lexicon/nouns.jsonld). That sense points to `/id/concept/person/archbishop` (internally `type:person:archbishop`), a subtype of `type:person:bishop`. Other senses can share this concept. Keep the separate `ref="/id/character/c1"` reference for the individual in [the French character register](public/fr/bibliography/characters.jsonld).
 
 The reader derives immediate subclasses from `rdfs:subClassOf`, lexicalisations from sense references across all configured languages, and direct instances from occupation classifications in the historical and fictional registers. These reverse links exist only in memory.
 
@@ -129,18 +133,19 @@ A typical annotated sentence:
 ```xml
 <s>
   <w lemma="il" pos="PRON">Il</w>
-  <w lemma="dire" pos="VERB"
-     msd="Mood=Ind|Tense=Past|Person=3|Number=Sing"
-     ana="#dire-2">dit</w>
+  <w lemma="affectionner" pos="VERB"
+     msd="Mood=Ind|Tense=Imp|Person=3|Number=Sing"
+     ana="/id/sense/fr/verb/affectionner/s1">affectionnait</w>
+  <w lemma="cela" pos="PRON">cela</w>
   <pc>.</pc>
-  <note xml:lang="en">He said it.</note>
+  <note xml:lang="en">He was fond of it.</note>
 </s>
 ```
 
 - `w/@lemma`: dictionary headword.
 - `w/@pos`: UPOS part of speech, e.g. `VERB`, `NOUN`, `ADJ`, `PRON`, `DET`.
 - `w/@msd`: morphological features in pipe-delimited `Key=Value` form; the earlier interface included a human-readable parser, but confirm whether it was migrated to Vue.
-- `w/@ana`: conventionally a reference such as `#dire-2` selecting a lexical sense. The Vue code removes the leading `#` and matches `sense.id`. **TEI interoperability caveat:** an `@ana` reference ideally resolves to an actual analysis or URI; the current JSON linkage is an application convention, not a fully resolved TEI stand-off reference.
+- `w/@ana` selects a sense with its full lexical URI. The index validates the language, part of speech, lemma and local sense identifier together.
 - `s/note[@xml:lang='en']`: English sentence translation. The normal renderer should suppress this note and instead offer an individual **EN / Hide EN** toggle. The note is expected as a direct child of `s` in the proposed implementation.
 - Use nested TEI `<div>` elements with `type="part"`, `type="chapter"` and `type="section"`. Levels may be omitted. ELTeC `group` is treated as a part. Each menu entry shows its type followed by the explicit `n` value, if present. The direct `<head>` supplies the title. Previous and Next follow the innermost divisions in document order.
 
@@ -151,7 +156,7 @@ A typical annotated sentence:
 Each language has five JSON-LD graphs under `public/{language}/lexicon/` for nouns, adjectives, verbs, other words and affixes. They use the [shared context](public/contexts/lexicon.jsonld). See the [French nouns](public/fr/lexicon/nouns.jsonld) for a complete example.
 
 - Keep the canonical spelling and language in `canonicalForm.writtenRep`. Use the TEI tag in lowercase in `/id/lexeme/{lang}/{tag}/{lemma}` and the corresponding LexInfo alias in `pos`. Prefix and suffix entries use their class in place of a POS.
-- Keep the final segment of `/id/sense/{lang}/{tag}/{lemma}/{sense-id}` stable. TEI references it via `ana`. Link an optional concept via `/id/concept/person/{key}`. Other lexicalisations and definitions come from that concept.
+- Allocate `s1`, `s2`, … separately within each lexeme under `/id/sense/{lang}/{tag}/{lemma}/`. Allocate above the highest number ever used for that lexeme. Never renumber or reuse IDs, even when reordering senses. Migrated entries retain `legacyId` for old URLs and search. Link an optional concept via `/id/concept/person/{key}`. Other lexicalisations and definitions come from that concept.
 - Record inherent noun gender and optional HTML etymology. The forms table groups TEI tokens by exact written form and features, including unannotated spellings. Each row links to its first occurrence. It only covers attested forms.
 - The original files are archived under `archive/pre-jsonld/` outside the web root. To reproduce the initial conversion, run `python3 scripts/migrate-lexicon.py <empty-directory>`. This is a one-time migration, separate from normal builds.
 

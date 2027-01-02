@@ -15,7 +15,8 @@
       "etymology": "Italian <b>salone</b> <i>masc.</i> ‘a living/sitting room’; augmentative of <b>sala</b> <i>fem.</i> ‘a room, hall’; from Lombardic (West Germanic) <b>sala</b> <i>masc.</i> ‘a house, a room’.",
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/salon/salon-room",
+          "@id": "/id/sense/fr/noun/salon/s1",
+          "legacyId": "salon-room",
           "@type": "LexicalSense"
         }
       ]
@@ -38,9 +39,17 @@
       "etymology": "Latin <b>archiepiscopus</b> <i>II. masc.</i> ‘an archibishop’; borrowed from Greek <b>ἀρχιεπίσκοπος</b> <i>II. masc.</i> ‘an archbishop’; <i>qv.</i> <b>ᾰ̓́ρχω</b> <i>vb.</i> ‘begin, lead, govern’; <b>ἐπίσκοπος</b> <i>II. masc.</i> ‘a watcher, guardian, overseer, bishop’; <b>ἐπῐ-</b> <i>prfx.</i> ‘on (top of), over’; <b>σκοπός</b> <i>II. masc.</i> ‘a watcher, a watchman, a lookout man’; <b>σκέπτομαι</b> <i>vb.</i> ‘look at, examine’.",
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/archevêque/archevêque-archbishop",
+          "@id": "/id/sense/fr/noun/archevêque/s1",
+          "legacyId": "archevêque-archbishop",
           "@type": "LexicalSense",
           "concept": "/id/concept/person/archbishop"
+        },
+        {
+          "@id": "/id/sense/fr/noun/archevêque/s2",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/archbishop",
+          "gloss": "chess piece",
+          "definition": "A piece in some chess variants that can move and capture like either a bishop or a knight. Also called a princesse in French."
         }
       ]
     },
@@ -61,7 +70,8 @@
       "etymology": "French <b>ma</b> ‘my’ and <b>dame</b> <i>fem.</i> ‘lady’.",
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/madame/madame-title",
+          "@id": "/id/sense/fr/noun/madame/s1",
+          "legacyId": "madame-title",
           "@type": "LexicalSense"
         }
       ]
@@ -83,15 +93,18 @@
       "etymology": "Late Latin <b>restauratio, -onis</b> <i>III. fem.</i> ‘renewal, restoration’, from <b>restaurare</b> <i>vb.</i> ‘to restore, renew’.",
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/restauration/restauration-bourbon",
+          "@id": "/id/sense/fr/noun/restauration/s1",
+          "legacyId": "restauration-bourbon",
           "@type": "LexicalSense"
         },
         {
-          "@id": "/id/sense/fr/noun/restauration/restauration-physical",
+          "@id": "/id/sense/fr/noun/restauration/s2",
+          "legacyId": "restauration-physical",
           "@type": "LexicalSense"
         },
         {
-          "@id": "/id/sense/fr/noun/restauration/restauration-recovery",
+          "@id": "/id/sense/fr/noun/restauration/s3",
+          "legacyId": "restauration-recovery",
           "@type": "LexicalSense"
         }
       ]
@@ -113,11 +126,13 @@
       "etymology": "Feminine of French <b>baron</b> <i>masc.</i>, from Germanic <b>*baro</b> ‘a free man’.",
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/baronne/baronne-marriage",
+          "@id": "/id/sense/fr/noun/baronne/s1",
+          "legacyId": "baronne-marriage",
           "@type": "LexicalSense"
         },
         {
-          "@id": "/id/sense/fr/noun/baronne/baronne-title",
+          "@id": "/id/sense/fr/noun/baronne/s2",
+          "legacyId": "baronne-title",
           "@type": "LexicalSense"
         }
       ]
@@ -136,11 +151,13 @@
       "etymology": "Late Latin <b>muttum</b> <i>II. neut.</i> ‘a sound’, from <b>muttire</b> <i>vb.</i> ‘to mutter’.",
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/mot/mot-remark",
+          "@id": "/id/sense/fr/noun/mot/s1",
+          "legacyId": "mot-remark",
           "@type": "LexicalSense"
         },
         {
-          "@id": "/id/sense/fr/noun/mot/mot-word",
+          "@id": "/id/sense/fr/noun/mot/s2",
+          "legacyId": "mot-word",
           "@type": "LexicalSense"
         }
       ]
@@ -159,12 +176,19 @@
       "etymology": "Latin <b>domina</b> <i>I. fem.</i> ‘mistress of the household, lady’.",
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/dame/dame-rank",
+          "@id": "/id/sense/fr/noun/dame/s1",
+          "legacyId": "dame-rank",
           "@type": "LexicalSense"
         },
         {
-          "@id": "/id/sense/fr/noun/dame/dame-polite",
+          "@id": "/id/sense/fr/noun/dame/s2",
+          "legacyId": "dame-polite",
           "@type": "LexicalSense"
+        },
+        {
+          "@id": "/id/sense/fr/noun/dame/s3",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/queen"
         }
       ]
     },
@@ -185,11 +209,13 @@
       "etymology": "French <b>personne</b> <i>fem.</i> ‘a person’ with the suffix <b>-age</b>.",
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/personnage/personnage-figure",
+          "@id": "/id/sense/fr/noun/personnage/s1",
+          "legacyId": "personnage-figure",
           "@type": "LexicalSense"
         },
         {
-          "@id": "/id/sense/fr/noun/personnage/personnage-character",
+          "@id": "/id/sense/fr/noun/personnage/s2",
+          "legacyId": "personnage-character",
           "@type": "LexicalSense"
         }
       ]
@@ -655,7 +681,14 @@
         "writtenRep": {
           "fr": "reine"
         }
-      }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/reine/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/queen"
+        }
+      ]
     },
     {
       "@id": "/id/lexeme/fr/noun/confrérie",
@@ -1213,7 +1246,8 @@
       },
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/évêque/évêque-bishop",
+          "@id": "/id/sense/fr/noun/évêque/s1",
+          "legacyId": "évêque-bishop",
           "@type": "LexicalSense",
           "concept": "/id/concept/person/bishop"
         }
@@ -1232,7 +1266,8 @@
       },
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/prêtre/prêtre-priest",
+          "@id": "/id/sense/fr/noun/prêtre/s1",
+          "legacyId": "prêtre-priest",
           "@type": "LexicalSense",
           "concept": "/id/concept/person/priest"
         }
@@ -1251,7 +1286,8 @@
       },
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/clerc/clerc-cleric",
+          "@id": "/id/sense/fr/noun/clerc/s1",
+          "legacyId": "clerc-cleric",
           "@type": "LexicalSense",
           "concept": "/id/concept/person/cleric"
         }
@@ -1270,7 +1306,8 @@
       },
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/personne/personne-person",
+          "@id": "/id/sense/fr/noun/personne/s1",
+          "legacyId": "personne-person",
           "@type": "LexicalSense",
           "concept": "/id/concept/person/person"
         }
@@ -2247,7 +2284,8 @@
       },
       "senses": [
         {
-          "@id": "/id/sense/fr/noun/sommier/sommier-pack-animal",
+          "@id": "/id/sense/fr/noun/sommier/s1",
+          "legacyId": "sommier-pack-animal",
           "@type": "LexicalSense"
         }
       ]
@@ -2374,6 +2412,146 @@
           "fr": "patron"
         }
       }
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/pièce",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "pièce"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/pièce/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/piece",
+          "definition": "Any playing piece in chess or a chess variant, including a pawn."
+        },
+        {
+          "@id": "/id/sense/fr/noun/pièce/s2",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/non-pawn-piece",
+          "definition": "Any chess piece other than a pawn."
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/fou",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "fou"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/fou/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/bishop"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/pion",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "pion"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/pion/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/pawn"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/roi",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "roi"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/roi/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/king"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/cavalier",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "cavalier"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/cavalier/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/knight"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/tour-2",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "tour"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/tour-2/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/rook"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/pièce%20féerique",
+      "@type": "MultiWordExpression",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "pièce féerique"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/pièce%20féerique/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/chess/fairy-piece"
+        }
+      ]
     }
   ]
 }

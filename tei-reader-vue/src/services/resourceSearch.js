@@ -19,7 +19,7 @@ function describe(node) {
 
 function entry(node) {
     const record = node.record ?? {};
-    const ids = [node.id, record.identifier, record.id, node.code, ...list(record.sameAs)];
+    const ids = [node.id, record.identifier, record.id, record.legacyId, node.code, ...list(record.sameAs)];
     if (record.slug) ids.push(record.slug, 'token:person:' + record.slug);
     if (node.legacyPath) {
         const legacy = node.legacyPath.slice('/id/'.length).replaceAll('/', ':');

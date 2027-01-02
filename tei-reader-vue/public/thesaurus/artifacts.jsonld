@@ -1,0 +1,12 @@
+{
+  "@context": "/contexts/lexicon.jsonld",
+  "@graph": [
+    {
+      "@id": "/id/concept/artifact/artifact",
+      "@type": "owl:Class",
+      "skos:prefLabel": { "@value": "artifact", "@language": "en" },
+      "skos:definition": { "@value": "a material object created by a human being for a purpose", "@language": "en" },
+      "rdfs:subClassOf": []
+    }
+  ]
+}

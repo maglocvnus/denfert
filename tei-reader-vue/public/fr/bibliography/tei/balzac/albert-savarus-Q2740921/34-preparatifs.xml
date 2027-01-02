@@ -211,7 +211,7 @@
             <pc unit="clause">,</pc>
             <w xml:id="w33100" pos="VERB" lemma="dire">disait</w>
             <w xml:id="w33101" pos="DET" lemma="le">la</w>
-            <w xml:id="w33102" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="#baronne-marriage">baronne</w>
+            <w xml:id="w33102" pos="NOUN" lemma="baronne" msd="Number=Sing|Gender=Fem" ana="/id/sense/fr/noun/baronne/s1">baronne</w>
             <w xml:id="w33103" pos="ADP" lemma="de">de</w>
             <w xml:id="w33104" pos="PROPN" lemma="watteville">Watteville</w>
             <pc unit="s">.</pc>

@@ -185,10 +185,18 @@ def build():
                     link(ref,'n',row)
             if prefix == 'w':
                 lemma, pos = el.get('lemma',''), el.get('pos','')
-                sense = el.get('ana','').lstrip('#')
+                annotation = el.get('ana')
+                lexical_key = lemma
+                if annotation is not None and sense_keys.get(annotation, ())[:3] != (lang, lemma, pos):
+                    raise ValueError(f'Invalid lexical sense {annotation} for {lemma} ({pos}) on {uid} in {path}')
+                if annotation:
+                    lexical_key = sense_keys[annotation][3]
+                    if lexical_key != lemma:
+                        data['lexemeKey'] = lexical_key
+                sense = annotation.rsplit('/', 1)[1] if annotation else ''
                 data.update(lemma=lemma,pos=pos,msd=el.get('msd'),sense=sense,expression=containers.get(el))
-                key = f'{lang}:{pos.lower()}:{lemma}'
-                if (lang,lemma,pos) in lexemes:
+                key = f'{lang}:{pos.lower()}:{lexical_key}'
+                if lexemes.get((lang, lexical_key, pos)) == lemma:
                     variants = attested['lexeme:'+key]
                     features = '|'.join(sorted(filter(None, (el.get('msd') or '').split('|'))))
                     variant = variants.setdefault((label, features), dict(form=label, msd=features, count=0, first=uid))
@@ -223,9 +231,14 @@ if __name__ == '__main__':
         for path,*_ in sources():
             assign(path,counters)
         COUNTERS.write_text(json.dumps(counters)+'\n')
-    lexemes = set()
+    lexemes = {}
+    sense_keys = {}
     for file in PUBLIC.glob('*/lexicon/*.jsonld'):
         for entry in json.loads(file.read_bytes())['@graph']:
             _, _, _, lang, pos, lemma = entry['@id'].split('/', 5)
-            lexemes.add((lang, lemma, pos.upper()))
+            key = lemma.replace('%20', ' ')
+            lemma = entry['canonicalForm']['writtenRep'][lang]
+            lexemes[lang, key, pos.upper()] = lemma
+            for sense in entry.get('senses', []):
+                sense_keys[sense['@id']] = (lang, lemma, pos.upper(), key)
     build()

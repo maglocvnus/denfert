@@ -5,12 +5,17 @@ const tags = {
     determiner: 'DET', preposition: 'ADP', conjunction: 'CCONJ', interjection: 'INTJ'
 };
 
-export function lexemeId(language, { lemma, pos }) {
-    return `lexeme:${language}:${pos.toLowerCase()}:${lemma}`;
+export function lexemeId(language, { lemma, pos, lexemeKey = lemma }) {
+    return `lexeme:${language}:${pos.toLowerCase()}:${lexemeKey}`;
 }
 
 export function senseId(language, word, sense) {
     return lexemeId(language, word).replace(/^lexeme:/, 'sense:') + ':' + sense.id;
+}
+
+// Keep the written form unchanged when a homonym needs its own URI.
+export function matchesLemma(key, lemma) {
+    return key === lemma || (key.startsWith(lemma + '-') && /^[1-9]\d*$/.test(key.slice(lemma.length + 1)));
 }
 
 export function indexLexicon(language, documents) {
@@ -24,29 +29,38 @@ export function indexLexicon(language, documents) {
             const lemma = node.canonicalForm?.writtenRep?.[language];
             const type = node['@type'];
             const pos = ['Prefix', 'Suffix', 'Affix'].includes(type) ? type.toUpperCase() : tags[node.pos];
-            if (!lemma || !pos || node.canonicalForm['@type'] !== 'Form' ||
-                uri !== `/id/lexeme/${language}/${pos.toLowerCase()}/${lemma}`) {
+            const lexemeKey = uri.split('/').at(-1).replaceAll('%20', ' ');
+            if (!lemma || !pos || !matchesLemma(lexemeKey, lemma) || node.canonicalForm['@type'] !== 'Form' ||
+                uri !== `/id/lexeme/${language}/${pos.toLowerCase()}/${lexemeKey.replaceAll(' ', '%20')}`) {
                 throw new Error('Inconsistent lexeme ' + uri);
             }
             if (byUri.has(uri)) throw new Error('Duplicate lexeme ' + uri);
             const senses = (node.senses ?? []).map(sense => {
                 const path = sense['@id'];
                 const id = path.split('/').at(-1);
-                if (!id || sense['@type'] !== 'LexicalSense' || seen.has(path) ||
+                if (!/^s[1-9]\d*$/.test(id) || sense['@type'] !== 'LexicalSense' || seen.has(path) ||
                     path !== uri.replace('/lexeme/', '/sense/') + '/' + id) {
                     throw new Error('Invalid or duplicate sense ' + path);
                 }
                 seen.add(path);
                 const concept = sense.concept?.replace(/^\/id\/concept\//, 'type:').replaceAll('/', ':');
-                return { id, concept };
+                if (sense.legacyId) {
+                    const alias = uri.replace('/lexeme/', '/sense/') + '/' + sense.legacyId;
+                    if (seen.has(alias) || /^s[1-9]\d*$/.test(sense.legacyId)) {
+                        throw new Error('Invalid or duplicate sense alias ' + alias);
+                    }
+                    seen.add(alias);
+                }
+                return { id, concept, legacyId: sense.legacyId, gloss: sense.gloss, definition: sense.definition };
             });
             const entry = { lemma, pos, gender: node.gender, etymology: node.etymology,
                 senses, components: [], componentOf: [] };
+            if (lexemeKey !== lemma) entry.lexemeKey = lexemeKey;
             byUri.set(uri, entry);
             entries.set(lexemeId(language, entry), entry);
         }
     }
-    const ref = ({ lemma, pos }) => ({ lemma, pos });
+    const ref = ({ lemma, pos, lexemeKey }) => lexemeKey ? { lemma, pos, lexemeKey } : { lemma, pos };
     for (const doc of documents) {
         for (const node of doc['@graph']) {
             const entry = byUri.get(node['@id']);
