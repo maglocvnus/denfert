@@ -4,10 +4,10 @@ import { lexemeId, senseId } from './lexicon.js';
 export function readerMatcher(resource, language, mentions) {
     if (!resource) return null;
     const { kind, id, record, links } = resource;
-    if (kind === 'occurrence' || kind === 'mention') return node =>
-        node.getAttribute('xml:id') === id || node.closest('rs')?.getAttribute('xml:id') === id;
+    if (kind === 'occurrence' || kind === 'expression' || kind === 'persName') return node =>
+        node.getAttribute('xml:id') === id || node.closest('rs, persName')?.getAttribute('xml:id') === id;
     if (kind === 'character' || kind === 'person') return node => {
-        const span = node.closest('rs');
+        const span = node.closest('rs, persName');
         const group = mentions?.get(node) ?? mentions?.get(span);
         if (group) return '/id/character/' + group.key === resource.path;
         return (node.getAttribute('ref') ?? span?.getAttribute('ref')) === resource.path;

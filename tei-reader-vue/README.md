@@ -159,7 +159,9 @@ Each language has five JSON-LD graphs under `public/{language}/lexicon/` for nou
 
 Click a word to inspect its occurrence in the reader. Information and Graph share the full browser’s resource data and relationships. Following a link or graph node keeps the reading route unchanged. The panel has its own Back, Forward and return-to-word controls. Selecting a word starts a new exploration. The arrow pointing outwards opens the current resource in another tab.
 
-In People mode, click any person reference or focus it and press Enter or Space. The panel opens that specific referring expression, even when the same person appears several times. Direct references have solid underlines. Expressions linked to an antecedent appear as ordinary text. Hover over or keyboard-focus either to highlight the antecedent and its linked expressions together in pale yellow. Click to keep the chain highlighted, with the selected expression in deeper yellow. Opening the character highlights all its chapter references in pale green. Close the panel or press Escape to clear the selection. The icon marks the first visible direct reference to each person in the chapter. Follow “Has antecedent” from an indirect reference, “Refers to” to explore the person or “Contains” to inspect individual words.
+Names and other expressions share `/id/expression/`. The Expressions catalogue includes Names. Mentions lists words and expressions that refer to an individual, directly or through an antecedent.
+
+In Names mode, select an underlined name by clicking or pressing Enter or Space. The panel shows the name and its words. Referential names also have a “Refers to” link. Open it to highlight all names linked to that character in the chapter. The icon marks each character’s first linked name. Press Escape to close the panel.
 
 In Events mode, click a highlighted simple-past verb or activate it with Enter or Space to explore its word occurrence.
 
@@ -333,7 +335,7 @@ without redirecting. This lets a fresh request for a novel such as
 page routes share names with data directories, so serve their JSON files
 directly and send the page routes to the app.
 
-Use **Table** and **Graph** below the resource heading to change views. The main browser also offers **Text** for readable works, chapters, word occurrences and referring expressions. Existing `?view=read` links open **Text**. **References** loads paginated word occurrences or mentions on demand for resources with indexed references. The embedded browser also offers **References** except on works and chapters.
+Use **Table** and **Graph** below the resource heading to change views. The main browser also offers **Text** for readable works, chapters, word occurrences and expressions. Existing `?view=read` links open **Text**. **References** loads paginated word occurrences, expressions, names or mentions on demand for resources with indexed references. The embedded browser also offers **References** except on works and chapters.
 
 Select **Res Maglocuni** to return to the home catalogue and open a class such as `/id/class/work`.
 Language pages live at `/id/language/fr` and `/id/language/de`. Search,

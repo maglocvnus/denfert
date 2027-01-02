@@ -102,7 +102,7 @@ async function copy() {
             <p v-else>No recent resources.</p>
             <RouterLink v-for="item in recent" :key="item.path" :to="item.fullPath" @click="close()">
                 <ResourceLabel :resource="item" />
-                <small>{{ typeNames[item.kind] }} · {{ item.view === 'read' ? 'Text' : item.view }}<template v-if="['occurrence','mention'].includes(item.kind)"> · {{ item.id }}</template></small>
+                <small>{{ typeNames[item.kind] }} · {{ item.view === 'read' ? 'Text' : item.view }}<template v-if="['occurrence','persName', 'expression'].includes(item.kind)"> · {{ item.id }}</template></small>
             </RouterLink>
         </nav>
     </div>

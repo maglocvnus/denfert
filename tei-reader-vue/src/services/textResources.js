@@ -1,8 +1,11 @@
 import { lexemeId, senseId } from './lexicon.js';
 
-export const textPath = id => '/id/' + (id.startsWith('m') ? 'mention/' : 'occurrence/') + id;
 // Retired single-word wrappers remain resolvable through their original occurrence.
-const retiredMentions = { m2: 'w18', m8: 'w95', m17: 'w234', m19: 'w287' };
+const retiredSpans = { m2: 'w18', m8: 'w95', m17: 'w234', m19: 'w287' };
+export function textPath(id) {
+    const key = retiredSpans[id] ?? id;
+    return '/id/' + (key.startsWith('m') ? 'expression/' : 'occurrence/') + key;
+}
 const pageSize = 16;
 
 async function read(file) {
@@ -26,8 +29,8 @@ export async function attestedForms(id) {
     return (await forms)[id] ?? [];
 }
 
-function item(id, label, context) {
-    return { id, label, context, path: textPath(id), kind: id.startsWith('m') ? 'mention' : 'occurrence' };
+function item(id, label, context, kind) {
+    return { id, label, context, path: textPath(id), kind: kind ?? (id.startsWith('m') ? 'expression' : 'occurrence') };
 }
 
 function link(other, source, target, predicate, label = predicate) {
@@ -54,10 +57,24 @@ export function textIndex(index, manifest) {
         return (await cache.get(file))[id];
     }
 
+    // Keep the original edge direction when browsing from its target.
+    function incoming(ids, target, predicate, label) {
+        return Promise.all(ids.map(async id => {
+            const source = await lookup(id);
+            return link(item(id, source.label, source.context, source.kind), id, target, predicate, label);
+        }));
+    }
+
     async function resolve(path) {
-        const match = /^\/id\/(?:mention\/(m[1-9]\d*)|occurrence\/(w[1-9]\d*))$/.exec(path);
-        if (!match) return index.resolve(path);
-        const id = retiredMentions[match[1]] ?? match[1] ?? match[2];
+        const match = /^\/id\/(?:(?:expression|mention)\/(m[1-9]\d*)|occurrence\/(w[1-9]\d*))$/.exec(path);
+        if (!match) {
+            const resource = index.resolve(path);
+            const ids = manifest.directRefs?.[resource?.path];
+            if (!ids?.length) return resource;
+            const refs = await incoming(ids, resource.id, 'refers to', 'Is referred to by');
+            return { ...resource, links: [...resource.links, ...refs] };
+        }
+        const id = retiredSpans[match[1]] ?? match[1] ?? match[2];
         const record = await lookup(id);
         if (!record) return;
         const [lang, workId, ownerId, file] = sources[record.source];
@@ -69,6 +86,8 @@ export function textIndex(index, manifest) {
         for (const [label, text] of Object.entries({
             Language: lang, Lemma: record.lemma, 'Part of speech': record.pos,
             Features: record.msd, Sense: record.sense, Type: record.category,
+            Use: record.kind === 'persName' ? (directRef ? 'Referential' : 'Non-referential') : undefined,
+            Role: record.ref ? 'Mention' : undefined,
             Reference: directRef
         })) {
             if (text) properties.push({ label, text });
@@ -82,7 +101,10 @@ export function textIndex(index, manifest) {
         if (directRef) connect(index.resolve(directRef), 'refers to');
         if (record.antecedent) {
             const antecedent = await lookup(record.antecedent);
-            connect(item(record.antecedent, antecedent.label), 'has antecedent');
+            connect(item(record.antecedent, antecedent.label, undefined, antecedent.kind), 'has antecedent');
+        }
+        if (record.anaphors) {
+            links.push(...await incoming(record.anaphors, id, 'has antecedent', 'Is antecedent of'));
         }
         if (record.words) {
             const words = await Promise.all(record.words.map(lookup));
@@ -90,13 +112,13 @@ export function textIndex(index, manifest) {
         } else {
             connect(index.get(lexemeId(lang, record)), 'has lemma');
             if (record.sense) connect(index.get(senseId(lang, record, { id: record.sense })), 'has sense');
-            if (record.mention) {
-                const mention = await lookup(record.mention);
-                links.push(link(item(record.mention, mention.label), record.mention, id, 'contains', 'Part of expression'));
+            if (record.expression) {
+                const expression = await lookup(record.expression);
+                links.push(link(item(record.expression, expression.label, undefined, expression.kind), record.expression, id, 'contains', expression.kind === 'persName' ? 'Part of name' : 'Part of expression'));
             }
         }
         const to = record.division ? { ...work.to, query: { division: String(record.division) } } : undefined;
-        return { ...item(id, record.label, record.context), properties, record, links, to, work,
+        return { ...item(id, record.label, record.context, record.kind), properties, record, links, to, work,
             sourceUrl: '/' + file + '#' + id };
     }
 
@@ -118,20 +140,20 @@ export function textIndex(index, manifest) {
         const start = (number - 1) * pageSize;
         const rows = await read('g' + group + '-' + Math.floor(start / size));
         const predicate = { lexeme: 'has lemma', sense: 'has sense', person: 'refers to', character: 'refers to' };
-        const links = rows.slice(start % size, start % size + pageSize).map(([id, label, context, source, division]) => {
+        const links = rows.slice(start % size, start % size + pageSize).map(([id, label, context, source, division, textKind]) => {
             const [, work, owner] = sources[source];
-            const other = item(id, label, context);
+            const other = item(id, label, context, textKind);
             other.citation = [citationTitle(work), owner !== work && citationTitle(owner),
                 division && 'Division ' + division, id].filter(Boolean);
             return link(other, id, resource.id, predicate[resource.kind] ?? 'occurs in',
-                kind === 'm' ? 'Has mention' : 'Has occurrence');
+                { n: 'Has name', m: 'Has mention', e: 'Has expression', w: 'Has occurrence' }[kind]);
         });
         return { links, pages, number, count };
     }
     // Walk each top-level book once. Its nested chapters have overlapping lists.
     const books = new Map(sources.map(([lang, id]) => [id, { lang, id, label: index.get(id).label }]));
     function ranges(kind, language, work) {
-        const prefix = kind === 'mention' ? 'm' : 'w';
+        const prefix = { persName: 'n', expression: 'e', occurrence: 'w', mentions: 'm' }[kind];
         return [...books.values()].filter(b => (!language || b.lang === language) &&
             (!work || b.id === work) && groups[b.id]?.[prefix])
             .map(b => ({ ...b, group: groups[b.id][prefix][0], count: groups[b.id][prefix][1] }));
@@ -156,7 +178,7 @@ export function textIndex(index, manifest) {
         return Promise.all(rows.map(async ([id, label, context, source]) => {
             const [lang, work] = sources[source];
             const record = await lookup(id);
-            return { ...item(id, label, context), record, lang, book: index.get(work), referent: index.resolve(record.ref) };
+            return { ...item(id, label, context, record.kind), record, lang, book: index.get(work), referent: record.ref ? index.resolve(record.ref) : undefined };
         }));
     }
     return { resolve, lists, page, ranges, slice };

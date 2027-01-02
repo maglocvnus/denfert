@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { labelStyle, labelText } from '../src/utils/resourceLabel.js';
 
 test('only works, collections and lexical or textual forms use italics', () => {
-    for (const kind of ['work', 'collection', 'lexeme', 'occurrence', 'mention']) {
+    for (const kind of ['work', 'collection', 'lexeme', 'occurrence', 'expression']) {
         assert.equal(labelStyle(kind), 'italic');
     }
     for (const kind of ['person', 'character', 'concept', 'sense', 'chapter', 'class', 'language', 'dataset']) {

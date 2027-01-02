@@ -28,6 +28,11 @@ const links = computed(() => {
     });
 });
 let cy, observer, narrow;
+// Expanding the reader can move the canvas without resizing it. Refresh
+// Cytoscape's cached bounds before it hit-tests a mouse or touch event.
+function refreshBounds() {
+    cy?.resize();
+}
 function select(id) {
     if (id && selected.value?.id === id) highlight();
     emit('select', id);
@@ -72,7 +77,7 @@ const colors = {
     dataset: ['#f7ebce', '#a17a2a'], class: ['#dceaf6', '#426e97'], language: ['#d9efef', '#277377'],
     person: ['#dceaf6', '#426e97'], character: ['#eee3f5', '#885999'],
     work: ['#dceee6', '#36785d'], collection: ['#f7ebce', '#a17a2a'],
-    mention: ['#f4e3f0', '#8c4477'], occurrence: ['#fff0cf', '#a57523'],
+    persName: ['#e0eef8', '#446d91'], expression: ['#f4e3f0', '#8c4477'], occurrence: ['#fff0cf', '#a57523'],
     concept: ['#e1e6ff', '#5864a4'], lexeme: ['#fae1da', '#a85738'], sense: ['#d9efef', '#277377'],
     chapter: ['#eceeec', '#727d82']
 };
@@ -190,7 +195,7 @@ function render() {
     cy.add([
         ...nodes.map(n => ({ data: {
             ...n, caption: caption(n), fontStyle: labelStyle(n.kind),
-            badge: ['mention', 'occurrence'].includes(n.kind) ? identifierBadge(n.id) : undefined,
+            badge: ['persName', 'expression', 'occurrence'].includes(n.kind) ? identifierBadge(n.id) : undefined,
             fill: colors[n.kind][0], stroke: colors[n.kind][1]
         } })),
         ...edges.map(data => ({ data }))
@@ -238,7 +243,9 @@ onBeforeUnmount(() => {
 
 <template>
     <div class="sheet">
-        <div ref="canvas" class="canvas" role="img" :aria-label="resource ? 'Resource network. Follow links in the relationships table below.' : authorId ? 'Author network. Use Select entity to explore by keyboard.' : 'Interactive network. Use Find an entity in Filters to explore by keyboard.'"></div>
+        <div ref="canvas" class="canvas" role="img"
+            @pointerenter="refreshBounds" @pointerdown.capture="refreshBounds"
+            :aria-label="resource ? 'Resource network. Follow links in the relationships table below.' : authorId ? 'Author network. Use Select entity to explore by keyboard.' : 'Interactive network. Use Find an entity in Filters to explore by keyboard.'"></div>
         <div v-if="error || loading || !visible.nodes.length" class="message">
             {{ error || (loading ? 'Loading graph…' : 'No entities visible.') }}
             <button v-if="!loading && !error" @click="emit('reset')">Reset filters</button>

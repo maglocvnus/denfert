@@ -14,7 +14,7 @@ OUT = PUBLIC / 'text-index'
 COUNTERS = Path(__file__).with_name('tei-counters.json')
 NS = '{http://www.tei-c.org/ns/1.0}'
 ID = '{http://www.w3.org/XML/1998/namespace}id'
-PREFIX = {NS+'w': 'w', NS+'rs': 'm'}
+PREFIX = {NS+'w': 'w', NS+'rs': 'm', NS+'persName': 'm'}
 SIZE = 512
 
 
@@ -91,7 +91,7 @@ def write(name, data):
 
 def build():
     OUT.mkdir(exist_ok=True)
-    manifest = {'size': SIZE, 'sources': [], 'groups': {}, 'shards': []}
+    manifest = {'size': SIZE, 'sources': [], 'groups': {}, 'shards': [], 'directRefs': defaultdict(list)}
     pending = defaultdict(list)
     shards = defaultdict(dict)
     seen = set()
@@ -119,17 +119,23 @@ def build():
         owner = node['@id'].replace('#',lang+'#')
         work = book['@id'].replace('#',lang+'#')
         manifest['sources'].append([lang, work, owner, str(path.relative_to(PUBLIC))])
-        mentions = {w:m.get(ID) for m in root.iter(NS+'rs') for w in m.iter(NS+'w')}
-        expressions = {e.get(ID): e for e in root.iter() if e.tag in PREFIX and
+        containers = {w:m.get(ID) for m in root.iter() if PREFIX.get(m.tag) == 'm' for w in m.iter(NS+'w')}
+        references = {e.get(ID): e for e in root.iter() if e.tag in PREFIX and
                        (e.get('ref') or e.get('corresp'))}
+        # Collect immediate pointers before writing shards, including forward references.
+        anaphors = defaultdict(list)
+        for uid, element in references.items():
+            if element.get('corresp'):
+                anaphors[element.get('corresp')[1:]].append(uid)
+
         def referent(el):
             visited = set()
             while el.get('corresp'):
                 pointer = el.get('corresp')
-                if el in visited or el.get('ref') or not pointer.startswith('#') or pointer[1:] not in expressions:
+                if el in visited or el.get('ref') or not pointer.startswith('#') or pointer[1:] not in references:
                     raise ValueError(f'Invalid or cyclic antecedent {pointer} on {el.get(ID)} in {path}')
                 visited.add(el)
-                el = expressions[pointer[1:]]
+                el = references[pointer[1:]]
             return el.get('ref')
         tokens = [e for e in root.iter() if e.tag in (NS+'w',NS+'pc')]
         positions = {e:i for i,e in enumerate(tokens)}
@@ -151,23 +157,36 @@ def build():
             context = phrase(max(0,start-6),min(len(forms),stop+6))
             div = division.get(el)
             row = [uid,label,context,source,div]
+            is_name = el.tag == NS+'persName'
+            if is_name:
+                row.append('persName')
+                counts['names'] += 1
             for key in {owner,work}:
-                link(key,prefix,row)
+                if is_name:
+                    link(key,'n',row)
+                # Expression membership follows markup. Mention membership follows reference.
+                link(key, 'e' if prefix == 'm' else 'w', row)
             data = {'source':source,'division':div,'label':label,'context':context}
-            if uid in expressions:
+            if is_name and el.get('corresp'):
+                raise ValueError(f'Use ref or leave the name unlinked on {uid} in {path}')
+            if uid in references:
                 ref = referent(el)
+                if uid in anaphors:
+                    data['anaphors'] = anaphors[uid]
                 data['ref'] = ref
                 if el.get('corresp'):
                     data['antecedent'] = el.get('corresp')[1:]
-                if prefix == 'w':
-                    counts['single'] += 1
-                    for key in {owner,work}:
-                        link(key,'m',row)
-                link(ref,'m',row)
+                else:
+                    # Only authored references have an inverse on the character.
+                    manifest['directRefs'][ref].append(uid)
+                for key in {owner, work, ref}:
+                    link(key, 'm', row)
+                if is_name:
+                    link(ref,'n',row)
             if prefix == 'w':
                 lemma, pos = el.get('lemma',''), el.get('pos','')
                 sense = el.get('ana','').lstrip('#')
-                data.update(lemma=lemma,pos=pos,msd=el.get('msd'),sense=sense,mention=mentions.get(el))
+                data.update(lemma=lemma,pos=pos,msd=el.get('msd'),sense=sense,expression=containers.get(el))
                 key = f'{lang}:{pos.lower()}:{lemma}'
                 if (lang,lemma,pos) in lexemes:
                     variants = attested['lexeme:'+key]
@@ -178,7 +197,7 @@ def build():
                     if sense:
                         link('sense:'+key+':'+sense,prefix,row)
             else:
-                data.update(words=[w.get(ID) for w in words],category=el.get('type'))
+                data.update(kind='persName' if is_name else 'expression',words=[w.get(ID) for w in words],category=el.get('type'))
             shard = prefix+str(int(uid[1:])//SIZE)
             if shard not in shards:
                 manifest['shards'].append(shard)
@@ -195,7 +214,7 @@ def build():
                     for key, rows in attested.items()})
     write('manifest',manifest)
     print('Indexed sources:', len(manifest['sources']))
-    print('Indexed', counts['w'], 'words and', counts['m'] + counts['single'], 'mentions')
+    print('Indexed', counts['w'], 'words and', counts['m'], 'spans including', counts['names'], 'names')
 
 
 if __name__ == '__main__':

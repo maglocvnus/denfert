@@ -1,3 +1,4 @@
+import { textPath } from './services/textResources.js';
 import { resourceRoute, loadResourceIndex } from './services/resources.js';
 import { createRouter, createWebHistory } from 'vue-router';
 import { legacyRoutes, legacyEntry } from './services/legacyRoutes.js';
@@ -6,6 +7,8 @@ import NotFound from './components/NotFound.vue';
 const catalogue = () => import('./components/CatalogueView.vue');
 const routes = [
     { path: '/', name: 'home', component: catalogue, meta: { catalogue: true } },
+    { path: '/id/mention/:id(m[1-9][0-9]*)', redirect: to => textPath(to.params.id) },
+    { path: '/id/class/mention', redirect: '/id/class/expression' },
     { path: '/id/class/:kind', name: 'class', component: catalogue, meta: { catalogue: true } },
     { path: '/id/language/:code', name: 'language', component: catalogue, meta: { catalogue: true } },
     { path: '/search', name: 'search', component: () => import('./components/SearchResults.vue') },

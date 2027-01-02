@@ -2,7 +2,7 @@ import { readPersonRegister } from '../scripts/read-person-register.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { indexPersonMentions } from '../src/services/persons.js';
+import { indexPersonMentions, indexPersonNames } from '../src/services/persons.js';
 
 function expression(ref, type = 'person', excluded = false, id, corresp) {
     return {
@@ -20,7 +20,24 @@ function chapter(...expressions) {
     } } };
 }
 
-test('People mode groups expressions within a chapter and marks the first visible direct mention', () => {
+test('Names includes unlinked names and marks only the first visible name of each character', () => {
+    const ref = '/id/character/c2';
+    const hidden = expression(ref, 'person', true);
+    const first = expression(ref);
+    const another = expression(ref);
+    const unlinked = expression(null);
+    const names = indexPersonNames({ querySelectorAll(selector) {
+        assert.equal(selector, 'persName');
+        return [hidden, first, another, unlinked];
+    } });
+    assert.equal(names.size, 3);
+    assert.equal(names.get(first).first, first);
+    assert.equal(names.get(another).first, first);
+    assert.equal(names.get(unlinked).first, undefined);
+    assert.equal(names.get(unlinked).key, undefined);
+});
+
+test('The reference index groups expressions within a chapter and marks the first visible direct mention', () => {
     const ref = '/id/character/c2';
     const excluded = [expression(ref, 'person', true), expression(ref, 'place'),
         expression('type:person:baroness'), expression('/id/character/'), expression('/id/character/de/other'), expression(null)];
@@ -55,8 +72,8 @@ test('Albert Savarus links complete expressions to registered people, preserving
         .map(node => node.url);
     files.unshift('tei/balzac/albert-savarus-Q2740921/master.xml');
     const xml = (await Promise.all(files.map(file => read(base + file)))).join('\n');
-    const spans = [...xml.matchAll(/<rs xml:id="m\d+" type="person" (?:ref="\/id\/character\/([^"]+)"|corresp="#[mw]\d+")>([\s\S]*?)<\/rs>/g)];
-    assert.equal(spans.length, (xml.match(/<rs\b[^>]*type="person"/g) ?? []).length);
+    const spans = [...xml.matchAll(/(?:<rs xml:id="m\d+" type="person"|<persName xml:id="m\d+") (?:ref="\/id\/character\/([^"]+)"|corresp="#[mw]\d+")>([\s\S]*?)<\/(?:rs|persName)>/g)];
+    assert.equal(spans.length, (xml.match(/(?:<rs\b[^>]*type="person"|<persName\b[^>]* ref=)/g) ?? []).length);
     const characters = JSON.parse(await read(base + 'characters.jsonld'))['@graph'];
     for (const [, key] of spans) if (key) assert.ok(characters.some(c => c['@id'] === '/id/character/' + key && c.identifier === key));
     for (const [, key] of spans) if (key) assert.ok(Object.hasOwn(persons, key));

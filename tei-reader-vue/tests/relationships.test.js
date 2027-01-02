@@ -30,7 +30,7 @@ test('published family links regenerate and display from each relative’s persp
 
 test('the two narrative mentions refer to the fictional great-uncle', async () => {
     const xml = await read('fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml');
-    const mentions = [...xml.matchAll(/<rs xml:id="m\d+" type="person" ref="\/id\/character\/c5">([\s\S]*?)<\/rs>/g)];
+    const mentions = [...xml.matchAll(/(?:<rs xml:id="m\d+" type="person"|<persName xml:id="m\d+") ref="\/id\/character\/c5">([\s\S]*?)<\/(?:rs|persName)>/g)];
     const phrases = mentions.map(([, content]) => content.replace(/<[^>]+>/g, '').trim().replace(/\s+/g, ' '));
     assert.deepEqual(phrases, ['du fameux Watteville', 'son grand-oncle']);
     assert.doesNotMatch(xml, /ref="\/id\/character\/jean-de-watteville"/);

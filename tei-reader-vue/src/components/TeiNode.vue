@@ -51,6 +51,7 @@ const elementMap = {
     ab: 'div',
     s: 'span',
     rs: 'span',
+    persName: 'span',
     w: 'span',
     pc: 'span',
     q: 'q',
@@ -75,26 +76,9 @@ const htmlTag = computed(() => {
 
 const mode = inject('readingMode');
 const match = inject('readerMatch', null);
-const { mentions, persons, hoveredAntecedent, focusedAntecedent, activeCharacter } = inject('personReferences');
-const group = computed(() => mode.value === 'People'
-    ? mentions.value.get(props.node) : null);
-const antecedent = computed(() => group.value?.antecedents.get(props.node));
-const personEvents = computed(() => group.value ? {
-    mouseover(event) {
-        event.stopPropagation();
-        hoveredAntecedent.value = antecedent.value;
-    },
-    mouseleave() {
-        if (hoveredAntecedent.value === antecedent.value) hoveredAntecedent.value = null;
-    },
-    focus(event) {
-        if (event.target.matches(':focus-visible')) focusedAntecedent.value = antecedent.value;
-    },
-    blur() {
-        if (focusedAntecedent.value === antecedent.value) focusedAntecedent.value = null;
-    }
-} : {});
-const person = computed(() => group.value?.firstDirect === props.node
+const { names, persons, activeCharacter } = inject('personReferences');
+const group = computed(() => mode.value === 'Names' ? names.value.get(props.node) : null);
+const person = computed(() => group.value?.first === props.node
     ? persons.value?.[group.value.key] ?? {} : null);
 
 const isEvent = computed(() => mode.value === 'Events' && teiName.value === 'w' && isSimplePast(props.node));
@@ -113,16 +97,8 @@ const cssClasses = computed(() => {
 
     const classes = [`tei-${teiName.value}`];
 
-    if (group.value) {
-        if (teiName.value === 'w') classes.push('tei-rs');
-        const preview = hoveredAntecedent.value ?? focusedAntecedent.value;
-        const selected = group.value.antecedents.get(props.selectedNode);
-        if (activeCharacter.value === '/id/character/' + group.value.key) {
-            classes.push('character-highlight');
-        } else if (preview === antecedent.value || (!activeCharacter.value && selected === antecedent.value)) {
-            classes.push('chain-highlight');
-        }
-        if (props.node.hasAttribute('corresp')) classes.push('indirect-reference');
+    if (group.value?.key && activeCharacter.value === props.node.getAttribute('ref')) {
+        classes.push('character-highlight');
     }
     if (isEvent.value) {
         classes.push('event-highlight');
@@ -158,7 +134,7 @@ function activateResource(event) {
     handleClick(event);
 }
 
-// In People mode, let clicks on words bubble to the innermost person reference.
+// In Names mode, let clicks on words bubble to the enclosing name.
 function handleClick(event) {
 
     if (!selectable.value) return;
@@ -174,14 +150,14 @@ function handleClick(event) {
     <component
         v-if="node.namespaceURI === TEI_NS && !isHiddenNote"
         :is="htmlTag"
-        :id="teiName === 'w' || teiName === 'rs' ? node.getAttribute('xml:id') : undefined"
+        :id="teiName === 'w' || teiName === 'rs' || teiName === 'persName' ? node.getAttribute('xml:id') : undefined"
         :lang="node.getAttribute('xml:lang')"
         :class="cssClasses"
         :data-gender="group ? persons?.[group.key]?.gender : undefined"
         :role="isButton ? 'button' : undefined"
         :tabindex="isButton ? 0 : undefined"
         :aria-pressed="isButton ? node === selectedNode : undefined"
-        v-on="isButton ? { keydown: activateResource, ...personEvents } : {}"
+        v-on="isButton ? { keydown: activateResource } : {}"
         @click="handleClick"
     >
         <span v-if="teiName === 'milestone' && node.getAttribute('rend') === 'asterisk'"

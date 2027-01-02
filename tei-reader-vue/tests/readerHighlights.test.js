@@ -28,7 +28,7 @@ test('reader highlights respect language and explicitly assigned senses', () => 
 test('affix, reference and token highlights follow the respective links', () => {
     const prefix = { kind: 'lexeme', record: { pos: 'PREFIX' }, links: [{ label: 'Component of', other: lexeme }] };
     assert.ok(readerMatcher(prefix, 'fr')(word));
-    assert.ok(readerMatcher({ kind: 'mention', id: 'm1' }, 'fr')(word));
+    assert.ok(readerMatcher({ kind: 'expression', id: 'm1' }, 'fr')(word));
     assert.ok(readerMatcher({ kind: 'character', path: '/id/character/c1' }, 'fr')(word));
     assert.ok(readerMatcher({ kind: 'occurrence', id: 'w9' }, 'fr')(word));
     assert.ok(!readerMatcher({ kind: 'occurrence', id: 'w10' }, 'fr')(word));

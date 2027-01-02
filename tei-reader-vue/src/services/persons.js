@@ -33,11 +33,23 @@ export function loadPersons() {
     return register;
 }
 
+export function indexPersonNames(element) {
+    const names = new Map();
+    const first = new Map();
+    for (const node of element?.querySelectorAll('persName') ?? []) {
+        if (node.namespaceURI !== TEI_NS || node.closest('head, note')) continue;
+        const key = /^\/id\/character\/(c[1-9]\d*)$/.exec(node.getAttribute('ref'))?.[1];
+        if (key && !first.has(key)) first.set(key, node);
+        names.set(node, { key, first: first.get(key) });
+    }
+    return names;
+}
+
 export function indexPersonMentions(chapters) {
     const mentions = new Map();
     for (const { element } of chapters) {
         const groups = new Map();
-        const expressions = Array.from(element.querySelectorAll('rs[type="person"], w[ref], w[corresp]'))
+        const expressions = Array.from(element.querySelectorAll('persName[ref], rs[type="person"], w[ref], w[corresp]'))
             .filter(node => node.namespaceURI === TEI_NS);
         const byId = new Map(expressions.map(node => [node.getAttribute('xml:id'), node]));
         for (const expression of expressions) {

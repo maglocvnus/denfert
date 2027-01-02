@@ -54,7 +54,7 @@ watch([() => current.value.path, texts, textError], async ([path, text, unavaila
     try {
         const direct = catalogueNode.value ?? index.value.resolve(path);
         if (!direct && !text && !unavailable) return;
-        const result = direct ?? await text?.resolve(path);
+        const result = text ? await text.resolve(path) : direct;
         if (!active) return;
         if (!result) error.value = unavailable || 'This resource is missing from the index.';
         else resource.value = result;

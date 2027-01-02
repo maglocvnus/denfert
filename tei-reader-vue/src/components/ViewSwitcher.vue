@@ -20,7 +20,7 @@ const groups = computed(() => {
 });
 const tabs = computed(() => {
     const names = ['Table', 'Graph'];
-    if (groups.value.w || groups.value.m) names.push('References');
+    if (groups.value.w || groups.value.e || groups.value.m || groups.value.n) names.push('References');
     if (!props.embedded && canRead(props.resource)) names.push('Text');
     return names;
 });

@@ -20,7 +20,7 @@
 
 Within the reader’s internal ontology, use `type:CATEGORY:KEY` for a concept and `token:CATEGORY:KEY` for an individual. Character identifiers are global across all registers. An ontological token is the individual being referred to. A word token is one occurrence of a word in the TEI text.
 
-- Use `<w>` for one word and `<rs type="person">` for a multiword reference to a person in the [person register](public/fr/bibliography/characters.jsonld). For example, the full expression *l’archevêque de Besançon* identifies `/id/character/c1`.
+- Use `<persName>` for proper and descriptive personal names. For other person references use `<w>` or, for multiword expressions, `<rs type="person">`.
 - Keep `@ana` as a lexical sense reference. The noun *archevêque* selects `#archevêque-archbishop`. Its [lexical sense](public/fr/lexicon/nouns.jsonld) links to `/id/concept/person/archbishop` through `concept`. Several senses can share a type.
 - Link occupational types through `occupationalCategory.@id` on the occupation, including occupations nested in roles. The [historical register](public/prosopography/README.md) and the character registers share the person thesaurus.
 - In the [ontology](public/thesaurus/persons.jsonld), link each class to its immediate parents via `rdfs:subClassOf`. For example, `/id/concept/person/archbishop` has parent `/id/concept/person/bishop`. The reader derives children, instances and lexicalisations. Run `npm run lexicon:sync` to validate links.
@@ -592,37 +592,43 @@ Run `npm run character:add -- --name "Albert Savarus"` for a new character. The 
 
 Commit the updated register and `scripts/character-counter.json` together. Never renumber, recycle IDs or lower the counter. Coordinate allocations across separate checkouts. Preserve the descriptive `slug` as a searchable alias. Use only the canonical URI in TEI and JSON-LD relationships.
 
-### Linking a person to a referring expression
+### Names and referring expressions
+
+In the Chapter 1 trial, wrap each personal name in `<persName>`, including single words. Use the same stable `m` ID sequence as other spans. Keep all lexical annotations on the words. The Names index includes every such span. The referring expression index includes a name only when it has a canonical character `@ref`.
+
+In *une fille qui fut nommée Philomène*, *une fille* refers to c4. The name being given is non-referential, so use `<persName xml:id="m21"><w xml:id="w174" pos="PROPN" lemma="Philomène">Philomène</w></persName>`. Reserve an absent `@ref` for this use. Defer unresolved identities for review. Treat titles used as designations such as *l’archevêque de Besançon* as names. Keep incidental descriptions, kinship phrases and pronouns outside Names.
+
+### Other referring expressions
 
 Use the smallest element that represents the complete expression. For one word, put the link directly on its existing `<w>`. For multiple words, put it on a single `<rs type="person">` around the span. Preserve grammatical attributes and lexical `@ana` links on the words.
 
-- Use `@ref` for a direct identification. Copy the character’s canonical `@id` from the [register](public/fr/bibliography/characters.jsonld). A standalone name used referentially could be encoded as `<w pos="PROPN" lemma="Philomène" ref="/id/character/c4">Philomène</w>`.
+- For direct identification use the canonical `@id` from the [register](public/fr/bibliography/characters.jsonld) as `@ref`.
 - Use `@corresp` for an anaphoric expression with a known textual antecedent. Point to the antecedent’s `xml:id` in the same chapter with a local fragment such as `#m1` or `#w18`. Choose the antecedent the expression depends on, even when another person is mentioned closer to it. A chain must end at a direct reference. Use only one of these attributes per expression.
 - For a multiword anaphor, place `@corresp` on the complete `<rs>`. In *cette dame*, the demonstrative retrieves *madame la baronne de Watteville* in the preceding sentence. Encode `<rs xml:id="m4" type="person" corresp="#m3">` around `w31` and `w32`. Leave both words’ lexical annotations intact. Sharing a character alone does not establish anaphoric dependence.
-- A single word keeps its occurrence URI, including when listed among a character’s mentions. Do not allocate a separate mention ID. The index records the immediate antecedent and resolves the character for navigation, highlighting and counts.
-- In the browser’s Table and Graph views, display **Refers to** only for an explicit `@ref`. For `@corresp`, display **Has antecedent** and omit the inferred character link and raw Reference field. Follow the antecedent to reach the character. People mode and character mention lists include both direct and indirect references. For example, `w6` and `w18` link to `m1`, and all three count as mentions of `c1`.
+- A single word outside a name keeps its occurrence URI, including when listed among a character’s mentions. Do not allocate a separate mention ID. The index records the immediate antecedent and resolves the character for navigation, highlighting and counts.
+- In the browser’s Table and Graph views, display **Refers to** only for an explicit `@ref`. On the character, show **Is referred to by** only for these explicit references. For `@corresp`, display **Has antecedent** and omit the inferred character link and raw Reference field. On the target, show **Is antecedent of** for each immediate source of a `@corresp` pointer. Both views use the same graph edge directed towards the antecedent. Character mention lists include both direct and indirect references. For example, `w6` and `w18` link to `m1`, and all three count as mentions of `c1`.
 
-- People mode underlines direct references (`@ref`) and leaves indirect references (`@corresp`) unmarked at rest. Hovering over or giving keyboard focus to any member of a chain highlights the direct expression and every expression whose `@corresp` resolves to it in pale yellow. Other expressions with the same character URI stay separate. For example, hovering over any of *se* (`w6`), *l’archevêque de Besançon* (`m1`) or *il* (`w18`) highlights all three. Only the first visible direct reference to each person in a chapter receives an icon. In the opening sentence the icon belongs to `m1`, even though `w6` comes first.
-- Clicking an expression pins its antecedent chain. The selected expression is deep yellow and the remaining members stay pale yellow after the pointer leaves. Hovering over a different chain previews it in pale yellow without moving the selection. Clicking another expression transfers the selection.
-- Opening the character through **Refers to** replaces the yellow selection with pale green across all direct and indirect references to that character in the chapter, including other antecedent chains. Returning to the original expression restores its chain. Close the panel or press Escape to clear the selection.
+- In Names mode, select an underlined name by clicking or pressing Enter or Space. The panel shows the name and its words. Referential names also have a “Refers to” link. Open it to highlight all names linked to that character in the chapter. The icon marks each character’s first linked name. Press Escape to close the panel.
+
+
 - Include honorifics, determiners, titles, modifiers and identifying complements, as in *madame la baronne de Watteville* and *l’héritière de la célèbre famille de Rupt*. Keep contracted tokens intact, as in *du baron de Watteville*.
 - Keep punctuation and appositions outside the preceding span. When an apposition itself identifies the same individual, mark it separately and point `@corresp` to the expression it immediately restates. Assess each case individually. In *Monsieur de Watteville, petit-neveu du fameux Watteville*, mark *Monsieur de Watteville* and *du fameux Watteville* separately.
 - Mark an indefinite description only when it introduces a specific individual. In *une fille qui fut nommée Philomène*, mark *une fille* alone. The naming clause supplies the name.
 - Include the possessive determiner in *son grand-oncle* and link the whole phrase to the great-uncle. Do not separately mark the possessor.
 - Link personal pronouns with identifiable individual antecedents. Skip relative pronouns.
 - Give every reflexive pronoun a `@corresp` on its `<w>`, including elided forms and reflexives integral to lexicalised pronominal verbs. Point to the expression identifying its subject, even when the subject follows the verb. In *se produisait l’archevêque de Besançon*, `w6` points forward to `m1`. Preserve the pronominal sense on the verb.
-- Nest independently referring expressions when one contains another. In *la fille de la baronne de Watteville*, the outer `<rs>` identifies the daughter and the inner `<rs>` encloses *la baronne de Watteville*. In People mode, highlight the selected span including all its contents.
+- Nest independently referring expressions when one contains another. In *la fille de la baronne de Watteville*, the outer `<rs>` identifies the daughter and the inner `<rs>` encloses *la baronne de Watteville*.
 - Defer crossing or discontinuous references for individual review. Do not force them into nested spans or duplicate tokens.
 
 ```xml
 <w xml:id="w6" pos="PRON" lemma="se" msd="Person=3|PronType=Prs|Reflex=Yes" corresp="#m1">se</w>
 <w xml:id="w7" pos="VERB" lemma="produire" msd="Tense=Imp" ana="#produire-reflexive-perform">produisait</w>
-<rs xml:id="m1" type="person" ref="/id/character/c1">
+<persName xml:id="m1" ref="/id/character/c1">
   <w pos="DET" lemma="le">l'</w>
   <w pos="NOUN" lemma="archevêque" msd="Number=Sing" ana="#archevêque-archbishop">archevêque</w>
   <w pos="ADP" lemma="de">de</w>
   <w pos="PROPN" lemma="Besançon">Besançon</w>
-</rs>
+</persName>
 <!-- Later in the same sentence -->
 <w xml:id="w18" pos="PRON" lemma="il" corresp="#m1">il</w>
 ```
@@ -648,7 +654,7 @@ The other pronouns already reviewed are `w95 → m5` (the baron), `w234 → m16`
 - Record kinship and marriage between person entities in [the register](public/fr/bibliography/characters.jsonld). Use the fictional characters for relationships stated in the novel. Do not transfer kinship to historical counterparts. Keep `@ref` for mentions of people and `@ana` for lexical senses.
 - Use `children` and `spouse` arrays of character IDs. For example, the baron has `"children": ["/id/character/c4"]`. Record each relationship in one direction only.
 - For more distant kinship, use a `relatedTo` role naming the target’s relationship to the source. For example, the baron links to `/id/character/c5` with `roleName` set to `great-uncle`.
-- Each family relationship type defines a label, category, inverse and display labels for the relative. An inverse may depend on the target’s gender. For example, `greatNephewOf` generates `greatUncleOf` on the male target. In People mode, `parentOf` points to a child and `childOf` points to a parent.
+- Each family relationship type defines a label, category, inverse and display labels for the relative. An inverse may depend on the target’s gender. For example, `greatNephewOf` generates `greatUncleOf` on the male target. In the character register, `parentOf` points to a child and `childOf` points to a parent.
 - Run `npm run lexicon:sync` to validate the forward relationships. The reader generates direct inverses without inferring additional kinship.
 
 #### Reviewed person mentions
@@ -687,7 +693,7 @@ The other pronouns already reviewed are `w95 → m5` (the baron), `w234 → m16`
 
 **17. Approved and updated** — [*une fille*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L242) introduces `c4`.
 
-**18. Skipped** — [*Philomène*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L247) in *qui fut nommée Philomène*. Leave this occurrence without `@ref`.
+**18. Name only** — [*Philomène*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L247) in *qui fut nommée Philomène*. Leave this occurrence without `@ref`.
 
 **19. Approved and updated** — [*madame de Watteville*](public/fr/bibliography/tei/balzac/albert-savarus-Q2740921/01-mme-de-watteville.xml#L254) reuses `c2`. The grandparents are a group, so only the embedded name is marked. Added *Madame de Watteville* to `alternateName`.
 
@@ -807,10 +813,14 @@ The other pronouns already reviewed are `w95 → m5` (the baron), `w234 → m16`
 
 ## Persistent word and expression identifiers
 
-Every catalogued TEI `w` and `rs` gets a corpus-wide `xml:id`. For example,
-`/id/occurrence/w9` identifies *archevêque* and `/id/mention/m1` identifies
+Every catalogued TEI `w`, `rs` and `persName` gets a corpus-wide `xml:id`. For example,
+`/id/occurrence/w9` identifies *archevêque* and `/id/expression/m1` identifies
 *l'archevêque de Besançon*. Append `?view=read` to focus the passage in the reader.
 The numeric suffix is an allocated identifier, independent of position.
+
+Both `<rs>` and `<persName>` use `/id/expression/m…`. The Expressions catalogue includes both, and the Names catalogue selects only `<persName>`. The Name class describes the name as it occurs in the text. A Mention is a role of a word or expression with an explicit reference or a resolved antecedent. It has no separate identifier. Legacy `/id/mention/` links redirect to the shared namespace.
+
+In Chapter 1, *une fille* (`m13`) is an Expression with the Mention role and *Philomène* (`m21`) is a Name without that role. The Name *l’archevêque de Besançon* (`m1`) and the word *se* (`w6`) both have the Mention role.
 
 - Preserve the ID when moving or correcting an existing element. Omit it on newly inserted
   elements, including copies. Never recycle a deleted ID.

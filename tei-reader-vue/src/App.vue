@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { loadCatalogue } from './services/catalogue.js';
 import AuthorLink from './components/AuthorLink.vue';
 import TabSelector from './components/TabSelector.vue';
-import { indexPersonMentions, loadPersons } from './services/persons.js';
+import { indexPersonNames, indexPersonMentions, loadPersons } from './services/persons.js';
 import TeiNode from './components/TeiNode.vue';
 import SlidingSidebar from './components/SlidingSidebar.vue';
 import ReaderExplorer from './components/ReaderExplorer.vue';
@@ -53,19 +53,15 @@ const error = ref('');
 const selectedNode = shallowRef(null);
 const selectedNovel = ref(null);
 const mode = ref('Reader');
-const peopleMode = computed(() => mode.value === 'People');
+const namesMode = computed(() => mode.value === 'Names');
 const persons = ref(null);
 const mentions = computed(() => indexPersonMentions(chapter.value ? [chapter.value] : []));
 provide('readingMode', mode);
-const hoveredAntecedent = shallowRef(null);
-const focusedAntecedent = shallowRef(null);
-watch([chapter, mode], () => {
-    hoveredAntecedent.value = focusedAntecedent.value = null;
-});
+const names = computed(() => indexPersonNames(chapter.value?.element));
 const exploration = shallowRef(null);
-const activeCharacter = computed(() => peopleMode.value && exploration.value?.kind === 'character'
+const activeCharacter = computed(() => namesMode.value && exploration.value?.kind === 'character'
     ? exploration.value.path : null);
-provide('personReferences', { mentions, persons, hoveredAntecedent, focusedAntecedent, activeCharacter });
+provide('personReferences', { names, persons, activeCharacter });
 
 // Initial loading (including an asynchronously fetched part) leaves the
 // resource heading visible. Only a change of division requests a chapter scroll.
@@ -74,7 +70,7 @@ watch(() => props.division, division => { pendingDivision.value = division; });
 
 watch(mode, async () => {
     selectedNode.value = null;
-    if (peopleMode.value && !persons.value) persons.value = await loadPersons();
+    if (namesMode.value && !persons.value) persons.value = await loadPersons();
 });
 watch([language, () => props.readerTarget.params.id], async ([code, id], _, onCleanup) => {
     let cancelled = false;
@@ -173,7 +169,7 @@ watch([reader, pendingDivision, chapter], ([article, division, current], _, onCl
 // A biography link opens the first direct reference when available.
 watch([chapter, () => route.query.character], async ([current, key]) => {
     if (!current || !key) return;
-    const groups = Array.from(mentions.value.values());
+    const groups = Array.from(names.value.values());
     let group = groups.find(item => item.key === key);
     if (!group) {
         const register = await loadPersons();
@@ -182,12 +178,12 @@ watch([chapter, () => route.query.character], async ([current, key]) => {
     }
     if (!group) return;
     if (compact.matches) collapsed.value = true;
-    mode.value = 'People';
+    mode.value = 'Names';
     await nextTick();
-    if (current !== chapter.value || key !== route.query.character || !peopleMode.value) return;
-    selectResource(group.firstDirect ?? group.first);
+    if (current !== chapter.value || key !== route.query.character || !namesMode.value) return;
+    selectResource(group.first);
     await nextTick();
-    reader.value?.querySelector('.tei-rs.selected')?.scrollIntoView({ block: 'center' });
+    reader.value?.querySelector('.tei-persName.selected')?.scrollIntoView({ block: 'center' });
 }, { flush: 'post' });
 
 async function navigateChapter(index) {
@@ -234,7 +230,7 @@ const explorerWidth = ref(420);
 const selection = ref(0);
 provide('readerMatch', computed(() => activeCharacter.value ? null : readerMatcher(exploration.value, language.value, mentions.value)));
 function selectResource(node) {
-    if (peopleMode.value) reader.value?.querySelector('.text-target')?.classList.remove('text-target');
+    if (namesMode.value) reader.value?.querySelector('.text-target')?.classList.remove('text-target');
     selection.value++;
     selectedNode.value = node;
 }
@@ -242,8 +238,6 @@ function closeExplorer() {
     const origin = document.getElementById(selectedNode.value?.getAttribute('xml:id'));
     selectedNode.value = null;
     (origin?.hasAttribute('tabindex') ? origin : reader.value)?.focus({ preventScroll: true });
-    // Restoring keyboard focus on dismissal should not immediately reopen the preview.
-    focusedAntecedent.value = hoveredAntecedent.value = null;
 }
 // Preserve the text's vertical position when a column opens, closes or resizes.
 watch([selectedNode, explorerWidth], ([node], [previous]) => {
@@ -278,7 +272,7 @@ watch([selectedNode, explorerWidth], ([node], [previous]) => {
                 <button v-if="collapsed" @click="collapsed = false">Show contents</button>
             </section>
             <template v-else>
-                <TabSelector v-model="mode" class="reading-modes" :tabs="['Reader', 'People', 'Events']"
+                <TabSelector v-model="mode" class="reading-modes" :tabs="['Reader', 'Names', 'Events']"
                     label="Reading mode" panel-id="reading-panel" prefix="mode" />
                 <div id="reading-panel" role="tabpanel" :aria-labelledby="'mode-' + mode" class="reader-layout"
                     :class="{ exploring: !!selectedNode }"

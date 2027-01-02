@@ -62,7 +62,7 @@ watch(wordInfo, async (word) => {
             <h2 :lang="language" aria-live="polite">{{ standalone ? wordInfo.lemma : wordInfo.text }}</h2>
             <nav v-if="lexicalEntry || wordInfo.occurrence" class="resource-links" aria-label="Lexical resources">
                 <RouterLink v-if="wordInfo.occurrence" :to="textPath(wordInfo.occurrence)">Explore occurrence</RouterLink>
-                <RouterLink v-if="wordInfo.mention" :to="textPath(wordInfo.mention)">Explore expression</RouterLink>
+                <RouterLink v-if="wordInfo.expression" :to="textPath(wordInfo.expression)">Explore expression</RouterLink>
                 <RouterLink v-if="lexicalEntry" :to="resourcePath({ kind: 'lexeme', id: lexemeId(language, lexicalEntry) })">Explore lexeme</RouterLink>
                 <RouterLink v-if="selectedSense" :to="resourcePath({ kind: 'sense', id: senseId(language, lexicalEntry, selectedSense) })">Explore sense</RouterLink>
             </nav>

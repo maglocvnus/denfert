@@ -5,10 +5,10 @@ import { entities } from './knowledgeGraph.js';
 export const sections = [
     ['Texts', ['collection', 'work', 'chapter']],
     ['People', ['person', 'character']],
-    ['Language', ['lexeme', 'sense', 'occurrence', 'mention']],
+    ['Language', ['lexeme', 'sense', 'occurrence', 'persName', 'expression']],
     ['Knowledge organisation', ['concept', 'language']]
 ];
-export const names = { ...entities, language: 'Languages', occurrence: 'Word occurrences', mention: 'Referring expressions' };
+export const names = { ...entities, language: 'Languages', occurrence: 'Word occurrences', persName: 'Names', expression: 'Expressions' };
 export const dataset = { kind: 'dataset', label: 'Res Maglocuni', id: 'dataset', path: '/' };
 export const classes = sections.flatMap(([, kinds]) => kinds.map(kind => ({
     id: 'class:' + kind, kind: 'class', key: kind, label: names[kind], path: '/id/class/' + kind
@@ -19,8 +19,8 @@ export const languageNodes = languages.map(({ code, label }) => ({
 const roots = new Map([dataset, ...classes, ...languageNodes].map(node => [node.path, node]));
 export const catalogueRoot = path => roots.get(path);
 
-export const multilingual = ['work', 'chapter', 'lexeme', 'sense', 'mention', 'occurrence'];
-export const textual = ['mention', 'occurrence'];
+export const multilingual = ['work', 'chapter', 'lexeme', 'sense', 'persName', 'expression', 'occurrence'];
+export const textual = ['persName', 'expression', 'occurrence'];
 export const columns = {
     work: ['Title', 'Author', 'Language', 'Published'],
     collection: ['Collection', 'Author', 'Part of'],
@@ -32,7 +32,8 @@ export const columns = {
     sense: ['Sense', 'Lexeme', 'Definition', 'Concept'],
     language: ['Language', 'Code', 'Works', 'Lexemes'],
     occurrence: ['Form', 'Lemma', 'Work', 'Context'],
-    mention: ['Expression', 'Referent', 'Work', 'Context']
+    persName: ['Name', 'Referent', 'Work', 'Context'],
+    expression: ['Expression', 'Referent', 'Work', 'Context']
 };
 export const normalize = value => String(value).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const collator = new Intl.Collator('fr', { numeric: true, sensitivity: 'base' });
@@ -66,7 +67,8 @@ export function catalogue(index, texts) {
             case 'lexeme': return [n, language, r.pos, links('has sense').length];
             case 'sense': return [n, links('Sense of'), r.definition, links('denotes')];
             case 'language': return [n, n.code, count('work', n.code), count('lexeme', n.code)];
-            case 'mention': return [n, n.referent, n.book, n.context];
+            case 'persName':
+            case 'expression': return [n, n.referent, n.book, n.context];
             case 'occurrence': return [n, index.get(lexemeId(n.lang, r)) ?? r.lemma, n.book, n.context];
         }
     }

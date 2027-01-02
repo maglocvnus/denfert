@@ -13,7 +13,7 @@ test('search resolves local resources and authorities without fetching external 
     const lookup = t.mock.fn(async path => path === '/id/occurrence/w9'
         ? { path, label: 'archevêque', id: 'w9', kind: 'occurrence' } : undefined);
     const search = createSearch(index, { resolve: lookup }, [
-        { path: '/id/mention/m1', id: 'm1', label: "l'archevêque de Besançon", kind: 'mention' }
+        { path: '/id/expression/m1', id: 'm1', label: "l'archevêque de Besançon", kind: 'persName' }
     ]);
     const origin = 'https://reader.example';
     const paths = async q => (await search(q, origin)).map(r => r.path);
@@ -38,7 +38,7 @@ test('search resolves local resources and authorities without fetching external 
     assert.ok((await paths('Madame Watteville')).includes('/id/character/c2'));
     const matches = await search('ARCHEVEQUE', origin);
     assert.equal(matches[0].kind, 'lexeme');
-    for (const kind of ['character', 'sense', 'mention', 'concept']) assert.ok(matches.some(r => r.kind === kind));
+    for (const kind of ['character', 'sense', 'persName', 'concept']) assert.ok(matches.some(r => r.kind === kind));
     assert.equal(lookup.mock.callCount(), 0);
     assert.deepEqual(await paths('/id/occurrence/w9?view=read'), ['/id/occurrence/w9?view=read']);
     assert.deepEqual(await paths('w9999999'), []);

@@ -5,7 +5,7 @@ export const resourceRoute = '/id/:resource+';
 export const types = {
     person: 'Person', character: 'Character', work: 'Work', collection: 'Collection', chapter: 'Chapter',
     concept: 'Concept', lexeme: 'Lexeme', sense: 'Lexical sense',
-    occurrence: 'Word occurrence', mention: 'Referring expression'
+    occurrence: 'Word occurrence', persName: 'Name', expression: 'Expression'
 };
 
 // Preserve the register scope of local identifiers. A literal # would start a URL fragment.
@@ -35,7 +35,7 @@ function relationship(edge, outgoing) {
 }
 
 export function canRead(resource) {
-    return !!resource?.to && ['chapter', 'work', 'occurrence', 'mention'].includes(resource.kind);
+    return !!resource?.to && ['chapter', 'work', 'occurrence', 'persName', 'expression'].includes(resource.kind);
 }
 
 export function readerDivision(resource, query) {

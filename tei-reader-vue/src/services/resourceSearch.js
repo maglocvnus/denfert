@@ -11,7 +11,7 @@ function describe(node) {
     const parent = node.links?.find(l => ['appears in', 'part of', 'Author'].includes(l.label));
     const source = node.book ?? node.work ?? parent?.other;
     const title = source && { kind: source.kind, label: source.label };
-    const detail = node.kind === 'mention' || node.kind === 'occurrence'
+    const detail = node.kind === 'persName' || node.kind === 'expression' || node.kind === 'occurrence'
         ? [title, node.id]
         : [title, r.inLanguage, r.pos, r.datePublished, r.birthDate?.slice(0,4)];
     return { label: node.label, kind: node.kind, path: node.path, detail: detail.filter(Boolean) };
@@ -42,8 +42,8 @@ function entry(node) {
 }
 
 // Resolve known local identities only. Never send a pasted URL to another host.
-export function createSearch(index, texts, mentions = []) {
-    const entries = [...index.all, ...mentions].map(entry);
+export function createSearch(index, texts, passages = []) {
+    const entries = [...index.all, ...passages].map(entry);
     const paths = new Map(entries.map(e => [e.result.path, e.result]));
     for (const node of index.all) {
         if (node.legacyPath) paths.set(node.legacyPath, paths.get(node.path));
@@ -63,7 +63,7 @@ export function createSearch(index, texts, mentions = []) {
                 suffix = url.search;
                 const local = paths.get(key);
                 if (local) return [{ ...local, path: local.path + suffix }];
-                if (!/^\/id\/(occurrence\/w|mention\/m)[1-9]\d*$/.test(key)) return [];
+                if (!/^\/id\/(occurrence\/w|(?:expression|mention)\/m)[1-9]\d*$/.test(key)) return [];
                 key = key.split('/').at(-1);
             } else if (url.hostname === 'www.wikidata.org' || url.hostname === 'wikidata.org') {
                 const wikidata = /^\/(?:entity|wiki)\/(Q\d+)\/?$/i.exec(url.pathname);
@@ -73,7 +73,7 @@ export function createSearch(index, texts, mentions = []) {
         if (/^[wm][1-9]\d*$/i.test(key)) {
             const path = textPath(key.toLowerCase());
             const resource = await texts.resolve(path);
-            return resource ? [{ ...describe(resource), path: path + suffix }] : [];
+            return resource ? [{ ...describe(resource), path: resource.path + suffix }] : [];
         }
         const id = key.toLowerCase();
         const exact = entries.filter(e => e.ids.includes(id));
@@ -102,9 +102,9 @@ let pending;
 async function prepare() {
     const index = await loadResourceIndex();
     const texts = await loadTextIndex(index);
-    const ranges = texts.ranges('mention');
-    const mentions = await texts.slice(ranges, 0, ranges.reduce((sum, r) => sum + r.count, 0));
-    return createSearch(index, texts, mentions);
+    const ranges = [...texts.ranges('expression'), ...texts.ranges('mentions')];
+    const passages = await texts.slice(ranges, 0, ranges.reduce((sum, r) => sum + r.count, 0));
+    return createSearch(index, texts, [...new Map(passages.map(item => [item.id, item])).values()]);
 }
 
 export async function searchResources(input) {

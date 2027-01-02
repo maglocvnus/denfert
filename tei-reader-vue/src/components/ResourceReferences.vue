@@ -7,7 +7,7 @@ const props = defineProps({
     resource: Object, groups: Object, texts: Object, location: Object
 });
 const emit = defineEmits(['navigate']);
-const names = { w: 'Word occurrences', m: 'Mentions' };
+const names = { w: 'Word occurrences', n: 'Names', e: 'Expressions', m: 'Mentions' };
 const available = computed(() => Object.keys(names).filter(key => props.groups[key]));
 const listing = computed(() => available.value.includes(props.location.query.list)
     ? props.location.query.list : available.value[0]);

@@ -1,5 +1,5 @@
 // Keep source labels untouched for search, sorting, URLs and TEI rendering.
-const italic = new Set(['work', 'collection', 'lexeme', 'occurrence', 'mention']);
+const italic = new Set(['work', 'collection', 'lexeme', 'occurrence', 'persName', 'expression']);
 
 export function labelStyle(kind) {
     return italic.has(kind) ? 'italic' : 'normal';

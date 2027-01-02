@@ -36,7 +36,7 @@ watch([index, texts, () => route.path], async ([base, text, path], _, onCleanup)
     onCleanup(() => { cancelled = true; });
     error.value = '';
     const direct = base.resolve(path);
-    if (direct || !text) {
+    if (!text || (direct && !['character', 'person'].includes(direct.kind))) {
         resource.value = direct;
         loading.value = !direct && !text && !textError.value;
         return;
