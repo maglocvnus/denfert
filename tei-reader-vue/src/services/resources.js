@@ -1,4 +1,4 @@
-import { displayFor } from './resourceDisplay.js';
+import { displayFor, graphNode } from './resourceDisplay.js';
 import { dataset, classes, languageNodes } from './catalogueView.js';
 import { loadKnowledgeGraph } from './knowledgeGraph.js';
 export const resourceRoute = '/id/:resource+';
@@ -118,8 +118,8 @@ export function buildResourceIndex({ nodes, edges }) {
 // Only pass display data to Cytoscape, never the cyclic resource index.
 export function neighbourhood(resource, links = resource.links) {
     const nodes = new Map();
-    for (const { id, kind, label } of [resource, ...links.map(link => link.other)]) {
-        nodes.set(id, { id, kind, label });
+    for (const item of [resource, ...links.map(link => link.other)]) {
+        nodes.set(item.id, graphNode(item));
     }
     // Show the editorial tree without parallel lexeme shortcuts. A filtered
     // or paged view still needs a direct edge if the parent is off screen.

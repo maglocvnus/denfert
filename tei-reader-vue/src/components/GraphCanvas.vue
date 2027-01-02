@@ -179,9 +179,29 @@ function layout() {
     nodes.positions((node, index) => positions[index]);
     highlight();
 }
+const tooltip = ref(null);
+function hideDefinition() {
+    tooltip.value = null;
+}
+function showDefinition({ target }) {
+    const node = target.data();
+    if (node.kind !== 'concept' || !node.record?.definition) return hideDefinition();
+    const { x, y } = target.renderedPosition();
+    const above = y > cy.height() / 2;
+    const offset = target.renderedHeight() / 2 + 8;
+    tooltip.value = {
+        text: node.record.definition,
+        style: {
+            left: 'clamp(var(--half), ' + x + 'px, 100% - var(--half))',
+            top: (above ? y - offset : y + offset) + 'px',
+            transform: above ? 'translate(-50%, -100%)' : 'translateX(-50%)'
+        }
+    };
+}
 let pendingLayout = true;
 let pendingSelection = false;
 function render() {
+    hideDefinition();
     if (!cy || !canvas.value?.clientWidth) {
         pendingLayout = true;
         return;
@@ -216,9 +236,12 @@ onMounted(() => {
         autounselectify: true, boxSelectionEnabled: false });
     cy.on('mouseover', 'node', () => { canvas.value.style.cursor = 'pointer'; });
     cy.on('mouseout', 'node', () => { canvas.value.style.cursor = ''; });
+    cy.on('mouseover', 'node', showDefinition);
+    cy.on('mouseout grab pan zoom tapstart', hideDefinition);
     cy.on('tap', 'node', event => select(event.target.id()));
     cy.on('tap', event => { if (event.target === cy) select(); });
     observer = new ResizeObserver(() => {
+        hideDefinition();
         // A hidden canvas has no usable geometry. Keep its pan and zoom until visible.
         if (!canvas.value?.clientWidth) return;
         cy.resize();
@@ -242,8 +265,9 @@ onBeforeUnmount(() => {
 <template>
     <div class="sheet">
         <div ref="canvas" class="canvas" role="img"
-            @pointerenter="refreshBounds" @pointerdown.capture="refreshBounds"
+            @pointerleave="hideDefinition" @pointerenter="refreshBounds" @pointerdown.capture="refreshBounds"
             :aria-label="resource ? 'Resource network. Follow links in the relationships table below.' : authorId ? 'Author network. Use Select entity to explore by keyboard.' : 'Interactive network. Use Find an entity in Filters to explore by keyboard.'"></div>
+        <div v-if="tooltip" class="definition" role="tooltip" :style="tooltip.style">{{ tooltip.text }}</div>
         <div v-if="error || loading || !visible.nodes.length" class="message">
             {{ error || (loading ? 'Loading graph…' : 'No entities visible.') }}
             <button v-if="!loading && !error" @click="emit('reset')">Reset filters</button>
@@ -283,6 +307,13 @@ h2 { margin: 0; font: 1.4rem Georgia, serif; text-align: left; }
 small, p { color: #556979; font-size: .85rem; margin: 0; }
 .sheet { position: relative; flex: 1; min-height: 260px; border: 1px solid #d8dad6; border-radius: 10px; overflow: hidden;
     background: radial-gradient(#dedfdc .75px, transparent 1px) 0 0 / 18px 18px, #fffefa; }
+.definition {
+    --half: min(155px, 50% - 8px);
+    position: absolute; z-index: 4; pointer-events: none;
+    width: calc(2 * var(--half) - 12px); box-sizing: border-box;
+    background: #20384c; color: white; border-radius: 7px; padding: 9px 12px;
+    box-shadow: 0 3px 10px #18324a30; font: .875rem/1.4 system-ui; text-align: left;
+}
 .canvas { position: absolute; inset: 0 0 52px; }
 .toolbar { position: absolute; bottom: 10px; right: 10px; }
 button, a { font: inherit; color: inherit; cursor: pointer; }

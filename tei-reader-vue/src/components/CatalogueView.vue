@@ -1,4 +1,5 @@
 <script setup>
+import { graphNode } from '../services/resourceDisplay.js';
 import { labelStyle } from '../utils/resourceLabel.js';
 import ResourceLink from './ResourceLink.vue';
 import ResourceLabel from './ResourceLabel.vue';
@@ -33,9 +34,7 @@ const groups = computed(() => sections.map(([title, keys]) => ({
 })).filter(group => group.items.length));
 const items = computed(() => listing.value ? result.value?.rows.map(row => row[0]) ?? [] : groups.value.flatMap(g => g.items));
 const network = computed(() => ({
-    nodes: [root.value, ...items.value].map(({ id, kind, label }) => ({
-        id, kind, label
-    })),
+    nodes: [root.value, ...items.value].map(graphNode),
     edges: items.value.map(n => ({ id: 'edge-' + n.id, source: root.value.id, target: n.id, label: listing.value ? 'includes' : 'has class' }))
 }));
 function target(node) {

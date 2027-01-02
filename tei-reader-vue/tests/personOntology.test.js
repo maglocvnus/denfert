@@ -132,7 +132,8 @@ test('every person type has a definition and all parent paths lead to person', (
 test('French noun senses resolve to the corresponding person types', async () => {
     const nouns = (await readJSON('fr/lexicon/nouns.jsonld'))['@graph'];
     for (const [lemma, id] of Object.entries({
-        archevêque: 'archbishop', évêque: 'bishop', prêtre: 'priest', clerc: 'cleric', personne: 'person'
+        archevêque: 'archbishop', évêque: 'bishop', prêtre: 'priest', clerc: 'cleric', personne: 'person',
+        religieux: 'male-religious', religieuse: 'female-religious'
     })) {
         const sense = nouns.find(n => n.canonicalForm.writtenRep.fr === lemma).senses.find(s => s['@id'] === '/id/sense/fr/noun/' + lemma + '/s1');
         assert.equal(sense?.concept, `/id/concept/person/${id}`, lemma);
@@ -140,18 +141,20 @@ test('French noun senses resolve to the corresponding person types', async () =>
     }
 });
 
-test('deacon and priest are both kinds of ordained cleric', () => {
-    const ordained = concepts['ordained-cleric'];
-    assert.deepEqual(ordained.parents, ['type:person:cleric']);
-    for (const kind of ['priest', 'deacon']) {
-        assert.deepEqual(concepts[kind].parents, ['type:person:ordained-cleric']);
-        assert.ok(ordained.children.includes('type:person:' + kind));
+test('historical Latin clerical grades distinguish tonsure, minor orders and major orders', () => {
+    for (const grade of ['tonsured-cleric-without-orders', 'cleric-in-minor-orders', 'cleric-in-major-orders']) {
+        assert.deepEqual(concepts[grade].parents, ['type:person:cleric']);
+        assert.ok(concepts.cleric.children.includes('type:person:' + grade));
+    }
+    for (const kind of ['subdeacon', 'deacon', 'priest']) {
+        assert.deepEqual(concepts[kind].parents, ['type:person:cleric-in-major-orders']);
+        assert.ok(concepts['cleric-in-major-orders'].children.includes('type:person:' + kind));
     }
 });
 
-test('the archbishop hierarchy reaches person through ordained cleric', () => {
+test('the archbishop hierarchy reaches person through cleric in major orders', () => {
     let id = 'archbishop';
-    for (const parent of ['bishop', 'priest', 'ordained-cleric', 'cleric', 'person']) {
+    for (const parent of ['bishop', 'priest', 'cleric-in-major-orders', 'cleric', 'church-member', 'person']) {
         assert.ok(concepts[id].parents.includes(`type:person:${parent}`), id);
         id = parent;
     }
@@ -173,7 +176,7 @@ test('the reader resolves the archbishop path, French sense and registered indiv
     const ontology = { types: concepts, persons };
     const result = describePersonType(ontology, 'type:person:archbishop');
     assert.deepEqual(result.paths[0].map(type => type.label),
-        ['person', 'cleric', 'ordained cleric', 'priest', 'bishop', 'archbishop']);
+        ['person', 'member of the Catholic Church', 'cleric', 'cleric in major orders', 'priest', 'bishop', 'archbishop']);
     const office = describePersonType(ontology, 'type:person:archbishop-of-besancon');
     assert.deepEqual(office.parents.map(parent => parent.ref), [result.ref]);
     assert.ok(result.lexicalisations.some(link => link.lemma === 'archevêque'));
@@ -214,4 +217,25 @@ test('supertypes include only immediate parents and stop at the root', () => {
     const archbishop = describePersonType(ontology, 'type:person:archbishop');
     assert.deepEqual(archbishop.parents.map(parent => parent.ref), ['type:person:bishop']);
     assert.deepEqual(describePersonType(ontology, 'type:person:person').parents, []);
+});
+
+test('religious profession and clerical status have independent paths', () => {
+    const ontology = { types: concepts, persons: {} };
+    for (const [kind, parents] of Object.entries({
+        nun: ['religious', 'non-cleric'],
+        'religious-brother': ['religious', 'non-cleric'],
+        'religious-priest': ['religious', 'priest'],
+        'monastic-priest': ['monk', 'priest'],
+        layperson: ['non-cleric', 'non-religious-member'],
+        abbot: ['monk'], abbess: ['nun']
+    })) {
+        const ref = 'type:person:' + kind;
+        const { paths } = describePersonType(ontology, ref);
+        for (const parent of parents) {
+            assert.ok(paths.some(path => path.at(-2).ref === 'type:person:' + parent), kind);
+            assert.ok(concepts[parent].children.includes(ref), parent);
+        }
+    }
+    assert.deepEqual(concepts.religious.parents, ['type:person:church-member']);
+    assert.deepEqual(concepts.abbot.parents, ['type:person:monk']);
 });

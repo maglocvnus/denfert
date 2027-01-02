@@ -15,14 +15,14 @@
       "rdfs:subClassOf": []
     },
     {
-      "@id": "/id/concept/person/cleric",
+      "@id": "/id/concept/person/church-member",
       "@type": "owl:Class",
       "skos:prefLabel": {
-        "@value": "cleric",
+        "@value": "member of the Catholic Church",
         "@language": "en"
       },
       "skos:definition": {
-        "@value": "a person formally recognised by the Church as having a religious office or function",
+        "@value": "a person baptised in the Catholic Church or subsequently received into it",
         "@language": "en"
       },
       "rdfs:subClassOf": [
@@ -32,19 +32,87 @@
       ]
     },
     {
-      "@id": "/id/concept/person/ordained-cleric",
+      "@id": "/id/concept/person/cleric",
       "@type": "owl:Class",
       "skos:prefLabel": {
-        "@value": "ordained cleric",
+        "@value": "cleric",
         "@language": "en"
       },
       "skos:definition": {
-        "@value": "a cleric who has received holy orders",
+        "@value": "a member of the Catholic Church formally set apart for ecclesiastical service through tonsure or ordination",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/church-member"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/tonsured-cleric-without-orders",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "tonsured cleric without orders",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a cleric who has received first tonsure but no ecclesiastical orders",
         "@language": "en"
       },
       "rdfs:subClassOf": [
         {
           "@id": "/id/concept/person/cleric"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/cleric-in-minor-orders",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "cleric in minor orders",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a cleric who has received one or more minor orders but no major order",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/cleric"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/cleric-in-major-orders",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "cleric in major orders",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a cleric who has received the subdiaconate or a higher order under the historical system of orders of the Catholic Church",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/cleric"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/subdeacon",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "subdeacon",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a cleric ordained to the subdiaconate, historically the first of the major orders in the Catholic Church",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/cleric-in-major-orders"
         }
       ]
     },
@@ -61,7 +129,7 @@
       },
       "rdfs:subClassOf": [
         {
-          "@id": "/id/concept/person/ordained-cleric"
+          "@id": "/id/concept/person/cleric-in-major-orders"
         }
       ]
     },
@@ -78,7 +146,7 @@
       },
       "rdfs:subClassOf": [
         {
-          "@id": "/id/concept/person/ordained-cleric"
+          "@id": "/id/concept/person/cleric-in-major-orders"
         }
       ]
     },
@@ -146,7 +214,7 @@
       },
       "rdfs:subClassOf": [
         {
-          "@id": "/id/concept/person/cleric"
+          "@id": "/id/concept/person/monk"
         }
       ]
     },
@@ -181,6 +249,234 @@
       "rdfs:subClassOf": [
         {
           "@id": "/id/concept/person/vicar-general"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/non-cleric",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "non-cleric",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a member of the Catholic Church who does not belong to the clerical state",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/church-member"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/non-religious-member",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "non-religious member of the Catholic Church",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a member of the Catholic Church who has not professed public vows in a religious institute",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/church-member"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/layperson",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "layperson (narrow sense)",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a member of the Catholic Church who is neither a cleric nor a religious",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/non-cleric"
+        },
+        {
+          "@id": "/id/concept/person/non-religious-member"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/religious",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "religious",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a member of the Catholic Church who has professed public religious vows in a religious institute",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/church-member"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/male-religious",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "male religious",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a man who has professed public vows in a religious institute",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/religious"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/female-religious",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "female religious",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a woman who has professed public vows in a religious institute",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/religious"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/monk",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "monk",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a male religious living according to a monastic rule",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/religious"
+        },
+        {
+          "@id": "/id/concept/person/male-religious"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/nun",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "nun",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a female religious living according to a monastic rule",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/religious"
+        },
+        {
+          "@id": "/id/concept/person/female-religious"
+        },
+        {
+          "@id": "/id/concept/person/non-cleric"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/religious-brother",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "religious brother",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a male religious who is not a cleric",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/religious"
+        },
+        {
+          "@id": "/id/concept/person/male-religious"
+        },
+        {
+          "@id": "/id/concept/person/non-cleric"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/religious-priest",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "religious priest",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a priest who has professed public vows in a religious institute",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/religious"
+        },
+        {
+          "@id": "/id/concept/person/priest"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/monastic-priest",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "monastic priest",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a monk who is also a priest",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/monk"
+        },
+        {
+          "@id": "/id/concept/person/priest"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/abbess",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "abbess",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a nun who heads an abbey",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/nun"
         }
       ]
     }

@@ -2590,6 +2590,44 @@
           "concept": "/id/concept/chess/fairy-piece"
         }
       ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/religieux",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "masculine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "religieux"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/religieux/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/male-religious"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/religieuse",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "religieuse"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/religieuse/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/female-religious"
+        }
+      ]
     }
   ]
 }

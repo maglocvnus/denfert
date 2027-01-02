@@ -111,13 +111,16 @@ test('concepts, senses and word formation connect to distinct individuals and le
         '/id/concept/person/abbot', '/id/concept/person/cleric'
     ]);
     assert.equal(denotedConcept({ links: [] }), undefined);
-    assert.equal(senseDefinition(title), 'a person formally recognised by the Church as having a religious office or function');
+    assert.equal(senseDefinition(title), 'a member of the Catholic Church formally set apart for ecclesiastical service through tonsure or ordination');
     assert.match(title.record.usageNote, /ordination/);
     assert.match(chess.record.usageNote, /princesse/);
     for (const shared of [sense, chess, abbotSense]) {
         assert.equal(shared.record.gloss, undefined);
         assert.equal(senseGloss(shared), shared.links.find(l => l.label === 'denotes').other.record.definition);
     }
+    const graphNodes = neighbourhood(chess).nodes;
+    assert.equal(graphNodes.find(n => n.kind === 'concept').record, denotedConcept(chess).record);
+    assert.equal(graphNodes.find(n => n.id === chess.id).record, undefined);
     assert.equal(chess.label, 'archevêque — chess piece');
     assert.match(senseDefinition(chess), /bishop or a knight/);
     const piece = index.resolve('/id/concept/chess/archbishop');

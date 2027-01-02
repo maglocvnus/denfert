@@ -128,3 +128,10 @@ export function senseGloss(sense) {
     return sense.record?.gloss ?? senseDefinition(sense) ?? denotedConcept(sense)?.label
         ?? sense.record?.id ?? sense.label;
 }
+
+// Keep graph nodes lightweight and leave definitions attached to their concepts.
+export function graphNode({ id, kind, label, record }) {
+    const node = { id, kind, label };
+    if (kind === 'concept') node.record = record;
+    return node;
+}
