@@ -1518,7 +1518,21 @@
         "writtenRep": {
           "fr": "frère"
         }
-      }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/frère/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/male-sibling",
+          "subsenses": [
+            {
+              "@id": "/id/sense/fr/noun/frère/s2",
+              "@type": "LexicalSense",
+              "concept": "/id/concept/person/religious-brother"
+            }
+          ]
+        }
+      ]
     },
     {
       "@id": "/id/lexeme/fr/noun/histoire",
@@ -2626,6 +2640,73 @@
           "@id": "/id/sense/fr/noun/religieuse/s1",
           "@type": "LexicalSense",
           "concept": "/id/concept/person/female-religious"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/catholique",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": [
+        "masculine",
+        "feminine"
+      ],
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "catholique"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/catholique/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/church-member"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/moniale",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "moniale"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/moniale/s1",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/nun"
+        }
+      ]
+    },
+    {
+      "@id": "/id/lexeme/fr/noun/sœur",
+      "@type": "Word",
+      "pos": "noun",
+      "gender": "feminine",
+      "canonicalForm": {
+        "@type": "Form",
+        "writtenRep": {
+          "fr": "sœur"
+        }
+      },
+      "senses": [
+        {
+          "@id": "/id/sense/fr/noun/sœur/s2",
+          "@type": "LexicalSense",
+          "concept": "/id/concept/person/female-sibling",
+          "subsenses": [
+            {
+              "@id": "/id/sense/fr/noun/sœur/s1",
+              "@type": "LexicalSense",
+              "concept": "/id/concept/person/religious-sister"
+            }
+          ]
         }
       ]
     }

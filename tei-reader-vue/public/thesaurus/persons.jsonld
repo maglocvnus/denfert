@@ -15,6 +15,40 @@
       "rdfs:subClassOf": []
     },
     {
+      "@id": "/id/concept/person/male-person",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "male person",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a human being of the male sex",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/person"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/female-person",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "female person",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a human being of the female sex",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/person"
+        }
+      ]
+    },
+    {
       "@id": "/id/concept/person/church-member",
       "@type": "owl:Class",
       "skos:prefLabel": {
@@ -22,7 +56,7 @@
         "@language": "en"
       },
       "skos:definition": {
-        "@value": "a person baptised in the Catholic Church or subsequently received into it",
+        "@value": "a person baptised in the Catholic Church (or subsequently received into it)",
         "@language": "en"
       },
       "rdfs:subClassOf": [
@@ -45,6 +79,9 @@
       "rdfs:subClassOf": [
         {
           "@id": "/id/concept/person/church-member"
+        },
+        {
+          "@id": "/id/concept/person/male-person"
         }
       ]
     },
@@ -337,6 +374,9 @@
       "rdfs:subClassOf": [
         {
           "@id": "/id/concept/person/religious"
+        },
+        {
+          "@id": "/id/concept/person/male-person"
         }
       ]
     },
@@ -349,6 +389,60 @@
       },
       "skos:definition": {
         "@value": "a woman who has professed public vows in a religious institute",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/religious"
+        },
+        {
+          "@id": "/id/concept/person/female-person"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/monastic-religious",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "monastic religious",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a religious who lives according to a monastic rule",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/religious"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/religious-in-solemn-vows",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "religious in solemn vows",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a religious whose vows are recognised as solemn by the Catholic Church",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/religious"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/religious-in-simple-vows",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "religious in simple vows",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a religious whose vows are not classified as solemn by the Catholic Church",
         "@language": "en"
       },
       "rdfs:subClassOf": [
@@ -370,10 +464,10 @@
       },
       "rdfs:subClassOf": [
         {
-          "@id": "/id/concept/person/religious"
+          "@id": "/id/concept/person/male-religious"
         },
         {
-          "@id": "/id/concept/person/male-religious"
+          "@id": "/id/concept/person/monastic-religious"
         }
       ]
     },
@@ -385,18 +479,38 @@
         "@language": "en"
       },
       "skos:definition": {
-        "@value": "a female religious living according to a monastic rule",
+        "@value": "a female religious who has professed solemn vows and lives according to a monastic rule",
         "@language": "en"
       },
       "rdfs:subClassOf": [
         {
-          "@id": "/id/concept/person/religious"
+          "@id": "/id/concept/person/female-religious"
         },
+        {
+          "@id": "/id/concept/person/monastic-religious"
+        },
+        {
+          "@id": "/id/concept/person/religious-in-solemn-vows"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/religious-sister",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "religious sister",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a female religious who has professed simple vows in a religious institute",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
         {
           "@id": "/id/concept/person/female-religious"
         },
         {
-          "@id": "/id/concept/person/non-cleric"
+          "@id": "/id/concept/person/religious-in-simple-vows"
         }
       ]
     },
@@ -412,9 +526,6 @@
         "@language": "en"
       },
       "rdfs:subClassOf": [
-        {
-          "@id": "/id/concept/person/religious"
-        },
         {
           "@id": "/id/concept/person/male-religious"
         },
@@ -436,7 +547,7 @@
       },
       "rdfs:subClassOf": [
         {
-          "@id": "/id/concept/person/religious"
+          "@id": "/id/concept/person/male-religious"
         },
         {
           "@id": "/id/concept/person/priest"
@@ -477,6 +588,63 @@
       "rdfs:subClassOf": [
         {
           "@id": "/id/concept/person/nun"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/sibling",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "sibling",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a person who shares at least one parent with another person",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/person"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/female-sibling",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "female sibling",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a female person who shares at least one parent with another person",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/sibling"
+        },
+        {
+          "@id": "/id/concept/person/female-person"
+        }
+      ]
+    },
+    {
+      "@id": "/id/concept/person/male-sibling",
+      "@type": "owl:Class",
+      "skos:prefLabel": {
+        "@value": "male sibling",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "a male person who shares at least one parent with another person",
+        "@language": "en"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "/id/concept/person/sibling"
+        },
+        {
+          "@id": "/id/concept/person/male-person"
         }
       ]
     }

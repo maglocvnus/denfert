@@ -133,7 +133,8 @@ test('French noun senses resolve to the corresponding person types', async () =>
     const nouns = (await readJSON('fr/lexicon/nouns.jsonld'))['@graph'];
     for (const [lemma, id] of Object.entries({
         archevêque: 'archbishop', évêque: 'bishop', prêtre: 'priest', clerc: 'cleric', personne: 'person',
-        religieux: 'male-religious', religieuse: 'female-religious'
+        religieux: 'male-religious', religieuse: 'female-religious', catholique: 'church-member',
+        moniale: 'nun', frère: 'male-sibling'
     })) {
         const sense = nouns.find(n => n.canonicalForm.writtenRep.fr === lemma).senses.find(s => s['@id'] === '/id/sense/fr/noun/' + lemma + '/s1');
         assert.equal(sense?.concept, `/id/concept/person/${id}`, lemma);
@@ -222,15 +223,25 @@ test('supertypes include only immediate parents and stop at the root', () => {
 test('religious profession and clerical status have independent paths', () => {
     const ontology = { types: concepts, persons: {} };
     for (const [kind, parents] of Object.entries({
-        nun: ['religious', 'non-cleric'],
-        'religious-brother': ['religious', 'non-cleric'],
-        'religious-priest': ['religious', 'priest'],
+        'monastic-religious': ['religious'],
+        'religious-in-solemn-vows': ['religious'],
+        'religious-in-simple-vows': ['religious'],
+        monk: ['male-religious', 'monastic-religious'],
+        nun: ['female-religious', 'monastic-religious', 'religious-in-solemn-vows'],
+        'religious-sister': ['female-religious', 'religious-in-simple-vows'],
+        'religious-brother': ['male-religious', 'non-cleric'],
+        'religious-priest': ['male-religious', 'priest'],
         'monastic-priest': ['monk', 'priest'],
         layperson: ['non-cleric', 'non-religious-member'],
         abbot: ['monk'], abbess: ['nun']
     })) {
         const ref = 'type:person:' + kind;
         const { paths } = describePersonType(ontology, ref);
+        assert.deepEqual(concepts[kind].parents, parents.map(id => 'type:person:' + id), kind);
+        if (['monk', 'nun', 'religious-sister', 'religious-brother', 'religious-priest'].includes(kind)) {
+            assert.ok(!concepts.religious.children.includes(ref));
+            assert.ok(paths.some(path => path.at(-3)?.ref === 'type:person:religious'));
+        }
         for (const parent of parents) {
             assert.ok(paths.some(path => path.at(-2).ref === 'type:person:' + parent), kind);
             assert.ok(concepts[parent].children.includes(ref), parent);
@@ -238,4 +249,37 @@ test('religious profession and clerical status have independent paths', () => {
     }
     assert.deepEqual(concepts.religious.parents, ['type:person:church-member']);
     assert.deepEqual(concepts.abbot.parents, ['type:person:monk']);
+});
+
+test('clerics and religious retain their ecclesiastical and personal classifications', () => {
+    for (const [kind, status, sex] of [
+        ['cleric', 'church-member', 'male-person'],
+        ['male-religious', 'religious', 'male-person'],
+        ['female-religious', 'religious', 'female-person']
+    ]) {
+        assert.deepEqual(concepts[sex].parents, ['type:person:person']);
+        assert.deepEqual(concepts[kind].parents, [status, sex].map(id => 'type:person:' + id));
+        assert.ok(concepts[sex].children.includes('type:person:' + kind));
+    }
+    const { paths } = describePersonType({ types: concepts, persons: {} }, 'type:person:archbishop');
+    assert.ok(paths.some(path => path.some(type => type.ref === 'type:person:male-person')));
+});
+
+test('kinship senses have religious subsenses with independent concept hierarchies', async () => {
+    const nouns = (await readJSON('fr/lexicon/nouns.jsonld'))['@graph'];
+    assert.deepEqual(concepts.sibling.parents, ['type:person:person']);
+    for (const [lemma, sex, role, rootId, childId] of [
+        ['sœur', 'female', 'sister', 's2', 's1'],
+        ['frère', 'male', 'brother', 's1', 's2']
+    ]) {
+        const prefix = '/id/sense/fr/noun/' + lemma + '/';
+        const [root] = nouns.find(w => w['@id'] === '/id/lexeme/fr/noun/' + lemma).senses;
+        const [child] = root.subsenses;
+        assert.equal(root['@id'], prefix + rootId);
+        assert.equal(child['@id'], prefix + childId);
+        assert.equal(root.concept, '/id/concept/person/' + sex + '-sibling');
+        assert.equal(child.concept, '/id/concept/person/religious-' + role);
+        assert.deepEqual(concepts[sex + '-sibling'].parents, ['type:person:sibling', 'type:person:' + sex + '-person']);
+        assert.ok(!concepts['religious-' + role].parents.includes('type:person:' + sex + '-sibling'));
+    }
 });
